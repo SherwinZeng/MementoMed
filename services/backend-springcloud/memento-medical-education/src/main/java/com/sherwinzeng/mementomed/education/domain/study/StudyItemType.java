@@ -17,33 +17,33 @@ public enum StudyItemType {
     /**
      * Medical English vocabulary card, such as a cardiology term with clinical usage examples.
      */
-    VOCABULARY_CARD("vocabulary_card", "医学英语词卡", false),
+    VOCABULARY_CARD("vocabulary_card", "study.item-type.vocabulary-card", false),
 
     /**
      * Clinical case question used to train diagnostic reasoning and decision-making.
      */
-    CLINICAL_CASE_QUESTION("clinical_case_question", "临床病例题", true),
+    CLINICAL_CASE_QUESTION("clinical_case_question", "study.item-type.clinical-case-question", true),
 
     /**
      * Drug dosage or infusion calculation question, usually requiring numeric and unit validation.
      */
-    DRUG_CALCULATION_QUESTION("drug_calculation_question", "药物计算题", true),
+    DRUG_CALCULATION_QUESTION("drug_calculation_question", "study.item-type.drug-calculation-question", true),
 
     /**
      * Medical formula card, such as renal clearance, BMI, or dose conversion formulas.
      */
-    FORMULA_CARD("formula_card", "医学公式卡", false);
+    FORMULA_CARD("formula_card", "study.item-type.formula-card", false);
 
     private static final Map<String, StudyItemType> CODE_INDEX = Arrays.stream(values())
             .collect(Collectors.toUnmodifiableMap(StudyItemType::code, Function.identity()));
 
     private final String code;
-    private final String description;
+    private final String messageKey;
     private final boolean questionBased;
 
-    StudyItemType(String code, String description, boolean questionBased) {
+    StudyItemType(String code, String messageKey, boolean questionBased) {
         this.code = code;
-        this.description = description;
+        this.messageKey = messageKey;
         this.questionBased = questionBased;
     }
 
@@ -66,8 +66,13 @@ public enum StudyItemType {
         return code;
     }
 
-    public String description() {
-        return description;
+    /**
+     * Returns the i18n message key used by interface assemblers or DTO converters.
+     *
+     * @return message key that can be resolved by the backend message source
+     */
+    public String messageKey() {
+        return messageKey;
     }
 
     /**

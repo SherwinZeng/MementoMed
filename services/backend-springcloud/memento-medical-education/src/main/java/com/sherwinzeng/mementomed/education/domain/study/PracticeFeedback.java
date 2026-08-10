@@ -11,37 +11,42 @@ public enum PracticeFeedback {
     /**
      * The learner failed to recall or solve the item and should review it soon.
      */
-    AGAIN(0, "忘记"),
+    AGAIN(0, "practice.feedback.again"),
 
     /**
      * The learner solved the item with uncertainty, hesitation, or significant effort.
      */
-    HARD(1, "模糊"),
+    HARD(1, "practice.feedback.hard"),
 
     /**
      * The learner recalled or solved the item correctly with acceptable confidence.
      */
-    GOOD(2, "记得"),
+    GOOD(2, "practice.feedback.good"),
 
     /**
      * The learner recalled or solved the item easily and confidently.
      */
-    EASY(3, "熟练");
+    EASY(3, "practice.feedback.easy");
 
     private final int quality;
-    private final String description;
+    private final String messageKey;
 
-    PracticeFeedback(int quality, String description) {
+    PracticeFeedback(int quality, String messageKey) {
         this.quality = quality;
-        this.description = description;
+        this.messageKey = messageKey;
     }
 
     public int quality() {
         return quality;
     }
 
-    public String description() {
-        return description;
+    /**
+     * Returns the i18n message key used by interface assemblers or DTO converters.
+     *
+     * @return message key that can be resolved by the backend message source
+     */
+    public String messageKey() {
+        return messageKey;
     }
 
     /**
