@@ -1,4 +1,4 @@
-name: memento-med-runtime
+name: memento-med
 
 services:
   mysql:
@@ -72,10 +72,15 @@ services:
 
 networks:
   memento-med:
+    name: memento-med-network
     driver: bridge
 
 volumes:
   mysql-data:
+    name: memento-med-mysql-data
   redis-data:
+    name: memento-med-redis-data
   nacos-data:
+    name: memento-med-nacos-data
   nacos-logs:
+    name: memento-med-nacos-logs
