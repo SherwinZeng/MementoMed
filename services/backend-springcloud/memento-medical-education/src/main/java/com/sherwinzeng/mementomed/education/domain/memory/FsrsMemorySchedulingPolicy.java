@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
 
+import org.springframework.stereotype.Component;
+
 import com.google.gson.JsonObject;
 import com.sherwinzeng.mementomed.education.domain.study.LearnerStudyProgress;
 import com.sherwinzeng.mementomed.education.domain.study.PracticeFeedback;
@@ -17,6 +19,7 @@ import com.sherwinzeng.mementomed.education.domain.study.PracticePerformance;
  * {@link LearnerStudyProgress}. It intentionally disables interval fuzzing so tests and medical
  * education workflows stay deterministic.</p>
  */
+@Component
 public class FsrsMemorySchedulingPolicy implements MemorySchedulingPolicy {
     private static final String STATE_ALGORITHM = "algorithm";
     private static final String STATE_VERSION = "version";

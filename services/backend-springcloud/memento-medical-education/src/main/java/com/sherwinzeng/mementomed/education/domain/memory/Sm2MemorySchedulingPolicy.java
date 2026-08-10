@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
 
+import org.springframework.stereotype.Component;
+
 import com.google.gson.JsonObject;
 import com.sherwinzeng.mementomed.education.domain.study.LearnerStudyProgress;
 import com.sherwinzeng.mementomed.education.domain.study.PracticeFeedback;
@@ -16,6 +18,7 @@ import com.sherwinzeng.mementomed.education.domain.study.PracticePerformance;
  * four feedback values to that quality scale, keeps ease factor and repetition count in algorithm
  * state JSON, and returns common progress fields for the learning aggregate.</p>
  */
+@Component
 public class Sm2MemorySchedulingPolicy implements MemorySchedulingPolicy {
     private static final String STATE_ALGORITHM = "algorithm";
     private static final String STATE_EASE_FACTOR = "easeFactor";

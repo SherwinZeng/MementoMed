@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
 
+import org.springframework.stereotype.Component;
+
 import com.google.gson.JsonObject;
 import com.sherwinzeng.mementomed.education.domain.study.LearnerStudyProgress;
 import com.sherwinzeng.mementomed.education.domain.study.PracticeFeedback;
@@ -16,6 +18,7 @@ import com.sherwinzeng.mementomed.education.domain.study.PracticePerformance;
  * because it creates short initial review intervals and gradually expands them after successful
  * recall. The stage is persisted in algorithm state JSON and is independent from content type.</p>
  */
+@Component
 public class EbbinghausMemorySchedulingPolicy implements MemorySchedulingPolicy {
     private static final String STATE_ALGORITHM = "algorithm";
     private static final String STATE_STAGE = "stage";
