@@ -4,6 +4,9 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Objects;
 
+import lombok.Getter;
+import lombok.experimental.Accessors;
+
 /**
  * Aggregate root representing a learner's long-term progress on one medical study item.
  *
@@ -17,6 +20,8 @@ import java.util.Objects;
  * Scheduling algorithms may keep their private state in {@code algorithmStateJson}, but they must
  * still return normalized values for the common progress fields.</p>
  */
+@Getter
+@Accessors(fluent = true)
 public class LearnerStudyProgress {
     private static final BigDecimal MIN_RATIO = BigDecimal.ZERO;
     private static final BigDecimal MAX_RATIO = BigDecimal.ONE;
@@ -39,7 +44,8 @@ public class LearnerStudyProgress {
      * Creates a new progress aggregate for a learner and a study item.
      *
      * <p>The constructor is private to keep all new progress instances in a consistent NEW state.
-     * Repository rehydration will be added separately when persistence is introduced.</p>
+     * Repository code must use {@link #rehydrate(Long, Long, StudyItemType, String, Status, Instant,
+     * Instant, int, int, BigDecimal, BigDecimal, String)} when rebuilding persisted progress.</p>
      */
     private LearnerStudyProgress(
             Long learnerId,
@@ -77,6 +83,58 @@ public class LearnerStudyProgress {
             Instant firstReviewAt
     ) {
         return new LearnerStudyProgress(learnerId, studyItemId, studyItemType, memoryAlgorithmCode, firstReviewAt);
+    }
+
+    /**
+     * Rebuilds a learner progress aggregate from persistence.
+     *
+     * <p>This factory is intentionally explicit so infrastructure mappings cannot bypass aggregate
+     * invariants. It should only be used by repository implementations that are translating stored
+     * medical learning progress back into the domain model.</p>
+     *
+     * @param learnerId learner identifier
+     * @param studyItemId unified study item identifier
+     * @param studyItemType content type, such as vocabulary card or drug calculation question
+     * @param memoryAlgorithmCode selected memory scheduling algorithm code
+     * @param status persisted learning status
+     * @param nextReviewAt next time when the item should be reviewed
+     * @param lastPracticedAt latest completed practice time
+     * @param practiceCount number of completed practice attempts
+     * @param lapseCount number of failed recall attempts
+     * @param masteryLevel normalized mastery ratio in [0, 1]
+     * @param memoryStrength normalized memory strength ratio in [0, 1]
+     * @param algorithmStateJson algorithm-specific state snapshot
+     * @return rehydrated learner progress aggregate
+     */
+    public static LearnerStudyProgress rehydrate(
+            Long learnerId,
+            Long studyItemId,
+            StudyItemType studyItemType,
+            String memoryAlgorithmCode,
+            Status status,
+            Instant nextReviewAt,
+            Instant lastPracticedAt,
+            int practiceCount,
+            int lapseCount,
+            BigDecimal masteryLevel,
+            BigDecimal memoryStrength,
+            String algorithmStateJson
+    ) {
+        LearnerStudyProgress progress = new LearnerStudyProgress(
+                learnerId,
+                studyItemId,
+                studyItemType,
+                memoryAlgorithmCode,
+                nextReviewAt
+        );
+        progress.status = Objects.requireNonNull(status, "status must not be null");
+        progress.lastPracticedAt = lastPracticedAt;
+        progress.practiceCount = requireNonNegative(practiceCount, "practiceCount");
+        progress.lapseCount = requireValidLapseCount(lapseCount, progress.practiceCount);
+        progress.masteryLevel = requireRatio(masteryLevel, "masteryLevel");
+        progress.memoryStrength = requireRatio(memoryStrength, "memoryStrength");
+        progress.algorithmStateJson = normalizeAlgorithmStateJson(algorithmStateJson);
+        return progress;
     }
 
     /**
@@ -142,54 +200,6 @@ public class LearnerStudyProgress {
         this.status = practiceCount == 0 ? Status.NEW : Status.REVIEWING;
     }
 
-    public Long learnerId() {
-        return learnerId;
-    }
-
-    public Long studyItemId() {
-        return studyItemId;
-    }
-
-    public StudyItemType studyItemType() {
-        return studyItemType;
-    }
-
-    public String memoryAlgorithmCode() {
-        return memoryAlgorithmCode;
-    }
-
-    public Status status() {
-        return status;
-    }
-
-    public Instant nextReviewAt() {
-        return nextReviewAt;
-    }
-
-    public Instant lastPracticedAt() {
-        return lastPracticedAt;
-    }
-
-    public int practiceCount() {
-        return practiceCount;
-    }
-
-    public int lapseCount() {
-        return lapseCount;
-    }
-
-    public BigDecimal masteryLevel() {
-        return masteryLevel;
-    }
-
-    public BigDecimal memoryStrength() {
-        return memoryStrength;
-    }
-
-    public String algorithmStateJson() {
-        return algorithmStateJson;
-    }
-
     /**
      * Resolves the common learning status from normalized mastery and the latest recall result.
      */
@@ -214,6 +224,21 @@ public class LearnerStudyProgress {
             throw new IllegalArgumentException(fieldName + " must not be blank");
         }
         return value;
+    }
+
+    private static int requireNonNegative(int value, String fieldName) {
+        if (value < 0) {
+            throw new IllegalArgumentException(fieldName + " must not be negative");
+        }
+        return value;
+    }
+
+    private static int requireValidLapseCount(int lapseCount, int practiceCount) {
+        requireNonNegative(lapseCount, "lapseCount");
+        if (lapseCount > practiceCount) {
+            throw new IllegalArgumentException("lapseCount must not be greater than practiceCount");
+        }
+        return lapseCount;
     }
 
     private static BigDecimal requireRatio(BigDecimal value, String fieldName) {
