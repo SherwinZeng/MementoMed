@@ -16,7 +16,7 @@ docker compose --env-file .env.example up -d
 ## 地址
 
 - MySQL：`127.0.0.1:3306`
-- Redis：`127.0.0.1:6380`
+- Redis：`127.0.0.1:6379`
 - Nacos Console：`http://127.0.0.1:8080/index.html`
 - Nacos Server：`127.0.0.1:8848`
 - Nacos gRPC：`127.0.0.1:9848`
@@ -31,7 +31,7 @@ MYSQL_DATABASE=memento_medical_education
 MYSQL_USER=memento_med
 MYSQL_PASSWORD=memento_med_123
 REDIS_HOST=127.0.0.1
-REDIS_PORT=6380
+REDIS_PORT=6379
 REDIS_PASSWORD=memento_redis_123
 ```
 

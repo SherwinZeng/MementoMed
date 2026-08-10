@@ -34,7 +34,7 @@ services:
     restart: unless-stopped
     command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-memento_redis_123}
     ports:
-      - "${BIND_HOST:-127.0.0.1}:${REDIS_PORT:-6380}:6379"
+      - "${BIND_HOST:-127.0.0.1}:${REDIS_PORT:-6379}:6379"
     volumes:
       - redis-data:/data
     healthcheck:
