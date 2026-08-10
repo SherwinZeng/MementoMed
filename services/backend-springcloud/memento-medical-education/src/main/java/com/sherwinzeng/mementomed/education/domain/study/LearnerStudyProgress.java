@@ -4,6 +4,19 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Objects;
 
+/**
+ * Aggregate root representing a learner's long-term progress on one medical study item.
+ *
+ * <p>The aggregate is shared by medical vocabulary, clinical case practice, medication dosage
+ * calculation, and formula memorization. It owns the generic learning state: review eligibility,
+ * mastery level, memory strength, lapse count, and algorithm-specific state. The concrete medical
+ * content stays outside this aggregate and is referenced by {@code studyItemId} plus
+ * {@link StudyItemType}.</p>
+ *
+ * <p>Invariant: {@code masteryLevel} and {@code memoryStrength} are normalized ratios in [0, 1].
+ * Scheduling algorithms may keep their private state in {@code algorithmStateJson}, but they must
+ * still return normalized values for the common progress fields.</p>
+ */
 public class LearnerStudyProgress {
     private static final BigDecimal MIN_RATIO = BigDecimal.ZERO;
     private static final BigDecimal MAX_RATIO = BigDecimal.ONE;
@@ -22,6 +35,12 @@ public class LearnerStudyProgress {
     private BigDecimal memoryStrength;
     private String algorithmStateJson;
 
+    /**
+     * Creates a new progress aggregate for a learner and a study item.
+     *
+     * <p>The constructor is private to keep all new progress instances in a consistent NEW state.
+     * Repository rehydration will be added separately when persistence is introduced.</p>
+     */
     private LearnerStudyProgress(
             Long learnerId,
             Long studyItemId,
@@ -40,6 +59,16 @@ public class LearnerStudyProgress {
         this.algorithmStateJson = "{}";
     }
 
+    /**
+     * Starts tracking a learner's progress for a medical study item.
+     *
+     * @param learnerId learner identifier
+     * @param studyItemId unified study item identifier
+     * @param studyItemType content type, such as vocabulary card or drug calculation question
+     * @param memoryAlgorithmCode selected memory scheduling algorithm code
+     * @param firstReviewAt first time when the item becomes available for study
+     * @return new progress aggregate in NEW status
+     */
     public static LearnerStudyProgress createNew(
             Long learnerId,
             Long studyItemId,
@@ -50,6 +79,19 @@ public class LearnerStudyProgress {
         return new LearnerStudyProgress(learnerId, studyItemId, studyItemType, memoryAlgorithmCode, firstReviewAt);
     }
 
+    /**
+     * Applies one practice result and the schedule calculated by the selected memory algorithm.
+     *
+     * <p>This method only enforces common progress invariants. It does not calculate the next
+     * review time by itself, because Ebbinghaus, SM-2, FSRS, and exam-cramming policies may use
+     * different formulas and private state.</p>
+     *
+     * @param performance learner's latest practice performance
+     * @param nextReviewAt next review time returned by the memory policy
+     * @param masteryLevel normalized mastery ratio in [0, 1]
+     * @param memoryStrength normalized memory strength ratio in [0, 1]
+     * @param algorithmStateJson algorithm-specific state snapshot
+     */
     public void applyPracticeResult(
             PracticePerformance performance,
             Instant nextReviewAt,
@@ -72,15 +114,29 @@ public class LearnerStudyProgress {
         }
     }
 
+    /**
+     * Checks whether the item should be presented for study or review at the given time.
+     *
+     * @param now current scheduling time
+     * @return true when the progress is reviewable and its next review time has arrived
+     */
     public boolean dueAt(Instant now) {
         Objects.requireNonNull(now, "now must not be null");
         return status.reviewable() && !nextReviewAt.isAfter(now);
     }
 
+    /**
+     * Suspends the item from future review without deleting historical learning progress.
+     */
     public void suspend() {
         this.status = Status.SUSPENDED;
     }
 
+    /**
+     * Resumes a suspended item and schedules its next review.
+     *
+     * @param nextReviewAt next time when the item should be shown again
+     */
     public void resume(Instant nextReviewAt) {
         this.nextReviewAt = Objects.requireNonNull(nextReviewAt, "nextReviewAt must not be null");
         this.status = practiceCount == 0 ? Status.NEW : Status.REVIEWING;
@@ -134,6 +190,9 @@ public class LearnerStudyProgress {
         return algorithmStateJson;
     }
 
+    /**
+     * Resolves the common learning status from normalized mastery and the latest recall result.
+     */
     private Status resolveStatus(PracticePerformance performance) {
         if (masteryLevel.compareTo(MASTERED_THRESHOLD) >= 0 && !performance.recallFailed()) {
             return Status.MASTERED;
@@ -172,11 +231,33 @@ public class LearnerStudyProgress {
         return algorithmStateJson;
     }
 
+    /**
+     * Common progress status for any medical study item.
+     */
     public enum Status {
+        /**
+         * The learner has not practiced this item yet.
+         */
         NEW(true),
+
+        /**
+         * The learner is still building initial memory for the item.
+         */
         LEARNING(true),
+
+        /**
+         * The item has entered scheduled review.
+         */
         REVIEWING(true),
+
+        /**
+         * The item has reached the configured mastery threshold and remains reviewable.
+         */
         MASTERED(true),
+
+        /**
+         * The learner or system has paused the item from review.
+         */
         SUSPENDED(false);
 
         private final boolean reviewable;
@@ -185,6 +266,11 @@ public class LearnerStudyProgress {
             this.reviewable = reviewable;
         }
 
+        /**
+         * Indicates whether the status can appear in due-review queries.
+         *
+         * @return true when the item can still be scheduled
+         */
         public boolean reviewable() {
             return reviewable;
         }
