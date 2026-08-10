@@ -57,6 +57,51 @@ class MemorySchedulingPolicyTest {
     }
 
     @Test
+    void fsrsSchedulesFirstSuccessfulReviewFromInitialStability() {
+        LearnerStudyProgress progress = newProgress(MemoryAlgorithmCode.FSRS);
+        PracticePerformance performance = PracticePerformance.binary(
+                true,
+                PracticeFeedback.GOOD,
+                Duration.ofSeconds(18),
+                false,
+                PRACTICED_AT
+        );
+
+        ReviewSchedule schedule = new FsrsMemorySchedulingPolicy().schedule(progress, performance);
+
+        assertThat(schedule.nextReviewAt()).isEqualTo(PRACTICED_AT.plus(Duration.ofDays(2)));
+        assertThat(schedule.masteryLevel()).isGreaterThan(BigDecimal.ZERO);
+        assertThat(schedule.memoryStrength()).isGreaterThan(BigDecimal.ZERO);
+        assertThat(schedule.algorithmStateJson()).contains(
+                "\"algorithm\":\"fsrs\"",
+                "\"version\":\"fsrs-6\"",
+                "\"intervalDays\":2",
+                "\"lastRating\":3"
+        );
+    }
+
+    @Test
+    void fsrsFailedRecallUsesRelearningInterval() {
+        LearnerStudyProgress progress = newProgress(MemoryAlgorithmCode.FSRS);
+        PracticePerformance performance = PracticePerformance.binary(
+                false,
+                PracticeFeedback.AGAIN,
+                Duration.ofSeconds(25),
+                true,
+                PRACTICED_AT
+        );
+
+        ReviewSchedule schedule = new FsrsMemorySchedulingPolicy().schedule(progress, performance);
+
+        assertThat(schedule.nextReviewAt()).isEqualTo(PRACTICED_AT.plus(Duration.ofMinutes(10)));
+        assertThat(schedule.algorithmStateJson()).contains(
+                "\"algorithm\":\"fsrs\"",
+                "\"intervalDays\":0",
+                "\"lastRating\":1"
+        );
+    }
+
+    @Test
     void failedRecallSchedulesSoonAndCountsAsLapseWhenApplied() {
         LearnerStudyProgress progress = newProgress(MemoryAlgorithmCode.EBBINGHAUS);
         PracticePerformance performance = PracticePerformance.binary(
@@ -94,8 +139,14 @@ class MemorySchedulingPolicyTest {
                 newProgress(MemoryAlgorithmCode.SM2),
                 performance
         );
+        ReviewSchedule fsrsSchedule = new FsrsMemorySchedulingPolicy().schedule(
+                newProgress(MemoryAlgorithmCode.FSRS),
+                performance
+        );
 
         assertThat(ebbinghausSchedule.nextReviewAt()).isNotEqualTo(sm2Schedule.nextReviewAt());
+        assertThat(fsrsSchedule.nextReviewAt()).isNotEqualTo(ebbinghausSchedule.nextReviewAt());
+        assertThat(fsrsSchedule.nextReviewAt()).isNotEqualTo(sm2Schedule.nextReviewAt());
     }
 
     private LearnerStudyProgress newProgress(MemoryAlgorithmCode algorithmCode) {

@@ -21,7 +21,12 @@ public enum MemoryAlgorithmCode {
     /**
      * SuperMemo 2 spaced repetition algorithm adapted for medical education practice feedback.
      */
-    SM2("sm2", "memory.algorithm.sm2");
+    SM2("sm2", "memory.algorithm.sm2"),
+
+    /**
+     * Free Spaced Repetition Scheduler based on difficulty, stability, and retrievability.
+     */
+    FSRS("fsrs", "memory.algorithm.fsrs");
 
     private static final Map<String, MemoryAlgorithmCode> CODE_INDEX = Arrays.stream(values())
             .collect(Collectors.toUnmodifiableMap(MemoryAlgorithmCode::code, Function.identity()));
