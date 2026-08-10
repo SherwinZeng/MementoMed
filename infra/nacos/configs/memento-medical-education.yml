@@ -3,7 +3,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:memento_medical_education}?useUnicode=true&characterEncoding=utf8&connectionCollation=utf8mb4_0900_ai_ci&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
     username: ${MYSQL_USER:memento_med}
-    password: ${MYSQL_PASSWORD:memento_med_123}
+    password: ${MYSQL_PASSWORD:mingmingzeng}
     hikari:
       pool-name: memento-medical-education-hikari
       maximum-pool-size: ${MYSQL_MAXIMUM_POOL_SIZE:10}
@@ -13,7 +13,7 @@ spring:
     redis:
       host: ${REDIS_HOST:127.0.0.1}
       port: ${REDIS_PORT:6379}
-      password: ${REDIS_PASSWORD:memento_redis_123}
+      password: ${REDIS_PASSWORD:mingmingzeng}
       database: ${REDIS_DATABASE:0}
       timeout: ${REDIS_TIMEOUT:3s}
 

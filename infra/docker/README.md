@@ -26,17 +26,17 @@ docker compose --env-file .env.example up -d
 ```bash
 NACOS_SERVER_ADDR=127.0.0.1:8848
 NACOS_USERNAME=nacos
-NACOS_PASSWORD=memento_nacos_123
+NACOS_PASSWORD=mingmingzeng
 NACOS_CONFIG_GROUP=DEFAULT_GROUP
 NACOS_DISCOVERY_GROUP=DEFAULT_GROUP
 MYSQL_HOST=127.0.0.1
 MYSQL_PORT=3306
 MYSQL_DATABASE=memento_medical_education
 MYSQL_USER=memento_med
-MYSQL_PASSWORD=memento_med_123
+MYSQL_PASSWORD=mingmingzeng
 REDIS_HOST=127.0.0.1
 REDIS_PORT=6379
-REDIS_PASSWORD=memento_redis_123
+REDIS_PASSWORD=mingmingzeng
 ```
 
 ## 说明

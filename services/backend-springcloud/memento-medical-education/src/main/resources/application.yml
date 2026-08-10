@@ -11,7 +11,7 @@ spring:
     nacos:
       server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
       username: ${NACOS_USERNAME:nacos}
-      password: ${NACOS_PASSWORD:memento_nacos_123}
+      password: ${NACOS_PASSWORD:mingmingzeng}
       config:
         server-addr: ${spring.cloud.nacos.server-addr}
         namespace: ${NACOS_NAMESPACE:}

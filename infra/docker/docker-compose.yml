@@ -7,10 +7,10 @@ services:
     restart: unless-stopped
     environment:
       TZ: ${TZ:-Asia/Shanghai}
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-memento_root_123}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-mingmingzeng}
       MYSQL_DATABASE: ${MYSQL_DATABASE:-memento_medical_education}
       MYSQL_USER: ${MYSQL_USER:-memento_med}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-memento_med_123}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-mingmingzeng}
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_0900_ai_ci
@@ -32,13 +32,13 @@ services:
     image: ${REDIS_IMAGE:-redis:7.4-alpine}
     container_name: memento-med-redis
     restart: unless-stopped
-    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-memento_redis_123}
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-mingmingzeng}
     ports:
       - "${BIND_HOST:-127.0.0.1}:${REDIS_PORT:-6379}:6379"
     volumes:
       - redis-data:/data
     healthcheck:
-      test: ["CMD-SHELL", "redis-cli -a $${REDIS_PASSWORD:-memento_redis_123} ping | grep PONG"]
+      test: ["CMD-SHELL", "redis-cli -a $${REDIS_PASSWORD:-mingmingzeng} ping | grep PONG"]
       interval: 10s
       timeout: 5s
       retries: 10

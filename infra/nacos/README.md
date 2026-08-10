@@ -23,5 +23,4 @@ cd ../nacos
 ./publish-medical-education-config.sh
 ```
 
-脚本会在首次运行时初始化本地 Nacos 管理员密码，默认账号为 `nacos`，密码为 `memento_nacos_123`。这只适合本地开发，生产环境必须替换。
-
+脚本会在首次运行时初始化本地 Nacos 管理员密码，默认账号为 `nacos`，密码为 `mingmingzeng`。这只适合本地开发，生产环境必须替换。
