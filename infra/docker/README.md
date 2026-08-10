@@ -1,0 +1,42 @@
+# Memento Med Runtime Containers
+
+Java 服务本地运行依赖：
+
+- MySQL 8.4：医学教育学习服务业务库
+- Redis 7.4：缓存、会话、学习任务队列预留
+- Nacos 3.0.3：Spring Cloud Alibaba 服务发现与配置中心
+
+## 启动
+
+```bash
+cd infra/docker
+docker compose --env-file .env.example up -d
+```
+
+## 地址
+
+- MySQL：`127.0.0.1:3306`
+- Redis：`127.0.0.1:6380`
+- Nacos Console：`http://127.0.0.1:8080/index.html`
+- Nacos Server：`127.0.0.1:8848`
+- Nacos gRPC：`127.0.0.1:9848`
+
+## Java 服务环境变量
+
+```bash
+NACOS_SERVER_ADDR=127.0.0.1:8848
+MYSQL_HOST=127.0.0.1
+MYSQL_PORT=3306
+MYSQL_DATABASE=memento_medical_education
+MYSQL_USER=memento_med
+MYSQL_PASSWORD=memento_med_123
+REDIS_HOST=127.0.0.1
+REDIS_PORT=6380
+REDIS_PASSWORD=memento_redis_123
+```
+
+## 说明
+
+所有端口默认只绑定 `127.0.0.1`，避免把开发数据库和注册中心暴露到局域网。`.env.example` 中的密码只适合本地开发，生产环境必须替换。
+
+Nacos 使用独立容器内置存储，并通过 Docker volume 持久化 `data` 和 `logs`。如果后续要上生产或需要 Nacos 集群，再改为外部 MySQL 存储并挂载完整 `application.properties`。
