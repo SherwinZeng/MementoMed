@@ -8,8 +8,12 @@
     <artifactId>memento-med-cloud</artifactId>
     <version>1.0.0</version>
     <name>memento-med-cloud</name>
-    <description>Memento Med 医学学习与 AI 辅助平台 · 顶层聚合父工程</description>
+    <description>Memento Med顶层聚合父工程</description>
     <packaging>pom</packaging>
+
+    <modules>
+        <module>memento-medical-education</module>
+    </modules>
 
     <properties>
         <java.version>17</java.version>

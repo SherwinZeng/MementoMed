@@ -1,0 +1,16 @@
+server:
+  port: 8201
+
+spring:
+  application:
+    name: memento-medical-education
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
