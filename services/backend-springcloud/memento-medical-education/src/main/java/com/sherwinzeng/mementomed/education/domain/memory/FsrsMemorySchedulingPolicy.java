@@ -18,6 +18,8 @@ import com.sherwinzeng.mementomed.education.domain.study.PracticePerformance;
  * those values in algorithm state JSON and returns the common review schedule consumed by
  * {@link LearnerStudyProgress}. It intentionally disables interval fuzzing so tests and medical
  * education workflows stay deterministic.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Component
 public class FsrsMemorySchedulingPolicy implements MemorySchedulingPolicy {

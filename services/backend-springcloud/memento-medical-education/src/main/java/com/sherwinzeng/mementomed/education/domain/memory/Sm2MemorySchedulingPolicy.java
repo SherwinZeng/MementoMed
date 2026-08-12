@@ -17,6 +17,8 @@ import com.sherwinzeng.mementomed.education.domain.study.PracticePerformance;
  * <p>The original SM-2 model uses a quality score from 0 to 5. This policy maps the platform's
  * four feedback values to that quality scale, keeps ease factor and repetition count in algorithm
  * state JSON, and returns common progress fields for the learning aggregate.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Component
 public class Sm2MemorySchedulingPolicy implements MemorySchedulingPolicy {

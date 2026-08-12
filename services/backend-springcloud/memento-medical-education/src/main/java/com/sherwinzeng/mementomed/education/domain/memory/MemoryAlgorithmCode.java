@@ -11,6 +11,8 @@ import java.util.stream.Collectors;
  * <p>The code is selected by the learner's study plan and persisted with each progress record.
  * Algorithm display names are resolved through backend i18n message keys rather than hard-coded
  * in the domain model.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 public enum MemoryAlgorithmCode {
     /**

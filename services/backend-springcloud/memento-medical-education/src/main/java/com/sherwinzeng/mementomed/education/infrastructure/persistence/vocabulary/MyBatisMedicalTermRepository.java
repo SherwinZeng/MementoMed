@@ -17,6 +17,8 @@ import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermReposit
  *
  * <p>The repository keeps vocabulary storage concerns in infrastructure while exposing only the
  * domain repository contract to application services and domain workflows.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Repository
 public class MyBatisMedicalTermRepository implements MedicalTermRepository {

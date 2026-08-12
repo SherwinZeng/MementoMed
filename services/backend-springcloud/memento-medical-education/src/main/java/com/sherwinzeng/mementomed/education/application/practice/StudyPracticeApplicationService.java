@@ -22,6 +22,8 @@ import com.sherwinzeng.mementomed.education.domain.study.PracticePerformance;
  * first attempt, resolve the selected memory algorithm, apply the calculated review schedule, and
  * save the aggregate. Medical content grading belongs upstream; this service only handles learning
  * progress and memory scheduling.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Service
 public class StudyPracticeApplicationService {

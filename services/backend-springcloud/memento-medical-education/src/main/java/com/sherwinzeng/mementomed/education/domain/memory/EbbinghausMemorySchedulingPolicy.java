@@ -17,6 +17,8 @@ import com.sherwinzeng.mementomed.education.domain.study.PracticePerformance;
  * <p>The policy is useful for early-stage medical vocabulary, formula, and calculation drills
  * because it creates short initial review intervals and gradually expands them after successful
  * recall. The stage is persisted in algorithm state JSON and is independent from content type.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Component
 public class EbbinghausMemorySchedulingPolicy implements MemorySchedulingPolicy {

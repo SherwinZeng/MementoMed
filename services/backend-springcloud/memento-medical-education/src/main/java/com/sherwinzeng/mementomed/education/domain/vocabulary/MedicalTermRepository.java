@@ -9,6 +9,8 @@ import java.util.Optional;
  * <p>The domain depends on this abstraction so vocabulary content can later be stored in MySQL,
  * seeded from curated medical word lists, or synchronized from an authoring tool without changing
  * the learning model.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 public interface MedicalTermRepository {
     /**

@@ -10,6 +10,11 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.Environment;
 
+/**
+ * Bootstrap entrypoint for the Memento Med medical education service.
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
+ */
 @Slf4j
 @EnableDiscoveryClient
 @SpringBootApplication

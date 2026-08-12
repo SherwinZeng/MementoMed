@@ -6,6 +6,8 @@ package com.sherwinzeng.mementomed.education.domain.study;
  * <p>The feedback scale is shared by vocabulary recall, clinical case review, drug calculation
  * drills, and formula practice. Memory scheduling policies use the quality value as a stable
  * difficulty signal, but the enum itself does not encode a concrete scheduling algorithm.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 public enum PracticeFeedback {
     /**

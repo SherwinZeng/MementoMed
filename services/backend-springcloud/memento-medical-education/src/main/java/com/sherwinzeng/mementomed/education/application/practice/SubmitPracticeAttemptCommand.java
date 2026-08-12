@@ -17,6 +17,7 @@ import com.sherwinzeng.mementomed.education.domain.study.StudyItemType;
  * case question, drug calculation question, or formula card can all report the same scheduling
  * signals: correctness, score, recall feedback, response duration, and hint usage.</p>
  *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  * @param learnerId learner identifier
  * @param studyItemId unified study item identifier
  * @param studyItemType medical study item type

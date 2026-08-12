@@ -12,6 +12,8 @@ import java.util.stream.Collectors;
  * clinical case questions, drug dosage calculations, and formula cards share the same progress
  * and memory scheduling model, while their medical content details remain in their own bounded
  * contexts.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 public enum StudyItemType {
     /**

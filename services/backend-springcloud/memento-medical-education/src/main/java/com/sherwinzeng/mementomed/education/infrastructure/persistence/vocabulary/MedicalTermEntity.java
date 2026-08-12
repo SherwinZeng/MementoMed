@@ -14,6 +14,8 @@ import lombok.Setter;
  *
  * <p>The entity owns relational storage fields and audit metadata. Medical vocabulary behavior
  * remains in the domain aggregate.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Getter
 @Setter

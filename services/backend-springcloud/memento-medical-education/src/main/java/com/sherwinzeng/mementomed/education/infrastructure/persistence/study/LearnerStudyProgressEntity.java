@@ -16,6 +16,8 @@ import lombok.Setter;
  *
  * <p>The entity stores database concerns such as primary key, audit timestamps, and logical delete
  * flag. Domain behavior remains in {@code LearnerStudyProgress}.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Getter
 @Setter

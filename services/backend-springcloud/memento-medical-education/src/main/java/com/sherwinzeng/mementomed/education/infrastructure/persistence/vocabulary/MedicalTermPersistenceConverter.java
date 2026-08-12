@@ -6,6 +6,8 @@ import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermDifficu
 
 /**
  * Converts medical English terms between the domain aggregate and persistence entity.
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 final class MedicalTermPersistenceConverter {
     private static final int NOT_DELETED = 0;

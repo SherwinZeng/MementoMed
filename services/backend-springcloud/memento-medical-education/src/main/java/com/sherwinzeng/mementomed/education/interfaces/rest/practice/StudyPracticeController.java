@@ -14,6 +14,8 @@ import com.sherwinzeng.mementomed.education.interfaces.rest.common.ApiResponse;
 
 /**
  * REST API for submitting medical study practice attempts.
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @RestController
 @RequestMapping("/api/v1/medical-education/practice")

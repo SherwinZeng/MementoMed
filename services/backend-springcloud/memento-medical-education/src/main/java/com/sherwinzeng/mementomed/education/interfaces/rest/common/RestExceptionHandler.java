@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
  * Translates validation and request errors into stable REST responses.
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @RestControllerAdvice
 public class RestExceptionHandler {

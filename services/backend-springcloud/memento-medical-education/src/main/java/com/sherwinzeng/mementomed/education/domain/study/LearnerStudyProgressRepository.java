@@ -8,6 +8,8 @@ import java.util.Optional;
  * <p>The domain depends on this abstraction rather than MyBatis, JPA, or Redis details. Concrete
  * persistence implementations can be added in the infrastructure layer without changing memory
  * scheduling or practice workflow code.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 public interface LearnerStudyProgressRepository {
     /**

@@ -19,6 +19,8 @@ import lombok.experimental.Accessors;
  * <p>Invariant: {@code masteryLevel} and {@code memoryStrength} are normalized ratios in [0, 1].
  * Scheduling algorithms may keep their private state in {@code algorithmStateJson}, but they must
  * still return normalized values for the common progress fields.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Getter
 @Accessors(fluent = true)

@@ -11,6 +11,8 @@ import com.sherwinzeng.mementomed.education.domain.study.PracticePerformance;
  * <p>Policies must be deterministic for the same progress and practice input. They may use
  * algorithm-specific JSON state from {@link LearnerStudyProgress#algorithmStateJson()}, but they
  * must return normalized common fields through {@link ReviewSchedule}.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 public interface MemorySchedulingPolicy {
     /**

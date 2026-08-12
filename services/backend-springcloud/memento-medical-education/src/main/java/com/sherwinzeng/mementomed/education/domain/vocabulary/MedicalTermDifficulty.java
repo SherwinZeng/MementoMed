@@ -11,6 +11,8 @@ import java.util.stream.Collectors;
  * <p>The level describes medical learning complexity, not the learner's memory state. Memory
  * state is tracked separately by {@code LearnerStudyProgress} and the selected scheduling
  * algorithm.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 public enum MedicalTermDifficulty {
     /**

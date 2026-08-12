@@ -19,6 +19,8 @@ import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermReposit
  * <p>This service prepares DTOs for App and H5 read flows while keeping controllers independent of
  * domain aggregate internals. It does not update learner progress; practice submission is handled
  * by the study practice application service.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Service
 @Transactional(readOnly = true)

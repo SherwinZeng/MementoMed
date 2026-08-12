@@ -12,6 +12,8 @@ import lombok.experimental.Accessors;
  * <p>The aggregate owns medical classification and learning metadata for a term. It does not own
  * learner memory state; after a learner practices this term, progress is tracked through
  * {@code LearnerStudyProgress} using {@link #studyItemId()} and {@link #studyItemType()}.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Getter
 @Accessors(fluent = true)

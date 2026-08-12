@@ -6,6 +6,8 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * MyBatis-Plus mapper for medical English vocabulary terms.
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Mapper
 public interface MedicalTermMapper extends BaseMapper<MedicalTermEntity> {

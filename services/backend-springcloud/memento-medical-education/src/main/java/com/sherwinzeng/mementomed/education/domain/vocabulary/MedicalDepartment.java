@@ -11,6 +11,8 @@ import java.util.stream.Collectors;
  * <p>The enum starts with the first five departments selected for Memento Med vocabulary training
  * and can be extended as the curriculum grows. Display names are resolved through backend i18n
  * message keys instead of being hard-coded in the domain model.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 public enum MedicalDepartment {
     /**

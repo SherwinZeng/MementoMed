@@ -16,6 +16,8 @@ import com.sherwinzeng.mementomed.education.domain.study.StudyItemType;
  *
  * <p>The repository translates between persistence rows and the domain aggregate, keeping SQL and
  * MyBatis details out of the medical study workflow.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Repository
 public class MyBatisLearnerStudyProgressRepository implements LearnerStudyProgressRepository {

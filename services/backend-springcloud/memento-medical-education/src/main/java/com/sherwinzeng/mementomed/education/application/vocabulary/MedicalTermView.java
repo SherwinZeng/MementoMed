@@ -9,6 +9,7 @@ import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTerm;
  * Department and difficulty names are represented by i18n message keys so different clients can
  * render localized labels consistently.</p>
  *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  * @param termId vocabulary term identifier
  * @param studyItemId study item identifier used by learning progress
  * @param studyItemTypeCode study item type code used by learning progress

@@ -9,6 +9,8 @@ import org.springframework.context.annotation.Configuration;
 
 /**
  * OpenAPI metadata for the Memento Med medical education service.
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Configuration
 @OpenAPIDefinition(

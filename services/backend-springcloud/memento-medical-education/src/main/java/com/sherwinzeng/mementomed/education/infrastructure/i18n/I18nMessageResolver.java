@@ -12,6 +12,8 @@ import org.springframework.stereotype.Component;
  *
  * <p>This component belongs to infrastructure. Domain objects should expose stable keys and must
  * not depend on Spring's {@link MessageSource} directly.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Component
 public class I18nMessageResolver {

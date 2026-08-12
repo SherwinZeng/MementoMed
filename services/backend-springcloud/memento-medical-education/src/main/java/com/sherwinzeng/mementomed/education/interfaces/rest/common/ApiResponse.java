@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 /**
  * Standard REST response wrapper for medical education APIs.
  *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  * @param code stable response code
  * @param message human-readable response message
  * @param data response payload

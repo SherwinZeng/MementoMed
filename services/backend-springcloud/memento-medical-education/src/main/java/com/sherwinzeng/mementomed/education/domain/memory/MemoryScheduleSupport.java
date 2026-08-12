@@ -11,6 +11,8 @@ import com.google.gson.JsonSyntaxException;
 
 /**
  * Package-private support methods shared by memory scheduling policies.
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 final class MemoryScheduleSupport {
     private static final BigDecimal MIN_RATIO = BigDecimal.ZERO;

@@ -22,6 +22,8 @@ import com.sherwinzeng.mementomed.education.interfaces.rest.common.ApiResponse;
 
 /**
  * REST API for medical English vocabulary queries.
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Validated
 @RestController

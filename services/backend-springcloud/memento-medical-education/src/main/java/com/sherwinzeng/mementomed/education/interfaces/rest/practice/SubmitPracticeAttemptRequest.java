@@ -19,6 +19,7 @@ import com.sherwinzeng.mementomed.education.domain.study.StudyItemType;
 /**
  * REST request for submitting one completed medical practice attempt.
  *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  * @param learnerId learner identifier
  * @param studyItemId unified study item identifier
  * @param studyItemTypeCode medical study item type code

@@ -14,6 +14,8 @@ import org.springframework.stereotype.Component;
  * <p>The registry is the single lookup point for application services. It keeps the practice
  * workflow independent of concrete algorithms such as Ebbinghaus, SM-2, or FSRS, and fails fast
  * when an algorithm enum is added without a matching policy implementation.</p>
+ *
+ * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Component
 public class MemorySchedulingPolicyRegistry {
