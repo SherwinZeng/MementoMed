@@ -1,0 +1,110 @@
+package com.sherwinzeng.mementomed.education.application.vocabulary;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.IntStream;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalDepartment;
+import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermDifficulty;
+import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermRepository;
+
+/**
+ * Application service for querying medical English vocabulary content.
+ *
+ * <p>This service prepares DTOs for App and H5 read flows while keeping controllers independent of
+ * domain aggregate internals. It does not update learner progress; practice submission is handled
+ * by the study practice application service.</p>
+ */
+@Service
+@Transactional(readOnly = true)
+public class VocabularyQueryApplicationService {
+    private final MedicalTermRepository termRepository;
+
+    public VocabularyQueryApplicationService(MedicalTermRepository termRepository) {
+        this.termRepository = Objects.requireNonNull(termRepository, "termRepository must not be null");
+    }
+
+    /**
+     * Lists medical departments available for the first vocabulary curriculum.
+     *
+     * @return ordered medical department options
+     */
+    public List<MedicalDepartmentOption> listDepartmentOptions() {
+        MedicalDepartment[] departments = MedicalDepartment.values();
+        return IntStream.range(0, departments.length)
+                .mapToObj(index -> MedicalDepartmentOption.from(departments[index], index + 1))
+                .toList();
+    }
+
+    /**
+     * Lists medical vocabulary difficulty options.
+     *
+     * @return ordered difficulty options
+     */
+    public List<MedicalTermDifficultyOption> listDifficultyOptions() {
+        return Arrays.stream(MedicalTermDifficulty.values())
+                .map(MedicalTermDifficultyOption::from)
+                .toList();
+    }
+
+    /**
+     * Lists enabled medical terms in one department.
+     *
+     * @param departmentCode stable medical department code
+     * @return enabled medical term views
+     */
+    public List<MedicalTermView> listEnabledTermsByDepartment(String departmentCode) {
+        MedicalDepartment department = MedicalDepartment.fromCode(requireNotBlank(
+                departmentCode,
+                "departmentCode"
+        ));
+        return termRepository.findEnabledByDepartment(department)
+                .stream()
+                .map(MedicalTermView::from)
+                .toList();
+    }
+
+    /**
+     * Finds a medical vocabulary term by its identifier.
+     *
+     * @param termId vocabulary term identifier
+     * @return medical term view when the term exists
+     */
+    public Optional<MedicalTermView> findTermById(Long termId) {
+        return termRepository.findById(requirePositive(termId, "termId"))
+                .map(MedicalTermView::from);
+    }
+
+    /**
+     * Returns a medical vocabulary term by its identifier or fails when it does not exist.
+     *
+     * @param termId vocabulary term identifier
+     * @return medical term view
+     */
+    public MedicalTermView getTermById(Long termId) {
+        return findTermById(termId)
+                .orElseThrow(() -> new IllegalArgumentException("Medical term not found: " + termId));
+    }
+
+    private static Long requirePositive(Long value, String fieldName) {
+        Objects.requireNonNull(value, fieldName + " must not be null");
+        if (value <= 0) {
+            throw new IllegalArgumentException(fieldName + " must be positive");
+        }
+        return value;
+    }
+
+    private static String requireNotBlank(String value, String fieldName) {
+        Objects.requireNonNull(value, fieldName + " must not be null");
+        String normalizedValue = value.strip();
+        if (normalizedValue.isBlank()) {
+            throw new IllegalArgumentException(fieldName + " must not be blank");
+        }
+        return normalizedValue;
+    }
+}
