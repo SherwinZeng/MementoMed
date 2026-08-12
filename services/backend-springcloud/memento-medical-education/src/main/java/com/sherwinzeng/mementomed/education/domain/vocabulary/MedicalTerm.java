@@ -25,6 +25,7 @@ public class MedicalTerm {
     private String abbreviation;
     private MedicalDepartment department;
     private MedicalTermDifficulty difficulty;
+    private boolean compoundTerm;
     private String clinicalExample;
     private boolean enabled;
 
@@ -36,6 +37,7 @@ public class MedicalTerm {
             String abbreviation,
             MedicalDepartment department,
             MedicalTermDifficulty difficulty,
+            boolean compoundTerm,
             String clinicalExample,
             boolean enabled
     ) {
@@ -46,6 +48,7 @@ public class MedicalTerm {
         this.abbreviation = normalizeOptionalText(abbreviation);
         this.department = Objects.requireNonNull(department, "department must not be null");
         this.difficulty = Objects.requireNonNull(difficulty, "difficulty must not be null");
+        this.compoundTerm = compoundTerm;
         this.clinicalExample = normalizeOptionalText(clinicalExample);
         this.enabled = enabled;
     }
@@ -81,6 +84,44 @@ public class MedicalTerm {
                 abbreviation,
                 department,
                 difficulty,
+                false,
+                clinicalExample,
+                true
+        );
+    }
+
+    /**
+     * Creates an enabled compound medical English term for vocabulary learning.
+     *
+     * @param termId vocabulary term identifier
+     * @param englishTerm English medical term
+     * @param chineseDefinition Chinese definition used by learners
+     * @param pronunciation pronunciation or phonetic transcription
+     * @param abbreviation common clinical abbreviation
+     * @param department medical department classification
+     * @param difficulty curriculum difficulty
+     * @param clinicalExample clinical usage example
+     * @return enabled compound medical term aggregate
+     */
+    public static MedicalTerm createCompound(
+            Long termId,
+            String englishTerm,
+            String chineseDefinition,
+            String pronunciation,
+            String abbreviation,
+            MedicalDepartment department,
+            MedicalTermDifficulty difficulty,
+            String clinicalExample
+    ) {
+        return new MedicalTerm(
+                termId,
+                englishTerm,
+                chineseDefinition,
+                pronunciation,
+                abbreviation,
+                department,
+                difficulty,
+                true,
                 clinicalExample,
                 true
         );
@@ -96,6 +137,7 @@ public class MedicalTerm {
      * @param abbreviation common clinical abbreviation
      * @param department medical department classification
      * @param difficulty curriculum difficulty
+     * @param compoundTerm whether the term is a compound medical expression
      * @param clinicalExample clinical usage example
      * @param enabled whether the term can be practiced by learners
      * @return rehydrated medical term aggregate
@@ -108,6 +150,7 @@ public class MedicalTerm {
             String abbreviation,
             MedicalDepartment department,
             MedicalTermDifficulty difficulty,
+            boolean compoundTerm,
             String clinicalExample,
             boolean enabled
     ) {
@@ -119,6 +162,7 @@ public class MedicalTerm {
                 abbreviation,
                 department,
                 difficulty,
+                compoundTerm,
                 clinicalExample,
                 enabled
         );

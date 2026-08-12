@@ -32,7 +32,18 @@ class MyBatisMedicalTermRepositoryTest {
         assertThat(foundTerm.englishTerm()).isEqualTo("myocardial infarction");
         assertThat(foundTerm.department()).isEqualTo(MedicalDepartment.CARDIOVASCULAR_MEDICINE);
         assertThat(foundTerm.difficulty()).isEqualTo(MedicalTermDifficulty.CLINICAL);
+        assertThat(foundTerm.compoundTerm()).isFalse();
         assertThat(foundTerm.enabled()).isTrue();
+    }
+
+    @Test
+    void restoresCompoundMedicalTermFlag() {
+        termMapper.selectedEntity = compoundCardiovascularEntity();
+
+        Optional<MedicalTerm> term = repository.findById(3001L);
+
+        assertThat(term).isPresent();
+        assertThat(term.orElseThrow().compoundTerm()).isTrue();
     }
 
     @Test
@@ -62,6 +73,7 @@ class MyBatisMedicalTermRepositoryTest {
         assertThat(insertedEntity.getId()).isEqualTo(2001L);
         assertThat(insertedEntity.getDepartmentCode()).isEqualTo("cardiovascular_medicine");
         assertThat(insertedEntity.getDifficultyCode()).isEqualTo("clinical");
+        assertThat(insertedEntity.getCompoundTerm()).isFalse();
         assertThat(insertedEntity.getEnabled()).isTrue();
         assertThat(insertedEntity.getDeleted()).isZero();
         assertThat(insertedEntity.getCreatedAt()).isNotNull();
@@ -107,11 +119,23 @@ class MyBatisMedicalTermRepositoryTest {
         entity.setAbbreviation("MI");
         entity.setDepartmentCode("cardiovascular_medicine");
         entity.setDifficultyCode("clinical");
+        entity.setCompoundTerm(Boolean.FALSE);
         entity.setClinicalExample("The patient was admitted with an acute myocardial infarction.");
         entity.setEnabled(Boolean.TRUE);
         entity.setDeleted(0);
         entity.setCreatedAt(Instant.parse("2026-08-01T08:00:00Z"));
         entity.setUpdatedAt(Instant.parse("2026-08-10T08:00:00Z"));
+        return entity;
+    }
+
+    private MedicalTermEntity compoundCardiovascularEntity() {
+        MedicalTermEntity entity = myocardialInfarctionEntity();
+        entity.setId(3001L);
+        entity.setEnglishTerm("peripheral arterial inflammation");
+        entity.setChineseDefinition("外周动脉炎症");
+        entity.setAbbreviation(null);
+        entity.setDifficultyCode("advanced");
+        entity.setCompoundTerm(Boolean.TRUE);
         return entity;
     }
 

@@ -76,6 +76,7 @@ class VocabularyQueryApplicationServiceTest {
         assertThat(term.difficultyCode()).isEqualTo("clinical");
         assertThat(term.difficultyMessageKey()).isEqualTo("medical-term.difficulty.clinical");
         assertThat(term.difficultyDisplayName()).isEqualTo("临床");
+        assertThat(term.compoundTerm()).isFalse();
     }
 
     @Test

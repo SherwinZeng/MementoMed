@@ -24,6 +24,7 @@ final class MedicalTermPersistenceConverter {
         entity.setAbbreviation(term.abbreviation());
         entity.setDepartmentCode(term.department().code());
         entity.setDifficultyCode(term.difficulty().code());
+        entity.setCompoundTerm(term.compoundTerm());
         entity.setClinicalExample(term.clinicalExample());
         entity.setEnabled(term.enabled());
         entity.setDeleted(NOT_DELETED);
@@ -39,6 +40,7 @@ final class MedicalTermPersistenceConverter {
                 entity.getAbbreviation(),
                 MedicalDepartment.fromCode(entity.getDepartmentCode()),
                 MedicalTermDifficulty.fromCode(entity.getDifficultyCode()),
+                Boolean.TRUE.equals(entity.getCompoundTerm()),
                 entity.getClinicalExample(),
                 Boolean.TRUE.equals(entity.getEnabled())
         );

@@ -27,6 +27,7 @@ import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTerm;
  * @param difficultyMessageKey backend i18n message key for the difficulty
  * @param difficultyDisplayName localized difficulty name resolved by the backend
  * @param difficultyLevel ascending medical term difficulty level
+ * @param compoundTerm whether this term is a compound medical expression
  * @param clinicalExample clinical usage example
  * @param enabled whether learners can practice this term
  */
@@ -47,6 +48,7 @@ public record MedicalTermView(
         String difficultyMessageKey,
         String difficultyDisplayName,
         int difficultyLevel,
+        boolean compoundTerm,
         String clinicalExample,
         boolean enabled
 ) {
@@ -75,6 +77,7 @@ public record MedicalTermView(
                 term.difficulty().messageKey(),
                 messageLocalizer.resolve(term.difficulty().messageKey()),
                 term.difficulty().level(),
+                term.compoundTerm(),
                 term.clinicalExample(),
                 term.enabled()
         );

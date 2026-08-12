@@ -36,7 +36,25 @@ class MedicalTermTest {
         assertThat(term.abbreviation()).isEqualTo("MI");
         assertThat(term.department()).isEqualTo(MedicalDepartment.CARDIOVASCULAR_MEDICINE);
         assertThat(term.difficulty()).isEqualTo(MedicalTermDifficulty.CLINICAL);
+        assertThat(term.compoundTerm()).isFalse();
         assertThat(term.enabled()).isTrue();
+    }
+
+    @Test
+    void createsCompoundMedicalVocabularyCard() {
+        MedicalTerm term = MedicalTerm.createCompound(
+                3001L,
+                "peripheral arterial inflammation",
+                "外周动脉炎症",
+                null,
+                null,
+                MedicalDepartment.CARDIOVASCULAR_MEDICINE,
+                MedicalTermDifficulty.ADVANCED,
+                "The term appears in cardiovascular documentation."
+        );
+
+        assertThat(term.compoundTerm()).isTrue();
+        assertThat(term.chineseDefinition()).isEqualTo("外周动脉炎症");
     }
 
     @Test

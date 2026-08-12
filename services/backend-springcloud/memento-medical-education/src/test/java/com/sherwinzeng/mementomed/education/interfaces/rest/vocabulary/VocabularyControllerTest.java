@@ -62,6 +62,7 @@ class VocabularyControllerTest {
         assertThat(response.data()).hasSize(1);
         assertThat(response.data().get(0).englishTerm()).isEqualTo("myocardial infarction");
         assertThat(response.data().get(0).departmentDisplayName()).isEqualTo("心血管");
+        assertThat(response.data().get(0).compoundTerm()).isFalse();
     }
 
     @Test

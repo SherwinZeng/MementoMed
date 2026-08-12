@@ -48,6 +48,7 @@ CREATE TABLE IF NOT EXISTS `edu_medical_term` (
     `abbreviation` VARCHAR(64) NULL COMMENT 'Common clinical abbreviation',
     `department_code` VARCHAR(64) NOT NULL COMMENT 'Medical department code',
     `difficulty_code` VARCHAR(32) NOT NULL COMMENT 'Medical term difficulty code',
+    `compound_term` TINYINT(1) NOT NULL DEFAULT 0 COMMENT 'Whether this term is a compound medical expression',
     `clinical_example` VARCHAR(1024) NULL COMMENT 'Clinical usage example',
     `enabled` TINYINT(1) NOT NULL DEFAULT 1 COMMENT 'Whether learners can practice this term',
     `deleted` TINYINT NOT NULL DEFAULT 0 COMMENT 'Logical delete flag',

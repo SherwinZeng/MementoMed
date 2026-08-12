@@ -42,6 +42,9 @@ public class MedicalTermEntity {
     @TableField("difficulty_code")
     private String difficultyCode;
 
+    @TableField("compound_term")
+    private Boolean compoundTerm;
+
     @TableField("clinical_example")
     private String clinicalExample;
 
