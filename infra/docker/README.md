@@ -19,6 +19,41 @@ docker compose --env-file .env.example up -d
 - `mysql/data/*.sql`：医学教育库初始化数据文件，只放可重复导入的 DML。
 - Docker 首次初始化 MySQL 时会先执行 schema，再执行 data 中当前挂载的种子数据。
 
+## 医学词汇数据生成规则
+
+`mysql/data/memento_medical_education_medical_terms.sql` 是当前医学英语词汇种子数据。
+后续生成或补全数据时必须以这个文件里的人工修订为准，不要覆盖已经人工调整过的中文释义、描述、缩写或音标。
+
+词条 ID 使用前两位控制学科：
+
+- `10`：心血管医学，范围 `100010001` - `100010500`
+- `20`：神经医学，范围 `200010001` - `200010500`
+- `30`：检验医学，范围 `300010001` - `300010500`
+- `40`：医学影像，范围 `400010001` - `400010500`
+- `50`：妇产科学，范围 `500010001` - `500010500`
+
+补全音标和缩写使用脚本：
+
+```bash
+python3 infra/docker/mysql/tools/enrich_medical_terms.py
+```
+
+默认只规范 ID，不调用外部 API。需要补全音标和缩写时，先配置 API key：
+
+```bash
+export MW_LEARNERS_API_KEY=your_merriam_webster_learners_key
+export UMLS_API_KEY=your_umls_api_key
+
+python3 infra/docker/mysql/tools/enrich_medical_terms.py \
+  --enrich-pronunciation \
+  --enrich-abbreviation
+```
+
+- Merriam-Webster Learner's Dictionary API 用于补全 `pronunciation`，只在拿到 IPA 时写入。
+- UMLS REST API 用于尽量补全 `abbreviation`，脚本只在候选值像临床缩写或短写时写入。
+- 默认不会覆盖已有 `pronunciation` 和 `abbreviation`。需要覆盖时显式加
+  `--overwrite-pronunciation` 或 `--overwrite-abbreviation`。
+
 如果本地已经创建过 `memento-med-mysql-data` volume，MySQL 官方镜像不会重复执行初始化脚本。需要重新按最新 SQL 初始化时，先确认没有重要数据，再执行：
 
 ```bash

@@ -21,7 +21,7 @@ INSERT INTO `edu_medical_term` (
     (
         100010001,
         'hypertension',
-        '高血压，指动脉血压持续升高的临床状态',
+        '高血压',
         'hypertension 是心血管医学中的基础词汇；中文释义为“高血压，指动脉血压持续升高的临床状态”，常见于医学英语学习、病历阅读或临床沟通场景。',
         '/ˌhaɪpərˈtenʃən/',
         NULL,
@@ -36,7 +36,7 @@ INSERT INTO `edu_medical_term` (
     (
         100010002,
         'myocardial infarction',
-        '心肌梗死，冠状动脉供血中断导致的心肌坏死',
+        '心肌梗死',
         'myocardial infarction 是心血管医学中的临床常用词汇；中文释义为“心肌梗死，冠状动脉供血中断导致的心肌坏死”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 MI。',
         '/ˌmaɪəˈkɑːrdiəl ɪnˈfɑːrkʃən/',
         'MI',
@@ -51,7 +51,7 @@ INSERT INTO `edu_medical_term` (
     (
         100010003,
         'arrhythmia',
-        '心律失常，心脏节律或传导异常',
+        '心律失常',
         'arrhythmia 是心血管医学中的临床常用词汇；中文释义为“心律失常，心脏节律或传导异常”，常见于医学英语学习、病历阅读或临床沟通场景。',
         '/əˈrɪðmiə/',
         NULL,
@@ -66,7 +66,7 @@ INSERT INTO `edu_medical_term` (
     (
         100010004,
         'echocardiography',
-        '超声心动图，用于评估心脏结构和功能的超声检查',
+        '超声心动图',
         'echocardiography 是心血管医学中的进阶词汇；中文释义为“超声心动图，用于评估心脏结构和功能的超声检查”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 Echo。',
         '/ˌekoʊˌkɑːrdiˈɑːɡrəfi/',
         'Echo',
@@ -81,7 +81,7 @@ INSERT INTO `edu_medical_term` (
     (
         100010005,
         'heart failure',
-        '心力衰竭，心脏泵血功能不能满足机体需求',
+        '心力衰竭',
         'heart failure 是心血管医学中的临床常用词汇；中文释义为“心力衰竭，心脏泵血功能不能满足机体需求”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 HF。',
         '/hɑːrt ˈfeɪljər/',
         'HF',
@@ -7519,7 +7519,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020001,
+        200010001,
         'stroke',
         '卒中，由脑血管阻塞或出血导致的急性神经功能缺损',
         'stroke 是神经医学中的基础词汇；中文释义为“卒中，由脑血管阻塞或出血导致的急性神经功能缺损”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7534,7 +7534,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020002,
+        200010002,
         'seizure',
         '癫痫发作，大脑异常放电引起的短暂症状或体征',
         'seizure 是神经医学中的基础词汇；中文释义为“癫痫发作，大脑异常放电引起的短暂症状或体征”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7549,7 +7549,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020003,
+        200010003,
         'neuropathy',
         '神经病变，外周神经结构或功能异常',
         'neuropathy 是神经医学中的临床常用词汇；中文释义为“神经病变，外周神经结构或功能异常”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7564,7 +7564,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020004,
+        200010004,
         'cerebrospinal fluid',
         '脑脊液，环绕脑和脊髓的透明液体',
         'cerebrospinal fluid 是神经医学中的进阶词汇；中文释义为“脑脊液，环绕脑和脊髓的透明液体”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CSF。',
@@ -7579,7 +7579,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020005,
+        200010005,
         'intracranial pressure',
         '颅内压，颅腔内脑组织、血液和脑脊液形成的压力',
         'intracranial pressure 是神经医学中的进阶词汇；中文释义为“颅内压，颅腔内脑组织、血液和脑脊液形成的压力”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 ICP。',
@@ -7594,7 +7594,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020006,
+        200010006,
         'brain',
         '脑',
         'brain 是神经医学中的基础词汇；中文释义为“脑”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7609,7 +7609,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020007,
+        200010007,
         'cerebrum',
         '大脑',
         'cerebrum 是神经医学中的基础词汇；中文释义为“大脑”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7624,7 +7624,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020008,
+        200010008,
         'cerebellum',
         '小脑',
         'cerebellum 是神经医学中的基础词汇；中文释义为“小脑”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7639,7 +7639,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020009,
+        200010009,
         'brainstem',
         '脑干',
         'brainstem 是神经医学中的基础词汇；中文释义为“脑干”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7654,7 +7654,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020010,
+        200010010,
         'spinal cord',
         '脊髓',
         'spinal cord 是神经医学中的基础词汇；中文释义为“脊髓”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7669,7 +7669,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020011,
+        200010011,
         'neuron',
         '神经元',
         'neuron 是神经医学中的基础词汇；中文释义为“神经元”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7684,7 +7684,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020012,
+        200010012,
         'axon',
         '轴突',
         'axon 是神经医学中的基础词汇；中文释义为“轴突”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7699,7 +7699,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020013,
+        200010013,
         'dendrite',
         '树突',
         'dendrite 是神经医学中的基础词汇；中文释义为“树突”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7714,7 +7714,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020014,
+        200010014,
         'synapse',
         '突触',
         'synapse 是神经医学中的基础词汇；中文释义为“突触”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7729,7 +7729,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020015,
+        200010015,
         'myelin',
         '髓鞘',
         'myelin 是神经医学中的基础词汇；中文释义为“髓鞘”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7744,7 +7744,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020016,
+        200010016,
         'cortex',
         '皮质',
         'cortex 是神经医学中的基础词汇；中文释义为“皮质”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7759,7 +7759,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020017,
+        200010017,
         'thalamus',
         '丘脑',
         'thalamus 是神经医学中的基础词汇；中文释义为“丘脑”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7774,7 +7774,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020018,
+        200010018,
         'hypothalamus',
         '下丘脑',
         'hypothalamus 是神经医学中的基础词汇；中文释义为“下丘脑”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7789,7 +7789,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020019,
+        200010019,
         'basal ganglia',
         '基底节',
         'basal ganglia 是神经医学中的基础词汇；中文释义为“基底节”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7804,7 +7804,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020020,
+        200010020,
         'hippocampus',
         '海马',
         'hippocampus 是神经医学中的基础词汇；中文释义为“海马”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7819,7 +7819,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020021,
+        200010021,
         'cranial nerve',
         '脑神经',
         'cranial nerve 是神经医学中的基础词汇；中文释义为“脑神经”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CN。',
@@ -7834,7 +7834,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020022,
+        200010022,
         'peripheral nerve',
         '周围神经',
         'peripheral nerve 是神经医学中的基础词汇；中文释义为“周围神经”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7849,7 +7849,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020023,
+        200010023,
         'motor neuron',
         '运动神经元',
         'motor neuron 是神经医学中的基础词汇；中文释义为“运动神经元”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7864,7 +7864,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020024,
+        200010024,
         'sensory neuron',
         '感觉神经元',
         'sensory neuron 是神经医学中的基础词汇；中文释义为“感觉神经元”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7879,7 +7879,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020025,
+        200010025,
         'reflex',
         '反射',
         'reflex 是神经医学中的基础词汇；中文释义为“反射”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7894,7 +7894,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020026,
+        200010026,
         'gait',
         '步态',
         'gait 是神经医学中的基础词汇；中文释义为“步态”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7909,7 +7909,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020027,
+        200010027,
         'coordination',
         '协调',
         'coordination 是神经医学中的基础词汇；中文释义为“协调”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7924,7 +7924,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020028,
+        200010028,
         'consciousness',
         '意识',
         'consciousness 是神经医学中的基础词汇；中文释义为“意识”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7939,7 +7939,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020029,
+        200010029,
         'orientation',
         '定向力',
         'orientation 是神经医学中的基础词汇；中文释义为“定向力”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7954,7 +7954,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020030,
+        200010030,
         'memory',
         '记忆',
         'memory 是神经医学中的基础词汇；中文释义为“记忆”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7969,7 +7969,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020031,
+        200010031,
         'language',
         '语言',
         'language 是神经医学中的基础词汇；中文释义为“语言”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7984,7 +7984,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020032,
+        200010032,
         'vision',
         '视觉',
         'vision 是神经医学中的基础词汇；中文释义为“视觉”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -7999,7 +7999,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020033,
+        200010033,
         'hearing',
         '听觉',
         'hearing 是神经医学中的基础词汇；中文释义为“听觉”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8014,7 +8014,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020034,
+        200010034,
         'headache',
         '头痛',
         'headache 是神经医学中的基础词汇；中文释义为“头痛”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8029,7 +8029,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020035,
+        200010035,
         'dizziness',
         '头晕',
         'dizziness 是神经医学中的基础词汇；中文释义为“头晕”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8044,7 +8044,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020036,
+        200010036,
         'vertigo',
         '眩晕',
         'vertigo 是神经医学中的基础词汇；中文释义为“眩晕”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8059,7 +8059,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020037,
+        200010037,
         'numbness',
         '麻木',
         'numbness 是神经医学中的基础词汇；中文释义为“麻木”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8074,7 +8074,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020038,
+        200010038,
         'weakness',
         '无力',
         'weakness 是神经医学中的基础词汇；中文释义为“无力”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8089,7 +8089,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020039,
+        200010039,
         'tremor',
         '震颤',
         'tremor 是神经医学中的基础词汇；中文释义为“震颤”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8104,7 +8104,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020040,
+        200010040,
         'spasticity',
         '痉挛状态',
         'spasticity 是神经医学中的基础词汇；中文释义为“痉挛状态”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8119,7 +8119,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020041,
+        200010041,
         'rigidity',
         '强直',
         'rigidity 是神经医学中的基础词汇；中文释义为“强直”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8134,7 +8134,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020042,
+        200010042,
         'ataxia',
         '共济失调',
         'ataxia 是神经医学中的基础词汇；中文释义为“共济失调”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8149,7 +8149,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020043,
+        200010043,
         'aphasia',
         '失语',
         'aphasia 是神经医学中的基础词汇；中文释义为“失语”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8164,7 +8164,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020044,
+        200010044,
         'dysarthria',
         '构音障碍',
         'dysarthria 是神经医学中的基础词汇；中文释义为“构音障碍”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8179,7 +8179,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020045,
+        200010045,
         'dysphagia',
         '吞咽困难',
         'dysphagia 是神经医学中的基础词汇；中文释义为“吞咽困难”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8194,7 +8194,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020046,
+        200010046,
         'coma',
         '昏迷',
         'coma 是神经医学中的基础词汇；中文释义为“昏迷”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8209,7 +8209,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020047,
+        200010047,
         'paresthesia',
         '感觉异常',
         'paresthesia 是神经医学中的基础词汇；中文释义为“感觉异常”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8224,7 +8224,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020048,
+        200010048,
         'paresis',
         '轻瘫',
         'paresis 是神经医学中的基础词汇；中文释义为“轻瘫”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8239,7 +8239,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020049,
+        200010049,
         'paralysis',
         '瘫痪',
         'paralysis 是神经医学中的基础词汇；中文释义为“瘫痪”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8254,7 +8254,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020050,
+        200010050,
         'neuralgia',
         '神经痛',
         'neuralgia 是神经医学中的基础词汇；中文释义为“神经痛”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8269,7 +8269,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020051,
+        200010051,
         'meninges',
         '脑膜',
         'meninges 是神经医学中的基础词汇；中文释义为“脑膜”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8284,7 +8284,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020052,
+        200010052,
         'ischemic stroke',
         '缺血性卒中',
         'ischemic stroke 是神经医学中的临床常用词汇；中文释义为“缺血性卒中”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8299,7 +8299,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020053,
+        200010053,
         'hemorrhagic stroke',
         '出血性卒中',
         'hemorrhagic stroke 是神经医学中的临床常用词汇；中文释义为“出血性卒中”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8314,7 +8314,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020054,
+        200010054,
         'transient ischemic attack',
         '短暂性脑缺血发作',
         'transient ischemic attack 是神经医学中的临床常用词汇；中文释义为“短暂性脑缺血发作”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 TIA。',
@@ -8329,7 +8329,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020055,
+        200010055,
         'subarachnoid hemorrhage',
         '蛛网膜下腔出血',
         'subarachnoid hemorrhage 是神经医学中的临床常用词汇；中文释义为“蛛网膜下腔出血”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 SAH。',
@@ -8344,7 +8344,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020056,
+        200010056,
         'intracerebral hemorrhage',
         '脑实质出血',
         'intracerebral hemorrhage 是神经医学中的临床常用词汇；中文释义为“脑实质出血”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 ICH。',
@@ -8359,7 +8359,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020057,
+        200010057,
         'epilepsy',
         '癫痫',
         'epilepsy 是神经医学中的临床常用词汇；中文释义为“癫痫”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8374,7 +8374,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020058,
+        200010058,
         'status epilepticus',
         '癫痫持续状态',
         'status epilepticus 是神经医学中的临床常用词汇；中文释义为“癫痫持续状态”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8389,7 +8389,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020059,
+        200010059,
         'focal seizure',
         '局灶性癫痫发作',
         'focal seizure 是神经医学中的临床常用词汇；中文释义为“局灶性癫痫发作”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8404,7 +8404,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020060,
+        200010060,
         'generalized seizure',
         '全面性癫痫发作',
         'generalized seizure 是神经医学中的临床常用词汇；中文释义为“全面性癫痫发作”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8419,7 +8419,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020061,
+        200010061,
         'migraine',
         '偏头痛',
         'migraine 是神经医学中的临床常用词汇；中文释义为“偏头痛”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8434,7 +8434,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020062,
+        200010062,
         'tension headache',
         '紧张型头痛',
         'tension headache 是神经医学中的临床常用词汇；中文释义为“紧张型头痛”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8449,7 +8449,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020063,
+        200010063,
         'cluster headache',
         '丛集性头痛',
         'cluster headache 是神经医学中的临床常用词汇；中文释义为“丛集性头痛”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8464,7 +8464,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020064,
+        200010064,
         'meningitis',
         '脑膜炎',
         'meningitis 是神经医学中的临床常用词汇；中文释义为“脑膜炎”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8479,7 +8479,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020065,
+        200010065,
         'encephalitis',
         '脑炎',
         'encephalitis 是神经医学中的临床常用词汇；中文释义为“脑炎”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8494,7 +8494,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020066,
+        200010066,
         'multiple sclerosis',
         '多发性硬化',
         'multiple sclerosis 是神经医学中的临床常用词汇；中文释义为“多发性硬化”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 MS。',
@@ -8509,7 +8509,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020067,
+        200010067,
         'Parkinson disease',
         '帕金森病',
         'Parkinson disease 是神经医学中的临床常用词汇；中文释义为“帕金森病”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 PD。',
@@ -8524,7 +8524,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020068,
+        200010068,
         'Alzheimer disease',
         '阿尔茨海默病',
         'Alzheimer disease 是神经医学中的临床常用词汇；中文释义为“阿尔茨海默病”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 AD。',
@@ -8539,7 +8539,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020069,
+        200010069,
         'dementia',
         '痴呆',
         'dementia 是神经医学中的临床常用词汇；中文释义为“痴呆”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8554,7 +8554,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020070,
+        200010070,
         'delirium',
         '谵妄',
         'delirium 是神经医学中的临床常用词汇；中文释义为“谵妄”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8569,7 +8569,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020071,
+        200010071,
         'myasthenia gravis',
         '重症肌无力',
         'myasthenia gravis 是神经医学中的临床常用词汇；中文释义为“重症肌无力”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 MG。',
@@ -8584,7 +8584,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020072,
+        200010072,
         'Guillain-Barre syndrome',
         '吉兰-巴雷综合征',
         'Guillain-Barre syndrome 是神经医学中的临床常用词汇；中文释义为“吉兰-巴雷综合征”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 GBS。',
@@ -8599,7 +8599,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020073,
+        200010073,
         'amyotrophic lateral sclerosis',
         '肌萎缩侧索硬化',
         'amyotrophic lateral sclerosis 是神经医学中的临床常用词汇；中文释义为“肌萎缩侧索硬化”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 ALS。',
@@ -8614,7 +8614,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020074,
+        200010074,
         'peripheral neuropathy',
         '周围神经病变',
         'peripheral neuropathy 是神经医学中的临床常用词汇；中文释义为“周围神经病变”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8629,7 +8629,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020075,
+        200010075,
         'radiculopathy',
         '神经根病',
         'radiculopathy 是神经医学中的临床常用词汇；中文释义为“神经根病”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8644,7 +8644,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020076,
+        200010076,
         'myelopathy',
         '脊髓病',
         'myelopathy 是神经医学中的临床常用词汇；中文释义为“脊髓病”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8659,7 +8659,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020077,
+        200010077,
         'encephalopathy',
         '脑病',
         'encephalopathy 是神经医学中的临床常用词汇；中文释义为“脑病”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8674,7 +8674,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020078,
+        200010078,
         'hydrocephalus',
         '脑积水',
         'hydrocephalus 是神经医学中的临床常用词汇；中文释义为“脑积水”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8689,7 +8689,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020079,
+        200010079,
         'brain herniation',
         '脑疝',
         'brain herniation 是神经医学中的临床常用词汇；中文释义为“脑疝”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8704,7 +8704,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020080,
+        200010080,
         'optic neuritis',
         '视神经炎',
         'optic neuritis 是神经医学中的临床常用词汇；中文释义为“视神经炎”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8719,7 +8719,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020081,
+        200010081,
         'trigeminal neuralgia',
         '三叉神经痛',
         'trigeminal neuralgia 是神经医学中的临床常用词汇；中文释义为“三叉神经痛”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8734,7 +8734,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020082,
+        200010082,
         'facial palsy',
         '面瘫',
         'facial palsy 是神经医学中的临床常用词汇；中文释义为“面瘫”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8749,7 +8749,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020083,
+        200010083,
         'carpal tunnel syndrome',
         '腕管综合征',
         'carpal tunnel syndrome 是神经医学中的临床常用词汇；中文释义为“腕管综合征”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CTS。',
@@ -8764,7 +8764,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020084,
+        200010084,
         'restless legs syndrome',
         '不宁腿综合征',
         'restless legs syndrome 是神经医学中的临床常用词汇；中文释义为“不宁腿综合征”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 RLS。',
@@ -8779,7 +8779,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020085,
+        200010085,
         'narcolepsy',
         '发作性睡病',
         'narcolepsy 是神经医学中的临床常用词汇；中文释义为“发作性睡病”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8794,7 +8794,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020086,
+        200010086,
         'sleep apnea',
         '睡眠呼吸暂停',
         'sleep apnea 是神经医学中的临床常用词汇；中文释义为“睡眠呼吸暂停”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8809,7 +8809,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020087,
+        200010087,
         'cerebral palsy',
         '脑性瘫痪',
         'cerebral palsy 是神经医学中的临床常用词汇；中文释义为“脑性瘫痪”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CP。',
@@ -8824,7 +8824,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020088,
+        200010088,
         'neurodegeneration',
         '神经退行性变',
         'neurodegeneration 是神经医学中的临床常用词汇；中文释义为“神经退行性变”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8839,7 +8839,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020089,
+        200010089,
         'electroencephalography',
         '脑电图检查',
         'electroencephalography 是神经医学中的进阶词汇；中文释义为“脑电图检查”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 EEG。',
@@ -8854,7 +8854,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020090,
+        200010090,
         'electromyography',
         '肌电图检查',
         'electromyography 是神经医学中的进阶词汇；中文释义为“肌电图检查”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 EMG。',
@@ -8869,7 +8869,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020091,
+        200010091,
         'nerve conduction study',
         '神经传导检查',
         'nerve conduction study 是神经医学中的进阶词汇；中文释义为“神经传导检查”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 NCS。',
@@ -8884,7 +8884,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020092,
+        200010092,
         'lumbar puncture',
         '腰椎穿刺',
         'lumbar puncture 是神经医学中的进阶词汇；中文释义为“腰椎穿刺”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 LP。',
@@ -8899,7 +8899,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020093,
+        200010093,
         'cerebral angiography',
         '脑血管造影',
         'cerebral angiography 是神经医学中的进阶词汇；中文释义为“脑血管造影”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8914,7 +8914,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020094,
+        200010094,
         'thrombolytic therapy',
         '溶栓治疗',
         'thrombolytic therapy 是神经医学中的进阶词汇；中文释义为“溶栓治疗”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8929,7 +8929,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020095,
+        200010095,
         'mechanical thrombectomy',
         '机械取栓',
         'mechanical thrombectomy 是神经医学中的进阶词汇；中文释义为“机械取栓”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8944,7 +8944,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020096,
+        200010096,
         'deep brain stimulation',
         '脑深部电刺激',
         'deep brain stimulation 是神经医学中的进阶词汇；中文释义为“脑深部电刺激”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 DBS。',
@@ -8959,7 +8959,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020097,
+        200010097,
         'intracranial aneurysm clipping',
         '颅内动脉瘤夹闭术',
         'intracranial aneurysm clipping 是神经医学中的进阶词汇；中文释义为“颅内动脉瘤夹闭术”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -8974,7 +8974,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020098,
+        200010098,
         'ventriculoperitoneal shunt',
         '脑室腹腔分流术',
         'ventriculoperitoneal shunt 是神经医学中的进阶词汇；中文释义为“脑室腹腔分流术”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 VP shunt。',
@@ -8989,7 +8989,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020099,
+        200010099,
         'neuropsychological testing',
         '神经心理测验',
         'neuropsychological testing 是神经医学中的进阶词汇；中文释义为“神经心理测验”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -9004,7 +9004,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020100,
+        200010100,
         'modified Rankin scale',
         '改良Rankin量表',
         'modified Rankin scale 是神经医学中的进阶词汇；中文释义为“改良Rankin量表”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 mRS。',
@@ -9019,7 +9019,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020101,
+        200010101,
         'National Institutes of Health Stroke Scale',
         '美国国立卫生研究院卒中量表',
         'National Institutes of Health Stroke Scale 是神经医学中的进阶词汇；中文释义为“美国国立卫生研究院卒中量表”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 NIHSS。',
@@ -9034,7 +9034,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020102,
+        200010102,
         'Glasgow Coma Scale',
         '格拉斯哥昏迷评分',
         'Glasgow Coma Scale 是神经医学中的进阶词汇；中文释义为“格拉斯哥昏迷评分”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 GCS。',
@@ -9049,7 +9049,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020103,
+        200010103,
         'acute stroke',
         '急性卒中',
         'acute stroke 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性卒中”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9064,7 +9064,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020104,
+        200010104,
         'acute seizure disorder',
         '急性癫痫发作障碍',
         'acute seizure disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性癫痫发作障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9079,7 +9079,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020105,
+        200010105,
         'acute headache syndrome',
         '急性头痛综合征',
         'acute headache syndrome 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性头痛综合征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9094,7 +9094,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020106,
+        200010106,
         'acute neuropathy',
         '急性神经病变',
         'acute neuropathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性神经病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9109,7 +9109,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020107,
+        200010107,
         'acute myelopathy',
         '急性脊髓病',
         'acute myelopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性脊髓病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9124,7 +9124,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020108,
+        200010108,
         'acute encephalopathy',
         '急性脑病',
         'acute encephalopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性脑病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9139,7 +9139,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020109,
+        200010109,
         'acute meningitis',
         '急性脑膜炎',
         'acute meningitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性脑膜炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9154,7 +9154,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020110,
+        200010110,
         'acute encephalitis',
         '急性脑炎',
         'acute encephalitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性脑炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9169,7 +9169,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020111,
+        200010111,
         'acute dementia',
         '急性痴呆',
         'acute dementia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性痴呆”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9184,7 +9184,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020112,
+        200010112,
         'acute movement disorder',
         '急性运动障碍',
         'acute movement disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性运动障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9199,7 +9199,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020113,
+        200010113,
         'acute tremor',
         '急性震颤',
         'acute tremor 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性震颤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9214,7 +9214,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020114,
+        200010114,
         'acute ataxia',
         '急性共济失调',
         'acute ataxia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性共济失调”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9229,7 +9229,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020115,
+        200010115,
         'acute aphasia',
         '急性失语',
         'acute aphasia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性失语”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9244,7 +9244,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020116,
+        200010116,
         'acute radiculopathy',
         '急性神经根病',
         'acute radiculopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性神经根病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9259,7 +9259,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020117,
+        200010117,
         'acute neuralgia',
         '急性神经痛',
         'acute neuralgia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性神经痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9274,7 +9274,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020118,
+        200010118,
         'acute myopathy',
         '急性肌病',
         'acute myopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9289,7 +9289,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020119,
+        200010119,
         'acute cognitive impairment',
         '急性认知损害',
         'acute cognitive impairment 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性认知损害”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9304,7 +9304,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020120,
+        200010120,
         'acute intracranial hypertension',
         '急性颅内高压',
         'acute intracranial hypertension 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性颅内高压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9319,7 +9319,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020121,
+        200010121,
         'acute brain injury',
         '急性脑损伤',
         'acute brain injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性脑损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9334,7 +9334,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020122,
+        200010122,
         'acute spinal cord injury',
         '急性脊髓损伤',
         'acute spinal cord injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“急性脊髓损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9349,7 +9349,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020123,
+        200010123,
         'chronic stroke',
         '慢性卒中',
         'chronic stroke 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性卒中”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9364,7 +9364,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020124,
+        200010124,
         'chronic seizure disorder',
         '慢性癫痫发作障碍',
         'chronic seizure disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性癫痫发作障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9379,7 +9379,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020125,
+        200010125,
         'chronic headache syndrome',
         '慢性头痛综合征',
         'chronic headache syndrome 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性头痛综合征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9394,7 +9394,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020126,
+        200010126,
         'chronic neuropathy',
         '慢性神经病变',
         'chronic neuropathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性神经病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9409,7 +9409,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020127,
+        200010127,
         'chronic myelopathy',
         '慢性脊髓病',
         'chronic myelopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性脊髓病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9424,7 +9424,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020128,
+        200010128,
         'chronic encephalopathy',
         '慢性脑病',
         'chronic encephalopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性脑病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9439,7 +9439,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020129,
+        200010129,
         'chronic meningitis',
         '慢性脑膜炎',
         'chronic meningitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性脑膜炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9454,7 +9454,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020130,
+        200010130,
         'chronic encephalitis',
         '慢性脑炎',
         'chronic encephalitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性脑炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9469,7 +9469,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020131,
+        200010131,
         'chronic dementia',
         '慢性痴呆',
         'chronic dementia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性痴呆”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9484,7 +9484,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020132,
+        200010132,
         'chronic movement disorder',
         '慢性运动障碍',
         'chronic movement disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性运动障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9499,7 +9499,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020133,
+        200010133,
         'chronic tremor',
         '慢性震颤',
         'chronic tremor 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性震颤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9514,7 +9514,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020134,
+        200010134,
         'chronic ataxia',
         '慢性共济失调',
         'chronic ataxia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性共济失调”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9529,7 +9529,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020135,
+        200010135,
         'chronic aphasia',
         '慢性失语',
         'chronic aphasia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性失语”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9544,7 +9544,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020136,
+        200010136,
         'chronic radiculopathy',
         '慢性神经根病',
         'chronic radiculopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性神经根病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9559,7 +9559,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020137,
+        200010137,
         'chronic neuralgia',
         '慢性神经痛',
         'chronic neuralgia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性神经痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9574,7 +9574,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020138,
+        200010138,
         'chronic myopathy',
         '慢性肌病',
         'chronic myopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9589,7 +9589,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020139,
+        200010139,
         'chronic cognitive impairment',
         '慢性认知损害',
         'chronic cognitive impairment 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性认知损害”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9604,7 +9604,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020140,
+        200010140,
         'chronic intracranial hypertension',
         '慢性颅内高压',
         'chronic intracranial hypertension 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性颅内高压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9619,7 +9619,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020141,
+        200010141,
         'chronic brain injury',
         '慢性脑损伤',
         'chronic brain injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性脑损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9634,7 +9634,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020142,
+        200010142,
         'chronic spinal cord injury',
         '慢性脊髓损伤',
         'chronic spinal cord injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“慢性脊髓损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9649,7 +9649,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020143,
+        200010143,
         'recurrent stroke',
         '复发性卒中',
         'recurrent stroke 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性卒中”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9664,7 +9664,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020144,
+        200010144,
         'recurrent seizure disorder',
         '复发性癫痫发作障碍',
         'recurrent seizure disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性癫痫发作障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9679,7 +9679,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020145,
+        200010145,
         'recurrent headache syndrome',
         '复发性头痛综合征',
         'recurrent headache syndrome 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性头痛综合征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9694,7 +9694,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020146,
+        200010146,
         'recurrent neuropathy',
         '复发性神经病变',
         'recurrent neuropathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性神经病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9709,7 +9709,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020147,
+        200010147,
         'recurrent myelopathy',
         '复发性脊髓病',
         'recurrent myelopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性脊髓病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9724,7 +9724,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020148,
+        200010148,
         'recurrent encephalopathy',
         '复发性脑病',
         'recurrent encephalopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性脑病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9739,7 +9739,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020149,
+        200010149,
         'recurrent meningitis',
         '复发性脑膜炎',
         'recurrent meningitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性脑膜炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9754,7 +9754,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020150,
+        200010150,
         'recurrent encephalitis',
         '复发性脑炎',
         'recurrent encephalitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性脑炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9769,7 +9769,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020151,
+        200010151,
         'recurrent dementia',
         '复发性痴呆',
         'recurrent dementia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性痴呆”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9784,7 +9784,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020152,
+        200010152,
         'recurrent movement disorder',
         '复发性运动障碍',
         'recurrent movement disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性运动障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9799,7 +9799,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020153,
+        200010153,
         'recurrent tremor',
         '复发性震颤',
         'recurrent tremor 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性震颤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9814,7 +9814,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020154,
+        200010154,
         'recurrent ataxia',
         '复发性共济失调',
         'recurrent ataxia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性共济失调”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9829,7 +9829,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020155,
+        200010155,
         'recurrent aphasia',
         '复发性失语',
         'recurrent aphasia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性失语”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9844,7 +9844,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020156,
+        200010156,
         'recurrent radiculopathy',
         '复发性神经根病',
         'recurrent radiculopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性神经根病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9859,7 +9859,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020157,
+        200010157,
         'recurrent neuralgia',
         '复发性神经痛',
         'recurrent neuralgia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性神经痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9874,7 +9874,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020158,
+        200010158,
         'recurrent myopathy',
         '复发性肌病',
         'recurrent myopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9889,7 +9889,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020159,
+        200010159,
         'recurrent cognitive impairment',
         '复发性认知损害',
         'recurrent cognitive impairment 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性认知损害”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9904,7 +9904,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020160,
+        200010160,
         'recurrent intracranial hypertension',
         '复发性颅内高压',
         'recurrent intracranial hypertension 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性颅内高压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9919,7 +9919,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020161,
+        200010161,
         'recurrent brain injury',
         '复发性脑损伤',
         'recurrent brain injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性脑损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9934,7 +9934,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020162,
+        200010162,
         'recurrent spinal cord injury',
         '复发性脊髓损伤',
         'recurrent spinal cord injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“复发性脊髓损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9949,7 +9949,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020163,
+        200010163,
         'progressive stroke',
         '进展性卒中',
         'progressive stroke 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性卒中”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9964,7 +9964,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020164,
+        200010164,
         'progressive seizure disorder',
         '进展性癫痫发作障碍',
         'progressive seizure disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性癫痫发作障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9979,7 +9979,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020165,
+        200010165,
         'progressive headache syndrome',
         '进展性头痛综合征',
         'progressive headache syndrome 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性头痛综合征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -9994,7 +9994,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020166,
+        200010166,
         'progressive neuropathy',
         '进展性神经病变',
         'progressive neuropathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性神经病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10009,7 +10009,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020167,
+        200010167,
         'progressive myelopathy',
         '进展性脊髓病',
         'progressive myelopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性脊髓病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10024,7 +10024,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020168,
+        200010168,
         'progressive encephalopathy',
         '进展性脑病',
         'progressive encephalopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性脑病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10039,7 +10039,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020169,
+        200010169,
         'progressive meningitis',
         '进展性脑膜炎',
         'progressive meningitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性脑膜炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10054,7 +10054,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020170,
+        200010170,
         'progressive encephalitis',
         '进展性脑炎',
         'progressive encephalitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性脑炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10069,7 +10069,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020171,
+        200010171,
         'progressive dementia',
         '进展性痴呆',
         'progressive dementia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性痴呆”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10084,7 +10084,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020172,
+        200010172,
         'progressive movement disorder',
         '进展性运动障碍',
         'progressive movement disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性运动障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10099,7 +10099,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020173,
+        200010173,
         'progressive tremor',
         '进展性震颤',
         'progressive tremor 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性震颤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10114,7 +10114,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020174,
+        200010174,
         'progressive ataxia',
         '进展性共济失调',
         'progressive ataxia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性共济失调”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10129,7 +10129,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020175,
+        200010175,
         'progressive aphasia',
         '进展性失语',
         'progressive aphasia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性失语”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10144,7 +10144,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020176,
+        200010176,
         'progressive radiculopathy',
         '进展性神经根病',
         'progressive radiculopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性神经根病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10159,7 +10159,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020177,
+        200010177,
         'progressive neuralgia',
         '进展性神经痛',
         'progressive neuralgia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性神经痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10174,7 +10174,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020178,
+        200010178,
         'progressive myopathy',
         '进展性肌病',
         'progressive myopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10189,7 +10189,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020179,
+        200010179,
         'progressive cognitive impairment',
         '进展性认知损害',
         'progressive cognitive impairment 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性认知损害”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10204,7 +10204,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020180,
+        200010180,
         'progressive intracranial hypertension',
         '进展性颅内高压',
         'progressive intracranial hypertension 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性颅内高压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10219,7 +10219,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020181,
+        200010181,
         'progressive brain injury',
         '进展性脑损伤',
         'progressive brain injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性脑损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10234,7 +10234,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020182,
+        200010182,
         'progressive spinal cord injury',
         '进展性脊髓损伤',
         'progressive spinal cord injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“进展性脊髓损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10249,7 +10249,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020183,
+        200010183,
         'focal stroke',
         '局灶性卒中',
         'focal stroke 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性卒中”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10264,7 +10264,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020184,
+        200010184,
         'focal seizure disorder',
         '局灶性癫痫发作障碍',
         'focal seizure disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性癫痫发作障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10279,7 +10279,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020185,
+        200010185,
         'focal headache syndrome',
         '局灶性头痛综合征',
         'focal headache syndrome 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性头痛综合征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10294,7 +10294,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020186,
+        200010186,
         'focal neuropathy',
         '局灶性神经病变',
         'focal neuropathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性神经病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10309,7 +10309,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020187,
+        200010187,
         'focal myelopathy',
         '局灶性脊髓病',
         'focal myelopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性脊髓病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10324,7 +10324,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020188,
+        200010188,
         'focal encephalopathy',
         '局灶性脑病',
         'focal encephalopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性脑病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10339,7 +10339,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020189,
+        200010189,
         'focal meningitis',
         '局灶性脑膜炎',
         'focal meningitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性脑膜炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10354,7 +10354,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020190,
+        200010190,
         'focal encephalitis',
         '局灶性脑炎',
         'focal encephalitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性脑炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10369,7 +10369,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020191,
+        200010191,
         'focal dementia',
         '局灶性痴呆',
         'focal dementia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性痴呆”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10384,7 +10384,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020192,
+        200010192,
         'focal movement disorder',
         '局灶性运动障碍',
         'focal movement disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性运动障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10399,7 +10399,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020193,
+        200010193,
         'focal tremor',
         '局灶性震颤',
         'focal tremor 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性震颤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10414,7 +10414,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020194,
+        200010194,
         'focal ataxia',
         '局灶性共济失调',
         'focal ataxia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性共济失调”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10429,7 +10429,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020195,
+        200010195,
         'focal aphasia',
         '局灶性失语',
         'focal aphasia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性失语”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10444,7 +10444,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020196,
+        200010196,
         'focal radiculopathy',
         '局灶性神经根病',
         'focal radiculopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性神经根病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10459,7 +10459,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020197,
+        200010197,
         'focal neuralgia',
         '局灶性神经痛',
         'focal neuralgia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性神经痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10474,7 +10474,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020198,
+        200010198,
         'focal myopathy',
         '局灶性肌病',
         'focal myopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10489,7 +10489,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020199,
+        200010199,
         'focal cognitive impairment',
         '局灶性认知损害',
         'focal cognitive impairment 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性认知损害”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10504,7 +10504,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020200,
+        200010200,
         'focal intracranial hypertension',
         '局灶性颅内高压',
         'focal intracranial hypertension 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性颅内高压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10519,7 +10519,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020201,
+        200010201,
         'focal brain injury',
         '局灶性脑损伤',
         'focal brain injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性脑损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10534,7 +10534,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020202,
+        200010202,
         'focal spinal cord injury',
         '局灶性脊髓损伤',
         'focal spinal cord injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“局灶性脊髓损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10549,7 +10549,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020203,
+        200010203,
         'generalized stroke',
         '全面性卒中',
         'generalized stroke 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性卒中”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10564,7 +10564,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020204,
+        200010204,
         'generalized seizure disorder',
         '全面性癫痫发作障碍',
         'generalized seizure disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性癫痫发作障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10579,7 +10579,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020205,
+        200010205,
         'generalized headache syndrome',
         '全面性头痛综合征',
         'generalized headache syndrome 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性头痛综合征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10594,7 +10594,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020206,
+        200010206,
         'generalized neuropathy',
         '全面性神经病变',
         'generalized neuropathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性神经病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10609,7 +10609,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020207,
+        200010207,
         'generalized myelopathy',
         '全面性脊髓病',
         'generalized myelopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性脊髓病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10624,7 +10624,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020208,
+        200010208,
         'generalized encephalopathy',
         '全面性脑病',
         'generalized encephalopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性脑病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10639,7 +10639,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020209,
+        200010209,
         'generalized meningitis',
         '全面性脑膜炎',
         'generalized meningitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性脑膜炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10654,7 +10654,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020210,
+        200010210,
         'generalized encephalitis',
         '全面性脑炎',
         'generalized encephalitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性脑炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10669,7 +10669,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020211,
+        200010211,
         'generalized dementia',
         '全面性痴呆',
         'generalized dementia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性痴呆”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10684,7 +10684,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020212,
+        200010212,
         'generalized movement disorder',
         '全面性运动障碍',
         'generalized movement disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性运动障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10699,7 +10699,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020213,
+        200010213,
         'generalized tremor',
         '全面性震颤',
         'generalized tremor 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性震颤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10714,7 +10714,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020214,
+        200010214,
         'generalized ataxia',
         '全面性共济失调',
         'generalized ataxia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性共济失调”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10729,7 +10729,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020215,
+        200010215,
         'generalized aphasia',
         '全面性失语',
         'generalized aphasia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性失语”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10744,7 +10744,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020216,
+        200010216,
         'generalized radiculopathy',
         '全面性神经根病',
         'generalized radiculopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性神经根病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10759,7 +10759,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020217,
+        200010217,
         'generalized neuralgia',
         '全面性神经痛',
         'generalized neuralgia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性神经痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10774,7 +10774,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020218,
+        200010218,
         'generalized myopathy',
         '全面性肌病',
         'generalized myopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10789,7 +10789,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020219,
+        200010219,
         'generalized cognitive impairment',
         '全面性认知损害',
         'generalized cognitive impairment 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性认知损害”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10804,7 +10804,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020220,
+        200010220,
         'generalized intracranial hypertension',
         '全面性颅内高压',
         'generalized intracranial hypertension 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性颅内高压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10819,7 +10819,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020221,
+        200010221,
         'generalized brain injury',
         '全面性脑损伤',
         'generalized brain injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性脑损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10834,7 +10834,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020222,
+        200010222,
         'generalized spinal cord injury',
         '全面性脊髓损伤',
         'generalized spinal cord injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“全面性脊髓损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10849,7 +10849,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020223,
+        200010223,
         'autoimmune stroke',
         '自身免疫性卒中',
         'autoimmune stroke 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性卒中”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10864,7 +10864,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020224,
+        200010224,
         'autoimmune seizure disorder',
         '自身免疫性癫痫发作障碍',
         'autoimmune seizure disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性癫痫发作障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10879,7 +10879,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020225,
+        200010225,
         'autoimmune headache syndrome',
         '自身免疫性头痛综合征',
         'autoimmune headache syndrome 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性头痛综合征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10894,7 +10894,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020226,
+        200010226,
         'autoimmune neuropathy',
         '自身免疫性神经病变',
         'autoimmune neuropathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性神经病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10909,7 +10909,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020227,
+        200010227,
         'autoimmune myelopathy',
         '自身免疫性脊髓病',
         'autoimmune myelopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性脊髓病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10924,7 +10924,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020228,
+        200010228,
         'autoimmune encephalopathy',
         '自身免疫性脑病',
         'autoimmune encephalopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性脑病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10939,7 +10939,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020229,
+        200010229,
         'autoimmune meningitis',
         '自身免疫性脑膜炎',
         'autoimmune meningitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性脑膜炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10954,7 +10954,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020230,
+        200010230,
         'autoimmune encephalitis',
         '自身免疫性脑炎',
         'autoimmune encephalitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性脑炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10969,7 +10969,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020231,
+        200010231,
         'autoimmune dementia',
         '自身免疫性痴呆',
         'autoimmune dementia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性痴呆”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10984,7 +10984,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020232,
+        200010232,
         'autoimmune movement disorder',
         '自身免疫性运动障碍',
         'autoimmune movement disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性运动障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -10999,7 +10999,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020233,
+        200010233,
         'autoimmune tremor',
         '自身免疫性震颤',
         'autoimmune tremor 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性震颤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11014,7 +11014,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020234,
+        200010234,
         'autoimmune ataxia',
         '自身免疫性共济失调',
         'autoimmune ataxia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性共济失调”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11029,7 +11029,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020235,
+        200010235,
         'autoimmune aphasia',
         '自身免疫性失语',
         'autoimmune aphasia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性失语”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11044,7 +11044,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020236,
+        200010236,
         'autoimmune radiculopathy',
         '自身免疫性神经根病',
         'autoimmune radiculopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性神经根病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11059,7 +11059,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020237,
+        200010237,
         'autoimmune neuralgia',
         '自身免疫性神经痛',
         'autoimmune neuralgia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性神经痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11074,7 +11074,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020238,
+        200010238,
         'autoimmune myopathy',
         '自身免疫性肌病',
         'autoimmune myopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11089,7 +11089,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020239,
+        200010239,
         'autoimmune cognitive impairment',
         '自身免疫性认知损害',
         'autoimmune cognitive impairment 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性认知损害”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11104,7 +11104,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020240,
+        200010240,
         'autoimmune intracranial hypertension',
         '自身免疫性颅内高压',
         'autoimmune intracranial hypertension 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性颅内高压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11119,7 +11119,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020241,
+        200010241,
         'autoimmune brain injury',
         '自身免疫性脑损伤',
         'autoimmune brain injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性脑损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11134,7 +11134,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020242,
+        200010242,
         'autoimmune spinal cord injury',
         '自身免疫性脊髓损伤',
         'autoimmune spinal cord injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“自身免疫性脊髓损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11149,7 +11149,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020243,
+        200010243,
         'degenerative stroke',
         '退行性卒中',
         'degenerative stroke 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性卒中”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11164,7 +11164,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020244,
+        200010244,
         'degenerative seizure disorder',
         '退行性癫痫发作障碍',
         'degenerative seizure disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性癫痫发作障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11179,7 +11179,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020245,
+        200010245,
         'degenerative headache syndrome',
         '退行性头痛综合征',
         'degenerative headache syndrome 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性头痛综合征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11194,7 +11194,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020246,
+        200010246,
         'degenerative neuropathy',
         '退行性神经病变',
         'degenerative neuropathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性神经病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11209,7 +11209,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020247,
+        200010247,
         'degenerative myelopathy',
         '退行性脊髓病',
         'degenerative myelopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性脊髓病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11224,7 +11224,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020248,
+        200010248,
         'degenerative encephalopathy',
         '退行性脑病',
         'degenerative encephalopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性脑病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11239,7 +11239,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020249,
+        200010249,
         'degenerative meningitis',
         '退行性脑膜炎',
         'degenerative meningitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性脑膜炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11254,7 +11254,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020250,
+        200010250,
         'degenerative encephalitis',
         '退行性脑炎',
         'degenerative encephalitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性脑炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11269,7 +11269,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020251,
+        200010251,
         'degenerative dementia',
         '退行性痴呆',
         'degenerative dementia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性痴呆”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11284,7 +11284,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020252,
+        200010252,
         'degenerative movement disorder',
         '退行性运动障碍',
         'degenerative movement disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性运动障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11299,7 +11299,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020253,
+        200010253,
         'degenerative tremor',
         '退行性震颤',
         'degenerative tremor 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性震颤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11314,7 +11314,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020254,
+        200010254,
         'degenerative ataxia',
         '退行性共济失调',
         'degenerative ataxia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性共济失调”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11329,7 +11329,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020255,
+        200010255,
         'degenerative aphasia',
         '退行性失语',
         'degenerative aphasia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性失语”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11344,7 +11344,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020256,
+        200010256,
         'degenerative radiculopathy',
         '退行性神经根病',
         'degenerative radiculopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性神经根病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11359,7 +11359,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020257,
+        200010257,
         'degenerative neuralgia',
         '退行性神经痛',
         'degenerative neuralgia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性神经痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11374,7 +11374,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020258,
+        200010258,
         'degenerative myopathy',
         '退行性肌病',
         'degenerative myopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11389,7 +11389,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020259,
+        200010259,
         'degenerative cognitive impairment',
         '退行性认知损害',
         'degenerative cognitive impairment 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性认知损害”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11404,7 +11404,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020260,
+        200010260,
         'degenerative intracranial hypertension',
         '退行性颅内高压',
         'degenerative intracranial hypertension 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性颅内高压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11419,7 +11419,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020261,
+        200010261,
         'degenerative brain injury',
         '退行性脑损伤',
         'degenerative brain injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性脑损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11434,7 +11434,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020262,
+        200010262,
         'degenerative spinal cord injury',
         '退行性脊髓损伤',
         'degenerative spinal cord injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“退行性脊髓损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11449,7 +11449,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020263,
+        200010263,
         'vascular stroke',
         '血管性卒中',
         'vascular stroke 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性卒中”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11464,7 +11464,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020264,
+        200010264,
         'vascular seizure disorder',
         '血管性癫痫发作障碍',
         'vascular seizure disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性癫痫发作障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11479,7 +11479,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020265,
+        200010265,
         'vascular headache syndrome',
         '血管性头痛综合征',
         'vascular headache syndrome 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性头痛综合征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11494,7 +11494,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020266,
+        200010266,
         'vascular neuropathy',
         '血管性神经病变',
         'vascular neuropathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性神经病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11509,7 +11509,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020267,
+        200010267,
         'vascular myelopathy',
         '血管性脊髓病',
         'vascular myelopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性脊髓病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11524,7 +11524,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020268,
+        200010268,
         'vascular encephalopathy',
         '血管性脑病',
         'vascular encephalopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性脑病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11539,7 +11539,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020269,
+        200010269,
         'vascular meningitis',
         '血管性脑膜炎',
         'vascular meningitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性脑膜炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11554,7 +11554,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020270,
+        200010270,
         'vascular encephalitis',
         '血管性脑炎',
         'vascular encephalitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性脑炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11569,7 +11569,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020271,
+        200010271,
         'vascular dementia',
         '血管性痴呆',
         'vascular dementia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性痴呆”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11584,7 +11584,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020272,
+        200010272,
         'vascular movement disorder',
         '血管性运动障碍',
         'vascular movement disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性运动障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11599,7 +11599,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020273,
+        200010273,
         'vascular tremor',
         '血管性震颤',
         'vascular tremor 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性震颤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11614,7 +11614,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020274,
+        200010274,
         'vascular ataxia',
         '血管性共济失调',
         'vascular ataxia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性共济失调”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11629,7 +11629,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020275,
+        200010275,
         'vascular aphasia',
         '血管性失语',
         'vascular aphasia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性失语”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11644,7 +11644,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020276,
+        200010276,
         'vascular radiculopathy',
         '血管性神经根病',
         'vascular radiculopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性神经根病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11659,7 +11659,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020277,
+        200010277,
         'vascular neuralgia',
         '血管性神经痛',
         'vascular neuralgia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性神经痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11674,7 +11674,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020278,
+        200010278,
         'vascular myopathy',
         '血管性肌病',
         'vascular myopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11689,7 +11689,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020279,
+        200010279,
         'vascular cognitive impairment',
         '血管性认知损害',
         'vascular cognitive impairment 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性认知损害”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11704,7 +11704,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020280,
+        200010280,
         'vascular intracranial hypertension',
         '血管性颅内高压',
         'vascular intracranial hypertension 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性颅内高压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11719,7 +11719,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020281,
+        200010281,
         'vascular brain injury',
         '血管性脑损伤',
         'vascular brain injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性脑损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11734,7 +11734,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020282,
+        200010282,
         'vascular spinal cord injury',
         '血管性脊髓损伤',
         'vascular spinal cord injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“血管性脊髓损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11749,7 +11749,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020283,
+        200010283,
         'postictal stroke',
         '发作后卒中',
         'postictal stroke 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后卒中”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11764,7 +11764,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020284,
+        200010284,
         'postictal seizure disorder',
         '发作后癫痫发作障碍',
         'postictal seizure disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后癫痫发作障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11779,7 +11779,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020285,
+        200010285,
         'postictal headache syndrome',
         '发作后头痛综合征',
         'postictal headache syndrome 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后头痛综合征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11794,7 +11794,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020286,
+        200010286,
         'postictal neuropathy',
         '发作后神经病变',
         'postictal neuropathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后神经病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11809,7 +11809,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020287,
+        200010287,
         'postictal myelopathy',
         '发作后脊髓病',
         'postictal myelopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后脊髓病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11824,7 +11824,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020288,
+        200010288,
         'postictal encephalopathy',
         '发作后脑病',
         'postictal encephalopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后脑病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11839,7 +11839,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020289,
+        200010289,
         'postictal meningitis',
         '发作后脑膜炎',
         'postictal meningitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后脑膜炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11854,7 +11854,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020290,
+        200010290,
         'postictal encephalitis',
         '发作后脑炎',
         'postictal encephalitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后脑炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11869,7 +11869,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020291,
+        200010291,
         'postictal dementia',
         '发作后痴呆',
         'postictal dementia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后痴呆”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11884,7 +11884,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020292,
+        200010292,
         'postictal movement disorder',
         '发作后运动障碍',
         'postictal movement disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后运动障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11899,7 +11899,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020293,
+        200010293,
         'postictal tremor',
         '发作后震颤',
         'postictal tremor 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后震颤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11914,7 +11914,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020294,
+        200010294,
         'postictal ataxia',
         '发作后共济失调',
         'postictal ataxia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后共济失调”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11929,7 +11929,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020295,
+        200010295,
         'postictal aphasia',
         '发作后失语',
         'postictal aphasia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后失语”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11944,7 +11944,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020296,
+        200010296,
         'postictal radiculopathy',
         '发作后神经根病',
         'postictal radiculopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后神经根病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11959,7 +11959,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020297,
+        200010297,
         'postictal neuralgia',
         '发作后神经痛',
         'postictal neuralgia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后神经痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11974,7 +11974,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020298,
+        200010298,
         'postictal myopathy',
         '发作后肌病',
         'postictal myopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -11989,7 +11989,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020299,
+        200010299,
         'postictal cognitive impairment',
         '发作后认知损害',
         'postictal cognitive impairment 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后认知损害”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12004,7 +12004,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020300,
+        200010300,
         'postictal intracranial hypertension',
         '发作后颅内高压',
         'postictal intracranial hypertension 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后颅内高压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12019,7 +12019,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020301,
+        200010301,
         'postictal brain injury',
         '发作后脑损伤',
         'postictal brain injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后脑损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12034,7 +12034,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020302,
+        200010302,
         'postictal spinal cord injury',
         '发作后脊髓损伤',
         'postictal spinal cord injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“发作后脊髓损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12049,7 +12049,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020303,
+        200010303,
         'hereditary stroke',
         '遗传性卒中',
         'hereditary stroke 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性卒中”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12064,7 +12064,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020304,
+        200010304,
         'hereditary seizure disorder',
         '遗传性癫痫发作障碍',
         'hereditary seizure disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性癫痫发作障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12079,7 +12079,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020305,
+        200010305,
         'hereditary headache syndrome',
         '遗传性头痛综合征',
         'hereditary headache syndrome 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性头痛综合征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12094,7 +12094,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020306,
+        200010306,
         'hereditary neuropathy',
         '遗传性神经病变',
         'hereditary neuropathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性神经病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12109,7 +12109,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020307,
+        200010307,
         'hereditary myelopathy',
         '遗传性脊髓病',
         'hereditary myelopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性脊髓病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12124,7 +12124,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020308,
+        200010308,
         'hereditary encephalopathy',
         '遗传性脑病',
         'hereditary encephalopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性脑病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12139,7 +12139,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020309,
+        200010309,
         'hereditary meningitis',
         '遗传性脑膜炎',
         'hereditary meningitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性脑膜炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12154,7 +12154,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020310,
+        200010310,
         'hereditary encephalitis',
         '遗传性脑炎',
         'hereditary encephalitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性脑炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12169,7 +12169,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020311,
+        200010311,
         'hereditary dementia',
         '遗传性痴呆',
         'hereditary dementia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性痴呆”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12184,7 +12184,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020312,
+        200010312,
         'hereditary movement disorder',
         '遗传性运动障碍',
         'hereditary movement disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性运动障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12199,7 +12199,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020313,
+        200010313,
         'hereditary tremor',
         '遗传性震颤',
         'hereditary tremor 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性震颤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12214,7 +12214,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020314,
+        200010314,
         'hereditary ataxia',
         '遗传性共济失调',
         'hereditary ataxia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性共济失调”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12229,7 +12229,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020315,
+        200010315,
         'hereditary aphasia',
         '遗传性失语',
         'hereditary aphasia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性失语”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12244,7 +12244,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020316,
+        200010316,
         'hereditary radiculopathy',
         '遗传性神经根病',
         'hereditary radiculopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性神经根病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12259,7 +12259,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020317,
+        200010317,
         'hereditary neuralgia',
         '遗传性神经痛',
         'hereditary neuralgia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性神经痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12274,7 +12274,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020318,
+        200010318,
         'hereditary myopathy',
         '遗传性肌病',
         'hereditary myopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12289,7 +12289,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020319,
+        200010319,
         'hereditary cognitive impairment',
         '遗传性认知损害',
         'hereditary cognitive impairment 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性认知损害”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12304,7 +12304,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020320,
+        200010320,
         'hereditary intracranial hypertension',
         '遗传性颅内高压',
         'hereditary intracranial hypertension 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性颅内高压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12319,7 +12319,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020321,
+        200010321,
         'hereditary brain injury',
         '遗传性脑损伤',
         'hereditary brain injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性脑损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12334,7 +12334,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020322,
+        200010322,
         'hereditary spinal cord injury',
         '遗传性脊髓损伤',
         'hereditary spinal cord injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“遗传性脊髓损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12349,7 +12349,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020323,
+        200010323,
         'severe stroke',
         '重度卒中',
         'severe stroke 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度卒中”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12364,7 +12364,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020324,
+        200010324,
         'severe seizure disorder',
         '重度癫痫发作障碍',
         'severe seizure disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度癫痫发作障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12379,7 +12379,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020325,
+        200010325,
         'severe headache syndrome',
         '重度头痛综合征',
         'severe headache syndrome 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度头痛综合征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12394,7 +12394,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020326,
+        200010326,
         'severe neuropathy',
         '重度神经病变',
         'severe neuropathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度神经病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12409,7 +12409,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020327,
+        200010327,
         'severe myelopathy',
         '重度脊髓病',
         'severe myelopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度脊髓病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12424,7 +12424,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020328,
+        200010328,
         'severe encephalopathy',
         '重度脑病',
         'severe encephalopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度脑病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12439,7 +12439,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020329,
+        200010329,
         'severe meningitis',
         '重度脑膜炎',
         'severe meningitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度脑膜炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12454,7 +12454,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020330,
+        200010330,
         'severe encephalitis',
         '重度脑炎',
         'severe encephalitis 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度脑炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12469,7 +12469,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020331,
+        200010331,
         'severe dementia',
         '重度痴呆',
         'severe dementia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度痴呆”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12484,7 +12484,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020332,
+        200010332,
         'severe movement disorder',
         '重度运动障碍',
         'severe movement disorder 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度运动障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12499,7 +12499,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020333,
+        200010333,
         'severe tremor',
         '重度震颤',
         'severe tremor 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度震颤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12514,7 +12514,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020334,
+        200010334,
         'severe ataxia',
         '重度共济失调',
         'severe ataxia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度共济失调”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12529,7 +12529,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020335,
+        200010335,
         'severe aphasia',
         '重度失语',
         'severe aphasia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度失语”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12544,7 +12544,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020336,
+        200010336,
         'severe radiculopathy',
         '重度神经根病',
         'severe radiculopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度神经根病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12559,7 +12559,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020337,
+        200010337,
         'severe neuralgia',
         '重度神经痛',
         'severe neuralgia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度神经痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12574,7 +12574,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020338,
+        200010338,
         'severe myopathy',
         '重度肌病',
         'severe myopathy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12589,7 +12589,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020339,
+        200010339,
         'severe cognitive impairment',
         '重度认知损害',
         'severe cognitive impairment 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度认知损害”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12604,7 +12604,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020340,
+        200010340,
         'severe intracranial hypertension',
         '重度颅内高压',
         'severe intracranial hypertension 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度颅内高压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12619,7 +12619,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020341,
+        200010341,
         'severe brain injury',
         '重度脑损伤',
         'severe brain injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度脑损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12634,7 +12634,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020342,
+        200010342,
         'severe spinal cord injury',
         '重度脊髓损伤',
         'severe spinal cord injury 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“重度脊髓损伤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12649,7 +12649,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020343,
+        200010343,
         'cerebral infarction',
         '脑梗死',
         'cerebral infarction 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12664,7 +12664,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020344,
+        200010344,
         'cerebral hemorrhage',
         '脑出血',
         'cerebral hemorrhage 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12679,7 +12679,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020345,
+        200010345,
         'cerebral atrophy',
         '脑萎缩',
         'cerebral atrophy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑萎缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12694,7 +12694,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020346,
+        200010346,
         'cerebral edema',
         '脑水肿',
         'cerebral edema 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12709,7 +12709,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020347,
+        200010347,
         'cerebral demyelination',
         '脑脱髓鞘',
         'cerebral demyelination 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑脱髓鞘”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12724,7 +12724,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020348,
+        200010348,
         'cerebral degeneration',
         '脑退行性变',
         'cerebral degeneration 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑退行性变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12739,7 +12739,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020349,
+        200010349,
         'cerebral compression',
         '脑压迫',
         'cerebral compression 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑压迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12754,7 +12754,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020350,
+        200010350,
         'cerebral inflammation',
         '脑炎症',
         'cerebral inflammation 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12769,7 +12769,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020351,
+        200010351,
         'cerebral ischemia',
         '脑缺血',
         'cerebral ischemia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑缺血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12784,7 +12784,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020352,
+        200010352,
         'cerebral lesion',
         '脑病变',
         'cerebral lesion 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12799,7 +12799,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020353,
+        200010353,
         'cerebral dysfunction',
         '脑功能障碍',
         'cerebral dysfunction 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑功能障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12814,7 +12814,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020354,
+        200010354,
         'cerebral irritation',
         '脑刺激征',
         'cerebral irritation 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑刺激征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12829,7 +12829,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020355,
+        200010355,
         'cerebral hyperreflexia',
         '脑反射亢进',
         'cerebral hyperreflexia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑反射亢进”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12844,7 +12844,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020356,
+        200010356,
         'cerebral hyporeflexia',
         '脑反射减弱',
         'cerebral hyporeflexia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑反射减弱”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12859,7 +12859,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020357,
+        200010357,
         'cortical infarction',
         '皮质梗死',
         'cortical infarction 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12874,7 +12874,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020358,
+        200010358,
         'cortical hemorrhage',
         '皮质出血',
         'cortical hemorrhage 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12889,7 +12889,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020359,
+        200010359,
         'cortical atrophy',
         '皮质萎缩',
         'cortical atrophy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质萎缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12904,7 +12904,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020360,
+        200010360,
         'cortical edema',
         '皮质水肿',
         'cortical edema 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12919,7 +12919,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020361,
+        200010361,
         'cortical demyelination',
         '皮质脱髓鞘',
         'cortical demyelination 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质脱髓鞘”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12934,7 +12934,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020362,
+        200010362,
         'cortical degeneration',
         '皮质退行性变',
         'cortical degeneration 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质退行性变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12949,7 +12949,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020363,
+        200010363,
         'cortical compression',
         '皮质压迫',
         'cortical compression 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质压迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12964,7 +12964,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020364,
+        200010364,
         'cortical inflammation',
         '皮质炎症',
         'cortical inflammation 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12979,7 +12979,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020365,
+        200010365,
         'cortical ischemia',
         '皮质缺血',
         'cortical ischemia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质缺血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -12994,7 +12994,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020366,
+        200010366,
         'cortical lesion',
         '皮质病变',
         'cortical lesion 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13009,7 +13009,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020367,
+        200010367,
         'cortical dysfunction',
         '皮质功能障碍',
         'cortical dysfunction 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质功能障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13024,7 +13024,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020368,
+        200010368,
         'cortical palsy',
         '皮质麻痹',
         'cortical palsy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质麻痹”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13039,7 +13039,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020369,
+        200010369,
         'cortical irritation',
         '皮质刺激征',
         'cortical irritation 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质刺激征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13054,7 +13054,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020370,
+        200010370,
         'cortical hyperreflexia',
         '皮质反射亢进',
         'cortical hyperreflexia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质反射亢进”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13069,7 +13069,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020371,
+        200010371,
         'cortical hyporeflexia',
         '皮质反射减弱',
         'cortical hyporeflexia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质反射减弱”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13084,7 +13084,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020372,
+        200010372,
         'subcortical infarction',
         '皮质下梗死',
         'subcortical infarction 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质下梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13099,7 +13099,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020373,
+        200010373,
         'subcortical hemorrhage',
         '皮质下出血',
         'subcortical hemorrhage 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质下出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13114,7 +13114,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020374,
+        200010374,
         'subcortical atrophy',
         '皮质下萎缩',
         'subcortical atrophy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质下萎缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13129,7 +13129,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020375,
+        200010375,
         'subcortical edema',
         '皮质下水肿',
         'subcortical edema 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质下水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13144,7 +13144,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020376,
+        200010376,
         'subcortical demyelination',
         '皮质下脱髓鞘',
         'subcortical demyelination 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质下脱髓鞘”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13159,7 +13159,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020377,
+        200010377,
         'subcortical degeneration',
         '皮质下退行性变',
         'subcortical degeneration 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质下退行性变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13174,7 +13174,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020378,
+        200010378,
         'subcortical compression',
         '皮质下压迫',
         'subcortical compression 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质下压迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13189,7 +13189,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020379,
+        200010379,
         'subcortical inflammation',
         '皮质下炎症',
         'subcortical inflammation 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质下炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13204,7 +13204,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020380,
+        200010380,
         'subcortical ischemia',
         '皮质下缺血',
         'subcortical ischemia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质下缺血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13219,7 +13219,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020381,
+        200010381,
         'subcortical lesion',
         '皮质下病变',
         'subcortical lesion 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质下病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13234,7 +13234,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020382,
+        200010382,
         'subcortical dysfunction',
         '皮质下功能障碍',
         'subcortical dysfunction 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质下功能障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13249,7 +13249,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020383,
+        200010383,
         'subcortical palsy',
         '皮质下麻痹',
         'subcortical palsy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质下麻痹”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13264,7 +13264,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020384,
+        200010384,
         'subcortical irritation',
         '皮质下刺激征',
         'subcortical irritation 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质下刺激征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13279,7 +13279,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020385,
+        200010385,
         'subcortical hyperreflexia',
         '皮质下反射亢进',
         'subcortical hyperreflexia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质下反射亢进”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13294,7 +13294,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020386,
+        200010386,
         'subcortical hyporeflexia',
         '皮质下反射减弱',
         'subcortical hyporeflexia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“皮质下反射减弱”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13309,7 +13309,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020387,
+        200010387,
         'cerebellar infarction',
         '小脑梗死',
         'cerebellar infarction 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“小脑梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13324,7 +13324,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020388,
+        200010388,
         'cerebellar hemorrhage',
         '小脑出血',
         'cerebellar hemorrhage 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“小脑出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13339,7 +13339,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020389,
+        200010389,
         'cerebellar atrophy',
         '小脑萎缩',
         'cerebellar atrophy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“小脑萎缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13354,7 +13354,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020390,
+        200010390,
         'cerebellar edema',
         '小脑水肿',
         'cerebellar edema 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“小脑水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13369,7 +13369,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020391,
+        200010391,
         'cerebellar demyelination',
         '小脑脱髓鞘',
         'cerebellar demyelination 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“小脑脱髓鞘”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13384,7 +13384,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020392,
+        200010392,
         'cerebellar degeneration',
         '小脑退行性变',
         'cerebellar degeneration 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“小脑退行性变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13399,7 +13399,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020393,
+        200010393,
         'cerebellar compression',
         '小脑压迫',
         'cerebellar compression 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“小脑压迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13414,7 +13414,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020394,
+        200010394,
         'cerebellar inflammation',
         '小脑炎症',
         'cerebellar inflammation 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“小脑炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13429,7 +13429,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020395,
+        200010395,
         'cerebellar ischemia',
         '小脑缺血',
         'cerebellar ischemia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“小脑缺血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13444,7 +13444,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020396,
+        200010396,
         'cerebellar lesion',
         '小脑病变',
         'cerebellar lesion 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“小脑病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13459,7 +13459,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020397,
+        200010397,
         'cerebellar dysfunction',
         '小脑功能障碍',
         'cerebellar dysfunction 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“小脑功能障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13474,7 +13474,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020398,
+        200010398,
         'cerebellar palsy',
         '小脑麻痹',
         'cerebellar palsy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“小脑麻痹”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13489,7 +13489,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020399,
+        200010399,
         'cerebellar irritation',
         '小脑刺激征',
         'cerebellar irritation 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“小脑刺激征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13504,7 +13504,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020400,
+        200010400,
         'cerebellar hyperreflexia',
         '小脑反射亢进',
         'cerebellar hyperreflexia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“小脑反射亢进”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13519,7 +13519,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020401,
+        200010401,
         'cerebellar hyporeflexia',
         '小脑反射减弱',
         'cerebellar hyporeflexia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“小脑反射减弱”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13534,7 +13534,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020402,
+        200010402,
         'brainstem infarction',
         '脑干梗死',
         'brainstem infarction 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑干梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13549,7 +13549,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020403,
+        200010403,
         'brainstem hemorrhage',
         '脑干出血',
         'brainstem hemorrhage 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑干出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13564,7 +13564,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020404,
+        200010404,
         'brainstem atrophy',
         '脑干萎缩',
         'brainstem atrophy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑干萎缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13579,7 +13579,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020405,
+        200010405,
         'brainstem edema',
         '脑干水肿',
         'brainstem edema 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑干水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13594,7 +13594,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020406,
+        200010406,
         'brainstem demyelination',
         '脑干脱髓鞘',
         'brainstem demyelination 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑干脱髓鞘”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13609,7 +13609,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020407,
+        200010407,
         'brainstem degeneration',
         '脑干退行性变',
         'brainstem degeneration 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑干退行性变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13624,7 +13624,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020408,
+        200010408,
         'brainstem compression',
         '脑干压迫',
         'brainstem compression 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑干压迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13639,7 +13639,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020409,
+        200010409,
         'brainstem inflammation',
         '脑干炎症',
         'brainstem inflammation 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑干炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13654,7 +13654,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020410,
+        200010410,
         'brainstem ischemia',
         '脑干缺血',
         'brainstem ischemia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑干缺血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13669,7 +13669,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020411,
+        200010411,
         'brainstem lesion',
         '脑干病变',
         'brainstem lesion 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑干病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13684,7 +13684,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020412,
+        200010412,
         'brainstem dysfunction',
         '脑干功能障碍',
         'brainstem dysfunction 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑干功能障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13699,7 +13699,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020413,
+        200010413,
         'brainstem palsy',
         '脑干麻痹',
         'brainstem palsy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑干麻痹”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13714,7 +13714,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020414,
+        200010414,
         'brainstem irritation',
         '脑干刺激征',
         'brainstem irritation 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑干刺激征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13729,7 +13729,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020415,
+        200010415,
         'brainstem hyperreflexia',
         '脑干反射亢进',
         'brainstem hyperreflexia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑干反射亢进”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13744,7 +13744,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020416,
+        200010416,
         'brainstem hyporeflexia',
         '脑干反射减弱',
         'brainstem hyporeflexia 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脑干反射减弱”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13759,7 +13759,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020417,
+        200010417,
         'spinal cord infarction',
         '脊髓梗死',
         'spinal cord infarction 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脊髓梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13774,7 +13774,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020418,
+        200010418,
         'spinal cord hemorrhage',
         '脊髓出血',
         'spinal cord hemorrhage 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脊髓出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13789,7 +13789,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020419,
+        200010419,
         'spinal cord atrophy',
         '脊髓萎缩',
         'spinal cord atrophy 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脊髓萎缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13804,7 +13804,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020420,
+        200010420,
         'spinal cord edema',
         '脊髓水肿',
         'spinal cord edema 是神经医学中的临床常用词汇，属于组合医学表达；中文释义为“脊髓水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13819,7 +13819,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020421,
+        200010421,
         'spinal cord demyelination',
         '脊髓脱髓鞘',
         'spinal cord demyelination 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脊髓脱髓鞘”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13834,7 +13834,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020422,
+        200010422,
         'spinal cord degeneration',
         '脊髓退行性变',
         'spinal cord degeneration 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脊髓退行性变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13849,7 +13849,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020423,
+        200010423,
         'spinal cord compression',
         '脊髓压迫',
         'spinal cord compression 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脊髓压迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13864,7 +13864,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020424,
+        200010424,
         'spinal cord inflammation',
         '脊髓炎症',
         'spinal cord inflammation 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脊髓炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13879,7 +13879,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020425,
+        200010425,
         'spinal cord ischemia',
         '脊髓缺血',
         'spinal cord ischemia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脊髓缺血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13894,7 +13894,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020426,
+        200010426,
         'spinal cord lesion',
         '脊髓病变',
         'spinal cord lesion 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脊髓病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13909,7 +13909,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020427,
+        200010427,
         'spinal cord dysfunction',
         '脊髓功能障碍',
         'spinal cord dysfunction 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脊髓功能障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13924,7 +13924,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020428,
+        200010428,
         'spinal cord palsy',
         '脊髓麻痹',
         'spinal cord palsy 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脊髓麻痹”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13939,7 +13939,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020429,
+        200010429,
         'spinal cord irritation',
         '脊髓刺激征',
         'spinal cord irritation 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脊髓刺激征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13954,7 +13954,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020430,
+        200010430,
         'spinal cord hyperreflexia',
         '脊髓反射亢进',
         'spinal cord hyperreflexia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脊髓反射亢进”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13969,7 +13969,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020431,
+        200010431,
         'spinal cord hyporeflexia',
         '脊髓反射减弱',
         'spinal cord hyporeflexia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脊髓反射减弱”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13984,7 +13984,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020432,
+        200010432,
         'peripheral nerve infarction',
         '周围神经梗死',
         'peripheral nerve infarction 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“周围神经梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -13999,7 +13999,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020433,
+        200010433,
         'peripheral nerve hemorrhage',
         '周围神经出血',
         'peripheral nerve hemorrhage 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“周围神经出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14014,7 +14014,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020434,
+        200010434,
         'peripheral nerve atrophy',
         '周围神经萎缩',
         'peripheral nerve atrophy 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“周围神经萎缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14029,7 +14029,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020435,
+        200010435,
         'peripheral nerve edema',
         '周围神经水肿',
         'peripheral nerve edema 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“周围神经水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14044,7 +14044,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020436,
+        200010436,
         'peripheral nerve demyelination',
         '周围神经脱髓鞘',
         'peripheral nerve demyelination 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“周围神经脱髓鞘”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14059,7 +14059,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020437,
+        200010437,
         'peripheral nerve degeneration',
         '周围神经退行性变',
         'peripheral nerve degeneration 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“周围神经退行性变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14074,7 +14074,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020438,
+        200010438,
         'peripheral nerve compression',
         '周围神经压迫',
         'peripheral nerve compression 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“周围神经压迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14089,7 +14089,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020439,
+        200010439,
         'peripheral nerve inflammation',
         '周围神经炎症',
         'peripheral nerve inflammation 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“周围神经炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14104,7 +14104,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020440,
+        200010440,
         'peripheral nerve ischemia',
         '周围神经缺血',
         'peripheral nerve ischemia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“周围神经缺血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14119,7 +14119,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020441,
+        200010441,
         'peripheral nerve lesion',
         '周围神经病变',
         'peripheral nerve lesion 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“周围神经病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14134,7 +14134,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020442,
+        200010442,
         'peripheral nerve dysfunction',
         '周围神经功能障碍',
         'peripheral nerve dysfunction 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“周围神经功能障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14149,7 +14149,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020443,
+        200010443,
         'peripheral nerve palsy',
         '周围神经麻痹',
         'peripheral nerve palsy 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“周围神经麻痹”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14164,7 +14164,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020444,
+        200010444,
         'peripheral nerve irritation',
         '周围神经刺激征',
         'peripheral nerve irritation 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“周围神经刺激征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14179,7 +14179,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020445,
+        200010445,
         'peripheral nerve hyperreflexia',
         '周围神经反射亢进',
         'peripheral nerve hyperreflexia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“周围神经反射亢进”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14194,7 +14194,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020446,
+        200010446,
         'peripheral nerve hyporeflexia',
         '周围神经反射减弱',
         'peripheral nerve hyporeflexia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“周围神经反射减弱”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14209,7 +14209,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020447,
+        200010447,
         'cranial nerve infarction',
         '脑神经梗死',
         'cranial nerve infarction 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脑神经梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14224,7 +14224,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020448,
+        200010448,
         'cranial nerve hemorrhage',
         '脑神经出血',
         'cranial nerve hemorrhage 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脑神经出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14239,7 +14239,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020449,
+        200010449,
         'cranial nerve atrophy',
         '脑神经萎缩',
         'cranial nerve atrophy 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脑神经萎缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14254,7 +14254,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020450,
+        200010450,
         'cranial nerve edema',
         '脑神经水肿',
         'cranial nerve edema 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脑神经水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14269,7 +14269,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020451,
+        200010451,
         'cranial nerve demyelination',
         '脑神经脱髓鞘',
         'cranial nerve demyelination 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脑神经脱髓鞘”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14284,7 +14284,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020452,
+        200010452,
         'cranial nerve degeneration',
         '脑神经退行性变',
         'cranial nerve degeneration 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脑神经退行性变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14299,7 +14299,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020453,
+        200010453,
         'cranial nerve compression',
         '脑神经压迫',
         'cranial nerve compression 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脑神经压迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14314,7 +14314,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020454,
+        200010454,
         'cranial nerve inflammation',
         '脑神经炎症',
         'cranial nerve inflammation 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脑神经炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14329,7 +14329,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020455,
+        200010455,
         'cranial nerve ischemia',
         '脑神经缺血',
         'cranial nerve ischemia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脑神经缺血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14344,7 +14344,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020456,
+        200010456,
         'cranial nerve lesion',
         '脑神经病变',
         'cranial nerve lesion 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脑神经病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14359,7 +14359,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020457,
+        200010457,
         'cranial nerve dysfunction',
         '脑神经功能障碍',
         'cranial nerve dysfunction 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脑神经功能障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14374,7 +14374,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020458,
+        200010458,
         'cranial nerve palsy',
         '脑神经麻痹',
         'cranial nerve palsy 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脑神经麻痹”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14389,7 +14389,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020459,
+        200010459,
         'cranial nerve irritation',
         '脑神经刺激征',
         'cranial nerve irritation 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脑神经刺激征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14404,7 +14404,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020460,
+        200010460,
         'cranial nerve hyperreflexia',
         '脑神经反射亢进',
         'cranial nerve hyperreflexia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脑神经反射亢进”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14419,7 +14419,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020461,
+        200010461,
         'cranial nerve hyporeflexia',
         '脑神经反射减弱',
         'cranial nerve hyporeflexia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“脑神经反射减弱”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14434,7 +14434,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020462,
+        200010462,
         'basal ganglia infarction',
         '基底节梗死',
         'basal ganglia infarction 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“基底节梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14449,7 +14449,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020463,
+        200010463,
         'basal ganglia hemorrhage',
         '基底节出血',
         'basal ganglia hemorrhage 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“基底节出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14464,7 +14464,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020464,
+        200010464,
         'basal ganglia atrophy',
         '基底节萎缩',
         'basal ganglia atrophy 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“基底节萎缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14479,7 +14479,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020465,
+        200010465,
         'basal ganglia edema',
         '基底节水肿',
         'basal ganglia edema 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“基底节水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14494,7 +14494,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020466,
+        200010466,
         'basal ganglia demyelination',
         '基底节脱髓鞘',
         'basal ganglia demyelination 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“基底节脱髓鞘”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14509,7 +14509,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020467,
+        200010467,
         'basal ganglia degeneration',
         '基底节退行性变',
         'basal ganglia degeneration 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“基底节退行性变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14524,7 +14524,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020468,
+        200010468,
         'basal ganglia compression',
         '基底节压迫',
         'basal ganglia compression 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“基底节压迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14539,7 +14539,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020469,
+        200010469,
         'basal ganglia inflammation',
         '基底节炎症',
         'basal ganglia inflammation 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“基底节炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14554,7 +14554,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020470,
+        200010470,
         'basal ganglia ischemia',
         '基底节缺血',
         'basal ganglia ischemia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“基底节缺血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14569,7 +14569,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020471,
+        200010471,
         'basal ganglia lesion',
         '基底节病变',
         'basal ganglia lesion 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“基底节病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14584,7 +14584,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020472,
+        200010472,
         'basal ganglia dysfunction',
         '基底节功能障碍',
         'basal ganglia dysfunction 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“基底节功能障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14599,7 +14599,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020473,
+        200010473,
         'basal ganglia palsy',
         '基底节麻痹',
         'basal ganglia palsy 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“基底节麻痹”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14614,7 +14614,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020474,
+        200010474,
         'basal ganglia irritation',
         '基底节刺激征',
         'basal ganglia irritation 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“基底节刺激征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14629,7 +14629,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020475,
+        200010475,
         'basal ganglia hyperreflexia',
         '基底节反射亢进',
         'basal ganglia hyperreflexia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“基底节反射亢进”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14644,7 +14644,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020476,
+        200010476,
         'basal ganglia hyporeflexia',
         '基底节反射减弱',
         'basal ganglia hyporeflexia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“基底节反射减弱”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14659,7 +14659,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020477,
+        200010477,
         'thalamic infarction',
         '丘脑梗死',
         'thalamic infarction 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“丘脑梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14674,7 +14674,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020478,
+        200010478,
         'thalamic hemorrhage',
         '丘脑出血',
         'thalamic hemorrhage 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“丘脑出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14689,7 +14689,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020479,
+        200010479,
         'thalamic atrophy',
         '丘脑萎缩',
         'thalamic atrophy 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“丘脑萎缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14704,7 +14704,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020480,
+        200010480,
         'thalamic edema',
         '丘脑水肿',
         'thalamic edema 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“丘脑水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14719,7 +14719,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020481,
+        200010481,
         'thalamic demyelination',
         '丘脑脱髓鞘',
         'thalamic demyelination 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“丘脑脱髓鞘”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14734,7 +14734,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020482,
+        200010482,
         'thalamic degeneration',
         '丘脑退行性变',
         'thalamic degeneration 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“丘脑退行性变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14749,7 +14749,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020483,
+        200010483,
         'thalamic compression',
         '丘脑压迫',
         'thalamic compression 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“丘脑压迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14764,7 +14764,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020484,
+        200010484,
         'thalamic inflammation',
         '丘脑炎症',
         'thalamic inflammation 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“丘脑炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14779,7 +14779,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020485,
+        200010485,
         'thalamic ischemia',
         '丘脑缺血',
         'thalamic ischemia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“丘脑缺血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14794,7 +14794,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020486,
+        200010486,
         'thalamic lesion',
         '丘脑病变',
         'thalamic lesion 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“丘脑病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14809,7 +14809,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020487,
+        200010487,
         'thalamic dysfunction',
         '丘脑功能障碍',
         'thalamic dysfunction 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“丘脑功能障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14824,7 +14824,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020488,
+        200010488,
         'thalamic palsy',
         '丘脑麻痹',
         'thalamic palsy 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“丘脑麻痹”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14839,7 +14839,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020489,
+        200010489,
         'thalamic irritation',
         '丘脑刺激征',
         'thalamic irritation 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“丘脑刺激征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14854,7 +14854,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020490,
+        200010490,
         'thalamic hyperreflexia',
         '丘脑反射亢进',
         'thalamic hyperreflexia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“丘脑反射亢进”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14869,7 +14869,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020491,
+        200010491,
         'thalamic hyporeflexia',
         '丘脑反射减弱',
         'thalamic hyporeflexia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“丘脑反射减弱”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14884,7 +14884,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020492,
+        200010492,
         'hippocampal infarction',
         '海马梗死',
         'hippocampal infarction 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“海马梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14899,7 +14899,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020493,
+        200010493,
         'hippocampal hemorrhage',
         '海马出血',
         'hippocampal hemorrhage 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“海马出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14914,7 +14914,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020494,
+        200010494,
         'hippocampal atrophy',
         '海马萎缩',
         'hippocampal atrophy 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“海马萎缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14929,7 +14929,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020495,
+        200010495,
         'hippocampal edema',
         '海马水肿',
         'hippocampal edema 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“海马水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14944,7 +14944,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020496,
+        200010496,
         'hippocampal demyelination',
         '海马脱髓鞘',
         'hippocampal demyelination 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“海马脱髓鞘”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14959,7 +14959,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020497,
+        200010497,
         'hippocampal degeneration',
         '海马退行性变',
         'hippocampal degeneration 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“海马退行性变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14974,7 +14974,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020498,
+        200010498,
         'hippocampal compression',
         '海马压迫',
         'hippocampal compression 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“海马压迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -14989,7 +14989,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020499,
+        200010499,
         'hippocampal inflammation',
         '海马炎症',
         'hippocampal inflammation 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“海马炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -15004,7 +15004,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100020500,
+        200010500,
         'hippocampal ischemia',
         '海马缺血',
         'hippocampal ischemia 是神经医学中的进阶词汇，属于组合医学表达；中文释义为“海马缺血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -15019,7 +15019,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030001,
+        300010001,
         'complete blood count',
         '血常规，用于评估红细胞、白细胞和血小板等指标',
         'complete blood count 是检验医学中的基础词汇；中文释义为“血常规，用于评估红细胞、白细胞和血小板等指标”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CBC。',
@@ -15034,7 +15034,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030002,
+        300010002,
         'C-reactive protein',
         'C反应蛋白，炎症或感染时常升高的急性期蛋白',
         'C-reactive protein 是检验医学中的临床常用词汇；中文释义为“C反应蛋白，炎症或感染时常升高的急性期蛋白”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CRP。',
@@ -15049,7 +15049,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030003,
+        300010003,
         'creatinine',
         '肌酐，常用于评估肾功能的代谢产物',
         'creatinine 是检验医学中的临床常用词汇；中文释义为“肌酐，常用于评估肾功能的代谢产物”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 Cr。',
@@ -15064,7 +15064,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030004,
+        300010004,
         'electrolyte',
         '电解质，血液中参与渗透压和神经肌肉功能的离子',
         'electrolyte 是检验医学中的基础词汇；中文释义为“电解质，血液中参与渗透压和神经肌肉功能的离子”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15079,7 +15079,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030005,
+        300010005,
         'prothrombin time',
         '凝血酶原时间，用于评估外源性凝血通路',
         'prothrombin time 是检验医学中的进阶词汇；中文释义为“凝血酶原时间，用于评估外源性凝血通路”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 PT。',
@@ -15094,7 +15094,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030006,
+        300010006,
         'blood sample',
         '血液标本',
         'blood sample 是检验医学中的基础词汇；中文释义为“血液标本”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15109,7 +15109,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030007,
+        300010007,
         'serum sample',
         '血清标本',
         'serum sample 是检验医学中的基础词汇；中文释义为“血清标本”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15124,7 +15124,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030008,
+        300010008,
         'plasma sample',
         '血浆标本',
         'plasma sample 是检验医学中的基础词汇；中文释义为“血浆标本”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15139,7 +15139,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030009,
+        300010009,
         'urine sample',
         '尿液标本',
         'urine sample 是检验医学中的基础词汇；中文释义为“尿液标本”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15154,7 +15154,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030010,
+        300010010,
         'stool sample',
         '粪便标本',
         'stool sample 是检验医学中的基础词汇；中文释义为“粪便标本”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15169,7 +15169,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030011,
+        300010011,
         'sputum sample',
         '痰液标本',
         'sputum sample 是检验医学中的基础词汇；中文释义为“痰液标本”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15184,7 +15184,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030012,
+        300010012,
         'swab specimen',
         '拭子标本',
         'swab specimen 是检验医学中的基础词汇；中文释义为“拭子标本”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15199,7 +15199,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030013,
+        300010013,
         'venous blood',
         '静脉血',
         'venous blood 是检验医学中的基础词汇；中文释义为“静脉血”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15214,7 +15214,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030014,
+        300010014,
         'arterial blood',
         '动脉血',
         'arterial blood 是检验医学中的基础词汇；中文释义为“动脉血”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15229,7 +15229,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030015,
+        300010015,
         'capillary blood',
         '毛细血管血',
         'capillary blood 是检验医学中的基础词汇；中文释义为“毛细血管血”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15244,7 +15244,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030016,
+        300010016,
         'hemoglobin',
         '血红蛋白',
         'hemoglobin 是检验医学中的基础词汇；中文释义为“血红蛋白”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 Hb。',
@@ -15259,7 +15259,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030017,
+        300010017,
         'hematocrit',
         '红细胞压积',
         'hematocrit 是检验医学中的基础词汇；中文释义为“红细胞压积”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 Hct。',
@@ -15274,7 +15274,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030018,
+        300010018,
         'red blood cell',
         '红细胞',
         'red blood cell 是检验医学中的基础词汇；中文释义为“红细胞”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 RBC。',
@@ -15289,7 +15289,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030019,
+        300010019,
         'white blood cell',
         '白细胞',
         'white blood cell 是检验医学中的基础词汇；中文释义为“白细胞”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 WBC。',
@@ -15304,7 +15304,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030020,
+        300010020,
         'platelet',
         '血小板',
         'platelet 是检验医学中的基础词汇；中文释义为“血小板”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 PLT。',
@@ -15319,7 +15319,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030021,
+        300010021,
         'neutrophil',
         '中性粒细胞',
         'neutrophil 是检验医学中的基础词汇；中文释义为“中性粒细胞”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15334,7 +15334,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030022,
+        300010022,
         'lymphocyte',
         '淋巴细胞',
         'lymphocyte 是检验医学中的基础词汇；中文释义为“淋巴细胞”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15349,7 +15349,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030023,
+        300010023,
         'monocyte',
         '单核细胞',
         'monocyte 是检验医学中的基础词汇；中文释义为“单核细胞”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15364,7 +15364,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030024,
+        300010024,
         'eosinophil',
         '嗜酸性粒细胞',
         'eosinophil 是检验医学中的基础词汇；中文释义为“嗜酸性粒细胞”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15379,7 +15379,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030025,
+        300010025,
         'basophil',
         '嗜碱性粒细胞',
         'basophil 是检验医学中的基础词汇；中文释义为“嗜碱性粒细胞”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15394,7 +15394,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030026,
+        300010026,
         'glucose',
         '葡萄糖',
         'glucose 是检验医学中的基础词汇；中文释义为“葡萄糖”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15409,7 +15409,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030027,
+        300010027,
         'sodium',
         '钠',
         'sodium 是检验医学中的基础词汇；中文释义为“钠”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 Na。',
@@ -15424,7 +15424,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030028,
+        300010028,
         'potassium',
         '钾',
         'potassium 是检验医学中的基础词汇；中文释义为“钾”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 K。',
@@ -15439,7 +15439,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030029,
+        300010029,
         'chloride',
         '氯',
         'chloride 是检验医学中的基础词汇；中文释义为“氯”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 Cl。',
@@ -15454,7 +15454,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030030,
+        300010030,
         'calcium',
         '钙',
         'calcium 是检验医学中的基础词汇；中文释义为“钙”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 Ca。',
@@ -15469,7 +15469,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030031,
+        300010031,
         'magnesium',
         '镁',
         'magnesium 是检验医学中的基础词汇；中文释义为“镁”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 Mg。',
@@ -15484,7 +15484,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030032,
+        300010032,
         'phosphate',
         '磷酸盐',
         'phosphate 是检验医学中的基础词汇；中文释义为“磷酸盐”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15499,7 +15499,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030033,
+        300010033,
         'albumin',
         '白蛋白',
         'albumin 是检验医学中的基础词汇；中文释义为“白蛋白”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 Alb。',
@@ -15514,7 +15514,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030034,
+        300010034,
         'bilirubin',
         '胆红素',
         'bilirubin 是检验医学中的基础词汇；中文释义为“胆红素”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 Bili。',
@@ -15529,7 +15529,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030035,
+        300010035,
         'alanine aminotransferase',
         '丙氨酸氨基转移酶',
         'alanine aminotransferase 是检验医学中的基础词汇；中文释义为“丙氨酸氨基转移酶”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 ALT。',
@@ -15544,7 +15544,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030036,
+        300010036,
         'aspartate aminotransferase',
         '天冬氨酸氨基转移酶',
         'aspartate aminotransferase 是检验医学中的基础词汇；中文释义为“天冬氨酸氨基转移酶”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 AST。',
@@ -15559,7 +15559,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030037,
+        300010037,
         'alkaline phosphatase',
         '碱性磷酸酶',
         'alkaline phosphatase 是检验医学中的基础词汇；中文释义为“碱性磷酸酶”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 ALP。',
@@ -15574,7 +15574,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030038,
+        300010038,
         'gamma-glutamyl transferase',
         'γ-谷氨酰转移酶',
         'gamma-glutamyl transferase 是检验医学中的基础词汇；中文释义为“γ-谷氨酰转移酶”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 GGT。',
@@ -15589,7 +15589,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030039,
+        300010039,
         'urea nitrogen',
         '尿素氮',
         'urea nitrogen 是检验医学中的基础词汇；中文释义为“尿素氮”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 BUN。',
@@ -15604,7 +15604,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030040,
+        300010040,
         'uric acid',
         '尿酸',
         'uric acid 是检验医学中的基础词汇；中文释义为“尿酸”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 UA。',
@@ -15619,7 +15619,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030041,
+        300010041,
         'lactate',
         '乳酸',
         'lactate 是检验医学中的基础词汇；中文释义为“乳酸”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15634,7 +15634,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030042,
+        300010042,
         'ferritin',
         '铁蛋白',
         'ferritin 是检验医学中的基础词汇；中文释义为“铁蛋白”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15649,7 +15649,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030043,
+        300010043,
         'transferrin',
         '转铁蛋白',
         'transferrin 是检验医学中的基础词汇；中文释义为“转铁蛋白”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15664,7 +15664,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030044,
+        300010044,
         'thyroid stimulating hormone',
         '促甲状腺激素',
         'thyroid stimulating hormone 是检验医学中的基础词汇；中文释义为“促甲状腺激素”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 TSH。',
@@ -15679,7 +15679,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030045,
+        300010045,
         'free thyroxine',
         '游离甲状腺素',
         'free thyroxine 是检验医学中的基础词汇；中文释义为“游离甲状腺素”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 FT4。',
@@ -15694,7 +15694,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030046,
+        300010046,
         'glycated hemoglobin',
         '糖化血红蛋白',
         'glycated hemoglobin 是检验医学中的基础词汇；中文释义为“糖化血红蛋白”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 HbA1c。',
@@ -15709,7 +15709,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030047,
+        300010047,
         'D-dimer',
         'D-二聚体',
         'D-dimer 是检验医学中的基础词汇；中文释义为“D-二聚体”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15724,7 +15724,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030048,
+        300010048,
         'fibrinogen',
         '纤维蛋白原',
         'fibrinogen 是检验医学中的基础词汇；中文释义为“纤维蛋白原”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 FIB。',
@@ -15739,7 +15739,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030049,
+        300010049,
         'international normalized ratio',
         '国际标准化比值',
         'international normalized ratio 是检验医学中的基础词汇；中文释义为“国际标准化比值”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 INR。',
@@ -15754,7 +15754,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030050,
+        300010050,
         'blood culture',
         '血培养',
         'blood culture 是检验医学中的临床常用词汇；中文释义为“血培养”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15769,7 +15769,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030051,
+        300010051,
         'urine culture',
         '尿培养',
         'urine culture 是检验医学中的临床常用词汇；中文释义为“尿培养”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15784,7 +15784,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030052,
+        300010052,
         'sputum culture',
         '痰培养',
         'sputum culture 是检验医学中的临床常用词汇；中文释义为“痰培养”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15799,7 +15799,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030053,
+        300010053,
         'Gram stain',
         '革兰染色',
         'Gram stain 是检验医学中的临床常用词汇；中文释义为“革兰染色”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15814,7 +15814,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030054,
+        300010054,
         'acid-fast stain',
         '抗酸染色',
         'acid-fast stain 是检验医学中的临床常用词汇；中文释义为“抗酸染色”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 AFB stain。',
@@ -15829,7 +15829,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030055,
+        300010055,
         'polymerase chain reaction',
         '聚合酶链式反应',
         'polymerase chain reaction 是检验医学中的临床常用词汇；中文释义为“聚合酶链式反应”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 PCR。',
@@ -15844,7 +15844,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030056,
+        300010056,
         'enzyme-linked immunosorbent assay',
         '酶联免疫吸附试验',
         'enzyme-linked immunosorbent assay 是检验医学中的临床常用词汇；中文释义为“酶联免疫吸附试验”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 ELISA。',
@@ -15859,7 +15859,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030057,
+        300010057,
         'flow cytometry',
         '流式细胞术',
         'flow cytometry 是检验医学中的临床常用词汇；中文释义为“流式细胞术”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15874,7 +15874,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030058,
+        300010058,
         'blood gas analysis',
         '血气分析',
         'blood gas analysis 是检验医学中的临床常用词汇；中文释义为“血气分析”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 ABG。',
@@ -15889,7 +15889,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030059,
+        300010059,
         'anion gap',
         '阴离子间隙',
         'anion gap 是检验医学中的临床常用词汇；中文释义为“阴离子间隙”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15904,7 +15904,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030060,
+        300010060,
         'estimated glomerular filtration rate',
         '估算肾小球滤过率',
         'estimated glomerular filtration rate 是检验医学中的临床常用词汇；中文释义为“估算肾小球滤过率”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 eGFR。',
@@ -15919,7 +15919,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030061,
+        300010061,
         'creatinine clearance',
         '肌酐清除率',
         'creatinine clearance 是检验医学中的临床常用词汇；中文释义为“肌酐清除率”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CrCl。',
@@ -15934,7 +15934,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030062,
+        300010062,
         'proteinuria',
         '蛋白尿',
         'proteinuria 是检验医学中的临床常用词汇；中文释义为“蛋白尿”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15949,7 +15949,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030063,
+        300010063,
         'microalbuminuria',
         '微量白蛋白尿',
         'microalbuminuria 是检验医学中的临床常用词汇；中文释义为“微量白蛋白尿”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15964,7 +15964,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030064,
+        300010064,
         'ketonuria',
         '酮尿',
         'ketonuria 是检验医学中的临床常用词汇；中文释义为“酮尿”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15979,7 +15979,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030065,
+        300010065,
         'hematuria',
         '血尿',
         'hematuria 是检验医学中的临床常用词汇；中文释义为“血尿”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -15994,7 +15994,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030066,
+        300010066,
         'pyuria',
         '脓尿',
         'pyuria 是检验医学中的临床常用词汇；中文释义为“脓尿”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16009,7 +16009,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030067,
+        300010067,
         'leukocytosis',
         '白细胞增多',
         'leukocytosis 是检验医学中的临床常用词汇；中文释义为“白细胞增多”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16024,7 +16024,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030068,
+        300010068,
         'leukopenia',
         '白细胞减少',
         'leukopenia 是检验医学中的临床常用词汇；中文释义为“白细胞减少”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16039,7 +16039,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030069,
+        300010069,
         'thrombocytopenia',
         '血小板减少',
         'thrombocytopenia 是检验医学中的临床常用词汇；中文释义为“血小板减少”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16054,7 +16054,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030070,
+        300010070,
         'thrombocytosis',
         '血小板增多',
         'thrombocytosis 是检验医学中的临床常用词汇；中文释义为“血小板增多”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16069,7 +16069,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030071,
+        300010071,
         'anemia',
         '贫血',
         'anemia 是检验医学中的临床常用词汇；中文释义为“贫血”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16084,7 +16084,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030072,
+        300010072,
         'polycythemia',
         '红细胞增多症',
         'polycythemia 是检验医学中的临床常用词汇；中文释义为“红细胞增多症”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16099,7 +16099,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030073,
+        300010073,
         'neutropenia',
         '中性粒细胞减少',
         'neutropenia 是检验医学中的临床常用词汇；中文释义为“中性粒细胞减少”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16114,7 +16114,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030074,
+        300010074,
         'eosinophilia',
         '嗜酸性粒细胞增多',
         'eosinophilia 是检验医学中的临床常用词汇；中文释义为“嗜酸性粒细胞增多”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16129,7 +16129,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030075,
+        300010075,
         'coagulopathy',
         '凝血功能障碍',
         'coagulopathy 是检验医学中的临床常用词汇；中文释义为“凝血功能障碍”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16144,7 +16144,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030076,
+        300010076,
         'hyperkalemia',
         '高钾血症',
         'hyperkalemia 是检验医学中的临床常用词汇；中文释义为“高钾血症”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16159,7 +16159,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030077,
+        300010077,
         'hypokalemia',
         '低钾血症',
         'hypokalemia 是检验医学中的临床常用词汇；中文释义为“低钾血症”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16174,7 +16174,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030078,
+        300010078,
         'hyponatremia',
         '低钠血症',
         'hyponatremia 是检验医学中的临床常用词汇；中文释义为“低钠血症”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16189,7 +16189,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030079,
+        300010079,
         'hypernatremia',
         '高钠血症',
         'hypernatremia 是检验医学中的临床常用词汇；中文释义为“高钠血症”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16204,7 +16204,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030080,
+        300010080,
         'metabolic acidosis',
         '代谢性酸中毒',
         'metabolic acidosis 是检验医学中的临床常用词汇；中文释义为“代谢性酸中毒”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16219,7 +16219,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030081,
+        300010081,
         'metabolic alkalosis',
         '代谢性碱中毒',
         'metabolic alkalosis 是检验医学中的临床常用词汇；中文释义为“代谢性碱中毒”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16234,7 +16234,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030082,
+        300010082,
         'respiratory acidosis',
         '呼吸性酸中毒',
         'respiratory acidosis 是检验医学中的临床常用词汇；中文释义为“呼吸性酸中毒”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16249,7 +16249,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030083,
+        300010083,
         'respiratory alkalosis',
         '呼吸性碱中毒',
         'respiratory alkalosis 是检验医学中的临床常用词汇；中文释义为“呼吸性碱中毒”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16264,7 +16264,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030084,
+        300010084,
         'procalcitonin',
         '降钙素原',
         'procalcitonin 是检验医学中的临床常用词汇；中文释义为“降钙素原”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 PCT。',
@@ -16279,7 +16279,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030085,
+        300010085,
         'erythrocyte sedimentation rate',
         '红细胞沉降率',
         'erythrocyte sedimentation rate 是检验医学中的临床常用词汇；中文释义为“红细胞沉降率”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 ESR。',
@@ -16294,7 +16294,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030086,
+        300010086,
         'activated partial thromboplastin time',
         '活化部分凝血活酶时间',
         'activated partial thromboplastin time 是检验医学中的进阶词汇；中文释义为“活化部分凝血活酶时间”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 aPTT。',
@@ -16309,7 +16309,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030087,
+        300010087,
         'thrombin time',
         '凝血酶时间',
         'thrombin time 是检验医学中的进阶词汇；中文释义为“凝血酶时间”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 TT。',
@@ -16324,7 +16324,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030088,
+        300010088,
         'reticulocyte count',
         '网织红细胞计数',
         'reticulocyte count 是检验医学中的进阶词汇；中文释义为“网织红细胞计数”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16339,7 +16339,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030089,
+        300010089,
         'peripheral blood smear',
         '外周血涂片',
         'peripheral blood smear 是检验医学中的进阶词汇；中文释义为“外周血涂片”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16354,7 +16354,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030090,
+        300010090,
         'bone marrow aspiration',
         '骨髓穿刺',
         'bone marrow aspiration 是检验医学中的进阶词汇；中文释义为“骨髓穿刺”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16369,7 +16369,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030091,
+        300010091,
         'immunofixation electrophoresis',
         '免疫固定电泳',
         'immunofixation electrophoresis 是检验医学中的进阶词汇；中文释义为“免疫固定电泳”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 IFE。',
@@ -16384,7 +16384,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030092,
+        300010092,
         'serum protein electrophoresis',
         '血清蛋白电泳',
         'serum protein electrophoresis 是检验医学中的进阶词汇；中文释义为“血清蛋白电泳”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 SPEP。',
@@ -16399,7 +16399,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030093,
+        300010093,
         'minimal residual disease',
         '微小残留病',
         'minimal residual disease 是检验医学中的进阶词汇；中文释义为“微小残留病”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 MRD。',
@@ -16414,7 +16414,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030094,
+        300010094,
         'antimicrobial susceptibility testing',
         '药敏试验',
         'antimicrobial susceptibility testing 是检验医学中的进阶词汇；中文释义为“药敏试验”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 AST test。',
@@ -16429,7 +16429,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030095,
+        300010095,
         'next-generation sequencing panel',
         '二代测序面板',
         'next-generation sequencing panel 是检验医学中的进阶词汇；中文释义为“二代测序面板”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 NGS panel。',
@@ -16444,7 +16444,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030096,
+        300010096,
         'reference interval',
         '参考区间',
         'reference interval 是检验医学中的进阶词汇；中文释义为“参考区间”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16459,7 +16459,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030097,
+        300010097,
         'critical value',
         '危急值',
         'critical value 是检验医学中的进阶词汇；中文释义为“危急值”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -16474,7 +16474,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030098,
+        300010098,
         'serum glucose',
         '血清葡萄糖',
         'serum glucose 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清葡萄糖”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16489,7 +16489,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030099,
+        300010099,
         'serum sodium',
         '血清钠',
         'serum sodium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清钠”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16504,7 +16504,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030100,
+        300010100,
         'serum potassium',
         '血清钾',
         'serum potassium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清钾”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16519,7 +16519,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030101,
+        300010101,
         'serum chloride',
         '血清氯',
         'serum chloride 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清氯”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16534,7 +16534,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030102,
+        300010102,
         'serum calcium',
         '血清钙',
         'serum calcium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清钙”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16549,7 +16549,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030103,
+        300010103,
         'serum magnesium',
         '血清镁',
         'serum magnesium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清镁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16564,7 +16564,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030104,
+        300010104,
         'serum phosphate',
         '血清磷酸盐',
         'serum phosphate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清磷酸盐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16579,7 +16579,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030105,
+        300010105,
         'serum creatinine',
         '血清肌酐',
         'serum creatinine 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清肌酐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16594,7 +16594,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030106,
+        300010106,
         'serum urea nitrogen',
         '血清尿素氮',
         'serum urea nitrogen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清尿素氮”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16609,7 +16609,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030107,
+        300010107,
         'serum albumin',
         '血清白蛋白',
         'serum albumin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清白蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16624,7 +16624,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030108,
+        300010108,
         'serum bilirubin',
         '血清胆红素',
         'serum bilirubin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清胆红素”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16639,7 +16639,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030109,
+        300010109,
         'serum lactate',
         '血清乳酸',
         'serum lactate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清乳酸”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16654,7 +16654,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030110,
+        300010110,
         'serum ketone',
         '血清酮体',
         'serum ketone 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清酮体”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16669,7 +16669,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030111,
+        300010111,
         'serum protein',
         '血清蛋白',
         'serum protein 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16684,7 +16684,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030112,
+        300010112,
         'serum osmolality',
         '血清渗透压',
         'serum osmolality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清渗透压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16699,7 +16699,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030113,
+        300010113,
         'serum cortisol',
         '血清皮质醇',
         'serum cortisol 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清皮质醇”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16714,7 +16714,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030114,
+        300010114,
         'serum troponin I',
         '血清肌钙蛋白I',
         'serum troponin I 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清肌钙蛋白I”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16729,7 +16729,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030115,
+        300010115,
         'serum ferritin',
         '血清铁蛋白',
         'serum ferritin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清铁蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16744,7 +16744,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030116,
+        300010116,
         'serum amylase',
         '血清淀粉酶',
         'serum amylase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清淀粉酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16759,7 +16759,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030117,
+        300010117,
         'serum lipase',
         '血清脂肪酶',
         'serum lipase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血清脂肪酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16774,7 +16774,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030118,
+        300010118,
         'plasma glucose',
         '血浆葡萄糖',
         'plasma glucose 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆葡萄糖”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16789,7 +16789,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030119,
+        300010119,
         'plasma sodium',
         '血浆钠',
         'plasma sodium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆钠”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16804,7 +16804,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030120,
+        300010120,
         'plasma potassium',
         '血浆钾',
         'plasma potassium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆钾”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16819,7 +16819,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030121,
+        300010121,
         'plasma chloride',
         '血浆氯',
         'plasma chloride 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆氯”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16834,7 +16834,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030122,
+        300010122,
         'plasma calcium',
         '血浆钙',
         'plasma calcium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆钙”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16849,7 +16849,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030123,
+        300010123,
         'plasma magnesium',
         '血浆镁',
         'plasma magnesium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆镁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16864,7 +16864,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030124,
+        300010124,
         'plasma phosphate',
         '血浆磷酸盐',
         'plasma phosphate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆磷酸盐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16879,7 +16879,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030125,
+        300010125,
         'plasma creatinine',
         '血浆肌酐',
         'plasma creatinine 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆肌酐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16894,7 +16894,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030126,
+        300010126,
         'plasma urea nitrogen',
         '血浆尿素氮',
         'plasma urea nitrogen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆尿素氮”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16909,7 +16909,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030127,
+        300010127,
         'plasma albumin',
         '血浆白蛋白',
         'plasma albumin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆白蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16924,7 +16924,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030128,
+        300010128,
         'plasma bilirubin',
         '血浆胆红素',
         'plasma bilirubin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆胆红素”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16939,7 +16939,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030129,
+        300010129,
         'plasma lactate',
         '血浆乳酸',
         'plasma lactate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆乳酸”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16954,7 +16954,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030130,
+        300010130,
         'plasma ketone',
         '血浆酮体',
         'plasma ketone 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆酮体”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16969,7 +16969,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030131,
+        300010131,
         'plasma protein',
         '血浆蛋白',
         'plasma protein 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16984,7 +16984,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030132,
+        300010132,
         'plasma osmolality',
         '血浆渗透压',
         'plasma osmolality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆渗透压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -16999,7 +16999,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030133,
+        300010133,
         'plasma cortisol',
         '血浆皮质醇',
         'plasma cortisol 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆皮质醇”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17014,7 +17014,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030134,
+        300010134,
         'plasma troponin I',
         '血浆肌钙蛋白I',
         'plasma troponin I 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆肌钙蛋白I”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17029,7 +17029,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030135,
+        300010135,
         'plasma ferritin',
         '血浆铁蛋白',
         'plasma ferritin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆铁蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17044,7 +17044,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030136,
+        300010136,
         'plasma amylase',
         '血浆淀粉酶',
         'plasma amylase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆淀粉酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17059,7 +17059,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030137,
+        300010137,
         'plasma lipase',
         '血浆脂肪酶',
         'plasma lipase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血浆脂肪酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17074,7 +17074,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030138,
+        300010138,
         'urine glucose',
         '尿液葡萄糖',
         'urine glucose 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液葡萄糖”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17089,7 +17089,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030139,
+        300010139,
         'urine sodium',
         '尿液钠',
         'urine sodium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液钠”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17104,7 +17104,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030140,
+        300010140,
         'urine potassium',
         '尿液钾',
         'urine potassium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液钾”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17119,7 +17119,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030141,
+        300010141,
         'urine chloride',
         '尿液氯',
         'urine chloride 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液氯”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17134,7 +17134,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030142,
+        300010142,
         'urine calcium',
         '尿液钙',
         'urine calcium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液钙”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17149,7 +17149,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030143,
+        300010143,
         'urine magnesium',
         '尿液镁',
         'urine magnesium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液镁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17164,7 +17164,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030144,
+        300010144,
         'urine phosphate',
         '尿液磷酸盐',
         'urine phosphate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液磷酸盐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17179,7 +17179,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030145,
+        300010145,
         'urine creatinine',
         '尿液肌酐',
         'urine creatinine 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液肌酐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17194,7 +17194,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030146,
+        300010146,
         'urine urea nitrogen',
         '尿液尿素氮',
         'urine urea nitrogen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液尿素氮”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17209,7 +17209,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030147,
+        300010147,
         'urine albumin',
         '尿液白蛋白',
         'urine albumin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液白蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17224,7 +17224,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030148,
+        300010148,
         'urine bilirubin',
         '尿液胆红素',
         'urine bilirubin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液胆红素”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17239,7 +17239,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030149,
+        300010149,
         'urine lactate',
         '尿液乳酸',
         'urine lactate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液乳酸”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17254,7 +17254,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030150,
+        300010150,
         'urine ketone',
         '尿液酮体',
         'urine ketone 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液酮体”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17269,7 +17269,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030151,
+        300010151,
         'urine protein',
         '尿液蛋白',
         'urine protein 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17284,7 +17284,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030152,
+        300010152,
         'urine osmolality',
         '尿液渗透压',
         'urine osmolality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液渗透压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17299,7 +17299,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030153,
+        300010153,
         'urine cortisol',
         '尿液皮质醇',
         'urine cortisol 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液皮质醇”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17314,7 +17314,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030154,
+        300010154,
         'urine troponin I',
         '尿液肌钙蛋白I',
         'urine troponin I 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液肌钙蛋白I”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17329,7 +17329,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030155,
+        300010155,
         'urine ferritin',
         '尿液铁蛋白',
         'urine ferritin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液铁蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17344,7 +17344,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030156,
+        300010156,
         'urine amylase',
         '尿液淀粉酶',
         'urine amylase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液淀粉酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17359,7 +17359,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030157,
+        300010157,
         'urine lipase',
         '尿液脂肪酶',
         'urine lipase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“尿液脂肪酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17374,7 +17374,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030158,
+        300010158,
         'arterial blood glucose',
         '动脉血葡萄糖',
         'arterial blood glucose 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血葡萄糖”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17389,7 +17389,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030159,
+        300010159,
         'arterial blood sodium',
         '动脉血钠',
         'arterial blood sodium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血钠”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17404,7 +17404,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030160,
+        300010160,
         'arterial blood potassium',
         '动脉血钾',
         'arterial blood potassium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血钾”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17419,7 +17419,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030161,
+        300010161,
         'arterial blood chloride',
         '动脉血氯',
         'arterial blood chloride 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血氯”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17434,7 +17434,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030162,
+        300010162,
         'arterial blood calcium',
         '动脉血钙',
         'arterial blood calcium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血钙”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17449,7 +17449,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030163,
+        300010163,
         'arterial blood magnesium',
         '动脉血镁',
         'arterial blood magnesium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血镁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17464,7 +17464,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030164,
+        300010164,
         'arterial blood phosphate',
         '动脉血磷酸盐',
         'arterial blood phosphate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血磷酸盐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17479,7 +17479,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030165,
+        300010165,
         'arterial blood creatinine',
         '动脉血肌酐',
         'arterial blood creatinine 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血肌酐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17494,7 +17494,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030166,
+        300010166,
         'arterial blood urea nitrogen',
         '动脉血尿素氮',
         'arterial blood urea nitrogen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血尿素氮”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17509,7 +17509,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030167,
+        300010167,
         'arterial blood albumin',
         '动脉血白蛋白',
         'arterial blood albumin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血白蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17524,7 +17524,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030168,
+        300010168,
         'arterial blood bilirubin',
         '动脉血胆红素',
         'arterial blood bilirubin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血胆红素”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17539,7 +17539,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030169,
+        300010169,
         'arterial blood lactate',
         '动脉血乳酸',
         'arterial blood lactate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血乳酸”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17554,7 +17554,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030170,
+        300010170,
         'arterial blood ketone',
         '动脉血酮体',
         'arterial blood ketone 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血酮体”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17569,7 +17569,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030171,
+        300010171,
         'arterial blood protein',
         '动脉血蛋白',
         'arterial blood protein 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17584,7 +17584,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030172,
+        300010172,
         'arterial blood osmolality',
         '动脉血渗透压',
         'arterial blood osmolality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血渗透压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17599,7 +17599,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030173,
+        300010173,
         'arterial blood cortisol',
         '动脉血皮质醇',
         'arterial blood cortisol 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血皮质醇”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17614,7 +17614,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030174,
+        300010174,
         'arterial blood troponin I',
         '动脉血肌钙蛋白I',
         'arterial blood troponin I 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血肌钙蛋白I”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17629,7 +17629,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030175,
+        300010175,
         'arterial blood ferritin',
         '动脉血铁蛋白',
         'arterial blood ferritin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血铁蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17644,7 +17644,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030176,
+        300010176,
         'arterial blood amylase',
         '动脉血淀粉酶',
         'arterial blood amylase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血淀粉酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17659,7 +17659,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030177,
+        300010177,
         'arterial blood lipase',
         '动脉血脂肪酶',
         'arterial blood lipase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“动脉血脂肪酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17674,7 +17674,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030178,
+        300010178,
         'venous blood glucose',
         '静脉血葡萄糖',
         'venous blood glucose 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血葡萄糖”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17689,7 +17689,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030179,
+        300010179,
         'venous blood sodium',
         '静脉血钠',
         'venous blood sodium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血钠”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17704,7 +17704,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030180,
+        300010180,
         'venous blood potassium',
         '静脉血钾',
         'venous blood potassium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血钾”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17719,7 +17719,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030181,
+        300010181,
         'venous blood chloride',
         '静脉血氯',
         'venous blood chloride 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血氯”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17734,7 +17734,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030182,
+        300010182,
         'venous blood calcium',
         '静脉血钙',
         'venous blood calcium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血钙”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17749,7 +17749,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030183,
+        300010183,
         'venous blood magnesium',
         '静脉血镁',
         'venous blood magnesium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血镁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17764,7 +17764,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030184,
+        300010184,
         'venous blood phosphate',
         '静脉血磷酸盐',
         'venous blood phosphate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血磷酸盐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17779,7 +17779,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030185,
+        300010185,
         'venous blood creatinine',
         '静脉血肌酐',
         'venous blood creatinine 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血肌酐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17794,7 +17794,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030186,
+        300010186,
         'venous blood urea nitrogen',
         '静脉血尿素氮',
         'venous blood urea nitrogen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血尿素氮”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17809,7 +17809,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030187,
+        300010187,
         'venous blood albumin',
         '静脉血白蛋白',
         'venous blood albumin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血白蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17824,7 +17824,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030188,
+        300010188,
         'venous blood bilirubin',
         '静脉血胆红素',
         'venous blood bilirubin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血胆红素”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17839,7 +17839,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030189,
+        300010189,
         'venous blood lactate',
         '静脉血乳酸',
         'venous blood lactate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血乳酸”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17854,7 +17854,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030190,
+        300010190,
         'venous blood ketone',
         '静脉血酮体',
         'venous blood ketone 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血酮体”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17869,7 +17869,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030191,
+        300010191,
         'venous blood protein',
         '静脉血蛋白',
         'venous blood protein 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17884,7 +17884,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030192,
+        300010192,
         'venous blood osmolality',
         '静脉血渗透压',
         'venous blood osmolality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血渗透压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17899,7 +17899,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030193,
+        300010193,
         'venous blood cortisol',
         '静脉血皮质醇',
         'venous blood cortisol 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血皮质醇”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17914,7 +17914,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030194,
+        300010194,
         'venous blood troponin I',
         '静脉血肌钙蛋白I',
         'venous blood troponin I 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血肌钙蛋白I”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17929,7 +17929,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030195,
+        300010195,
         'venous blood ferritin',
         '静脉血铁蛋白',
         'venous blood ferritin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血铁蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17944,7 +17944,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030196,
+        300010196,
         'venous blood amylase',
         '静脉血淀粉酶',
         'venous blood amylase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血淀粉酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17959,7 +17959,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030197,
+        300010197,
         'venous blood lipase',
         '静脉血脂肪酶',
         'venous blood lipase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“静脉血脂肪酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17974,7 +17974,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030198,
+        300010198,
         'fasting glucose',
         '空腹葡萄糖',
         'fasting glucose 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹葡萄糖”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -17989,7 +17989,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030199,
+        300010199,
         'fasting sodium',
         '空腹钠',
         'fasting sodium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹钠”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18004,7 +18004,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030200,
+        300010200,
         'fasting potassium',
         '空腹钾',
         'fasting potassium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹钾”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18019,7 +18019,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030201,
+        300010201,
         'fasting chloride',
         '空腹氯',
         'fasting chloride 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹氯”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18034,7 +18034,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030202,
+        300010202,
         'fasting calcium',
         '空腹钙',
         'fasting calcium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹钙”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18049,7 +18049,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030203,
+        300010203,
         'fasting magnesium',
         '空腹镁',
         'fasting magnesium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹镁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18064,7 +18064,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030204,
+        300010204,
         'fasting phosphate',
         '空腹磷酸盐',
         'fasting phosphate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹磷酸盐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18079,7 +18079,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030205,
+        300010205,
         'fasting creatinine',
         '空腹肌酐',
         'fasting creatinine 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹肌酐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18094,7 +18094,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030206,
+        300010206,
         'fasting urea nitrogen',
         '空腹尿素氮',
         'fasting urea nitrogen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹尿素氮”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18109,7 +18109,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030207,
+        300010207,
         'fasting albumin',
         '空腹白蛋白',
         'fasting albumin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹白蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18124,7 +18124,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030208,
+        300010208,
         'fasting bilirubin',
         '空腹胆红素',
         'fasting bilirubin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹胆红素”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18139,7 +18139,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030209,
+        300010209,
         'fasting lactate',
         '空腹乳酸',
         'fasting lactate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹乳酸”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18154,7 +18154,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030210,
+        300010210,
         'fasting ketone',
         '空腹酮体',
         'fasting ketone 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹酮体”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18169,7 +18169,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030211,
+        300010211,
         'fasting protein',
         '空腹蛋白',
         'fasting protein 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18184,7 +18184,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030212,
+        300010212,
         'fasting osmolality',
         '空腹渗透压',
         'fasting osmolality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹渗透压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18199,7 +18199,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030213,
+        300010213,
         'fasting cortisol',
         '空腹皮质醇',
         'fasting cortisol 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹皮质醇”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18214,7 +18214,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030214,
+        300010214,
         'fasting troponin I',
         '空腹肌钙蛋白I',
         'fasting troponin I 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹肌钙蛋白I”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18229,7 +18229,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030215,
+        300010215,
         'fasting ferritin',
         '空腹铁蛋白',
         'fasting ferritin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹铁蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18244,7 +18244,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030216,
+        300010216,
         'fasting amylase',
         '空腹淀粉酶',
         'fasting amylase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹淀粉酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18259,7 +18259,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030217,
+        300010217,
         'fasting lipase',
         '空腹脂肪酶',
         'fasting lipase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“空腹脂肪酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18274,7 +18274,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030218,
+        300010218,
         'random glucose',
         '随机葡萄糖',
         'random glucose 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机葡萄糖”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18289,7 +18289,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030219,
+        300010219,
         'random sodium',
         '随机钠',
         'random sodium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机钠”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18304,7 +18304,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030220,
+        300010220,
         'random potassium',
         '随机钾',
         'random potassium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机钾”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18319,7 +18319,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030221,
+        300010221,
         'random chloride',
         '随机氯',
         'random chloride 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机氯”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18334,7 +18334,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030222,
+        300010222,
         'random calcium',
         '随机钙',
         'random calcium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机钙”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18349,7 +18349,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030223,
+        300010223,
         'random magnesium',
         '随机镁',
         'random magnesium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机镁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18364,7 +18364,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030224,
+        300010224,
         'random phosphate',
         '随机磷酸盐',
         'random phosphate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机磷酸盐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18379,7 +18379,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030225,
+        300010225,
         'random creatinine',
         '随机肌酐',
         'random creatinine 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机肌酐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18394,7 +18394,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030226,
+        300010226,
         'random urea nitrogen',
         '随机尿素氮',
         'random urea nitrogen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机尿素氮”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18409,7 +18409,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030227,
+        300010227,
         'random albumin',
         '随机白蛋白',
         'random albumin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机白蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18424,7 +18424,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030228,
+        300010228,
         'random bilirubin',
         '随机胆红素',
         'random bilirubin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机胆红素”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18439,7 +18439,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030229,
+        300010229,
         'random lactate',
         '随机乳酸',
         'random lactate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机乳酸”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18454,7 +18454,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030230,
+        300010230,
         'random ketone',
         '随机酮体',
         'random ketone 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机酮体”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18469,7 +18469,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030231,
+        300010231,
         'random protein',
         '随机蛋白',
         'random protein 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18484,7 +18484,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030232,
+        300010232,
         'random osmolality',
         '随机渗透压',
         'random osmolality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机渗透压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18499,7 +18499,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030233,
+        300010233,
         'random cortisol',
         '随机皮质醇',
         'random cortisol 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机皮质醇”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18514,7 +18514,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030234,
+        300010234,
         'random troponin I',
         '随机肌钙蛋白I',
         'random troponin I 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机肌钙蛋白I”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18529,7 +18529,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030235,
+        300010235,
         'random ferritin',
         '随机铁蛋白',
         'random ferritin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机铁蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18544,7 +18544,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030236,
+        300010236,
         'random amylase',
         '随机淀粉酶',
         'random amylase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机淀粉酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18559,7 +18559,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030237,
+        300010237,
         'random lipase',
         '随机脂肪酶',
         'random lipase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“随机脂肪酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18574,7 +18574,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030238,
+        300010238,
         'morning glucose',
         '晨尿葡萄糖',
         'morning glucose 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿葡萄糖”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18589,7 +18589,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030239,
+        300010239,
         'morning sodium',
         '晨尿钠',
         'morning sodium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿钠”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18604,7 +18604,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030240,
+        300010240,
         'morning potassium',
         '晨尿钾',
         'morning potassium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿钾”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18619,7 +18619,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030241,
+        300010241,
         'morning chloride',
         '晨尿氯',
         'morning chloride 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿氯”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18634,7 +18634,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030242,
+        300010242,
         'morning calcium',
         '晨尿钙',
         'morning calcium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿钙”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18649,7 +18649,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030243,
+        300010243,
         'morning magnesium',
         '晨尿镁',
         'morning magnesium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿镁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18664,7 +18664,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030244,
+        300010244,
         'morning phosphate',
         '晨尿磷酸盐',
         'morning phosphate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿磷酸盐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18679,7 +18679,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030245,
+        300010245,
         'morning creatinine',
         '晨尿肌酐',
         'morning creatinine 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿肌酐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18694,7 +18694,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030246,
+        300010246,
         'morning urea nitrogen',
         '晨尿尿素氮',
         'morning urea nitrogen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿尿素氮”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18709,7 +18709,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030247,
+        300010247,
         'morning albumin',
         '晨尿白蛋白',
         'morning albumin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿白蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18724,7 +18724,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030248,
+        300010248,
         'morning bilirubin',
         '晨尿胆红素',
         'morning bilirubin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿胆红素”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18739,7 +18739,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030249,
+        300010249,
         'morning lactate',
         '晨尿乳酸',
         'morning lactate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿乳酸”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18754,7 +18754,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030250,
+        300010250,
         'morning ketone',
         '晨尿酮体',
         'morning ketone 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿酮体”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18769,7 +18769,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030251,
+        300010251,
         'morning protein',
         '晨尿蛋白',
         'morning protein 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18784,7 +18784,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030252,
+        300010252,
         'morning osmolality',
         '晨尿渗透压',
         'morning osmolality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿渗透压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18799,7 +18799,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030253,
+        300010253,
         'morning cortisol',
         '晨尿皮质醇',
         'morning cortisol 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿皮质醇”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18814,7 +18814,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030254,
+        300010254,
         'morning troponin I',
         '晨尿肌钙蛋白I',
         'morning troponin I 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿肌钙蛋白I”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18829,7 +18829,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030255,
+        300010255,
         'morning ferritin',
         '晨尿铁蛋白',
         'morning ferritin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿铁蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18844,7 +18844,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030256,
+        300010256,
         'morning amylase',
         '晨尿淀粉酶',
         'morning amylase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿淀粉酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18859,7 +18859,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030257,
+        300010257,
         'morning lipase',
         '晨尿脂肪酶',
         'morning lipase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“晨尿脂肪酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18874,7 +18874,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030258,
+        300010258,
         'quantitative glucose',
         '定量葡萄糖',
         'quantitative glucose 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量葡萄糖”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18889,7 +18889,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030259,
+        300010259,
         'quantitative sodium',
         '定量钠',
         'quantitative sodium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量钠”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18904,7 +18904,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030260,
+        300010260,
         'quantitative potassium',
         '定量钾',
         'quantitative potassium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量钾”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18919,7 +18919,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030261,
+        300010261,
         'quantitative chloride',
         '定量氯',
         'quantitative chloride 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量氯”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18934,7 +18934,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030262,
+        300010262,
         'quantitative calcium',
         '定量钙',
         'quantitative calcium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量钙”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18949,7 +18949,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030263,
+        300010263,
         'quantitative magnesium',
         '定量镁',
         'quantitative magnesium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量镁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18964,7 +18964,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030264,
+        300010264,
         'quantitative phosphate',
         '定量磷酸盐',
         'quantitative phosphate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量磷酸盐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18979,7 +18979,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030265,
+        300010265,
         'quantitative creatinine',
         '定量肌酐',
         'quantitative creatinine 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量肌酐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -18994,7 +18994,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030266,
+        300010266,
         'quantitative urea nitrogen',
         '定量尿素氮',
         'quantitative urea nitrogen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量尿素氮”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19009,7 +19009,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030267,
+        300010267,
         'quantitative albumin',
         '定量白蛋白',
         'quantitative albumin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量白蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19024,7 +19024,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030268,
+        300010268,
         'quantitative bilirubin',
         '定量胆红素',
         'quantitative bilirubin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量胆红素”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19039,7 +19039,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030269,
+        300010269,
         'quantitative lactate',
         '定量乳酸',
         'quantitative lactate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量乳酸”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19054,7 +19054,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030270,
+        300010270,
         'quantitative ketone',
         '定量酮体',
         'quantitative ketone 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量酮体”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19069,7 +19069,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030271,
+        300010271,
         'quantitative protein',
         '定量蛋白',
         'quantitative protein 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19084,7 +19084,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030272,
+        300010272,
         'quantitative osmolality',
         '定量渗透压',
         'quantitative osmolality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量渗透压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19099,7 +19099,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030273,
+        300010273,
         'quantitative cortisol',
         '定量皮质醇',
         'quantitative cortisol 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量皮质醇”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19114,7 +19114,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030274,
+        300010274,
         'quantitative troponin I',
         '定量肌钙蛋白I',
         'quantitative troponin I 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量肌钙蛋白I”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19129,7 +19129,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030275,
+        300010275,
         'quantitative ferritin',
         '定量铁蛋白',
         'quantitative ferritin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量铁蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19144,7 +19144,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030276,
+        300010276,
         'quantitative amylase',
         '定量淀粉酶',
         'quantitative amylase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量淀粉酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19159,7 +19159,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030277,
+        300010277,
         'quantitative lipase',
         '定量脂肪酶',
         'quantitative lipase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定量脂肪酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19174,7 +19174,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030278,
+        300010278,
         'qualitative glucose',
         '定性葡萄糖',
         'qualitative glucose 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性葡萄糖”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19189,7 +19189,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030279,
+        300010279,
         'qualitative sodium',
         '定性钠',
         'qualitative sodium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性钠”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19204,7 +19204,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030280,
+        300010280,
         'qualitative potassium',
         '定性钾',
         'qualitative potassium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性钾”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19219,7 +19219,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030281,
+        300010281,
         'qualitative chloride',
         '定性氯',
         'qualitative chloride 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性氯”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19234,7 +19234,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030282,
+        300010282,
         'qualitative calcium',
         '定性钙',
         'qualitative calcium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性钙”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19249,7 +19249,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030283,
+        300010283,
         'qualitative magnesium',
         '定性镁',
         'qualitative magnesium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性镁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19264,7 +19264,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030284,
+        300010284,
         'qualitative phosphate',
         '定性磷酸盐',
         'qualitative phosphate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性磷酸盐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19279,7 +19279,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030285,
+        300010285,
         'qualitative creatinine',
         '定性肌酐',
         'qualitative creatinine 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性肌酐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19294,7 +19294,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030286,
+        300010286,
         'qualitative urea nitrogen',
         '定性尿素氮',
         'qualitative urea nitrogen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性尿素氮”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19309,7 +19309,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030287,
+        300010287,
         'qualitative albumin',
         '定性白蛋白',
         'qualitative albumin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性白蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19324,7 +19324,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030288,
+        300010288,
         'qualitative bilirubin',
         '定性胆红素',
         'qualitative bilirubin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性胆红素”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19339,7 +19339,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030289,
+        300010289,
         'qualitative lactate',
         '定性乳酸',
         'qualitative lactate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性乳酸”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19354,7 +19354,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030290,
+        300010290,
         'qualitative ketone',
         '定性酮体',
         'qualitative ketone 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性酮体”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19369,7 +19369,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030291,
+        300010291,
         'qualitative protein',
         '定性蛋白',
         'qualitative protein 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19384,7 +19384,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030292,
+        300010292,
         'qualitative osmolality',
         '定性渗透压',
         'qualitative osmolality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性渗透压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19399,7 +19399,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030293,
+        300010293,
         'qualitative cortisol',
         '定性皮质醇',
         'qualitative cortisol 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性皮质醇”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19414,7 +19414,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030294,
+        300010294,
         'qualitative troponin I',
         '定性肌钙蛋白I',
         'qualitative troponin I 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性肌钙蛋白I”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19429,7 +19429,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030295,
+        300010295,
         'qualitative ferritin',
         '定性铁蛋白',
         'qualitative ferritin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性铁蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19444,7 +19444,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030296,
+        300010296,
         'qualitative amylase',
         '定性淀粉酶',
         'qualitative amylase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性淀粉酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19459,7 +19459,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030297,
+        300010297,
         'qualitative lipase',
         '定性脂肪酶',
         'qualitative lipase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“定性脂肪酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19474,7 +19474,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030298,
+        300010298,
         'screening glucose',
         '筛查葡萄糖',
         'screening glucose 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查葡萄糖”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19489,7 +19489,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030299,
+        300010299,
         'screening sodium',
         '筛查钠',
         'screening sodium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查钠”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19504,7 +19504,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030300,
+        300010300,
         'screening potassium',
         '筛查钾',
         'screening potassium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查钾”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19519,7 +19519,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030301,
+        300010301,
         'screening chloride',
         '筛查氯',
         'screening chloride 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查氯”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19534,7 +19534,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030302,
+        300010302,
         'screening calcium',
         '筛查钙',
         'screening calcium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查钙”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19549,7 +19549,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030303,
+        300010303,
         'screening magnesium',
         '筛查镁',
         'screening magnesium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查镁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19564,7 +19564,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030304,
+        300010304,
         'screening phosphate',
         '筛查磷酸盐',
         'screening phosphate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查磷酸盐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19579,7 +19579,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030305,
+        300010305,
         'screening creatinine',
         '筛查肌酐',
         'screening creatinine 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查肌酐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19594,7 +19594,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030306,
+        300010306,
         'screening urea nitrogen',
         '筛查尿素氮',
         'screening urea nitrogen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查尿素氮”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19609,7 +19609,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030307,
+        300010307,
         'screening albumin',
         '筛查白蛋白',
         'screening albumin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查白蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19624,7 +19624,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030308,
+        300010308,
         'screening bilirubin',
         '筛查胆红素',
         'screening bilirubin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查胆红素”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19639,7 +19639,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030309,
+        300010309,
         'screening lactate',
         '筛查乳酸',
         'screening lactate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查乳酸”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19654,7 +19654,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030310,
+        300010310,
         'screening ketone',
         '筛查酮体',
         'screening ketone 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查酮体”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19669,7 +19669,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030311,
+        300010311,
         'screening protein',
         '筛查蛋白',
         'screening protein 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19684,7 +19684,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030312,
+        300010312,
         'screening osmolality',
         '筛查渗透压',
         'screening osmolality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查渗透压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19699,7 +19699,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030313,
+        300010313,
         'screening cortisol',
         '筛查皮质醇',
         'screening cortisol 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查皮质醇”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19714,7 +19714,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030314,
+        300010314,
         'screening troponin I',
         '筛查肌钙蛋白I',
         'screening troponin I 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查肌钙蛋白I”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19729,7 +19729,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030315,
+        300010315,
         'screening ferritin',
         '筛查铁蛋白',
         'screening ferritin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查铁蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19744,7 +19744,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030316,
+        300010316,
         'screening amylase',
         '筛查淀粉酶',
         'screening amylase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查淀粉酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19759,7 +19759,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030317,
+        300010317,
         'screening lipase',
         '筛查脂肪酶',
         'screening lipase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“筛查脂肪酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19774,7 +19774,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030318,
+        300010318,
         'confirmatory glucose',
         '确证葡萄糖',
         'confirmatory glucose 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证葡萄糖”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19789,7 +19789,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030319,
+        300010319,
         'confirmatory sodium',
         '确证钠',
         'confirmatory sodium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证钠”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19804,7 +19804,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030320,
+        300010320,
         'confirmatory potassium',
         '确证钾',
         'confirmatory potassium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证钾”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19819,7 +19819,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030321,
+        300010321,
         'confirmatory chloride',
         '确证氯',
         'confirmatory chloride 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证氯”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19834,7 +19834,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030322,
+        300010322,
         'confirmatory calcium',
         '确证钙',
         'confirmatory calcium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证钙”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19849,7 +19849,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030323,
+        300010323,
         'confirmatory magnesium',
         '确证镁',
         'confirmatory magnesium 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证镁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19864,7 +19864,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030324,
+        300010324,
         'confirmatory phosphate',
         '确证磷酸盐',
         'confirmatory phosphate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证磷酸盐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19879,7 +19879,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030325,
+        300010325,
         'confirmatory creatinine',
         '确证肌酐',
         'confirmatory creatinine 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证肌酐”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19894,7 +19894,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030326,
+        300010326,
         'confirmatory urea nitrogen',
         '确证尿素氮',
         'confirmatory urea nitrogen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证尿素氮”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19909,7 +19909,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030327,
+        300010327,
         'confirmatory albumin',
         '确证白蛋白',
         'confirmatory albumin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证白蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19924,7 +19924,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030328,
+        300010328,
         'confirmatory bilirubin',
         '确证胆红素',
         'confirmatory bilirubin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证胆红素”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19939,7 +19939,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030329,
+        300010329,
         'confirmatory lactate',
         '确证乳酸',
         'confirmatory lactate 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证乳酸”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19954,7 +19954,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030330,
+        300010330,
         'confirmatory ketone',
         '确证酮体',
         'confirmatory ketone 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证酮体”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19969,7 +19969,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030331,
+        300010331,
         'confirmatory protein',
         '确证蛋白',
         'confirmatory protein 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19984,7 +19984,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030332,
+        300010332,
         'confirmatory osmolality',
         '确证渗透压',
         'confirmatory osmolality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证渗透压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -19999,7 +19999,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030333,
+        300010333,
         'confirmatory cortisol',
         '确证皮质醇',
         'confirmatory cortisol 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证皮质醇”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20014,7 +20014,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030334,
+        300010334,
         'confirmatory troponin I',
         '确证肌钙蛋白I',
         'confirmatory troponin I 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证肌钙蛋白I”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20029,7 +20029,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030335,
+        300010335,
         'confirmatory ferritin',
         '确证铁蛋白',
         'confirmatory ferritin 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证铁蛋白”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20044,7 +20044,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030336,
+        300010336,
         'confirmatory amylase',
         '确证淀粉酶',
         'confirmatory amylase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证淀粉酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20059,7 +20059,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030337,
+        300010337,
         'confirmatory lipase',
         '确证脂肪酶',
         'confirmatory lipase 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“确证脂肪酶”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20074,7 +20074,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030338,
+        300010338,
         'red cell count',
         '红细胞计数',
         'red cell count 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“红细胞计数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20089,7 +20089,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030339,
+        300010339,
         'red cell index',
         '红细胞指数',
         'red cell index 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“红细胞指数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20104,7 +20104,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030340,
+        300010340,
         'red cell ratio',
         '红细胞比值',
         'red cell ratio 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“红细胞比值”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20119,7 +20119,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030341,
+        300010341,
         'red cell panel',
         '红细胞组合检测',
         'red cell panel 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“红细胞组合检测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20134,7 +20134,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030342,
+        300010342,
         'red cell screen',
         '红细胞筛查',
         'red cell screen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“红细胞筛查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20149,7 +20149,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030343,
+        300010343,
         'red cell assay',
         '红细胞测定',
         'red cell assay 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“红细胞测定”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20164,7 +20164,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030344,
+        300010344,
         'red cell titer',
         '红细胞滴度',
         'red cell titer 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“红细胞滴度”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20179,7 +20179,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030345,
+        300010345,
         'red cell activity',
         '红细胞活性',
         'red cell activity 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“红细胞活性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20194,7 +20194,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030346,
+        300010346,
         'red cell deficiency',
         '红细胞缺乏',
         'red cell deficiency 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“红细胞缺乏”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20209,7 +20209,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030347,
+        300010347,
         'red cell excess',
         '红细胞过多',
         'red cell excess 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“红细胞过多”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20224,7 +20224,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030348,
+        300010348,
         'red cell elevation',
         '红细胞升高',
         'red cell elevation 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“红细胞升高”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20239,7 +20239,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030349,
+        300010349,
         'red cell decrease',
         '红细胞降低',
         'red cell decrease 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“红细胞降低”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20254,7 +20254,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030350,
+        300010350,
         'red cell abnormality',
         '红细胞异常',
         'red cell abnormality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“红细胞异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20269,7 +20269,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030351,
+        300010351,
         'red cell interpretation',
         '红细胞解读',
         'red cell interpretation 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“红细胞解读”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20284,7 +20284,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030352,
+        300010352,
         'red cell monitoring',
         '红细胞监测',
         'red cell monitoring 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“红细胞监测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20299,7 +20299,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030353,
+        300010353,
         'white cell count',
         '白细胞计数',
         'white cell count 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“白细胞计数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20314,7 +20314,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030354,
+        300010354,
         'white cell index',
         '白细胞指数',
         'white cell index 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“白细胞指数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20329,7 +20329,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030355,
+        300010355,
         'white cell ratio',
         '白细胞比值',
         'white cell ratio 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“白细胞比值”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20344,7 +20344,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030356,
+        300010356,
         'white cell panel',
         '白细胞组合检测',
         'white cell panel 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“白细胞组合检测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20359,7 +20359,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030357,
+        300010357,
         'white cell screen',
         '白细胞筛查',
         'white cell screen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“白细胞筛查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20374,7 +20374,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030358,
+        300010358,
         'white cell assay',
         '白细胞测定',
         'white cell assay 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“白细胞测定”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20389,7 +20389,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030359,
+        300010359,
         'white cell titer',
         '白细胞滴度',
         'white cell titer 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“白细胞滴度”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20404,7 +20404,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030360,
+        300010360,
         'white cell activity',
         '白细胞活性',
         'white cell activity 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“白细胞活性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20419,7 +20419,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030361,
+        300010361,
         'white cell deficiency',
         '白细胞缺乏',
         'white cell deficiency 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“白细胞缺乏”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20434,7 +20434,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030362,
+        300010362,
         'white cell excess',
         '白细胞过多',
         'white cell excess 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“白细胞过多”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20449,7 +20449,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030363,
+        300010363,
         'white cell elevation',
         '白细胞升高',
         'white cell elevation 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“白细胞升高”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20464,7 +20464,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030364,
+        300010364,
         'white cell decrease',
         '白细胞降低',
         'white cell decrease 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“白细胞降低”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20479,7 +20479,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030365,
+        300010365,
         'white cell abnormality',
         '白细胞异常',
         'white cell abnormality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“白细胞异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20494,7 +20494,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030366,
+        300010366,
         'white cell interpretation',
         '白细胞解读',
         'white cell interpretation 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“白细胞解读”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20509,7 +20509,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030367,
+        300010367,
         'white cell monitoring',
         '白细胞监测',
         'white cell monitoring 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“白细胞监测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20524,7 +20524,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030368,
+        300010368,
         'platelet count',
         '血小板计数',
         'platelet count 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血小板计数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20539,7 +20539,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030369,
+        300010369,
         'platelet index',
         '血小板指数',
         'platelet index 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血小板指数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20554,7 +20554,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030370,
+        300010370,
         'platelet ratio',
         '血小板比值',
         'platelet ratio 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血小板比值”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20569,7 +20569,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030371,
+        300010371,
         'platelet panel',
         '血小板组合检测',
         'platelet panel 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血小板组合检测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20584,7 +20584,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030372,
+        300010372,
         'platelet screen',
         '血小板筛查',
         'platelet screen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血小板筛查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20599,7 +20599,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030373,
+        300010373,
         'platelet assay',
         '血小板测定',
         'platelet assay 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血小板测定”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20614,7 +20614,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030374,
+        300010374,
         'platelet titer',
         '血小板滴度',
         'platelet titer 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血小板滴度”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20629,7 +20629,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030375,
+        300010375,
         'platelet activity',
         '血小板活性',
         'platelet activity 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血小板活性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20644,7 +20644,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030376,
+        300010376,
         'platelet deficiency',
         '血小板缺乏',
         'platelet deficiency 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血小板缺乏”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20659,7 +20659,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030377,
+        300010377,
         'platelet excess',
         '血小板过多',
         'platelet excess 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血小板过多”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20674,7 +20674,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030378,
+        300010378,
         'platelet elevation',
         '血小板升高',
         'platelet elevation 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血小板升高”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20689,7 +20689,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030379,
+        300010379,
         'platelet decrease',
         '血小板降低',
         'platelet decrease 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血小板降低”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20704,7 +20704,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030380,
+        300010380,
         'platelet abnormality',
         '血小板异常',
         'platelet abnormality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血小板异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20719,7 +20719,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030381,
+        300010381,
         'platelet interpretation',
         '血小板解读',
         'platelet interpretation 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血小板解读”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20734,7 +20734,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030382,
+        300010382,
         'platelet monitoring',
         '血小板监测',
         'platelet monitoring 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“血小板监测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20749,7 +20749,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030383,
+        300010383,
         'neutrophil count',
         '中性粒细胞计数',
         'neutrophil count 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“中性粒细胞计数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20764,7 +20764,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030384,
+        300010384,
         'neutrophil index',
         '中性粒细胞指数',
         'neutrophil index 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“中性粒细胞指数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20779,7 +20779,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030385,
+        300010385,
         'neutrophil ratio',
         '中性粒细胞比值',
         'neutrophil ratio 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“中性粒细胞比值”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20794,7 +20794,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030386,
+        300010386,
         'neutrophil panel',
         '中性粒细胞组合检测',
         'neutrophil panel 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“中性粒细胞组合检测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20809,7 +20809,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030387,
+        300010387,
         'neutrophil screen',
         '中性粒细胞筛查',
         'neutrophil screen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“中性粒细胞筛查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20824,7 +20824,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030388,
+        300010388,
         'neutrophil assay',
         '中性粒细胞测定',
         'neutrophil assay 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“中性粒细胞测定”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20839,7 +20839,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030389,
+        300010389,
         'neutrophil titer',
         '中性粒细胞滴度',
         'neutrophil titer 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“中性粒细胞滴度”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20854,7 +20854,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030390,
+        300010390,
         'neutrophil activity',
         '中性粒细胞活性',
         'neutrophil activity 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“中性粒细胞活性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20869,7 +20869,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030391,
+        300010391,
         'neutrophil deficiency',
         '中性粒细胞缺乏',
         'neutrophil deficiency 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“中性粒细胞缺乏”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20884,7 +20884,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030392,
+        300010392,
         'neutrophil excess',
         '中性粒细胞过多',
         'neutrophil excess 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“中性粒细胞过多”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20899,7 +20899,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030393,
+        300010393,
         'neutrophil elevation',
         '中性粒细胞升高',
         'neutrophil elevation 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“中性粒细胞升高”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20914,7 +20914,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030394,
+        300010394,
         'neutrophil decrease',
         '中性粒细胞降低',
         'neutrophil decrease 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“中性粒细胞降低”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20929,7 +20929,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030395,
+        300010395,
         'neutrophil abnormality',
         '中性粒细胞异常',
         'neutrophil abnormality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“中性粒细胞异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20944,7 +20944,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030396,
+        300010396,
         'neutrophil interpretation',
         '中性粒细胞解读',
         'neutrophil interpretation 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“中性粒细胞解读”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20959,7 +20959,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030397,
+        300010397,
         'neutrophil monitoring',
         '中性粒细胞监测',
         'neutrophil monitoring 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“中性粒细胞监测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20974,7 +20974,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030398,
+        300010398,
         'lymphocyte count',
         '淋巴细胞计数',
         'lymphocyte count 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“淋巴细胞计数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -20989,7 +20989,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030399,
+        300010399,
         'lymphocyte index',
         '淋巴细胞指数',
         'lymphocyte index 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“淋巴细胞指数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21004,7 +21004,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030400,
+        300010400,
         'lymphocyte ratio',
         '淋巴细胞比值',
         'lymphocyte ratio 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“淋巴细胞比值”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21019,7 +21019,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030401,
+        300010401,
         'lymphocyte panel',
         '淋巴细胞组合检测',
         'lymphocyte panel 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“淋巴细胞组合检测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21034,7 +21034,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030402,
+        300010402,
         'lymphocyte screen',
         '淋巴细胞筛查',
         'lymphocyte screen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“淋巴细胞筛查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21049,7 +21049,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030403,
+        300010403,
         'lymphocyte assay',
         '淋巴细胞测定',
         'lymphocyte assay 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“淋巴细胞测定”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21064,7 +21064,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030404,
+        300010404,
         'lymphocyte titer',
         '淋巴细胞滴度',
         'lymphocyte titer 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“淋巴细胞滴度”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21079,7 +21079,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030405,
+        300010405,
         'lymphocyte activity',
         '淋巴细胞活性',
         'lymphocyte activity 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“淋巴细胞活性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21094,7 +21094,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030406,
+        300010406,
         'lymphocyte deficiency',
         '淋巴细胞缺乏',
         'lymphocyte deficiency 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“淋巴细胞缺乏”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21109,7 +21109,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030407,
+        300010407,
         'lymphocyte excess',
         '淋巴细胞过多',
         'lymphocyte excess 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“淋巴细胞过多”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21124,7 +21124,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030408,
+        300010408,
         'lymphocyte elevation',
         '淋巴细胞升高',
         'lymphocyte elevation 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“淋巴细胞升高”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21139,7 +21139,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030409,
+        300010409,
         'lymphocyte decrease',
         '淋巴细胞降低',
         'lymphocyte decrease 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“淋巴细胞降低”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21154,7 +21154,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030410,
+        300010410,
         'lymphocyte abnormality',
         '淋巴细胞异常',
         'lymphocyte abnormality 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“淋巴细胞异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21169,7 +21169,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030411,
+        300010411,
         'lymphocyte interpretation',
         '淋巴细胞解读',
         'lymphocyte interpretation 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“淋巴细胞解读”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21184,7 +21184,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030412,
+        300010412,
         'lymphocyte monitoring',
         '淋巴细胞监测',
         'lymphocyte monitoring 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“淋巴细胞监测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21199,7 +21199,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030413,
+        300010413,
         'monocyte count',
         '单核细胞计数',
         'monocyte count 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“单核细胞计数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21214,7 +21214,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030414,
+        300010414,
         'monocyte index',
         '单核细胞指数',
         'monocyte index 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“单核细胞指数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21229,7 +21229,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030415,
+        300010415,
         'monocyte ratio',
         '单核细胞比值',
         'monocyte ratio 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“单核细胞比值”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21244,7 +21244,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030416,
+        300010416,
         'monocyte panel',
         '单核细胞组合检测',
         'monocyte panel 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“单核细胞组合检测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21259,7 +21259,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030417,
+        300010417,
         'monocyte screen',
         '单核细胞筛查',
         'monocyte screen 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“单核细胞筛查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21274,7 +21274,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030418,
+        300010418,
         'monocyte assay',
         '单核细胞测定',
         'monocyte assay 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“单核细胞测定”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21289,7 +21289,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030419,
+        300010419,
         'monocyte titer',
         '单核细胞滴度',
         'monocyte titer 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“单核细胞滴度”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21304,7 +21304,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030420,
+        300010420,
         'monocyte activity',
         '单核细胞活性',
         'monocyte activity 是检验医学中的临床常用词汇，属于组合医学表达；中文释义为“单核细胞活性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21319,7 +21319,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030421,
+        300010421,
         'monocyte deficiency',
         '单核细胞缺乏',
         'monocyte deficiency 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“单核细胞缺乏”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21334,7 +21334,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030422,
+        300010422,
         'monocyte excess',
         '单核细胞过多',
         'monocyte excess 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“单核细胞过多”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21349,7 +21349,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030423,
+        300010423,
         'monocyte elevation',
         '单核细胞升高',
         'monocyte elevation 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“单核细胞升高”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21364,7 +21364,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030424,
+        300010424,
         'monocyte decrease',
         '单核细胞降低',
         'monocyte decrease 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“单核细胞降低”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21379,7 +21379,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030425,
+        300010425,
         'monocyte abnormality',
         '单核细胞异常',
         'monocyte abnormality 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“单核细胞异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21394,7 +21394,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030426,
+        300010426,
         'monocyte interpretation',
         '单核细胞解读',
         'monocyte interpretation 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“单核细胞解读”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21409,7 +21409,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030427,
+        300010427,
         'monocyte monitoring',
         '单核细胞监测',
         'monocyte monitoring 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“单核细胞监测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21424,7 +21424,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030428,
+        300010428,
         'eosinophil count',
         '嗜酸性粒细胞计数',
         'eosinophil count 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜酸性粒细胞计数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21439,7 +21439,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030429,
+        300010429,
         'eosinophil index',
         '嗜酸性粒细胞指数',
         'eosinophil index 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜酸性粒细胞指数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21454,7 +21454,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030430,
+        300010430,
         'eosinophil ratio',
         '嗜酸性粒细胞比值',
         'eosinophil ratio 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜酸性粒细胞比值”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21469,7 +21469,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030431,
+        300010431,
         'eosinophil panel',
         '嗜酸性粒细胞组合检测',
         'eosinophil panel 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜酸性粒细胞组合检测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21484,7 +21484,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030432,
+        300010432,
         'eosinophil screen',
         '嗜酸性粒细胞筛查',
         'eosinophil screen 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜酸性粒细胞筛查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21499,7 +21499,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030433,
+        300010433,
         'eosinophil assay',
         '嗜酸性粒细胞测定',
         'eosinophil assay 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜酸性粒细胞测定”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21514,7 +21514,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030434,
+        300010434,
         'eosinophil titer',
         '嗜酸性粒细胞滴度',
         'eosinophil titer 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜酸性粒细胞滴度”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21529,7 +21529,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030435,
+        300010435,
         'eosinophil activity',
         '嗜酸性粒细胞活性',
         'eosinophil activity 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜酸性粒细胞活性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21544,7 +21544,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030436,
+        300010436,
         'eosinophil deficiency',
         '嗜酸性粒细胞缺乏',
         'eosinophil deficiency 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜酸性粒细胞缺乏”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21559,7 +21559,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030437,
+        300010437,
         'eosinophil excess',
         '嗜酸性粒细胞过多',
         'eosinophil excess 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜酸性粒细胞过多”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21574,7 +21574,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030438,
+        300010438,
         'eosinophil elevation',
         '嗜酸性粒细胞升高',
         'eosinophil elevation 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜酸性粒细胞升高”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21589,7 +21589,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030439,
+        300010439,
         'eosinophil decrease',
         '嗜酸性粒细胞降低',
         'eosinophil decrease 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜酸性粒细胞降低”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21604,7 +21604,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030440,
+        300010440,
         'eosinophil abnormality',
         '嗜酸性粒细胞异常',
         'eosinophil abnormality 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜酸性粒细胞异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21619,7 +21619,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030441,
+        300010441,
         'eosinophil interpretation',
         '嗜酸性粒细胞解读',
         'eosinophil interpretation 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜酸性粒细胞解读”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21634,7 +21634,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030442,
+        300010442,
         'eosinophil monitoring',
         '嗜酸性粒细胞监测',
         'eosinophil monitoring 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜酸性粒细胞监测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21649,7 +21649,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030443,
+        300010443,
         'basophil count',
         '嗜碱性粒细胞计数',
         'basophil count 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜碱性粒细胞计数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21664,7 +21664,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030444,
+        300010444,
         'basophil index',
         '嗜碱性粒细胞指数',
         'basophil index 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜碱性粒细胞指数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21679,7 +21679,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030445,
+        300010445,
         'basophil ratio',
         '嗜碱性粒细胞比值',
         'basophil ratio 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜碱性粒细胞比值”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21694,7 +21694,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030446,
+        300010446,
         'basophil panel',
         '嗜碱性粒细胞组合检测',
         'basophil panel 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜碱性粒细胞组合检测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21709,7 +21709,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030447,
+        300010447,
         'basophil screen',
         '嗜碱性粒细胞筛查',
         'basophil screen 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜碱性粒细胞筛查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21724,7 +21724,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030448,
+        300010448,
         'basophil assay',
         '嗜碱性粒细胞测定',
         'basophil assay 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜碱性粒细胞测定”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21739,7 +21739,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030449,
+        300010449,
         'basophil titer',
         '嗜碱性粒细胞滴度',
         'basophil titer 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜碱性粒细胞滴度”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21754,7 +21754,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030450,
+        300010450,
         'basophil activity',
         '嗜碱性粒细胞活性',
         'basophil activity 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜碱性粒细胞活性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21769,7 +21769,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030451,
+        300010451,
         'basophil deficiency',
         '嗜碱性粒细胞缺乏',
         'basophil deficiency 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜碱性粒细胞缺乏”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21784,7 +21784,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030452,
+        300010452,
         'basophil excess',
         '嗜碱性粒细胞过多',
         'basophil excess 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜碱性粒细胞过多”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21799,7 +21799,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030453,
+        300010453,
         'basophil elevation',
         '嗜碱性粒细胞升高',
         'basophil elevation 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜碱性粒细胞升高”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21814,7 +21814,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030454,
+        300010454,
         'basophil decrease',
         '嗜碱性粒细胞降低',
         'basophil decrease 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜碱性粒细胞降低”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21829,7 +21829,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030455,
+        300010455,
         'basophil abnormality',
         '嗜碱性粒细胞异常',
         'basophil abnormality 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜碱性粒细胞异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21844,7 +21844,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030456,
+        300010456,
         'basophil interpretation',
         '嗜碱性粒细胞解读',
         'basophil interpretation 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜碱性粒细胞解读”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21859,7 +21859,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030457,
+        300010457,
         'basophil monitoring',
         '嗜碱性粒细胞监测',
         'basophil monitoring 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“嗜碱性粒细胞监测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21874,7 +21874,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030458,
+        300010458,
         'coagulation count',
         '凝血计数',
         'coagulation count 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“凝血计数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21889,7 +21889,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030459,
+        300010459,
         'coagulation index',
         '凝血指数',
         'coagulation index 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“凝血指数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21904,7 +21904,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030460,
+        300010460,
         'coagulation ratio',
         '凝血比值',
         'coagulation ratio 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“凝血比值”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21919,7 +21919,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030461,
+        300010461,
         'coagulation panel',
         '凝血组合检测',
         'coagulation panel 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“凝血组合检测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21934,7 +21934,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030462,
+        300010462,
         'coagulation screen',
         '凝血筛查',
         'coagulation screen 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“凝血筛查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21949,7 +21949,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030463,
+        300010463,
         'coagulation assay',
         '凝血测定',
         'coagulation assay 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“凝血测定”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21964,7 +21964,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030464,
+        300010464,
         'coagulation titer',
         '凝血滴度',
         'coagulation titer 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“凝血滴度”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21979,7 +21979,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030465,
+        300010465,
         'coagulation activity',
         '凝血活性',
         'coagulation activity 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“凝血活性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -21994,7 +21994,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030466,
+        300010466,
         'coagulation deficiency',
         '凝血缺乏',
         'coagulation deficiency 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“凝血缺乏”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22009,7 +22009,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030467,
+        300010467,
         'coagulation excess',
         '凝血过多',
         'coagulation excess 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“凝血过多”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22024,7 +22024,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030468,
+        300010468,
         'coagulation elevation',
         '凝血升高',
         'coagulation elevation 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“凝血升高”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22039,7 +22039,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030469,
+        300010469,
         'coagulation decrease',
         '凝血降低',
         'coagulation decrease 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“凝血降低”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22054,7 +22054,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030470,
+        300010470,
         'coagulation abnormality',
         '凝血异常',
         'coagulation abnormality 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“凝血异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22069,7 +22069,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030471,
+        300010471,
         'coagulation interpretation',
         '凝血解读',
         'coagulation interpretation 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“凝血解读”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22084,7 +22084,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030472,
+        300010472,
         'coagulation monitoring',
         '凝血监测',
         'coagulation monitoring 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“凝血监测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22099,7 +22099,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030473,
+        300010473,
         'renal function count',
         '肾功能计数',
         'renal function count 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肾功能计数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22114,7 +22114,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030474,
+        300010474,
         'renal function index',
         '肾功能指数',
         'renal function index 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肾功能指数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22129,7 +22129,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030475,
+        300010475,
         'renal function ratio',
         '肾功能比值',
         'renal function ratio 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肾功能比值”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22144,7 +22144,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030476,
+        300010476,
         'renal function panel',
         '肾功能组合检测',
         'renal function panel 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肾功能组合检测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22159,7 +22159,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030477,
+        300010477,
         'renal function screen',
         '肾功能筛查',
         'renal function screen 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肾功能筛查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22174,7 +22174,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030478,
+        300010478,
         'renal function assay',
         '肾功能测定',
         'renal function assay 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肾功能测定”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22189,7 +22189,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030479,
+        300010479,
         'renal function titer',
         '肾功能滴度',
         'renal function titer 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肾功能滴度”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22204,7 +22204,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030480,
+        300010480,
         'renal function activity',
         '肾功能活性',
         'renal function activity 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肾功能活性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22219,7 +22219,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030481,
+        300010481,
         'renal function deficiency',
         '肾功能缺乏',
         'renal function deficiency 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肾功能缺乏”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22234,7 +22234,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030482,
+        300010482,
         'renal function excess',
         '肾功能过多',
         'renal function excess 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肾功能过多”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22249,7 +22249,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030483,
+        300010483,
         'renal function elevation',
         '肾功能升高',
         'renal function elevation 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肾功能升高”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22264,7 +22264,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030484,
+        300010484,
         'renal function decrease',
         '肾功能降低',
         'renal function decrease 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肾功能降低”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22279,7 +22279,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030485,
+        300010485,
         'renal function abnormality',
         '肾功能异常',
         'renal function abnormality 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肾功能异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22294,7 +22294,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030486,
+        300010486,
         'renal function interpretation',
         '肾功能解读',
         'renal function interpretation 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肾功能解读”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22309,7 +22309,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030487,
+        300010487,
         'renal function monitoring',
         '肾功能监测',
         'renal function monitoring 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肾功能监测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22324,7 +22324,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030488,
+        300010488,
         'liver function count',
         '肝功能计数',
         'liver function count 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肝功能计数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22339,7 +22339,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030489,
+        300010489,
         'liver function index',
         '肝功能指数',
         'liver function index 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肝功能指数”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22354,7 +22354,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030490,
+        300010490,
         'liver function ratio',
         '肝功能比值',
         'liver function ratio 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肝功能比值”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22369,7 +22369,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030491,
+        300010491,
         'liver function panel',
         '肝功能组合检测',
         'liver function panel 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肝功能组合检测”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22384,7 +22384,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030492,
+        300010492,
         'liver function screen',
         '肝功能筛查',
         'liver function screen 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肝功能筛查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22399,7 +22399,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030493,
+        300010493,
         'liver function assay',
         '肝功能测定',
         'liver function assay 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肝功能测定”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22414,7 +22414,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030494,
+        300010494,
         'liver function titer',
         '肝功能滴度',
         'liver function titer 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肝功能滴度”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22429,7 +22429,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030495,
+        300010495,
         'liver function activity',
         '肝功能活性',
         'liver function activity 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肝功能活性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22444,7 +22444,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030496,
+        300010496,
         'liver function deficiency',
         '肝功能缺乏',
         'liver function deficiency 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肝功能缺乏”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22459,7 +22459,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030497,
+        300010497,
         'liver function excess',
         '肝功能过多',
         'liver function excess 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肝功能过多”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22474,7 +22474,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030498,
+        300010498,
         'liver function elevation',
         '肝功能升高',
         'liver function elevation 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肝功能升高”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22489,7 +22489,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030499,
+        300010499,
         'liver function decrease',
         '肝功能降低',
         'liver function decrease 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肝功能降低”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22504,7 +22504,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100030500,
+        300010500,
         'liver function abnormality',
         '肝功能异常',
         'liver function abnormality 是检验医学中的进阶词汇，属于组合医学表达；中文释义为“肝功能异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -22519,7 +22519,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040001,
+        400010001,
         'radiography',
         'X线摄影，利用X线形成体内结构影像',
         'radiography 是医学影像中的基础词汇；中文释义为“X线摄影，利用X线形成体内结构影像”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 X-ray。',
@@ -22534,7 +22534,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040002,
+        400010002,
         'computed tomography',
         '计算机断层扫描，用X线和计算机重建断层图像',
         'computed tomography 是医学影像中的临床常用词汇；中文释义为“计算机断层扫描，用X线和计算机重建断层图像”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CT。',
@@ -22549,7 +22549,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040003,
+        400010003,
         'magnetic resonance imaging',
         '磁共振成像，利用磁场和射频信号生成组织影像',
         'magnetic resonance imaging 是医学影像中的临床常用词汇；中文释义为“磁共振成像，利用磁场和射频信号生成组织影像”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 MRI。',
@@ -22564,7 +22564,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040004,
+        400010004,
         'ultrasonography',
         '超声检查，利用声波评估器官和血流',
         'ultrasonography 是医学影像中的基础词汇；中文释义为“超声检查，利用声波评估器官和血流”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 US。',
@@ -22579,7 +22579,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040005,
+        400010005,
         'contrast agent',
         '造影剂，用于增强影像检查中组织或血管显示的物质',
         'contrast agent 是医学影像中的进阶词汇；中文释义为“造影剂，用于增强影像检查中组织或血管显示的物质”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22594,7 +22594,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040006,
+        400010006,
         'image',
         '图像',
         'image 是医学影像中的基础词汇；中文释义为“图像”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22609,7 +22609,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040007,
+        400010007,
         'projection',
         '投照位',
         'projection 是医学影像中的基础词汇；中文释义为“投照位”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22624,7 +22624,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040008,
+        400010008,
         'slice',
         '断层切片',
         'slice 是医学影像中的基础词汇；中文释义为“断层切片”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22639,7 +22639,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040009,
+        400010009,
         'sequence',
         '序列',
         'sequence 是医学影像中的基础词汇；中文释义为“序列”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22654,7 +22654,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040010,
+        400010010,
         'plane',
         '平面',
         'plane 是医学影像中的基础词汇；中文释义为“平面”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22669,7 +22669,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040011,
+        400010011,
         'axial plane',
         '轴位平面',
         'axial plane 是医学影像中的基础词汇；中文释义为“轴位平面”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22684,7 +22684,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040012,
+        400010012,
         'coronal plane',
         '冠状位平面',
         'coronal plane 是医学影像中的基础词汇；中文释义为“冠状位平面”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22699,7 +22699,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040013,
+        400010013,
         'sagittal plane',
         '矢状位平面',
         'sagittal plane 是医学影像中的基础词汇；中文释义为“矢状位平面”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22714,7 +22714,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040014,
+        400010014,
         'density',
         '密度',
         'density 是医学影像中的基础词汇；中文释义为“密度”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22729,7 +22729,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040015,
+        400010015,
         'attenuation',
         '衰减',
         'attenuation 是医学影像中的基础词汇；中文释义为“衰减”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22744,7 +22744,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040016,
+        400010016,
         'signal intensity',
         '信号强度',
         'signal intensity 是医学影像中的基础词汇；中文释义为“信号强度”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22759,7 +22759,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040017,
+        400010017,
         'echogenicity',
         '回声强度',
         'echogenicity 是医学影像中的基础词汇；中文释义为“回声强度”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22774,7 +22774,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040018,
+        400010018,
         'opacity',
         '阴影',
         'opacity 是医学影像中的基础词汇；中文释义为“阴影”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22789,7 +22789,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040019,
+        400010019,
         'lucency',
         '透亮影',
         'lucency 是医学影像中的基础词汇；中文释义为“透亮影”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22804,7 +22804,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040020,
+        400010020,
         'lesion',
         '病灶',
         'lesion 是医学影像中的基础词汇；中文释义为“病灶”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22819,7 +22819,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040021,
+        400010021,
         'mass',
         '肿块',
         'mass 是医学影像中的基础词汇；中文释义为“肿块”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22834,7 +22834,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040022,
+        400010022,
         'nodule',
         '结节',
         'nodule 是医学影像中的基础词汇；中文释义为“结节”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22849,7 +22849,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040023,
+        400010023,
         'cyst',
         '囊肿',
         'cyst 是医学影像中的基础词汇；中文释义为“囊肿”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22864,7 +22864,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040024,
+        400010024,
         'calcification',
         '钙化',
         'calcification 是医学影像中的基础词汇；中文释义为“钙化”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22879,7 +22879,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040025,
+        400010025,
         'edema pattern',
         '水肿模式',
         'edema pattern 是医学影像中的基础词汇；中文释义为“水肿模式”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22894,7 +22894,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040026,
+        400010026,
         'enhancement',
         '强化',
         'enhancement 是医学影像中的基础词汇；中文释义为“强化”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22909,7 +22909,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040027,
+        400010027,
         'contrast enhancement',
         '造影强化',
         'contrast enhancement 是医学影像中的基础词汇；中文释义为“造影强化”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22924,7 +22924,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040028,
+        400010028,
         'artifact',
         '伪影',
         'artifact 是医学影像中的基础词汇；中文释义为“伪影”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22939,7 +22939,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040029,
+        400010029,
         'field of view',
         '视野',
         'field of view 是医学影像中的基础词汇；中文释义为“视野”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 FOV。',
@@ -22954,7 +22954,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040030,
+        400010030,
         'region of interest',
         '感兴趣区',
         'region of interest 是医学影像中的基础词汇；中文释义为“感兴趣区”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 ROI。',
@@ -22969,7 +22969,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040031,
+        400010031,
         'radiation dose',
         '辐射剂量',
         'radiation dose 是医学影像中的基础词汇；中文释义为“辐射剂量”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22984,7 +22984,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040032,
+        400010032,
         'collimation',
         '准直',
         'collimation 是医学影像中的基础词汇；中文释义为“准直”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -22999,7 +22999,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040033,
+        400010033,
         'reconstruction',
         '重建',
         'reconstruction 是医学影像中的基础词汇；中文释义为“重建”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23014,7 +23014,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040034,
+        400010034,
         'window level',
         '窗位',
         'window level 是医学影像中的基础词汇；中文释义为“窗位”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23029,7 +23029,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040035,
+        400010035,
         'window width',
         '窗宽',
         'window width 是医学影像中的基础词汇；中文释义为“窗宽”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23044,7 +23044,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040036,
+        400010036,
         'Hounsfield unit',
         '亨氏单位',
         'Hounsfield unit 是医学影像中的基础词汇；中文释义为“亨氏单位”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 HU。',
@@ -23059,7 +23059,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040037,
+        400010037,
         'Doppler signal',
         '多普勒信号',
         'Doppler signal 是医学影像中的基础词汇；中文释义为“多普勒信号”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23074,7 +23074,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040038,
+        400010038,
         'vascularity',
         '血供',
         'vascularity 是医学影像中的基础词汇；中文释义为“血供”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23089,7 +23089,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040039,
+        400010039,
         'perfusion imaging',
         '灌注成像',
         'perfusion imaging 是医学影像中的基础词汇；中文释义为“灌注成像”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23104,7 +23104,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040040,
+        400010040,
         'diffusion imaging',
         '弥散成像',
         'diffusion imaging 是医学影像中的基础词汇；中文释义为“弥散成像”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23119,7 +23119,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040041,
+        400010041,
         'T1-weighted image',
         'T1加权像',
         'T1-weighted image 是医学影像中的基础词汇；中文释义为“T1加权像”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 T1WI。',
@@ -23134,7 +23134,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040042,
+        400010042,
         'T2-weighted image',
         'T2加权像',
         'T2-weighted image 是医学影像中的基础词汇；中文释义为“T2加权像”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 T2WI。',
@@ -23149,7 +23149,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040043,
+        400010043,
         'diffusion-weighted imaging',
         '弥散加权成像',
         'diffusion-weighted imaging 是医学影像中的基础词汇；中文释义为“弥散加权成像”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 DWI。',
@@ -23164,7 +23164,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040044,
+        400010044,
         'apparent diffusion coefficient',
         '表观弥散系数',
         'apparent diffusion coefficient 是医学影像中的基础词汇；中文释义为“表观弥散系数”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 ADC。',
@@ -23179,7 +23179,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040045,
+        400010045,
         'chest radiograph',
         '胸部X线片',
         'chest radiograph 是医学影像中的临床常用词汇；中文释义为“胸部X线片”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CXR。',
@@ -23194,7 +23194,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040046,
+        400010046,
         'abdominal radiograph',
         '腹部X线片',
         'abdominal radiograph 是医学影像中的临床常用词汇；中文释义为“腹部X线片”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23209,7 +23209,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040047,
+        400010047,
         'plain film',
         '平片',
         'plain film 是医学影像中的临床常用词汇；中文释义为“平片”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23224,7 +23224,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040048,
+        400010048,
         'fluoroscopy',
         '透视检查',
         'fluoroscopy 是医学影像中的临床常用词汇；中文释义为“透视检查”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23239,7 +23239,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040049,
+        400010049,
         'angiography',
         '血管造影',
         'angiography 是医学影像中的临床常用词汇；中文释义为“血管造影”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23254,7 +23254,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040050,
+        400010050,
         'mammography',
         '乳腺钼靶摄影',
         'mammography 是医学影像中的临床常用词汇；中文释义为“乳腺钼靶摄影”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23269,7 +23269,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040051,
+        400010051,
         'bone densitometry',
         '骨密度检查',
         'bone densitometry 是医学影像中的临床常用词汇；中文释义为“骨密度检查”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 DEXA。',
@@ -23284,7 +23284,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040052,
+        400010052,
         'positron emission tomography',
         '正电子发射断层显像',
         'positron emission tomography 是医学影像中的临床常用词汇；中文释义为“正电子发射断层显像”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 PET。',
@@ -23299,7 +23299,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040053,
+        400010053,
         'single-photon emission computed tomography',
         '单光子发射计算机断层显像',
         'single-photon emission computed tomography 是医学影像中的临床常用词汇；中文释义为“单光子发射计算机断层显像”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 SPECT。',
@@ -23314,7 +23314,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040054,
+        400010054,
         'computed tomography angiography',
         'CT血管成像',
         'computed tomography angiography 是医学影像中的临床常用词汇；中文释义为“CT血管成像”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CTA。',
@@ -23329,7 +23329,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040055,
+        400010055,
         'magnetic resonance angiography',
         '磁共振血管成像',
         'magnetic resonance angiography 是医学影像中的临床常用词汇；中文释义为“磁共振血管成像”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 MRA。',
@@ -23344,7 +23344,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040056,
+        400010056,
         'magnetic resonance cholangiopancreatography',
         '磁共振胰胆管成像',
         'magnetic resonance cholangiopancreatography 是医学影像中的临床常用词汇；中文释义为“磁共振胰胆管成像”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 MRCP。',
@@ -23359,7 +23359,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040057,
+        400010057,
         'endoscopic ultrasound',
         '内镜超声',
         'endoscopic ultrasound 是医学影像中的临床常用词汇；中文释义为“内镜超声”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 EUS。',
@@ -23374,7 +23374,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040058,
+        400010058,
         'Doppler ultrasonography',
         '多普勒超声',
         'Doppler ultrasonography 是医学影像中的临床常用词汇；中文释义为“多普勒超声”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23389,7 +23389,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040059,
+        400010059,
         'contrast-enhanced ultrasound',
         '超声造影',
         'contrast-enhanced ultrasound 是医学影像中的临床常用词汇；中文释义为“超声造影”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CEUS。',
@@ -23404,7 +23404,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040060,
+        400010060,
         'interventional radiology',
         '介入放射学',
         'interventional radiology 是医学影像中的临床常用词汇；中文释义为“介入放射学”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 IR。',
@@ -23419,7 +23419,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040061,
+        400010061,
         'image-guided biopsy',
         '影像引导活检',
         'image-guided biopsy 是医学影像中的临床常用词汇；中文释义为“影像引导活检”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23434,7 +23434,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040062,
+        400010062,
         'percutaneous drainage',
         '经皮引流',
         'percutaneous drainage 是医学影像中的临床常用词汇；中文释义为“经皮引流”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23449,7 +23449,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040063,
+        400010063,
         'pneumothorax',
         '气胸',
         'pneumothorax 是医学影像中的临床常用词汇；中文释义为“气胸”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23464,7 +23464,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040064,
+        400010064,
         'pleural effusion',
         '胸腔积液',
         'pleural effusion 是医学影像中的临床常用词汇；中文释义为“胸腔积液”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23479,7 +23479,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040065,
+        400010065,
         'pulmonary consolidation',
         '肺实变',
         'pulmonary consolidation 是医学影像中的临床常用词汇；中文释义为“肺实变”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23494,7 +23494,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040066,
+        400010066,
         'ground-glass opacity',
         '磨玻璃影',
         'ground-glass opacity 是医学影像中的临床常用词汇；中文释义为“磨玻璃影”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 GGO。',
@@ -23509,7 +23509,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040067,
+        400010067,
         'atelectasis',
         '肺不张',
         'atelectasis 是医学影像中的临床常用词汇；中文释义为“肺不张”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23524,7 +23524,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040068,
+        400010068,
         'cardiomegaly on imaging',
         '影像学心影增大',
         'cardiomegaly on imaging 是医学影像中的临床常用词汇；中文释义为“影像学心影增大”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23539,7 +23539,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040069,
+        400010069,
         'bowel obstruction',
         '肠梗阻',
         'bowel obstruction 是医学影像中的临床常用词汇；中文释义为“肠梗阻”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23554,7 +23554,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040070,
+        400010070,
         'free intraperitoneal air',
         '腹腔游离气体',
         'free intraperitoneal air 是医学影像中的临床常用词汇；中文释义为“腹腔游离气体”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23569,7 +23569,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040071,
+        400010071,
         'hydronephrosis',
         '肾积水',
         'hydronephrosis 是医学影像中的临床常用词汇；中文释义为“肾积水”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23584,7 +23584,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040072,
+        400010072,
         'gallstone',
         '胆结石',
         'gallstone 是医学影像中的临床常用词汇；中文释义为“胆结石”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23599,7 +23599,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040073,
+        400010073,
         'renal calculus',
         '肾结石',
         'renal calculus 是医学影像中的临床常用词汇；中文释义为“肾结石”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23614,7 +23614,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040074,
+        400010074,
         'fracture line',
         '骨折线',
         'fracture line 是医学影像中的临床常用词汇；中文释义为“骨折线”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23629,7 +23629,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040075,
+        400010075,
         'contrast-enhanced computed tomography',
         '增强CT',
         'contrast-enhanced computed tomography 是医学影像中的进阶词汇；中文释义为“增强CT”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CECT。',
@@ -23644,7 +23644,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040076,
+        400010076,
         'dynamic contrast-enhanced MRI',
         '动态增强MRI',
         'dynamic contrast-enhanced MRI 是医学影像中的进阶词汇；中文释义为“动态增强MRI”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 DCE-MRI。',
@@ -23659,7 +23659,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040077,
+        400010077,
         'magnetic resonance spectroscopy',
         '磁共振波谱',
         'magnetic resonance spectroscopy 是医学影像中的进阶词汇；中文释义为“磁共振波谱”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 MRS。',
@@ -23674,7 +23674,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040078,
+        400010078,
         'susceptibility-weighted imaging',
         '磁敏感加权成像',
         'susceptibility-weighted imaging 是医学影像中的进阶词汇；中文释义为“磁敏感加权成像”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 SWI。',
@@ -23689,7 +23689,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040079,
+        400010079,
         'perfusion-weighted imaging',
         '灌注加权成像',
         'perfusion-weighted imaging 是医学影像中的进阶词汇；中文释义为“灌注加权成像”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 PWI。',
@@ -23704,7 +23704,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040080,
+        400010080,
         'time-of-flight angiography',
         '时间飞跃法血管成像',
         'time-of-flight angiography 是医学影像中的进阶词汇；中文释义为“时间飞跃法血管成像”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 TOF。',
@@ -23719,7 +23719,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040081,
+        400010081,
         'dual-energy CT',
         '双能量CT',
         'dual-energy CT 是医学影像中的进阶词汇；中文释义为“双能量CT”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 DECT。',
@@ -23734,7 +23734,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040082,
+        400010082,
         'low-dose CT',
         '低剂量CT',
         'low-dose CT 是医学影像中的进阶词汇；中文释义为“低剂量CT”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 LDCT。',
@@ -23749,7 +23749,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040083,
+        400010083,
         'radiomics feature',
         '影像组学特征',
         'radiomics feature 是医学影像中的进阶词汇；中文释义为“影像组学特征”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23764,7 +23764,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040084,
+        400010084,
         'structured radiology report',
         '结构化影像报告',
         'structured radiology report 是医学影像中的进阶词汇；中文释义为“结构化影像报告”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -23779,7 +23779,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040085,
+        400010085,
         'BI-RADS category',
         '乳腺影像报告和数据系统分类',
         'BI-RADS category 是医学影像中的进阶词汇；中文释义为“乳腺影像报告和数据系统分类”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 BI-RADS。',
@@ -23794,7 +23794,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040086,
+        400010086,
         'LI-RADS category',
         '肝脏影像报告和数据系统分类',
         'LI-RADS category 是医学影像中的进阶词汇；中文释义为“肝脏影像报告和数据系统分类”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 LI-RADS。',
@@ -23809,7 +23809,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040087,
+        400010087,
         'PI-RADS category',
         '前列腺影像报告和数据系统分类',
         'PI-RADS category 是医学影像中的进阶词汇；中文释义为“前列腺影像报告和数据系统分类”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 PI-RADS。',
@@ -23824,7 +23824,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040088,
+        400010088,
         'chest radiography',
         '胸部X线摄影',
         'chest radiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部X线摄影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -23839,7 +23839,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040089,
+        400010089,
         'chest computed tomography',
         '胸部CT检查',
         'chest computed tomography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部CT检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -23854,7 +23854,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040090,
+        400010090,
         'chest magnetic resonance imaging',
         '胸部MRI检查',
         'chest magnetic resonance imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部MRI检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -23869,7 +23869,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040091,
+        400010091,
         'chest ultrasonography',
         '胸部超声检查',
         'chest ultrasonography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部超声检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -23884,7 +23884,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040092,
+        400010092,
         'chest angiography',
         '胸部血管造影',
         'chest angiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部血管造影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -23899,7 +23899,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040093,
+        400010093,
         'chest Doppler study',
         '胸部多普勒检查',
         'chest Doppler study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部多普勒检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -23914,7 +23914,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040094,
+        400010094,
         'chest contrast study',
         '胸部造影检查',
         'chest contrast study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部造影检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -23929,7 +23929,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040095,
+        400010095,
         'chest perfusion imaging',
         '胸部灌注成像',
         'chest perfusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部灌注成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -23944,7 +23944,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040096,
+        400010096,
         'chest diffusion imaging',
         '胸部弥散成像',
         'chest diffusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部弥散成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -23959,7 +23959,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040097,
+        400010097,
         'chest image reconstruction',
         '胸部图像重建',
         'chest image reconstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部图像重建”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -23974,7 +23974,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040098,
+        400010098,
         'chest lesion characterization',
         '胸部病灶定性',
         'chest lesion characterization 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部病灶定性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -23989,7 +23989,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040099,
+        400010099,
         'chest nodule assessment',
         '胸部结节评估',
         'chest nodule assessment 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部结节评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24004,7 +24004,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040100,
+        400010100,
         'chest mass evaluation',
         '胸部肿块评估',
         'chest mass evaluation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部肿块评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24019,7 +24019,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040101,
+        400010101,
         'chest staging imaging',
         '胸部分期影像',
         'chest staging imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部分期影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24034,7 +24034,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040102,
+        400010102,
         'chest interventional procedure',
         '胸部介入操作',
         'chest interventional procedure 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部介入操作”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24049,7 +24049,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040103,
+        400010103,
         'chest guided biopsy',
         '胸部引导活检',
         'chest guided biopsy 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部引导活检”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24064,7 +24064,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040104,
+        400010104,
         'chest vascular mapping',
         '胸部血管定位',
         'chest vascular mapping 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部血管定位”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24079,7 +24079,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040105,
+        400010105,
         'chest radiation planning',
         '胸部放疗计划',
         'chest radiation planning 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部放疗计划”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24094,7 +24094,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040106,
+        400010106,
         'chest follow-up imaging',
         '胸部随访影像',
         'chest follow-up imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部随访影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24109,7 +24109,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040107,
+        400010107,
         'chest screening examination',
         '胸部筛查检查',
         'chest screening examination 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸部筛查检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24124,7 +24124,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040108,
+        400010108,
         'abdominal radiography',
         '腹部X线摄影',
         'abdominal radiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部X线摄影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24139,7 +24139,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040109,
+        400010109,
         'abdominal computed tomography',
         '腹部CT检查',
         'abdominal computed tomography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部CT检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24154,7 +24154,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040110,
+        400010110,
         'abdominal magnetic resonance imaging',
         '腹部MRI检查',
         'abdominal magnetic resonance imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部MRI检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24169,7 +24169,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040111,
+        400010111,
         'abdominal ultrasonography',
         '腹部超声检查',
         'abdominal ultrasonography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部超声检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24184,7 +24184,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040112,
+        400010112,
         'abdominal angiography',
         '腹部血管造影',
         'abdominal angiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部血管造影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24199,7 +24199,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040113,
+        400010113,
         'abdominal Doppler study',
         '腹部多普勒检查',
         'abdominal Doppler study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部多普勒检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24214,7 +24214,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040114,
+        400010114,
         'abdominal contrast study',
         '腹部造影检查',
         'abdominal contrast study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部造影检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24229,7 +24229,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040115,
+        400010115,
         'abdominal perfusion imaging',
         '腹部灌注成像',
         'abdominal perfusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部灌注成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24244,7 +24244,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040116,
+        400010116,
         'abdominal diffusion imaging',
         '腹部弥散成像',
         'abdominal diffusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部弥散成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24259,7 +24259,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040117,
+        400010117,
         'abdominal image reconstruction',
         '腹部图像重建',
         'abdominal image reconstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部图像重建”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24274,7 +24274,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040118,
+        400010118,
         'abdominal lesion characterization',
         '腹部病灶定性',
         'abdominal lesion characterization 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部病灶定性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24289,7 +24289,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040119,
+        400010119,
         'abdominal nodule assessment',
         '腹部结节评估',
         'abdominal nodule assessment 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部结节评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24304,7 +24304,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040120,
+        400010120,
         'abdominal mass evaluation',
         '腹部肿块评估',
         'abdominal mass evaluation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部肿块评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24319,7 +24319,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040121,
+        400010121,
         'abdominal staging imaging',
         '腹部分期影像',
         'abdominal staging imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部分期影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24334,7 +24334,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040122,
+        400010122,
         'abdominal interventional procedure',
         '腹部介入操作',
         'abdominal interventional procedure 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部介入操作”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24349,7 +24349,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040123,
+        400010123,
         'abdominal guided biopsy',
         '腹部引导活检',
         'abdominal guided biopsy 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部引导活检”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24364,7 +24364,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040124,
+        400010124,
         'abdominal vascular mapping',
         '腹部血管定位',
         'abdominal vascular mapping 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部血管定位”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24379,7 +24379,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040125,
+        400010125,
         'abdominal radiation planning',
         '腹部放疗计划',
         'abdominal radiation planning 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部放疗计划”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24394,7 +24394,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040126,
+        400010126,
         'abdominal follow-up imaging',
         '腹部随访影像',
         'abdominal follow-up imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部随访影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24409,7 +24409,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040127,
+        400010127,
         'abdominal screening examination',
         '腹部筛查检查',
         'abdominal screening examination 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“腹部筛查检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24424,7 +24424,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040128,
+        400010128,
         'pelvic radiography',
         '盆腔X线摄影',
         'pelvic radiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔X线摄影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24439,7 +24439,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040129,
+        400010129,
         'pelvic computed tomography',
         '盆腔CT检查',
         'pelvic computed tomography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔CT检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24454,7 +24454,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040130,
+        400010130,
         'pelvic magnetic resonance imaging',
         '盆腔MRI检查',
         'pelvic magnetic resonance imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔MRI检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24469,7 +24469,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040131,
+        400010131,
         'pelvic ultrasonography',
         '盆腔超声检查',
         'pelvic ultrasonography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔超声检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24484,7 +24484,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040132,
+        400010132,
         'pelvic angiography',
         '盆腔血管造影',
         'pelvic angiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔血管造影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24499,7 +24499,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040133,
+        400010133,
         'pelvic Doppler study',
         '盆腔多普勒检查',
         'pelvic Doppler study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔多普勒检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24514,7 +24514,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040134,
+        400010134,
         'pelvic contrast study',
         '盆腔造影检查',
         'pelvic contrast study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔造影检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24529,7 +24529,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040135,
+        400010135,
         'pelvic perfusion imaging',
         '盆腔灌注成像',
         'pelvic perfusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔灌注成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24544,7 +24544,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040136,
+        400010136,
         'pelvic diffusion imaging',
         '盆腔弥散成像',
         'pelvic diffusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔弥散成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24559,7 +24559,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040137,
+        400010137,
         'pelvic image reconstruction',
         '盆腔图像重建',
         'pelvic image reconstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔图像重建”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24574,7 +24574,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040138,
+        400010138,
         'pelvic lesion characterization',
         '盆腔病灶定性',
         'pelvic lesion characterization 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔病灶定性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24589,7 +24589,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040139,
+        400010139,
         'pelvic nodule assessment',
         '盆腔结节评估',
         'pelvic nodule assessment 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔结节评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24604,7 +24604,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040140,
+        400010140,
         'pelvic mass evaluation',
         '盆腔肿块评估',
         'pelvic mass evaluation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔肿块评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24619,7 +24619,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040141,
+        400010141,
         'pelvic staging imaging',
         '盆腔分期影像',
         'pelvic staging imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔分期影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24634,7 +24634,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040142,
+        400010142,
         'pelvic interventional procedure',
         '盆腔介入操作',
         'pelvic interventional procedure 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔介入操作”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24649,7 +24649,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040143,
+        400010143,
         'pelvic guided biopsy',
         '盆腔引导活检',
         'pelvic guided biopsy 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔引导活检”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24664,7 +24664,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040144,
+        400010144,
         'pelvic vascular mapping',
         '盆腔血管定位',
         'pelvic vascular mapping 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔血管定位”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24679,7 +24679,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040145,
+        400010145,
         'pelvic radiation planning',
         '盆腔放疗计划',
         'pelvic radiation planning 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔放疗计划”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24694,7 +24694,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040146,
+        400010146,
         'pelvic follow-up imaging',
         '盆腔随访影像',
         'pelvic follow-up imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔随访影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24709,7 +24709,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040147,
+        400010147,
         'pelvic screening examination',
         '盆腔筛查检查',
         'pelvic screening examination 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“盆腔筛查检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24724,7 +24724,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040148,
+        400010148,
         'cranial radiography',
         '颅脑X线摄影',
         'cranial radiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑X线摄影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24739,7 +24739,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040149,
+        400010149,
         'cranial computed tomography',
         '颅脑CT检查',
         'cranial computed tomography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑CT检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24754,7 +24754,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040150,
+        400010150,
         'cranial magnetic resonance imaging',
         '颅脑MRI检查',
         'cranial magnetic resonance imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑MRI检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24769,7 +24769,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040151,
+        400010151,
         'cranial ultrasonography',
         '颅脑超声检查',
         'cranial ultrasonography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑超声检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24784,7 +24784,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040152,
+        400010152,
         'cranial angiography',
         '颅脑血管造影',
         'cranial angiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑血管造影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24799,7 +24799,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040153,
+        400010153,
         'cranial Doppler study',
         '颅脑多普勒检查',
         'cranial Doppler study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑多普勒检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24814,7 +24814,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040154,
+        400010154,
         'cranial contrast study',
         '颅脑造影检查',
         'cranial contrast study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑造影检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24829,7 +24829,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040155,
+        400010155,
         'cranial perfusion imaging',
         '颅脑灌注成像',
         'cranial perfusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑灌注成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24844,7 +24844,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040156,
+        400010156,
         'cranial diffusion imaging',
         '颅脑弥散成像',
         'cranial diffusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑弥散成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24859,7 +24859,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040157,
+        400010157,
         'cranial image reconstruction',
         '颅脑图像重建',
         'cranial image reconstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑图像重建”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24874,7 +24874,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040158,
+        400010158,
         'cranial lesion characterization',
         '颅脑病灶定性',
         'cranial lesion characterization 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑病灶定性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24889,7 +24889,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040159,
+        400010159,
         'cranial nodule assessment',
         '颅脑结节评估',
         'cranial nodule assessment 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑结节评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24904,7 +24904,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040160,
+        400010160,
         'cranial mass evaluation',
         '颅脑肿块评估',
         'cranial mass evaluation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑肿块评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24919,7 +24919,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040161,
+        400010161,
         'cranial staging imaging',
         '颅脑分期影像',
         'cranial staging imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑分期影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24934,7 +24934,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040162,
+        400010162,
         'cranial interventional procedure',
         '颅脑介入操作',
         'cranial interventional procedure 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑介入操作”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24949,7 +24949,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040163,
+        400010163,
         'cranial guided biopsy',
         '颅脑引导活检',
         'cranial guided biopsy 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑引导活检”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24964,7 +24964,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040164,
+        400010164,
         'cranial vascular mapping',
         '颅脑血管定位',
         'cranial vascular mapping 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑血管定位”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24979,7 +24979,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040165,
+        400010165,
         'cranial radiation planning',
         '颅脑放疗计划',
         'cranial radiation planning 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑放疗计划”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -24994,7 +24994,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040166,
+        400010166,
         'cranial follow-up imaging',
         '颅脑随访影像',
         'cranial follow-up imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑随访影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25009,7 +25009,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040167,
+        400010167,
         'cranial screening examination',
         '颅脑筛查检查',
         'cranial screening examination 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“颅脑筛查检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25024,7 +25024,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040168,
+        400010168,
         'spinal radiography',
         '脊柱X线摄影',
         'spinal radiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱X线摄影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25039,7 +25039,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040169,
+        400010169,
         'spinal computed tomography',
         '脊柱CT检查',
         'spinal computed tomography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱CT检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25054,7 +25054,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040170,
+        400010170,
         'spinal magnetic resonance imaging',
         '脊柱MRI检查',
         'spinal magnetic resonance imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱MRI检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25069,7 +25069,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040171,
+        400010171,
         'spinal ultrasonography',
         '脊柱超声检查',
         'spinal ultrasonography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱超声检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25084,7 +25084,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040172,
+        400010172,
         'spinal angiography',
         '脊柱血管造影',
         'spinal angiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱血管造影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25099,7 +25099,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040173,
+        400010173,
         'spinal Doppler study',
         '脊柱多普勒检查',
         'spinal Doppler study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱多普勒检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25114,7 +25114,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040174,
+        400010174,
         'spinal contrast study',
         '脊柱造影检查',
         'spinal contrast study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱造影检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25129,7 +25129,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040175,
+        400010175,
         'spinal perfusion imaging',
         '脊柱灌注成像',
         'spinal perfusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱灌注成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25144,7 +25144,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040176,
+        400010176,
         'spinal diffusion imaging',
         '脊柱弥散成像',
         'spinal diffusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱弥散成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25159,7 +25159,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040177,
+        400010177,
         'spinal image reconstruction',
         '脊柱图像重建',
         'spinal image reconstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱图像重建”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25174,7 +25174,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040178,
+        400010178,
         'spinal lesion characterization',
         '脊柱病灶定性',
         'spinal lesion characterization 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱病灶定性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25189,7 +25189,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040179,
+        400010179,
         'spinal nodule assessment',
         '脊柱结节评估',
         'spinal nodule assessment 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱结节评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25204,7 +25204,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040180,
+        400010180,
         'spinal mass evaluation',
         '脊柱肿块评估',
         'spinal mass evaluation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱肿块评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25219,7 +25219,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040181,
+        400010181,
         'spinal staging imaging',
         '脊柱分期影像',
         'spinal staging imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱分期影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25234,7 +25234,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040182,
+        400010182,
         'spinal interventional procedure',
         '脊柱介入操作',
         'spinal interventional procedure 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱介入操作”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25249,7 +25249,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040183,
+        400010183,
         'spinal guided biopsy',
         '脊柱引导活检',
         'spinal guided biopsy 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱引导活检”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25264,7 +25264,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040184,
+        400010184,
         'spinal vascular mapping',
         '脊柱血管定位',
         'spinal vascular mapping 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱血管定位”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25279,7 +25279,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040185,
+        400010185,
         'spinal radiation planning',
         '脊柱放疗计划',
         'spinal radiation planning 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱放疗计划”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25294,7 +25294,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040186,
+        400010186,
         'spinal follow-up imaging',
         '脊柱随访影像',
         'spinal follow-up imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱随访影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25309,7 +25309,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040187,
+        400010187,
         'spinal screening examination',
         '脊柱筛查检查',
         'spinal screening examination 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“脊柱筛查检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25324,7 +25324,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040188,
+        400010188,
         'musculoskeletal radiography',
         '肌骨X线摄影',
         'musculoskeletal radiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨X线摄影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25339,7 +25339,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040189,
+        400010189,
         'musculoskeletal computed tomography',
         '肌骨CT检查',
         'musculoskeletal computed tomography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨CT检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25354,7 +25354,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040190,
+        400010190,
         'musculoskeletal magnetic resonance imaging',
         '肌骨MRI检查',
         'musculoskeletal magnetic resonance imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨MRI检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25369,7 +25369,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040191,
+        400010191,
         'musculoskeletal ultrasonography',
         '肌骨超声检查',
         'musculoskeletal ultrasonography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨超声检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25384,7 +25384,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040192,
+        400010192,
         'musculoskeletal angiography',
         '肌骨血管造影',
         'musculoskeletal angiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨血管造影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25399,7 +25399,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040193,
+        400010193,
         'musculoskeletal Doppler study',
         '肌骨多普勒检查',
         'musculoskeletal Doppler study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨多普勒检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25414,7 +25414,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040194,
+        400010194,
         'musculoskeletal contrast study',
         '肌骨造影检查',
         'musculoskeletal contrast study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨造影检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25429,7 +25429,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040195,
+        400010195,
         'musculoskeletal perfusion imaging',
         '肌骨灌注成像',
         'musculoskeletal perfusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨灌注成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25444,7 +25444,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040196,
+        400010196,
         'musculoskeletal diffusion imaging',
         '肌骨弥散成像',
         'musculoskeletal diffusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨弥散成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25459,7 +25459,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040197,
+        400010197,
         'musculoskeletal image reconstruction',
         '肌骨图像重建',
         'musculoskeletal image reconstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨图像重建”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25474,7 +25474,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040198,
+        400010198,
         'musculoskeletal lesion characterization',
         '肌骨病灶定性',
         'musculoskeletal lesion characterization 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨病灶定性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25489,7 +25489,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040199,
+        400010199,
         'musculoskeletal nodule assessment',
         '肌骨结节评估',
         'musculoskeletal nodule assessment 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨结节评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25504,7 +25504,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040200,
+        400010200,
         'musculoskeletal mass evaluation',
         '肌骨肿块评估',
         'musculoskeletal mass evaluation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨肿块评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25519,7 +25519,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040201,
+        400010201,
         'musculoskeletal staging imaging',
         '肌骨分期影像',
         'musculoskeletal staging imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨分期影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25534,7 +25534,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040202,
+        400010202,
         'musculoskeletal interventional procedure',
         '肌骨介入操作',
         'musculoskeletal interventional procedure 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨介入操作”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25549,7 +25549,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040203,
+        400010203,
         'musculoskeletal guided biopsy',
         '肌骨引导活检',
         'musculoskeletal guided biopsy 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨引导活检”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25564,7 +25564,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040204,
+        400010204,
         'musculoskeletal vascular mapping',
         '肌骨血管定位',
         'musculoskeletal vascular mapping 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨血管定位”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25579,7 +25579,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040205,
+        400010205,
         'musculoskeletal radiation planning',
         '肌骨放疗计划',
         'musculoskeletal radiation planning 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨放疗计划”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25594,7 +25594,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040206,
+        400010206,
         'musculoskeletal follow-up imaging',
         '肌骨随访影像',
         'musculoskeletal follow-up imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨随访影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25609,7 +25609,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040207,
+        400010207,
         'musculoskeletal screening examination',
         '肌骨筛查检查',
         'musculoskeletal screening examination 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肌骨筛查检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25624,7 +25624,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040208,
+        400010208,
         'vascular radiography',
         '血管X线摄影',
         'vascular radiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管X线摄影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25639,7 +25639,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040209,
+        400010209,
         'vascular computed tomography',
         '血管CT检查',
         'vascular computed tomography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管CT检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25654,7 +25654,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040210,
+        400010210,
         'vascular magnetic resonance imaging',
         '血管MRI检查',
         'vascular magnetic resonance imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管MRI检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25669,7 +25669,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040211,
+        400010211,
         'vascular ultrasonography',
         '血管超声检查',
         'vascular ultrasonography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管超声检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25684,7 +25684,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040212,
+        400010212,
         'vascular angiography',
         '血管血管造影',
         'vascular angiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管血管造影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25699,7 +25699,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040213,
+        400010213,
         'vascular Doppler study',
         '血管多普勒检查',
         'vascular Doppler study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管多普勒检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25714,7 +25714,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040214,
+        400010214,
         'vascular contrast study',
         '血管造影检查',
         'vascular contrast study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管造影检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25729,7 +25729,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040215,
+        400010215,
         'vascular perfusion imaging',
         '血管灌注成像',
         'vascular perfusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管灌注成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25744,7 +25744,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040216,
+        400010216,
         'vascular diffusion imaging',
         '血管弥散成像',
         'vascular diffusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管弥散成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25759,7 +25759,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040217,
+        400010217,
         'vascular image reconstruction',
         '血管图像重建',
         'vascular image reconstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管图像重建”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25774,7 +25774,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040218,
+        400010218,
         'vascular lesion characterization',
         '血管病灶定性',
         'vascular lesion characterization 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管病灶定性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25789,7 +25789,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040219,
+        400010219,
         'vascular nodule assessment',
         '血管结节评估',
         'vascular nodule assessment 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管结节评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25804,7 +25804,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040220,
+        400010220,
         'vascular mass evaluation',
         '血管肿块评估',
         'vascular mass evaluation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管肿块评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25819,7 +25819,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040221,
+        400010221,
         'vascular staging imaging',
         '血管分期影像',
         'vascular staging imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管分期影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25834,7 +25834,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040222,
+        400010222,
         'vascular interventional procedure',
         '血管介入操作',
         'vascular interventional procedure 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管介入操作”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25849,7 +25849,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040223,
+        400010223,
         'vascular guided biopsy',
         '血管引导活检',
         'vascular guided biopsy 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管引导活检”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25864,7 +25864,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040224,
+        400010224,
         'vascular vascular mapping',
         '血管血管定位',
         'vascular vascular mapping 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管血管定位”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25879,7 +25879,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040225,
+        400010225,
         'vascular radiation planning',
         '血管放疗计划',
         'vascular radiation planning 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管放疗计划”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25894,7 +25894,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040226,
+        400010226,
         'vascular follow-up imaging',
         '血管随访影像',
         'vascular follow-up imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管随访影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25909,7 +25909,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040227,
+        400010227,
         'vascular screening examination',
         '血管筛查检查',
         'vascular screening examination 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“血管筛查检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25924,7 +25924,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040228,
+        400010228,
         'contrast-enhanced radiography',
         '增强X线摄影',
         'contrast-enhanced radiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强X线摄影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25939,7 +25939,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040229,
+        400010229,
         'contrast-enhanced magnetic resonance imaging',
         '增强MRI检查',
         'contrast-enhanced magnetic resonance imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强MRI检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25954,7 +25954,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040230,
+        400010230,
         'contrast-enhanced ultrasonography',
         '增强超声检查',
         'contrast-enhanced ultrasonography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强超声检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25969,7 +25969,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040231,
+        400010231,
         'contrast-enhanced angiography',
         '增强血管造影',
         'contrast-enhanced angiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强血管造影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25984,7 +25984,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040232,
+        400010232,
         'contrast-enhanced Doppler study',
         '增强多普勒检查',
         'contrast-enhanced Doppler study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强多普勒检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -25999,7 +25999,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040233,
+        400010233,
         'contrast-enhanced contrast study',
         '增强造影检查',
         'contrast-enhanced contrast study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强造影检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26014,7 +26014,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040234,
+        400010234,
         'contrast-enhanced perfusion imaging',
         '增强灌注成像',
         'contrast-enhanced perfusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强灌注成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26029,7 +26029,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040235,
+        400010235,
         'contrast-enhanced diffusion imaging',
         '增强弥散成像',
         'contrast-enhanced diffusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强弥散成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26044,7 +26044,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040236,
+        400010236,
         'contrast-enhanced image reconstruction',
         '增强图像重建',
         'contrast-enhanced image reconstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强图像重建”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26059,7 +26059,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040237,
+        400010237,
         'contrast-enhanced lesion characterization',
         '增强病灶定性',
         'contrast-enhanced lesion characterization 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强病灶定性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26074,7 +26074,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040238,
+        400010238,
         'contrast-enhanced nodule assessment',
         '增强结节评估',
         'contrast-enhanced nodule assessment 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强结节评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26089,7 +26089,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040239,
+        400010239,
         'contrast-enhanced mass evaluation',
         '增强肿块评估',
         'contrast-enhanced mass evaluation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强肿块评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26104,7 +26104,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040240,
+        400010240,
         'contrast-enhanced staging imaging',
         '增强分期影像',
         'contrast-enhanced staging imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强分期影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26119,7 +26119,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040241,
+        400010241,
         'contrast-enhanced interventional procedure',
         '增强介入操作',
         'contrast-enhanced interventional procedure 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强介入操作”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26134,7 +26134,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040242,
+        400010242,
         'contrast-enhanced guided biopsy',
         '增强引导活检',
         'contrast-enhanced guided biopsy 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强引导活检”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26149,7 +26149,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040243,
+        400010243,
         'contrast-enhanced vascular mapping',
         '增强血管定位',
         'contrast-enhanced vascular mapping 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强血管定位”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26164,7 +26164,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040244,
+        400010244,
         'contrast-enhanced radiation planning',
         '增强放疗计划',
         'contrast-enhanced radiation planning 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强放疗计划”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26179,7 +26179,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040245,
+        400010245,
         'contrast-enhanced follow-up imaging',
         '增强随访影像',
         'contrast-enhanced follow-up imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强随访影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26194,7 +26194,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040246,
+        400010246,
         'contrast-enhanced screening examination',
         '增强筛查检查',
         'contrast-enhanced screening examination 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“增强筛查检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26209,7 +26209,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040247,
+        400010247,
         'non-contrast radiography',
         '平扫X线摄影',
         'non-contrast radiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫X线摄影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26224,7 +26224,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040248,
+        400010248,
         'non-contrast computed tomography',
         '平扫CT检查',
         'non-contrast computed tomography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫CT检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26239,7 +26239,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040249,
+        400010249,
         'non-contrast magnetic resonance imaging',
         '平扫MRI检查',
         'non-contrast magnetic resonance imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫MRI检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26254,7 +26254,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040250,
+        400010250,
         'non-contrast ultrasonography',
         '平扫超声检查',
         'non-contrast ultrasonography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫超声检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26269,7 +26269,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040251,
+        400010251,
         'non-contrast angiography',
         '平扫血管造影',
         'non-contrast angiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫血管造影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26284,7 +26284,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040252,
+        400010252,
         'non-contrast Doppler study',
         '平扫多普勒检查',
         'non-contrast Doppler study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫多普勒检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26299,7 +26299,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040253,
+        400010253,
         'non-contrast contrast study',
         '平扫造影检查',
         'non-contrast contrast study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫造影检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26314,7 +26314,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040254,
+        400010254,
         'non-contrast perfusion imaging',
         '平扫灌注成像',
         'non-contrast perfusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫灌注成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26329,7 +26329,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040255,
+        400010255,
         'non-contrast diffusion imaging',
         '平扫弥散成像',
         'non-contrast diffusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫弥散成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26344,7 +26344,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040256,
+        400010256,
         'non-contrast image reconstruction',
         '平扫图像重建',
         'non-contrast image reconstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫图像重建”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26359,7 +26359,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040257,
+        400010257,
         'non-contrast lesion characterization',
         '平扫病灶定性',
         'non-contrast lesion characterization 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫病灶定性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26374,7 +26374,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040258,
+        400010258,
         'non-contrast nodule assessment',
         '平扫结节评估',
         'non-contrast nodule assessment 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫结节评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26389,7 +26389,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040259,
+        400010259,
         'non-contrast mass evaluation',
         '平扫肿块评估',
         'non-contrast mass evaluation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫肿块评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26404,7 +26404,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040260,
+        400010260,
         'non-contrast staging imaging',
         '平扫分期影像',
         'non-contrast staging imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫分期影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26419,7 +26419,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040261,
+        400010261,
         'non-contrast interventional procedure',
         '平扫介入操作',
         'non-contrast interventional procedure 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫介入操作”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26434,7 +26434,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040262,
+        400010262,
         'non-contrast guided biopsy',
         '平扫引导活检',
         'non-contrast guided biopsy 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫引导活检”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26449,7 +26449,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040263,
+        400010263,
         'non-contrast vascular mapping',
         '平扫血管定位',
         'non-contrast vascular mapping 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫血管定位”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26464,7 +26464,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040264,
+        400010264,
         'non-contrast radiation planning',
         '平扫放疗计划',
         'non-contrast radiation planning 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫放疗计划”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26479,7 +26479,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040265,
+        400010265,
         'non-contrast follow-up imaging',
         '平扫随访影像',
         'non-contrast follow-up imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫随访影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26494,7 +26494,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040266,
+        400010266,
         'non-contrast screening examination',
         '平扫筛查检查',
         'non-contrast screening examination 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“平扫筛查检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26509,7 +26509,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040267,
+        400010267,
         'dynamic radiography',
         '动态X线摄影',
         'dynamic radiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态X线摄影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26524,7 +26524,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040268,
+        400010268,
         'dynamic computed tomography',
         '动态CT检查',
         'dynamic computed tomography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态CT检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26539,7 +26539,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040269,
+        400010269,
         'dynamic magnetic resonance imaging',
         '动态MRI检查',
         'dynamic magnetic resonance imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态MRI检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26554,7 +26554,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040270,
+        400010270,
         'dynamic ultrasonography',
         '动态超声检查',
         'dynamic ultrasonography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态超声检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26569,7 +26569,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040271,
+        400010271,
         'dynamic angiography',
         '动态血管造影',
         'dynamic angiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态血管造影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26584,7 +26584,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040272,
+        400010272,
         'dynamic Doppler study',
         '动态多普勒检查',
         'dynamic Doppler study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态多普勒检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26599,7 +26599,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040273,
+        400010273,
         'dynamic contrast study',
         '动态造影检查',
         'dynamic contrast study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态造影检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26614,7 +26614,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040274,
+        400010274,
         'dynamic perfusion imaging',
         '动态灌注成像',
         'dynamic perfusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态灌注成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26629,7 +26629,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040275,
+        400010275,
         'dynamic diffusion imaging',
         '动态弥散成像',
         'dynamic diffusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态弥散成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26644,7 +26644,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040276,
+        400010276,
         'dynamic image reconstruction',
         '动态图像重建',
         'dynamic image reconstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态图像重建”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26659,7 +26659,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040277,
+        400010277,
         'dynamic lesion characterization',
         '动态病灶定性',
         'dynamic lesion characterization 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态病灶定性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26674,7 +26674,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040278,
+        400010278,
         'dynamic nodule assessment',
         '动态结节评估',
         'dynamic nodule assessment 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态结节评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26689,7 +26689,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040279,
+        400010279,
         'dynamic mass evaluation',
         '动态肿块评估',
         'dynamic mass evaluation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态肿块评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26704,7 +26704,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040280,
+        400010280,
         'dynamic staging imaging',
         '动态分期影像',
         'dynamic staging imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态分期影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26719,7 +26719,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040281,
+        400010281,
         'dynamic interventional procedure',
         '动态介入操作',
         'dynamic interventional procedure 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态介入操作”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26734,7 +26734,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040282,
+        400010282,
         'dynamic guided biopsy',
         '动态引导活检',
         'dynamic guided biopsy 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态引导活检”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26749,7 +26749,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040283,
+        400010283,
         'dynamic vascular mapping',
         '动态血管定位',
         'dynamic vascular mapping 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态血管定位”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26764,7 +26764,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040284,
+        400010284,
         'dynamic radiation planning',
         '动态放疗计划',
         'dynamic radiation planning 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态放疗计划”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26779,7 +26779,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040285,
+        400010285,
         'dynamic follow-up imaging',
         '动态随访影像',
         'dynamic follow-up imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态随访影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26794,7 +26794,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040286,
+        400010286,
         'dynamic screening examination',
         '动态筛查检查',
         'dynamic screening examination 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“动态筛查检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26809,7 +26809,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040287,
+        400010287,
         'screening radiography',
         '筛查X线摄影',
         'screening radiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查X线摄影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26824,7 +26824,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040288,
+        400010288,
         'screening computed tomography',
         '筛查CT检查',
         'screening computed tomography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查CT检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26839,7 +26839,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040289,
+        400010289,
         'screening magnetic resonance imaging',
         '筛查MRI检查',
         'screening magnetic resonance imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查MRI检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26854,7 +26854,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040290,
+        400010290,
         'screening ultrasonography',
         '筛查超声检查',
         'screening ultrasonography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查超声检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26869,7 +26869,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040291,
+        400010291,
         'screening angiography',
         '筛查血管造影',
         'screening angiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查血管造影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26884,7 +26884,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040292,
+        400010292,
         'screening Doppler study',
         '筛查多普勒检查',
         'screening Doppler study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查多普勒检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26899,7 +26899,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040293,
+        400010293,
         'screening contrast study',
         '筛查造影检查',
         'screening contrast study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查造影检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26914,7 +26914,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040294,
+        400010294,
         'screening perfusion imaging',
         '筛查灌注成像',
         'screening perfusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查灌注成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26929,7 +26929,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040295,
+        400010295,
         'screening diffusion imaging',
         '筛查弥散成像',
         'screening diffusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查弥散成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26944,7 +26944,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040296,
+        400010296,
         'screening image reconstruction',
         '筛查图像重建',
         'screening image reconstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查图像重建”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26959,7 +26959,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040297,
+        400010297,
         'screening lesion characterization',
         '筛查病灶定性',
         'screening lesion characterization 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查病灶定性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26974,7 +26974,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040298,
+        400010298,
         'screening nodule assessment',
         '筛查结节评估',
         'screening nodule assessment 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查结节评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -26989,7 +26989,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040299,
+        400010299,
         'screening mass evaluation',
         '筛查肿块评估',
         'screening mass evaluation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查肿块评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27004,7 +27004,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040300,
+        400010300,
         'screening staging imaging',
         '筛查分期影像',
         'screening staging imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查分期影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27019,7 +27019,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040301,
+        400010301,
         'screening interventional procedure',
         '筛查介入操作',
         'screening interventional procedure 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查介入操作”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27034,7 +27034,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040302,
+        400010302,
         'screening guided biopsy',
         '筛查引导活检',
         'screening guided biopsy 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查引导活检”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27049,7 +27049,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040303,
+        400010303,
         'screening vascular mapping',
         '筛查血管定位',
         'screening vascular mapping 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查血管定位”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27064,7 +27064,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040304,
+        400010304,
         'screening radiation planning',
         '筛查放疗计划',
         'screening radiation planning 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查放疗计划”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27079,7 +27079,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040305,
+        400010305,
         'screening follow-up imaging',
         '筛查随访影像',
         'screening follow-up imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查随访影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27094,7 +27094,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040306,
+        400010306,
         'screening screening examination',
         '筛查筛查检查',
         'screening screening examination 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“筛查筛查检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27109,7 +27109,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040307,
+        400010307,
         'follow-up radiography',
         '随访X线摄影',
         'follow-up radiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访X线摄影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27124,7 +27124,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040308,
+        400010308,
         'follow-up computed tomography',
         '随访CT检查',
         'follow-up computed tomography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访CT检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27139,7 +27139,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040309,
+        400010309,
         'follow-up magnetic resonance imaging',
         '随访MRI检查',
         'follow-up magnetic resonance imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访MRI检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27154,7 +27154,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040310,
+        400010310,
         'follow-up ultrasonography',
         '随访超声检查',
         'follow-up ultrasonography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访超声检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27169,7 +27169,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040311,
+        400010311,
         'follow-up angiography',
         '随访血管造影',
         'follow-up angiography 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访血管造影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27184,7 +27184,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040312,
+        400010312,
         'follow-up Doppler study',
         '随访多普勒检查',
         'follow-up Doppler study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访多普勒检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27199,7 +27199,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040313,
+        400010313,
         'follow-up contrast study',
         '随访造影检查',
         'follow-up contrast study 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访造影检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27214,7 +27214,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040314,
+        400010314,
         'follow-up perfusion imaging',
         '随访灌注成像',
         'follow-up perfusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访灌注成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27229,7 +27229,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040315,
+        400010315,
         'follow-up diffusion imaging',
         '随访弥散成像',
         'follow-up diffusion imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访弥散成像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27244,7 +27244,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040316,
+        400010316,
         'follow-up image reconstruction',
         '随访图像重建',
         'follow-up image reconstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访图像重建”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27259,7 +27259,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040317,
+        400010317,
         'follow-up lesion characterization',
         '随访病灶定性',
         'follow-up lesion characterization 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访病灶定性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27274,7 +27274,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040318,
+        400010318,
         'follow-up nodule assessment',
         '随访结节评估',
         'follow-up nodule assessment 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访结节评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27289,7 +27289,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040319,
+        400010319,
         'follow-up mass evaluation',
         '随访肿块评估',
         'follow-up mass evaluation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访肿块评估”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27304,7 +27304,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040320,
+        400010320,
         'follow-up staging imaging',
         '随访分期影像',
         'follow-up staging imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访分期影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27319,7 +27319,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040321,
+        400010321,
         'follow-up interventional procedure',
         '随访介入操作',
         'follow-up interventional procedure 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访介入操作”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27334,7 +27334,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040322,
+        400010322,
         'follow-up guided biopsy',
         '随访引导活检',
         'follow-up guided biopsy 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访引导活检”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27349,7 +27349,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040323,
+        400010323,
         'follow-up vascular mapping',
         '随访血管定位',
         'follow-up vascular mapping 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访血管定位”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27364,7 +27364,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040324,
+        400010324,
         'follow-up radiation planning',
         '随访放疗计划',
         'follow-up radiation planning 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访放疗计划”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27379,7 +27379,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040325,
+        400010325,
         'follow-up follow-up imaging',
         '随访随访影像',
         'follow-up follow-up imaging 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访随访影像”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27394,7 +27394,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040326,
+        400010326,
         'follow-up screening examination',
         '随访筛查检查',
         'follow-up screening examination 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“随访筛查检查”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27409,7 +27409,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040327,
+        400010327,
         'pulmonary opacity',
         '肺部阴影',
         'pulmonary opacity 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肺部阴影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27424,7 +27424,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040328,
+        400010328,
         'pulmonary nodule',
         '肺部结节',
         'pulmonary nodule 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肺部结节”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27439,7 +27439,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040329,
+        400010329,
         'pulmonary mass',
         '肺部肿块',
         'pulmonary mass 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肺部肿块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27454,7 +27454,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040330,
+        400010330,
         'pulmonary cyst',
         '肺部囊肿',
         'pulmonary cyst 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肺部囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27469,7 +27469,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040331,
+        400010331,
         'pulmonary calcification',
         '肺部钙化',
         'pulmonary calcification 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肺部钙化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27484,7 +27484,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040332,
+        400010332,
         'pulmonary edema',
         '肺部水肿',
         'pulmonary edema 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肺部水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27499,7 +27499,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040333,
+        400010333,
         'pulmonary hemorrhage',
         '肺部出血',
         'pulmonary hemorrhage 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肺部出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27514,7 +27514,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040334,
+        400010334,
         'pulmonary infarction',
         '肺部梗死',
         'pulmonary infarction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肺部梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27529,7 +27529,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040335,
+        400010335,
         'pulmonary stenosis',
         '肺部狭窄',
         'pulmonary stenosis 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肺部狭窄”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27544,7 +27544,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040336,
+        400010336,
         'pulmonary dilatation',
         '肺部扩张',
         'pulmonary dilatation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肺部扩张”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27559,7 +27559,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040337,
+        400010337,
         'pulmonary obstruction',
         '肺部梗阻',
         'pulmonary obstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肺部梗阻”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27574,7 +27574,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040338,
+        400010338,
         'pulmonary thickening',
         '肺部增厚',
         'pulmonary thickening 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肺部增厚”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27589,7 +27589,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040339,
+        400010339,
         'pulmonary enhancement',
         '肺部强化',
         'pulmonary enhancement 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肺部强化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27604,7 +27604,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040340,
+        400010340,
         'pulmonary restricted diffusion',
         '肺部弥散受限',
         'pulmonary restricted diffusion 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肺部弥散受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27619,7 +27619,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040341,
+        400010341,
         'pulmonary signal abnormality',
         '肺部信号异常',
         'pulmonary signal abnormality 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肺部信号异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27634,7 +27634,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040342,
+        400010342,
         'mediastinal opacity',
         '纵隔阴影',
         'mediastinal opacity 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“纵隔阴影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27649,7 +27649,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040343,
+        400010343,
         'mediastinal nodule',
         '纵隔结节',
         'mediastinal nodule 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“纵隔结节”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27664,7 +27664,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040344,
+        400010344,
         'mediastinal mass',
         '纵隔肿块',
         'mediastinal mass 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“纵隔肿块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27679,7 +27679,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040345,
+        400010345,
         'mediastinal cyst',
         '纵隔囊肿',
         'mediastinal cyst 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“纵隔囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27694,7 +27694,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040346,
+        400010346,
         'mediastinal calcification',
         '纵隔钙化',
         'mediastinal calcification 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“纵隔钙化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27709,7 +27709,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040347,
+        400010347,
         'mediastinal edema',
         '纵隔水肿',
         'mediastinal edema 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“纵隔水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27724,7 +27724,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040348,
+        400010348,
         'mediastinal hemorrhage',
         '纵隔出血',
         'mediastinal hemorrhage 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“纵隔出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27739,7 +27739,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040349,
+        400010349,
         'mediastinal infarction',
         '纵隔梗死',
         'mediastinal infarction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“纵隔梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27754,7 +27754,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040350,
+        400010350,
         'mediastinal stenosis',
         '纵隔狭窄',
         'mediastinal stenosis 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“纵隔狭窄”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27769,7 +27769,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040351,
+        400010351,
         'mediastinal dilatation',
         '纵隔扩张',
         'mediastinal dilatation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“纵隔扩张”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27784,7 +27784,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040352,
+        400010352,
         'mediastinal obstruction',
         '纵隔梗阻',
         'mediastinal obstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“纵隔梗阻”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27799,7 +27799,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040353,
+        400010353,
         'mediastinal thickening',
         '纵隔增厚',
         'mediastinal thickening 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“纵隔增厚”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27814,7 +27814,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040354,
+        400010354,
         'mediastinal enhancement',
         '纵隔强化',
         'mediastinal enhancement 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“纵隔强化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27829,7 +27829,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040355,
+        400010355,
         'mediastinal restricted diffusion',
         '纵隔弥散受限',
         'mediastinal restricted diffusion 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“纵隔弥散受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27844,7 +27844,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040356,
+        400010356,
         'mediastinal signal abnormality',
         '纵隔信号异常',
         'mediastinal signal abnormality 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“纵隔信号异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27859,7 +27859,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040357,
+        400010357,
         'pleural opacity',
         '胸膜阴影',
         'pleural opacity 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸膜阴影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27874,7 +27874,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040358,
+        400010358,
         'pleural nodule',
         '胸膜结节',
         'pleural nodule 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸膜结节”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27889,7 +27889,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040359,
+        400010359,
         'pleural mass',
         '胸膜肿块',
         'pleural mass 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸膜肿块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27904,7 +27904,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040360,
+        400010360,
         'pleural cyst',
         '胸膜囊肿',
         'pleural cyst 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸膜囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27919,7 +27919,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040361,
+        400010361,
         'pleural calcification',
         '胸膜钙化',
         'pleural calcification 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸膜钙化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27934,7 +27934,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040362,
+        400010362,
         'pleural edema',
         '胸膜水肿',
         'pleural edema 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸膜水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27949,7 +27949,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040363,
+        400010363,
         'pleural hemorrhage',
         '胸膜出血',
         'pleural hemorrhage 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸膜出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27964,7 +27964,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040364,
+        400010364,
         'pleural infarction',
         '胸膜梗死',
         'pleural infarction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸膜梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27979,7 +27979,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040365,
+        400010365,
         'pleural stenosis',
         '胸膜狭窄',
         'pleural stenosis 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸膜狭窄”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -27994,7 +27994,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040366,
+        400010366,
         'pleural dilatation',
         '胸膜扩张',
         'pleural dilatation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸膜扩张”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28009,7 +28009,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040367,
+        400010367,
         'pleural obstruction',
         '胸膜梗阻',
         'pleural obstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸膜梗阻”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28024,7 +28024,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040368,
+        400010368,
         'pleural thickening',
         '胸膜增厚',
         'pleural thickening 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸膜增厚”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28039,7 +28039,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040369,
+        400010369,
         'pleural enhancement',
         '胸膜强化',
         'pleural enhancement 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸膜强化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28054,7 +28054,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040370,
+        400010370,
         'pleural restricted diffusion',
         '胸膜弥散受限',
         'pleural restricted diffusion 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸膜弥散受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28069,7 +28069,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040371,
+        400010371,
         'pleural signal abnormality',
         '胸膜信号异常',
         'pleural signal abnormality 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胸膜信号异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28084,7 +28084,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040372,
+        400010372,
         'hepatic opacity',
         '肝脏阴影',
         'hepatic opacity 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肝脏阴影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28099,7 +28099,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040373,
+        400010373,
         'hepatic nodule',
         '肝脏结节',
         'hepatic nodule 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肝脏结节”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28114,7 +28114,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040374,
+        400010374,
         'hepatic mass',
         '肝脏肿块',
         'hepatic mass 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肝脏肿块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28129,7 +28129,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040375,
+        400010375,
         'hepatic cyst',
         '肝脏囊肿',
         'hepatic cyst 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肝脏囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28144,7 +28144,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040376,
+        400010376,
         'hepatic calcification',
         '肝脏钙化',
         'hepatic calcification 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肝脏钙化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28159,7 +28159,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040377,
+        400010377,
         'hepatic edema',
         '肝脏水肿',
         'hepatic edema 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肝脏水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28174,7 +28174,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040378,
+        400010378,
         'hepatic hemorrhage',
         '肝脏出血',
         'hepatic hemorrhage 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肝脏出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28189,7 +28189,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040379,
+        400010379,
         'hepatic infarction',
         '肝脏梗死',
         'hepatic infarction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肝脏梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28204,7 +28204,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040380,
+        400010380,
         'hepatic stenosis',
         '肝脏狭窄',
         'hepatic stenosis 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肝脏狭窄”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28219,7 +28219,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040381,
+        400010381,
         'hepatic dilatation',
         '肝脏扩张',
         'hepatic dilatation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肝脏扩张”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28234,7 +28234,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040382,
+        400010382,
         'hepatic obstruction',
         '肝脏梗阻',
         'hepatic obstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肝脏梗阻”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28249,7 +28249,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040383,
+        400010383,
         'hepatic thickening',
         '肝脏增厚',
         'hepatic thickening 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肝脏增厚”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28264,7 +28264,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040384,
+        400010384,
         'hepatic enhancement',
         '肝脏强化',
         'hepatic enhancement 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肝脏强化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28279,7 +28279,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040385,
+        400010385,
         'hepatic restricted diffusion',
         '肝脏弥散受限',
         'hepatic restricted diffusion 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肝脏弥散受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28294,7 +28294,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040386,
+        400010386,
         'hepatic signal abnormality',
         '肝脏信号异常',
         'hepatic signal abnormality 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肝脏信号异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28309,7 +28309,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040387,
+        400010387,
         'biliary opacity',
         '胆道阴影',
         'biliary opacity 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胆道阴影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28324,7 +28324,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040388,
+        400010388,
         'biliary nodule',
         '胆道结节',
         'biliary nodule 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胆道结节”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28339,7 +28339,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040389,
+        400010389,
         'biliary mass',
         '胆道肿块',
         'biliary mass 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胆道肿块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28354,7 +28354,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040390,
+        400010390,
         'biliary cyst',
         '胆道囊肿',
         'biliary cyst 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胆道囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28369,7 +28369,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040391,
+        400010391,
         'biliary calcification',
         '胆道钙化',
         'biliary calcification 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胆道钙化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28384,7 +28384,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040392,
+        400010392,
         'biliary edema',
         '胆道水肿',
         'biliary edema 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胆道水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28399,7 +28399,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040393,
+        400010393,
         'biliary hemorrhage',
         '胆道出血',
         'biliary hemorrhage 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胆道出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28414,7 +28414,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040394,
+        400010394,
         'biliary infarction',
         '胆道梗死',
         'biliary infarction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胆道梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28429,7 +28429,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040395,
+        400010395,
         'biliary stenosis',
         '胆道狭窄',
         'biliary stenosis 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胆道狭窄”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28444,7 +28444,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040396,
+        400010396,
         'biliary dilatation',
         '胆道扩张',
         'biliary dilatation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胆道扩张”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28459,7 +28459,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040397,
+        400010397,
         'biliary obstruction',
         '胆道梗阻',
         'biliary obstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胆道梗阻”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28474,7 +28474,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040398,
+        400010398,
         'biliary thickening',
         '胆道增厚',
         'biliary thickening 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胆道增厚”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28489,7 +28489,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040399,
+        400010399,
         'biliary enhancement',
         '胆道强化',
         'biliary enhancement 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胆道强化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28504,7 +28504,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040400,
+        400010400,
         'biliary restricted diffusion',
         '胆道弥散受限',
         'biliary restricted diffusion 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胆道弥散受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28519,7 +28519,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040401,
+        400010401,
         'biliary signal abnormality',
         '胆道信号异常',
         'biliary signal abnormality 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胆道信号异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28534,7 +28534,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040402,
+        400010402,
         'pancreatic opacity',
         '胰腺阴影',
         'pancreatic opacity 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胰腺阴影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28549,7 +28549,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040403,
+        400010403,
         'pancreatic nodule',
         '胰腺结节',
         'pancreatic nodule 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胰腺结节”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28564,7 +28564,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040404,
+        400010404,
         'pancreatic mass',
         '胰腺肿块',
         'pancreatic mass 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胰腺肿块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28579,7 +28579,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040405,
+        400010405,
         'pancreatic cyst',
         '胰腺囊肿',
         'pancreatic cyst 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胰腺囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28594,7 +28594,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040406,
+        400010406,
         'pancreatic calcification',
         '胰腺钙化',
         'pancreatic calcification 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胰腺钙化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28609,7 +28609,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040407,
+        400010407,
         'pancreatic edema',
         '胰腺水肿',
         'pancreatic edema 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胰腺水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28624,7 +28624,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040408,
+        400010408,
         'pancreatic hemorrhage',
         '胰腺出血',
         'pancreatic hemorrhage 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胰腺出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28639,7 +28639,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040409,
+        400010409,
         'pancreatic infarction',
         '胰腺梗死',
         'pancreatic infarction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胰腺梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28654,7 +28654,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040410,
+        400010410,
         'pancreatic stenosis',
         '胰腺狭窄',
         'pancreatic stenosis 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胰腺狭窄”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28669,7 +28669,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040411,
+        400010411,
         'pancreatic dilatation',
         '胰腺扩张',
         'pancreatic dilatation 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胰腺扩张”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28684,7 +28684,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040412,
+        400010412,
         'pancreatic obstruction',
         '胰腺梗阻',
         'pancreatic obstruction 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胰腺梗阻”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28699,7 +28699,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040413,
+        400010413,
         'pancreatic thickening',
         '胰腺增厚',
         'pancreatic thickening 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胰腺增厚”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28714,7 +28714,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040414,
+        400010414,
         'pancreatic enhancement',
         '胰腺强化',
         'pancreatic enhancement 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胰腺强化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28729,7 +28729,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040415,
+        400010415,
         'pancreatic restricted diffusion',
         '胰腺弥散受限',
         'pancreatic restricted diffusion 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胰腺弥散受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28744,7 +28744,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040416,
+        400010416,
         'pancreatic signal abnormality',
         '胰腺信号异常',
         'pancreatic signal abnormality 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“胰腺信号异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28759,7 +28759,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040417,
+        400010417,
         'renal opacity',
         '肾脏阴影',
         'renal opacity 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肾脏阴影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28774,7 +28774,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040418,
+        400010418,
         'renal nodule',
         '肾脏结节',
         'renal nodule 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肾脏结节”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28789,7 +28789,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040419,
+        400010419,
         'renal mass',
         '肾脏肿块',
         'renal mass 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肾脏肿块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28804,7 +28804,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040420,
+        400010420,
         'renal cyst',
         '肾脏囊肿',
         'renal cyst 是医学影像中的临床常用词汇，属于组合医学表达；中文释义为“肾脏囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28819,7 +28819,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040421,
+        400010421,
         'renal calcification',
         '肾脏钙化',
         'renal calcification 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾脏钙化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28834,7 +28834,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040422,
+        400010422,
         'renal edema',
         '肾脏水肿',
         'renal edema 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾脏水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28849,7 +28849,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040423,
+        400010423,
         'renal hemorrhage',
         '肾脏出血',
         'renal hemorrhage 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾脏出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28864,7 +28864,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040424,
+        400010424,
         'renal infarction',
         '肾脏梗死',
         'renal infarction 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾脏梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28879,7 +28879,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040425,
+        400010425,
         'renal stenosis',
         '肾脏狭窄',
         'renal stenosis 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾脏狭窄”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28894,7 +28894,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040426,
+        400010426,
         'renal dilatation',
         '肾脏扩张',
         'renal dilatation 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾脏扩张”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28909,7 +28909,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040427,
+        400010427,
         'renal obstruction',
         '肾脏梗阻',
         'renal obstruction 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾脏梗阻”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28924,7 +28924,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040428,
+        400010428,
         'renal thickening',
         '肾脏增厚',
         'renal thickening 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾脏增厚”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28939,7 +28939,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040429,
+        400010429,
         'renal enhancement',
         '肾脏强化',
         'renal enhancement 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾脏强化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28954,7 +28954,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040430,
+        400010430,
         'renal restricted diffusion',
         '肾脏弥散受限',
         'renal restricted diffusion 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾脏弥散受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28969,7 +28969,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040431,
+        400010431,
         'renal signal abnormality',
         '肾脏信号异常',
         'renal signal abnormality 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾脏信号异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28984,7 +28984,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040432,
+        400010432,
         'adrenal opacity',
         '肾上腺阴影',
         'adrenal opacity 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾上腺阴影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -28999,7 +28999,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040433,
+        400010433,
         'adrenal nodule',
         '肾上腺结节',
         'adrenal nodule 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾上腺结节”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29014,7 +29014,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040434,
+        400010434,
         'adrenal mass',
         '肾上腺肿块',
         'adrenal mass 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾上腺肿块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29029,7 +29029,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040435,
+        400010435,
         'adrenal cyst',
         '肾上腺囊肿',
         'adrenal cyst 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾上腺囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29044,7 +29044,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040436,
+        400010436,
         'adrenal calcification',
         '肾上腺钙化',
         'adrenal calcification 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾上腺钙化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29059,7 +29059,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040437,
+        400010437,
         'adrenal edema',
         '肾上腺水肿',
         'adrenal edema 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾上腺水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29074,7 +29074,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040438,
+        400010438,
         'adrenal hemorrhage',
         '肾上腺出血',
         'adrenal hemorrhage 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾上腺出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29089,7 +29089,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040439,
+        400010439,
         'adrenal infarction',
         '肾上腺梗死',
         'adrenal infarction 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾上腺梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29104,7 +29104,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040440,
+        400010440,
         'adrenal stenosis',
         '肾上腺狭窄',
         'adrenal stenosis 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾上腺狭窄”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29119,7 +29119,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040441,
+        400010441,
         'adrenal dilatation',
         '肾上腺扩张',
         'adrenal dilatation 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾上腺扩张”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29134,7 +29134,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040442,
+        400010442,
         'adrenal obstruction',
         '肾上腺梗阻',
         'adrenal obstruction 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾上腺梗阻”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29149,7 +29149,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040443,
+        400010443,
         'adrenal thickening',
         '肾上腺增厚',
         'adrenal thickening 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾上腺增厚”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29164,7 +29164,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040444,
+        400010444,
         'adrenal enhancement',
         '肾上腺强化',
         'adrenal enhancement 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾上腺强化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29179,7 +29179,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040445,
+        400010445,
         'adrenal restricted diffusion',
         '肾上腺弥散受限',
         'adrenal restricted diffusion 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾上腺弥散受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29194,7 +29194,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040446,
+        400010446,
         'adrenal signal abnormality',
         '肾上腺信号异常',
         'adrenal signal abnormality 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肾上腺信号异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29209,7 +29209,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040447,
+        400010447,
         'bowel opacity',
         '肠道阴影',
         'bowel opacity 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肠道阴影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29224,7 +29224,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040448,
+        400010448,
         'bowel nodule',
         '肠道结节',
         'bowel nodule 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肠道结节”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29239,7 +29239,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040449,
+        400010449,
         'bowel mass',
         '肠道肿块',
         'bowel mass 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肠道肿块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29254,7 +29254,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040450,
+        400010450,
         'bowel cyst',
         '肠道囊肿',
         'bowel cyst 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肠道囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29269,7 +29269,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040451,
+        400010451,
         'bowel calcification',
         '肠道钙化',
         'bowel calcification 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肠道钙化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29284,7 +29284,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040452,
+        400010452,
         'bowel edema',
         '肠道水肿',
         'bowel edema 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肠道水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29299,7 +29299,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040453,
+        400010453,
         'bowel hemorrhage',
         '肠道出血',
         'bowel hemorrhage 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肠道出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29314,7 +29314,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040454,
+        400010454,
         'bowel infarction',
         '肠道梗死',
         'bowel infarction 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肠道梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29329,7 +29329,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040455,
+        400010455,
         'bowel stenosis',
         '肠道狭窄',
         'bowel stenosis 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肠道狭窄”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29344,7 +29344,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040456,
+        400010456,
         'bowel dilatation',
         '肠道扩张',
         'bowel dilatation 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肠道扩张”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29359,7 +29359,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040457,
+        400010457,
         'bowel thickening',
         '肠道增厚',
         'bowel thickening 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肠道增厚”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29374,7 +29374,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040458,
+        400010458,
         'bowel enhancement',
         '肠道强化',
         'bowel enhancement 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肠道强化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29389,7 +29389,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040459,
+        400010459,
         'bowel restricted diffusion',
         '肠道弥散受限',
         'bowel restricted diffusion 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肠道弥散受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29404,7 +29404,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040460,
+        400010460,
         'bowel signal abnormality',
         '肠道信号异常',
         'bowel signal abnormality 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“肠道信号异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29419,7 +29419,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040461,
+        400010461,
         'pelvic opacity',
         '盆腔阴影',
         'pelvic opacity 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“盆腔阴影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29434,7 +29434,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040462,
+        400010462,
         'pelvic nodule',
         '盆腔结节',
         'pelvic nodule 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“盆腔结节”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29449,7 +29449,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040463,
+        400010463,
         'pelvic lesion on imaging',
         '影像学盆腔病变',
         'pelvic lesion on imaging 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“影像学盆腔病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29464,7 +29464,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040464,
+        400010464,
         'pelvic cyst',
         '盆腔囊肿',
         'pelvic cyst 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“盆腔囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29479,7 +29479,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040465,
+        400010465,
         'pelvic calcification',
         '盆腔钙化',
         'pelvic calcification 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“盆腔钙化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29494,7 +29494,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040466,
+        400010466,
         'pelvic edema',
         '盆腔水肿',
         'pelvic edema 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“盆腔水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29509,7 +29509,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040467,
+        400010467,
         'pelvic hemorrhage',
         '盆腔出血',
         'pelvic hemorrhage 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“盆腔出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29524,7 +29524,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040468,
+        400010468,
         'pelvic infarction',
         '盆腔梗死',
         'pelvic infarction 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“盆腔梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29539,7 +29539,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040469,
+        400010469,
         'pelvic stenosis',
         '盆腔狭窄',
         'pelvic stenosis 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“盆腔狭窄”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29554,7 +29554,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040470,
+        400010470,
         'pelvic dilatation',
         '盆腔扩张',
         'pelvic dilatation 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“盆腔扩张”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29569,7 +29569,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040471,
+        400010471,
         'pelvic obstruction',
         '盆腔梗阻',
         'pelvic obstruction 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“盆腔梗阻”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29584,7 +29584,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040472,
+        400010472,
         'pelvic thickening',
         '盆腔增厚',
         'pelvic thickening 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“盆腔增厚”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29599,7 +29599,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040473,
+        400010473,
         'pelvic enhancement',
         '盆腔强化',
         'pelvic enhancement 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“盆腔强化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29614,7 +29614,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040474,
+        400010474,
         'pelvic restricted diffusion',
         '盆腔弥散受限',
         'pelvic restricted diffusion 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“盆腔弥散受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29629,7 +29629,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040475,
+        400010475,
         'pelvic signal abnormality',
         '盆腔信号异常',
         'pelvic signal abnormality 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“盆腔信号异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29644,7 +29644,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040476,
+        400010476,
         'uterine opacity',
         '子宫阴影',
         'uterine opacity 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“子宫阴影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29659,7 +29659,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040477,
+        400010477,
         'uterine nodule',
         '子宫结节',
         'uterine nodule 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“子宫结节”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29674,7 +29674,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040478,
+        400010478,
         'uterine mass on imaging',
         '影像学子宫肿块',
         'uterine mass on imaging 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“影像学子宫肿块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29689,7 +29689,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040479,
+        400010479,
         'uterine cyst',
         '子宫囊肿',
         'uterine cyst 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“子宫囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29704,7 +29704,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040480,
+        400010480,
         'uterine calcification',
         '子宫钙化',
         'uterine calcification 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“子宫钙化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29719,7 +29719,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040481,
+        400010481,
         'uterine edema',
         '子宫水肿',
         'uterine edema 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“子宫水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29734,7 +29734,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040482,
+        400010482,
         'uterine hemorrhage',
         '子宫出血',
         'uterine hemorrhage 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“子宫出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29749,7 +29749,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040483,
+        400010483,
         'uterine infarction',
         '子宫梗死',
         'uterine infarction 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“子宫梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29764,7 +29764,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040484,
+        400010484,
         'uterine stenosis',
         '子宫狭窄',
         'uterine stenosis 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“子宫狭窄”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29779,7 +29779,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040485,
+        400010485,
         'uterine dilatation',
         '子宫扩张',
         'uterine dilatation 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“子宫扩张”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29794,7 +29794,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040486,
+        400010486,
         'uterine obstruction',
         '子宫梗阻',
         'uterine obstruction 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“子宫梗阻”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29809,7 +29809,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040487,
+        400010487,
         'uterine thickening',
         '子宫增厚',
         'uterine thickening 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“子宫增厚”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29824,7 +29824,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040488,
+        400010488,
         'uterine enhancement',
         '子宫强化',
         'uterine enhancement 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“子宫强化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29839,7 +29839,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040489,
+        400010489,
         'uterine restricted diffusion',
         '子宫弥散受限',
         'uterine restricted diffusion 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“子宫弥散受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29854,7 +29854,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040490,
+        400010490,
         'uterine signal abnormality',
         '子宫信号异常',
         'uterine signal abnormality 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“子宫信号异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29869,7 +29869,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040491,
+        400010491,
         'ovarian opacity',
         '卵巢阴影',
         'ovarian opacity 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“卵巢阴影”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29884,7 +29884,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040492,
+        400010492,
         'pelvic mass on imaging',
         '影像学盆腔肿块',
         'pelvic mass on imaging 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“影像学盆腔肿块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29899,7 +29899,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040493,
+        400010493,
         'ovarian mass on imaging',
         '影像学卵巢肿块',
         'ovarian mass on imaging 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“影像学卵巢肿块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29914,7 +29914,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040494,
+        400010494,
         'ovarian cystic lesion on imaging',
         '影像学卵巢囊性病变',
         'ovarian cystic lesion on imaging 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“影像学卵巢囊性病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29929,7 +29929,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040495,
+        400010495,
         'ovarian calcification',
         '卵巢钙化',
         'ovarian calcification 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“卵巢钙化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29944,7 +29944,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040496,
+        400010496,
         'ovarian edema',
         '卵巢水肿',
         'ovarian edema 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“卵巢水肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29959,7 +29959,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040497,
+        400010497,
         'ovarian hemorrhage',
         '卵巢出血',
         'ovarian hemorrhage 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“卵巢出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29974,7 +29974,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040498,
+        400010498,
         'ovarian infarction',
         '卵巢梗死',
         'ovarian infarction 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“卵巢梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -29989,7 +29989,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040499,
+        400010499,
         'ovarian stenosis',
         '卵巢狭窄',
         'ovarian stenosis 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“卵巢狭窄”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -30004,7 +30004,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100040500,
+        400010500,
         'ovarian dilatation',
         '卵巢扩张',
         'ovarian dilatation 是医学影像中的进阶词汇，属于组合医学表达；中文释义为“卵巢扩张”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -30019,7 +30019,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050001,
+        500010001,
         'pregnancy',
         '妊娠，从受精到分娩的生理过程',
         'pregnancy 是妇产科学中的基础词汇；中文释义为“妊娠，从受精到分娩的生理过程”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30034,7 +30034,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050002,
+        500010002,
         'placenta previa',
         '前置胎盘，胎盘覆盖或接近宫颈内口的情况',
         'placenta previa 是妇产科学中的临床常用词汇；中文释义为“前置胎盘，胎盘覆盖或接近宫颈内口的情况”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30049,7 +30049,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050003,
+        500010003,
         'preeclampsia',
         '子痫前期，妊娠期高血压伴器官功能受累的综合征',
         'preeclampsia 是妇产科学中的进阶词汇；中文释义为“子痫前期，妊娠期高血压伴器官功能受累的综合征”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30064,7 +30064,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050004,
+        500010004,
         'ectopic pregnancy',
         '异位妊娠，受精卵在子宫腔外着床',
         'ectopic pregnancy 是妇产科学中的临床常用词汇；中文释义为“异位妊娠，受精卵在子宫腔外着床”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30079,7 +30079,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050005,
+        500010005,
         'postpartum hemorrhage',
         '产后出血，分娩后异常大量出血',
         'postpartum hemorrhage 是妇产科学中的进阶词汇；中文释义为“产后出血，分娩后异常大量出血”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 PPH。',
@@ -30094,7 +30094,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050006,
+        500010006,
         'uterus',
         '子宫',
         'uterus 是妇产科学中的基础词汇；中文释义为“子宫”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30109,7 +30109,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050007,
+        500010007,
         'cervix',
         '宫颈',
         'cervix 是妇产科学中的基础词汇；中文释义为“宫颈”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30124,7 +30124,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050008,
+        500010008,
         'ovary',
         '卵巢',
         'ovary 是妇产科学中的基础词汇；中文释义为“卵巢”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30139,7 +30139,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050009,
+        500010009,
         'fallopian tube',
         '输卵管',
         'fallopian tube 是妇产科学中的基础词汇；中文释义为“输卵管”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30154,7 +30154,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050010,
+        500010010,
         'endometrium',
         '子宫内膜',
         'endometrium 是妇产科学中的基础词汇；中文释义为“子宫内膜”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30169,7 +30169,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050011,
+        500010011,
         'myometrium',
         '子宫肌层',
         'myometrium 是妇产科学中的基础词汇；中文释义为“子宫肌层”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30184,7 +30184,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050012,
+        500010012,
         'vagina',
         '阴道',
         'vagina 是妇产科学中的基础词汇；中文释义为“阴道”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30199,7 +30199,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050013,
+        500010013,
         'vulva',
         '外阴',
         'vulva 是妇产科学中的基础词汇；中文释义为“外阴”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30214,7 +30214,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050014,
+        500010014,
         'pelvis',
         '骨盆',
         'pelvis 是妇产科学中的基础词汇；中文释义为“骨盆”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30229,7 +30229,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050015,
+        500010015,
         'placenta',
         '胎盘',
         'placenta 是妇产科学中的基础词汇；中文释义为“胎盘”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30244,7 +30244,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050016,
+        500010016,
         'umbilical cord',
         '脐带',
         'umbilical cord 是妇产科学中的基础词汇；中文释义为“脐带”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30259,7 +30259,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050017,
+        500010017,
         'amniotic fluid',
         '羊水',
         'amniotic fluid 是妇产科学中的基础词汇；中文释义为“羊水”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30274,7 +30274,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050018,
+        500010018,
         'fetus',
         '胎儿',
         'fetus 是妇产科学中的基础词汇；中文释义为“胎儿”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30289,7 +30289,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050019,
+        500010019,
         'embryo',
         '胚胎',
         'embryo 是妇产科学中的基础词汇；中文释义为“胚胎”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30304,7 +30304,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050020,
+        500010020,
         'gestation',
         '妊娠',
         'gestation 是妇产科学中的基础词汇；中文释义为“妊娠”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30319,7 +30319,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050021,
+        500010021,
         'trimester',
         '孕期三阶段',
         'trimester 是妇产科学中的基础词汇；中文释义为“孕期三阶段”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30334,7 +30334,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050022,
+        500010022,
         'labor',
         '分娩发动',
         'labor 是妇产科学中的基础词汇；中文释义为“分娩发动”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30349,7 +30349,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050023,
+        500010023,
         'delivery',
         '分娩',
         'delivery 是妇产科学中的基础词汇；中文释义为“分娩”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30364,7 +30364,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050024,
+        500010024,
         'contraction',
         '宫缩',
         'contraction 是妇产科学中的基础词汇；中文释义为“宫缩”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30379,7 +30379,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050025,
+        500010025,
         'cervical dilation',
         '宫颈扩张',
         'cervical dilation 是妇产科学中的基础词汇；中文释义为“宫颈扩张”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30394,7 +30394,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050026,
+        500010026,
         'effacement',
         '宫颈消退',
         'effacement 是妇产科学中的基础词汇；中文释义为“宫颈消退”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30409,7 +30409,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050027,
+        500010027,
         'lochia',
         '恶露',
         'lochia 是妇产科学中的基础词汇；中文释义为“恶露”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30424,7 +30424,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050028,
+        500010028,
         'lactation',
         '哺乳',
         'lactation 是妇产科学中的基础词汇；中文释义为“哺乳”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30439,7 +30439,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050029,
+        500010029,
         'menstruation',
         '月经',
         'menstruation 是妇产科学中的基础词汇；中文释义为“月经”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30454,7 +30454,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050030,
+        500010030,
         'ovulation',
         '排卵',
         'ovulation 是妇产科学中的基础词汇；中文释义为“排卵”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30469,7 +30469,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050031,
+        500010031,
         'fertilization',
         '受精',
         'fertilization 是妇产科学中的基础词汇；中文释义为“受精”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30484,7 +30484,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050032,
+        500010032,
         'implantation',
         '着床',
         'implantation 是妇产科学中的基础词汇；中文释义为“着床”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30499,7 +30499,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050033,
+        500010033,
         'menopause',
         '绝经',
         'menopause 是妇产科学中的基础词汇；中文释义为“绝经”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30514,7 +30514,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050034,
+        500010034,
         'dysmenorrhea',
         '痛经',
         'dysmenorrhea 是妇产科学中的基础词汇；中文释义为“痛经”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30529,7 +30529,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050035,
+        500010035,
         'amenorrhea',
         '闭经',
         'amenorrhea 是妇产科学中的基础词汇；中文释义为“闭经”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30544,7 +30544,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050036,
+        500010036,
         'menorrhagia',
         '月经过多',
         'menorrhagia 是妇产科学中的基础词汇；中文释义为“月经过多”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30559,7 +30559,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050037,
+        500010037,
         'pelvic pain',
         '盆腔痛',
         'pelvic pain 是妇产科学中的基础词汇；中文释义为“盆腔痛”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30574,7 +30574,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050038,
+        500010038,
         'vaginal bleeding',
         '阴道出血',
         'vaginal bleeding 是妇产科学中的基础词汇；中文释义为“阴道出血”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30589,7 +30589,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050039,
+        500010039,
         'prenatal care',
         '产前保健',
         'prenatal care 是妇产科学中的基础词汇；中文释义为“产前保健”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30604,7 +30604,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050040,
+        500010040,
         'postnatal care',
         '产后保健',
         'postnatal care 是妇产科学中的基础词汇；中文释义为“产后保健”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30619,7 +30619,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050041,
+        500010041,
         'fetal heart rate',
         '胎心率',
         'fetal heart rate 是妇产科学中的基础词汇；中文释义为“胎心率”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 FHR。',
@@ -30634,7 +30634,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050042,
+        500010042,
         'fundal height',
         '宫底高度',
         'fundal height 是妇产科学中的基础词汇；中文释义为“宫底高度”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30649,7 +30649,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050043,
+        500010043,
         'birth weight',
         '出生体重',
         'birth weight 是妇产科学中的基础词汇；中文释义为“出生体重”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30664,7 +30664,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050044,
+        500010044,
         'Apgar score',
         '阿普加评分',
         'Apgar score 是妇产科学中的基础词汇；中文释义为“阿普加评分”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30679,7 +30679,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050045,
+        500010045,
         'gravida',
         '孕次',
         'gravida 是妇产科学中的基础词汇；中文释义为“孕次”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30694,7 +30694,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050046,
+        500010046,
         'parity',
         '产次',
         'parity 是妇产科学中的基础词汇；中文释义为“产次”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30709,7 +30709,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050047,
+        500010047,
         'puerperium',
         '产褥期',
         'puerperium 是妇产科学中的基础词汇；中文释义为“产褥期”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30724,7 +30724,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050048,
+        500010048,
         'adnexa',
         '附件',
         'adnexa 是妇产科学中的基础词汇；中文释义为“附件”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30739,7 +30739,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050049,
+        500010049,
         'perineum',
         '会阴',
         'perineum 是妇产科学中的基础词汇；中文释义为“会阴”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30754,7 +30754,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050050,
+        500010050,
         'gestational diabetes mellitus',
         '妊娠期糖尿病',
         'gestational diabetes mellitus 是妇产科学中的临床常用词汇；中文释义为“妊娠期糖尿病”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 GDM。',
@@ -30769,7 +30769,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050051,
+        500010051,
         'gestational hypertension',
         '妊娠期高血压',
         'gestational hypertension 是妇产科学中的临床常用词汇；中文释义为“妊娠期高血压”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30784,7 +30784,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050052,
+        500010052,
         'eclampsia',
         '子痫',
         'eclampsia 是妇产科学中的临床常用词汇；中文释义为“子痫”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30799,7 +30799,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050053,
+        500010053,
         'hyperemesis gravidarum',
         '妊娠剧吐',
         'hyperemesis gravidarum 是妇产科学中的临床常用词汇；中文释义为“妊娠剧吐”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30814,7 +30814,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050054,
+        500010054,
         'threatened abortion',
         '先兆流产',
         'threatened abortion 是妇产科学中的临床常用词汇；中文释义为“先兆流产”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30829,7 +30829,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050055,
+        500010055,
         'spontaneous abortion',
         '自然流产',
         'spontaneous abortion 是妇产科学中的临床常用词汇；中文释义为“自然流产”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30844,7 +30844,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050056,
+        500010056,
         'missed abortion',
         '稽留流产',
         'missed abortion 是妇产科学中的临床常用词汇；中文释义为“稽留流产”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30859,7 +30859,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050057,
+        500010057,
         'preterm labor',
         '早产临产',
         'preterm labor 是妇产科学中的临床常用词汇；中文释义为“早产临产”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30874,7 +30874,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050058,
+        500010058,
         'preterm premature rupture of membranes',
         '未足月胎膜早破',
         'preterm premature rupture of membranes 是妇产科学中的临床常用词汇；中文释义为“未足月胎膜早破”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 PPROM。',
@@ -30889,7 +30889,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050059,
+        500010059,
         'premature rupture of membranes',
         '胎膜早破',
         'premature rupture of membranes 是妇产科学中的临床常用词汇；中文释义为“胎膜早破”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 PROM。',
@@ -30904,7 +30904,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050060,
+        500010060,
         'placental abruption',
         '胎盘早剥',
         'placental abruption 是妇产科学中的临床常用词汇；中文释义为“胎盘早剥”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30919,7 +30919,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050061,
+        500010061,
         'fetal growth restriction',
         '胎儿生长受限',
         'fetal growth restriction 是妇产科学中的临床常用词汇；中文释义为“胎儿生长受限”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 FGR。',
@@ -30934,7 +30934,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050062,
+        500010062,
         'intrauterine growth restriction',
         '宫内生长受限',
         'intrauterine growth restriction 是妇产科学中的临床常用词汇；中文释义为“宫内生长受限”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 IUGR。',
@@ -30949,7 +30949,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050063,
+        500010063,
         'oligohydramnios',
         '羊水过少',
         'oligohydramnios 是妇产科学中的临床常用词汇；中文释义为“羊水过少”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30964,7 +30964,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050064,
+        500010064,
         'polyhydramnios',
         '羊水过多',
         'polyhydramnios 是妇产科学中的临床常用词汇；中文释义为“羊水过多”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30979,7 +30979,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050065,
+        500010065,
         'shoulder dystocia',
         '肩难产',
         'shoulder dystocia 是妇产科学中的临床常用词汇；中文释义为“肩难产”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -30994,7 +30994,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050066,
+        500010066,
         'breech presentation',
         '臀位',
         'breech presentation 是妇产科学中的临床常用词汇；中文释义为“臀位”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31009,7 +31009,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050067,
+        500010067,
         'cephalopelvic disproportion',
         '头盆不称',
         'cephalopelvic disproportion 是妇产科学中的临床常用词汇；中文释义为“头盆不称”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CPD。',
@@ -31024,7 +31024,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050068,
+        500010068,
         'uterine rupture',
         '子宫破裂',
         'uterine rupture 是妇产科学中的临床常用词汇；中文释义为“子宫破裂”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31039,7 +31039,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050069,
+        500010069,
         'cesarean section',
         '剖宫产',
         'cesarean section 是妇产科学中的临床常用词汇；中文释义为“剖宫产”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 C-section。',
@@ -31054,7 +31054,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050070,
+        500010070,
         'vaginal delivery',
         '阴道分娩',
         'vaginal delivery 是妇产科学中的临床常用词汇；中文释义为“阴道分娩”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31069,7 +31069,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050071,
+        500010071,
         'operative vaginal delivery',
         '阴道助产',
         'operative vaginal delivery 是妇产科学中的临床常用词汇；中文释义为“阴道助产”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31084,7 +31084,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050072,
+        500010072,
         'episiotomy',
         '会阴切开术',
         'episiotomy 是妇产科学中的临床常用词汇；中文释义为“会阴切开术”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31099,7 +31099,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050073,
+        500010073,
         'cervical cerclage',
         '宫颈环扎术',
         'cervical cerclage 是妇产科学中的临床常用词汇；中文释义为“宫颈环扎术”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31114,7 +31114,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050074,
+        500010074,
         'induction of labor',
         '引产',
         'induction of labor 是妇产科学中的临床常用词汇；中文释义为“引产”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31129,7 +31129,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050075,
+        500010075,
         'postpartum depression',
         '产后抑郁',
         'postpartum depression 是妇产科学中的临床常用词汇；中文释义为“产后抑郁”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 PPD。',
@@ -31144,7 +31144,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050076,
+        500010076,
         'mastitis',
         '乳腺炎',
         'mastitis 是妇产科学中的临床常用词汇；中文释义为“乳腺炎”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31159,7 +31159,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050077,
+        500010077,
         'endometriosis',
         '子宫内膜异位症',
         'endometriosis 是妇产科学中的临床常用词汇；中文释义为“子宫内膜异位症”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31174,7 +31174,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050078,
+        500010078,
         'adenomyosis',
         '子宫腺肌病',
         'adenomyosis 是妇产科学中的临床常用词汇；中文释义为“子宫腺肌病”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31189,7 +31189,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050079,
+        500010079,
         'uterine leiomyoma',
         '子宫肌瘤',
         'uterine leiomyoma 是妇产科学中的临床常用词汇；中文释义为“子宫肌瘤”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31204,7 +31204,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050080,
+        500010080,
         'ovarian cyst',
         '卵巢囊肿',
         'ovarian cyst 是妇产科学中的临床常用词汇；中文释义为“卵巢囊肿”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31219,7 +31219,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050081,
+        500010081,
         'polycystic ovary syndrome',
         '多囊卵巢综合征',
         'polycystic ovary syndrome 是妇产科学中的临床常用词汇；中文释义为“多囊卵巢综合征”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 PCOS。',
@@ -31234,7 +31234,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050082,
+        500010082,
         'pelvic inflammatory disease',
         '盆腔炎性疾病',
         'pelvic inflammatory disease 是妇产科学中的临床常用词汇；中文释义为“盆腔炎性疾病”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 PID。',
@@ -31249,7 +31249,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050083,
+        500010083,
         'cervicitis',
         '宫颈炎',
         'cervicitis 是妇产科学中的临床常用词汇；中文释义为“宫颈炎”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31264,7 +31264,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050084,
+        500010084,
         'vaginitis',
         '阴道炎',
         'vaginitis 是妇产科学中的临床常用词汇；中文释义为“阴道炎”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31279,7 +31279,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050085,
+        500010085,
         'cervical cancer',
         '宫颈癌',
         'cervical cancer 是妇产科学中的临床常用词汇；中文释义为“宫颈癌”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31294,7 +31294,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050086,
+        500010086,
         'endometrial cancer',
         '子宫内膜癌',
         'endometrial cancer 是妇产科学中的临床常用词汇；中文释义为“子宫内膜癌”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31309,7 +31309,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050087,
+        500010087,
         'ovarian cancer',
         '卵巢癌',
         'ovarian cancer 是妇产科学中的临床常用词汇；中文释义为“卵巢癌”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31324,7 +31324,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050088,
+        500010088,
         'endometrial hyperplasia',
         '子宫内膜增生',
         'endometrial hyperplasia 是妇产科学中的临床常用词汇；中文释义为“子宫内膜增生”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31339,7 +31339,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050089,
+        500010089,
         'infertility',
         '不孕症',
         'infertility 是妇产科学中的临床常用词汇；中文释义为“不孕症”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31354,7 +31354,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050090,
+        500010090,
         'abnormal uterine bleeding',
         '异常子宫出血',
         'abnormal uterine bleeding 是妇产科学中的临床常用词汇；中文释义为“异常子宫出血”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 AUB。',
@@ -31369,7 +31369,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050091,
+        500010091,
         'tubo-ovarian abscess',
         '输卵管卵巢脓肿',
         'tubo-ovarian abscess 是妇产科学中的临床常用词汇；中文释义为“输卵管卵巢脓肿”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 TOA。',
@@ -31384,7 +31384,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050092,
+        500010092,
         'ovarian torsion',
         '卵巢扭转',
         'ovarian torsion 是妇产科学中的临床常用词汇；中文释义为“卵巢扭转”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31399,7 +31399,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050093,
+        500010093,
         'cervical dysplasia',
         '宫颈上皮内瘤变',
         'cervical dysplasia 是妇产科学中的临床常用词汇；中文释义为“宫颈上皮内瘤变”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31414,7 +31414,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050094,
+        500010094,
         'nonstress test',
         '无应激试验',
         'nonstress test 是妇产科学中的进阶词汇；中文释义为“无应激试验”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 NST。',
@@ -31429,7 +31429,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050095,
+        500010095,
         'biophysical profile',
         '生物物理评分',
         'biophysical profile 是妇产科学中的进阶词汇；中文释义为“生物物理评分”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 BPP。',
@@ -31444,7 +31444,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050096,
+        500010096,
         'cardiotocography',
         '胎心宫缩监护',
         'cardiotocography 是妇产科学中的进阶词汇；中文释义为“胎心宫缩监护”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CTG。',
@@ -31459,7 +31459,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050097,
+        500010097,
         'amniocentesis',
         '羊膜腔穿刺',
         'amniocentesis 是妇产科学中的进阶词汇；中文释义为“羊膜腔穿刺”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31474,7 +31474,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050098,
+        500010098,
         'chorionic villus sampling',
         '绒毛取样',
         'chorionic villus sampling 是妇产科学中的进阶词汇；中文释义为“绒毛取样”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CVS。',
@@ -31489,7 +31489,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050099,
+        500010099,
         'Pap smear',
         '宫颈细胞学检查',
         'Pap smear 是妇产科学中的进阶词汇；中文释义为“宫颈细胞学检查”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31504,7 +31504,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050100,
+        500010100,
         'colposcopy',
         '阴道镜检查',
         'colposcopy 是妇产科学中的进阶词汇；中文释义为“阴道镜检查”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31519,7 +31519,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050101,
+        500010101,
         'hysteroscopy',
         '宫腔镜检查',
         'hysteroscopy 是妇产科学中的进阶词汇；中文释义为“宫腔镜检查”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31534,7 +31534,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050102,
+        500010102,
         'laparoscopy',
         '腹腔镜检查',
         'laparoscopy 是妇产科学中的进阶词汇；中文释义为“腹腔镜检查”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31549,7 +31549,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050103,
+        500010103,
         'hysterosalpingography',
         '子宫输卵管造影',
         'hysterosalpingography 是妇产科学中的进阶词汇；中文释义为“子宫输卵管造影”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 HSG。',
@@ -31564,7 +31564,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050104,
+        500010104,
         'endometrial biopsy',
         '子宫内膜活检',
         'endometrial biopsy 是妇产科学中的进阶词汇；中文释义为“子宫内膜活检”，常见于医学英语学习、病历阅读或临床沟通场景。',
@@ -31579,7 +31579,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050105,
+        500010105,
         'dilation and curettage',
         '刮宫术',
         'dilation and curettage 是妇产科学中的进阶词汇；中文释义为“刮宫术”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 D&C。',
@@ -31594,7 +31594,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050106,
+        500010106,
         'in vitro fertilization',
         '体外受精',
         'in vitro fertilization 是妇产科学中的进阶词汇；中文释义为“体外受精”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 IVF。',
@@ -31609,7 +31609,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050107,
+        500010107,
         'intrauterine insemination',
         '宫腔内人工授精',
         'intrauterine insemination 是妇产科学中的进阶词汇；中文释义为“宫腔内人工授精”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 IUI。',
@@ -31624,7 +31624,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050108,
+        500010108,
         'anti-Mullerian hormone',
         '抗缪勒管激素',
         'anti-Mullerian hormone 是妇产科学中的进阶词汇；中文释义为“抗缪勒管激素”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 AMH。',
@@ -31639,7 +31639,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050109,
+        500010109,
         'fetal fibronectin',
         '胎儿纤维连接蛋白',
         'fetal fibronectin 是妇产科学中的进阶词汇；中文释义为“胎儿纤维连接蛋白”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 fFN。',
@@ -31654,7 +31654,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050110,
+        500010110,
         'nuchal translucency',
         '颈项透明层',
         'nuchal translucency 是妇产科学中的进阶词汇；中文释义为“颈项透明层”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 NT。',
@@ -31669,7 +31669,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050111,
+        500010111,
         'crown-rump length',
         '头臀长',
         'crown-rump length 是妇产科学中的进阶词汇；中文释义为“头臀长”，常见于医学英语学习、病历阅读或临床沟通场景。常见缩写为 CRL。',
@@ -31684,7 +31684,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050112,
+        500010112,
         'early bleeding',
         '早期出血',
         'early bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31699,7 +31699,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050113,
+        500010113,
         'early hypertension',
         '早期高血压',
         'early hypertension 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期高血压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31714,7 +31714,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050114,
+        500010114,
         'early diabetes',
         '早期糖尿病',
         'early diabetes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期糖尿病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31729,7 +31729,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050115,
+        500010115,
         'early infection',
         '早期感染',
         'early infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31744,7 +31744,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050116,
+        500010116,
         'early labor',
         '早期临产',
         'early labor 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期临产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31759,7 +31759,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050117,
+        500010117,
         'early rupture of membranes',
         '早期胎膜破裂',
         'early rupture of membranes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31774,7 +31774,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050118,
+        500010118,
         'early fetal distress',
         '早期胎儿窘迫',
         'early fetal distress 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期胎儿窘迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31789,7 +31789,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050119,
+        500010119,
         'early growth restriction',
         '早期生长受限',
         'early growth restriction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期生长受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31804,7 +31804,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050120,
+        500010120,
         'early placental insufficiency',
         '早期胎盘功能不全',
         'early placental insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期胎盘功能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31819,7 +31819,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050121,
+        500010121,
         'early uterine contraction',
         '早期子宫收缩',
         'early uterine contraction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期子宫收缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31834,7 +31834,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050122,
+        500010122,
         'early cervical insufficiency',
         '早期宫颈机能不全',
         'early cervical insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期宫颈机能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31849,7 +31849,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050123,
+        500010123,
         'early placental abruption',
         '早期胎盘早剥',
         'early placental abruption 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期胎盘早剥”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31864,7 +31864,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050124,
+        500010124,
         'early membrane rupture',
         '早期胎膜破裂',
         'early membrane rupture 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31879,7 +31879,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050125,
+        500010125,
         'early fetal tachycardia',
         '早期胎儿心动过速',
         'early fetal tachycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期胎儿心动过速”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31894,7 +31894,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050126,
+        500010126,
         'early fetal bradycardia',
         '早期胎儿心动过缓',
         'early fetal bradycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期胎儿心动过缓”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31909,7 +31909,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050127,
+        500010127,
         'early preterm birth',
         '早期早产',
         'early preterm birth 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期早产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31924,7 +31924,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050128,
+        500010128,
         'early maternal fever',
         '早期母体发热',
         'early maternal fever 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期母体发热”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31939,7 +31939,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050129,
+        500010129,
         'early maternal anemia',
         '早期母体贫血',
         'early maternal anemia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期母体贫血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31954,7 +31954,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050130,
+        500010130,
         'early amniotic fluid abnormality',
         '早期羊水异常',
         'early amniotic fluid abnormality 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期羊水异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31969,7 +31969,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050131,
+        500010131,
         'early fetal anomaly',
         '早期胎儿异常',
         'early fetal anomaly 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期胎儿异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31984,7 +31984,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050132,
+        500010132,
         'late bleeding',
         '晚期出血',
         'late bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -31999,7 +31999,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050133,
+        500010133,
         'late hypertension',
         '晚期高血压',
         'late hypertension 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期高血压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32014,7 +32014,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050134,
+        500010134,
         'late diabetes',
         '晚期糖尿病',
         'late diabetes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期糖尿病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32029,7 +32029,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050135,
+        500010135,
         'late infection',
         '晚期感染',
         'late infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32044,7 +32044,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050136,
+        500010136,
         'late labor',
         '晚期临产',
         'late labor 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期临产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32059,7 +32059,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050137,
+        500010137,
         'late rupture of membranes',
         '晚期胎膜破裂',
         'late rupture of membranes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32074,7 +32074,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050138,
+        500010138,
         'late fetal distress',
         '晚期胎儿窘迫',
         'late fetal distress 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期胎儿窘迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32089,7 +32089,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050139,
+        500010139,
         'late growth restriction',
         '晚期生长受限',
         'late growth restriction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期生长受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32104,7 +32104,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050140,
+        500010140,
         'late placental insufficiency',
         '晚期胎盘功能不全',
         'late placental insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期胎盘功能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32119,7 +32119,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050141,
+        500010141,
         'late uterine contraction',
         '晚期子宫收缩',
         'late uterine contraction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期子宫收缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32134,7 +32134,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050142,
+        500010142,
         'late cervical insufficiency',
         '晚期宫颈机能不全',
         'late cervical insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期宫颈机能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32149,7 +32149,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050143,
+        500010143,
         'late placental abruption',
         '晚期胎盘早剥',
         'late placental abruption 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期胎盘早剥”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32164,7 +32164,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050144,
+        500010144,
         'late membrane rupture',
         '晚期胎膜破裂',
         'late membrane rupture 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32179,7 +32179,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050145,
+        500010145,
         'late fetal tachycardia',
         '晚期胎儿心动过速',
         'late fetal tachycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期胎儿心动过速”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32194,7 +32194,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050146,
+        500010146,
         'late fetal bradycardia',
         '晚期胎儿心动过缓',
         'late fetal bradycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期胎儿心动过缓”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32209,7 +32209,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050147,
+        500010147,
         'late preterm birth',
         '晚期早产',
         'late preterm birth 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期早产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32224,7 +32224,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050148,
+        500010148,
         'late maternal fever',
         '晚期母体发热',
         'late maternal fever 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期母体发热”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32239,7 +32239,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050149,
+        500010149,
         'late maternal anemia',
         '晚期母体贫血',
         'late maternal anemia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期母体贫血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32254,7 +32254,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050150,
+        500010150,
         'late amniotic fluid abnormality',
         '晚期羊水异常',
         'late amniotic fluid abnormality 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期羊水异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32269,7 +32269,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050151,
+        500010151,
         'late fetal anomaly',
         '晚期胎儿异常',
         'late fetal anomaly 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期胎儿异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32284,7 +32284,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050152,
+        500010152,
         'recurrent bleeding',
         '复发性出血',
         'recurrent bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32299,7 +32299,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050153,
+        500010153,
         'recurrent hypertension',
         '复发性高血压',
         'recurrent hypertension 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性高血压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32314,7 +32314,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050154,
+        500010154,
         'recurrent diabetes',
         '复发性糖尿病',
         'recurrent diabetes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性糖尿病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32329,7 +32329,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050155,
+        500010155,
         'recurrent infection',
         '复发性感染',
         'recurrent infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32344,7 +32344,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050156,
+        500010156,
         'recurrent labor',
         '复发性临产',
         'recurrent labor 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性临产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32359,7 +32359,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050157,
+        500010157,
         'recurrent rupture of membranes',
         '复发性胎膜破裂',
         'recurrent rupture of membranes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32374,7 +32374,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050158,
+        500010158,
         'recurrent fetal distress',
         '复发性胎儿窘迫',
         'recurrent fetal distress 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性胎儿窘迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32389,7 +32389,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050159,
+        500010159,
         'recurrent growth restriction',
         '复发性生长受限',
         'recurrent growth restriction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性生长受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32404,7 +32404,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050160,
+        500010160,
         'recurrent placental insufficiency',
         '复发性胎盘功能不全',
         'recurrent placental insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性胎盘功能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32419,7 +32419,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050161,
+        500010161,
         'recurrent uterine contraction',
         '复发性子宫收缩',
         'recurrent uterine contraction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性子宫收缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32434,7 +32434,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050162,
+        500010162,
         'recurrent cervical insufficiency',
         '复发性宫颈机能不全',
         'recurrent cervical insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性宫颈机能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32449,7 +32449,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050163,
+        500010163,
         'recurrent placental abruption',
         '复发性胎盘早剥',
         'recurrent placental abruption 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性胎盘早剥”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32464,7 +32464,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050164,
+        500010164,
         'recurrent membrane rupture',
         '复发性胎膜破裂',
         'recurrent membrane rupture 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32479,7 +32479,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050165,
+        500010165,
         'recurrent fetal tachycardia',
         '复发性胎儿心动过速',
         'recurrent fetal tachycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性胎儿心动过速”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32494,7 +32494,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050166,
+        500010166,
         'recurrent fetal bradycardia',
         '复发性胎儿心动过缓',
         'recurrent fetal bradycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性胎儿心动过缓”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32509,7 +32509,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050167,
+        500010167,
         'recurrent preterm birth',
         '复发性早产',
         'recurrent preterm birth 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性早产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32524,7 +32524,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050168,
+        500010168,
         'recurrent maternal fever',
         '复发性母体发热',
         'recurrent maternal fever 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性母体发热”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32539,7 +32539,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050169,
+        500010169,
         'recurrent maternal anemia',
         '复发性母体贫血',
         'recurrent maternal anemia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性母体贫血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32554,7 +32554,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050170,
+        500010170,
         'recurrent amniotic fluid abnormality',
         '复发性羊水异常',
         'recurrent amniotic fluid abnormality 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性羊水异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32569,7 +32569,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050171,
+        500010171,
         'recurrent fetal anomaly',
         '复发性胎儿异常',
         'recurrent fetal anomaly 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性胎儿异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32584,7 +32584,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050172,
+        500010172,
         'severe bleeding',
         '重度出血',
         'severe bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32599,7 +32599,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050173,
+        500010173,
         'severe hypertension',
         '重度高血压',
         'severe hypertension 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度高血压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32614,7 +32614,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050174,
+        500010174,
         'severe diabetes',
         '重度糖尿病',
         'severe diabetes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度糖尿病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32629,7 +32629,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050175,
+        500010175,
         'severe infection',
         '重度感染',
         'severe infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32644,7 +32644,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050176,
+        500010176,
         'severe labor',
         '重度临产',
         'severe labor 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度临产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32659,7 +32659,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050177,
+        500010177,
         'severe rupture of membranes',
         '重度胎膜破裂',
         'severe rupture of membranes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32674,7 +32674,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050178,
+        500010178,
         'severe fetal distress',
         '重度胎儿窘迫',
         'severe fetal distress 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度胎儿窘迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32689,7 +32689,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050179,
+        500010179,
         'severe growth restriction',
         '重度生长受限',
         'severe growth restriction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度生长受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32704,7 +32704,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050180,
+        500010180,
         'severe placental insufficiency',
         '重度胎盘功能不全',
         'severe placental insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度胎盘功能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32719,7 +32719,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050181,
+        500010181,
         'severe uterine contraction',
         '重度子宫收缩',
         'severe uterine contraction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度子宫收缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32734,7 +32734,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050182,
+        500010182,
         'severe cervical insufficiency',
         '重度宫颈机能不全',
         'severe cervical insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度宫颈机能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32749,7 +32749,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050183,
+        500010183,
         'severe placental abruption',
         '重度胎盘早剥',
         'severe placental abruption 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度胎盘早剥”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32764,7 +32764,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050184,
+        500010184,
         'severe membrane rupture',
         '重度胎膜破裂',
         'severe membrane rupture 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32779,7 +32779,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050185,
+        500010185,
         'severe fetal tachycardia',
         '重度胎儿心动过速',
         'severe fetal tachycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度胎儿心动过速”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32794,7 +32794,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050186,
+        500010186,
         'severe fetal bradycardia',
         '重度胎儿心动过缓',
         'severe fetal bradycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度胎儿心动过缓”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32809,7 +32809,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050187,
+        500010187,
         'severe preterm birth',
         '重度早产',
         'severe preterm birth 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度早产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32824,7 +32824,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050188,
+        500010188,
         'severe maternal fever',
         '重度母体发热',
         'severe maternal fever 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度母体发热”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32839,7 +32839,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050189,
+        500010189,
         'severe maternal anemia',
         '重度母体贫血',
         'severe maternal anemia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度母体贫血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32854,7 +32854,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050190,
+        500010190,
         'severe amniotic fluid abnormality',
         '重度羊水异常',
         'severe amniotic fluid abnormality 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度羊水异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32869,7 +32869,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050191,
+        500010191,
         'severe fetal anomaly',
         '重度胎儿异常',
         'severe fetal anomaly 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度胎儿异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32884,7 +32884,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050192,
+        500010192,
         'mild bleeding',
         '轻度出血',
         'mild bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32899,7 +32899,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050193,
+        500010193,
         'mild hypertension',
         '轻度高血压',
         'mild hypertension 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度高血压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32914,7 +32914,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050194,
+        500010194,
         'mild diabetes',
         '轻度糖尿病',
         'mild diabetes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度糖尿病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32929,7 +32929,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050195,
+        500010195,
         'mild infection',
         '轻度感染',
         'mild infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32944,7 +32944,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050196,
+        500010196,
         'mild labor',
         '轻度临产',
         'mild labor 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度临产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32959,7 +32959,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050197,
+        500010197,
         'mild rupture of membranes',
         '轻度胎膜破裂',
         'mild rupture of membranes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32974,7 +32974,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050198,
+        500010198,
         'mild fetal distress',
         '轻度胎儿窘迫',
         'mild fetal distress 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度胎儿窘迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -32989,7 +32989,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050199,
+        500010199,
         'mild growth restriction',
         '轻度生长受限',
         'mild growth restriction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度生长受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33004,7 +33004,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050200,
+        500010200,
         'mild placental insufficiency',
         '轻度胎盘功能不全',
         'mild placental insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度胎盘功能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33019,7 +33019,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050201,
+        500010201,
         'mild uterine contraction',
         '轻度子宫收缩',
         'mild uterine contraction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度子宫收缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33034,7 +33034,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050202,
+        500010202,
         'mild cervical insufficiency',
         '轻度宫颈机能不全',
         'mild cervical insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度宫颈机能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33049,7 +33049,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050203,
+        500010203,
         'mild placental abruption',
         '轻度胎盘早剥',
         'mild placental abruption 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度胎盘早剥”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33064,7 +33064,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050204,
+        500010204,
         'mild membrane rupture',
         '轻度胎膜破裂',
         'mild membrane rupture 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33079,7 +33079,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050205,
+        500010205,
         'mild fetal tachycardia',
         '轻度胎儿心动过速',
         'mild fetal tachycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度胎儿心动过速”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33094,7 +33094,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050206,
+        500010206,
         'mild fetal bradycardia',
         '轻度胎儿心动过缓',
         'mild fetal bradycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度胎儿心动过缓”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33109,7 +33109,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050207,
+        500010207,
         'mild preterm birth',
         '轻度早产',
         'mild preterm birth 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度早产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33124,7 +33124,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050208,
+        500010208,
         'mild maternal fever',
         '轻度母体发热',
         'mild maternal fever 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度母体发热”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33139,7 +33139,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050209,
+        500010209,
         'mild maternal anemia',
         '轻度母体贫血',
         'mild maternal anemia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度母体贫血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33154,7 +33154,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050210,
+        500010210,
         'mild amniotic fluid abnormality',
         '轻度羊水异常',
         'mild amniotic fluid abnormality 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度羊水异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33169,7 +33169,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050211,
+        500010211,
         'mild fetal anomaly',
         '轻度胎儿异常',
         'mild fetal anomaly 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度胎儿异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33184,7 +33184,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050212,
+        500010212,
         'antepartum bleeding',
         '产前出血',
         'antepartum bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33199,7 +33199,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050213,
+        500010213,
         'antepartum hypertension',
         '产前高血压',
         'antepartum hypertension 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前高血压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33214,7 +33214,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050214,
+        500010214,
         'antepartum diabetes',
         '产前糖尿病',
         'antepartum diabetes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前糖尿病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33229,7 +33229,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050215,
+        500010215,
         'antepartum infection',
         '产前感染',
         'antepartum infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33244,7 +33244,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050216,
+        500010216,
         'antepartum labor',
         '产前临产',
         'antepartum labor 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前临产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33259,7 +33259,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050217,
+        500010217,
         'antepartum rupture of membranes',
         '产前胎膜破裂',
         'antepartum rupture of membranes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33274,7 +33274,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050218,
+        500010218,
         'antepartum fetal distress',
         '产前胎儿窘迫',
         'antepartum fetal distress 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前胎儿窘迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33289,7 +33289,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050219,
+        500010219,
         'antepartum growth restriction',
         '产前生长受限',
         'antepartum growth restriction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前生长受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33304,7 +33304,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050220,
+        500010220,
         'antepartum placental insufficiency',
         '产前胎盘功能不全',
         'antepartum placental insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前胎盘功能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33319,7 +33319,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050221,
+        500010221,
         'antepartum uterine contraction',
         '产前子宫收缩',
         'antepartum uterine contraction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前子宫收缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33334,7 +33334,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050222,
+        500010222,
         'antepartum cervical insufficiency',
         '产前宫颈机能不全',
         'antepartum cervical insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前宫颈机能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33349,7 +33349,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050223,
+        500010223,
         'antepartum placental abruption',
         '产前胎盘早剥',
         'antepartum placental abruption 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前胎盘早剥”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33364,7 +33364,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050224,
+        500010224,
         'antepartum membrane rupture',
         '产前胎膜破裂',
         'antepartum membrane rupture 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33379,7 +33379,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050225,
+        500010225,
         'antepartum fetal tachycardia',
         '产前胎儿心动过速',
         'antepartum fetal tachycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前胎儿心动过速”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33394,7 +33394,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050226,
+        500010226,
         'antepartum fetal bradycardia',
         '产前胎儿心动过缓',
         'antepartum fetal bradycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前胎儿心动过缓”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33409,7 +33409,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050227,
+        500010227,
         'antepartum preterm birth',
         '产前早产',
         'antepartum preterm birth 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前早产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33424,7 +33424,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050228,
+        500010228,
         'antepartum maternal fever',
         '产前母体发热',
         'antepartum maternal fever 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前母体发热”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33439,7 +33439,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050229,
+        500010229,
         'antepartum maternal anemia',
         '产前母体贫血',
         'antepartum maternal anemia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前母体贫血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33454,7 +33454,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050230,
+        500010230,
         'antepartum amniotic fluid abnormality',
         '产前羊水异常',
         'antepartum amniotic fluid abnormality 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前羊水异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33469,7 +33469,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050231,
+        500010231,
         'antepartum fetal anomaly',
         '产前胎儿异常',
         'antepartum fetal anomaly 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产前胎儿异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33484,7 +33484,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050232,
+        500010232,
         'intrapartum bleeding',
         '产时出血',
         'intrapartum bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33499,7 +33499,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050233,
+        500010233,
         'intrapartum hypertension',
         '产时高血压',
         'intrapartum hypertension 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时高血压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33514,7 +33514,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050234,
+        500010234,
         'intrapartum diabetes',
         '产时糖尿病',
         'intrapartum diabetes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时糖尿病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33529,7 +33529,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050235,
+        500010235,
         'intrapartum infection',
         '产时感染',
         'intrapartum infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33544,7 +33544,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050236,
+        500010236,
         'intrapartum labor',
         '产时临产',
         'intrapartum labor 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时临产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33559,7 +33559,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050237,
+        500010237,
         'intrapartum rupture of membranes',
         '产时胎膜破裂',
         'intrapartum rupture of membranes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33574,7 +33574,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050238,
+        500010238,
         'intrapartum fetal distress',
         '产时胎儿窘迫',
         'intrapartum fetal distress 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时胎儿窘迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33589,7 +33589,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050239,
+        500010239,
         'intrapartum growth restriction',
         '产时生长受限',
         'intrapartum growth restriction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时生长受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33604,7 +33604,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050240,
+        500010240,
         'intrapartum placental insufficiency',
         '产时胎盘功能不全',
         'intrapartum placental insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时胎盘功能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33619,7 +33619,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050241,
+        500010241,
         'intrapartum uterine contraction',
         '产时子宫收缩',
         'intrapartum uterine contraction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时子宫收缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33634,7 +33634,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050242,
+        500010242,
         'intrapartum cervical insufficiency',
         '产时宫颈机能不全',
         'intrapartum cervical insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时宫颈机能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33649,7 +33649,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050243,
+        500010243,
         'intrapartum placental abruption',
         '产时胎盘早剥',
         'intrapartum placental abruption 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时胎盘早剥”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33664,7 +33664,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050244,
+        500010244,
         'intrapartum membrane rupture',
         '产时胎膜破裂',
         'intrapartum membrane rupture 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33679,7 +33679,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050245,
+        500010245,
         'intrapartum fetal tachycardia',
         '产时胎儿心动过速',
         'intrapartum fetal tachycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时胎儿心动过速”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33694,7 +33694,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050246,
+        500010246,
         'intrapartum fetal bradycardia',
         '产时胎儿心动过缓',
         'intrapartum fetal bradycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时胎儿心动过缓”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33709,7 +33709,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050247,
+        500010247,
         'intrapartum preterm birth',
         '产时早产',
         'intrapartum preterm birth 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时早产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33724,7 +33724,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050248,
+        500010248,
         'intrapartum maternal fever',
         '产时母体发热',
         'intrapartum maternal fever 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时母体发热”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33739,7 +33739,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050249,
+        500010249,
         'intrapartum maternal anemia',
         '产时母体贫血',
         'intrapartum maternal anemia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时母体贫血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33754,7 +33754,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050250,
+        500010250,
         'intrapartum amniotic fluid abnormality',
         '产时羊水异常',
         'intrapartum amniotic fluid abnormality 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时羊水异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33769,7 +33769,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050251,
+        500010251,
         'intrapartum fetal anomaly',
         '产时胎儿异常',
         'intrapartum fetal anomaly 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“产时胎儿异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33784,7 +33784,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050252,
+        500010252,
         'gestational bleeding',
         '妊娠期出血',
         'gestational bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33799,7 +33799,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050253,
+        500010253,
         'gestational diabetes',
         '妊娠期糖尿病',
         'gestational diabetes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期糖尿病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33814,7 +33814,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050254,
+        500010254,
         'gestational infection',
         '妊娠期感染',
         'gestational infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33829,7 +33829,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050255,
+        500010255,
         'gestational labor',
         '妊娠期临产',
         'gestational labor 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期临产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33844,7 +33844,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050256,
+        500010256,
         'gestational rupture of membranes',
         '妊娠期胎膜破裂',
         'gestational rupture of membranes 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33859,7 +33859,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050257,
+        500010257,
         'gestational fetal distress',
         '妊娠期胎儿窘迫',
         'gestational fetal distress 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期胎儿窘迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33874,7 +33874,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050258,
+        500010258,
         'gestational growth restriction',
         '妊娠期生长受限',
         'gestational growth restriction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期生长受限”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33889,7 +33889,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050259,
+        500010259,
         'gestational placental insufficiency',
         '妊娠期胎盘功能不全',
         'gestational placental insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期胎盘功能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33904,7 +33904,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050260,
+        500010260,
         'gestational uterine contraction',
         '妊娠期子宫收缩',
         'gestational uterine contraction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期子宫收缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33919,7 +33919,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050261,
+        500010261,
         'gestational cervical insufficiency',
         '妊娠期宫颈机能不全',
         'gestational cervical insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期宫颈机能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33934,7 +33934,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050262,
+        500010262,
         'gestational placental abruption',
         '妊娠期胎盘早剥',
         'gestational placental abruption 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期胎盘早剥”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33949,7 +33949,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050263,
+        500010263,
         'gestational membrane rupture',
         '妊娠期胎膜破裂',
         'gestational membrane rupture 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33964,7 +33964,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050264,
+        500010264,
         'gestational fetal tachycardia',
         '妊娠期胎儿心动过速',
         'gestational fetal tachycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期胎儿心动过速”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33979,7 +33979,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050265,
+        500010265,
         'gestational fetal bradycardia',
         '妊娠期胎儿心动过缓',
         'gestational fetal bradycardia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期胎儿心动过缓”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -33994,7 +33994,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050266,
+        500010266,
         'gestational preterm birth',
         '妊娠期早产',
         'gestational preterm birth 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期早产”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34009,7 +34009,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050267,
+        500010267,
         'gestational maternal fever',
         '妊娠期母体发热',
         'gestational maternal fever 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期母体发热”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34024,7 +34024,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050268,
+        500010268,
         'gestational maternal anemia',
         '妊娠期母体贫血',
         'gestational maternal anemia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期母体贫血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34039,7 +34039,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050269,
+        500010269,
         'gestational amniotic fluid abnormality',
         '妊娠期羊水异常',
         'gestational amniotic fluid abnormality 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期羊水异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34054,7 +34054,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050270,
+        500010270,
         'gestational fetal anomaly',
         '妊娠期胎儿异常',
         'gestational fetal anomaly 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“妊娠期胎儿异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34069,7 +34069,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050271,
+        500010271,
         'acute pelvic pain',
         '急性盆腔痛',
         'acute pelvic pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性盆腔痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34084,7 +34084,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050272,
+        500010272,
         'acute vaginal bleeding',
         '急性阴道出血',
         'acute vaginal bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性阴道出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34099,7 +34099,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050273,
+        500010273,
         'acute vaginal discharge',
         '急性阴道分泌物',
         'acute vaginal discharge 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性阴道分泌物”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34114,7 +34114,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050274,
+        500010274,
         'acute cervicitis',
         '急性宫颈炎',
         'acute cervicitis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性宫颈炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34129,7 +34129,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050275,
+        500010275,
         'acute vaginitis',
         '急性阴道炎',
         'acute vaginitis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性阴道炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34144,7 +34144,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050276,
+        500010276,
         'acute endometriosis',
         '急性子宫内膜异位症',
         'acute endometriosis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性子宫内膜异位症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34159,7 +34159,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050277,
+        500010277,
         'acute adenomyosis',
         '急性子宫腺肌病',
         'acute adenomyosis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性子宫腺肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34174,7 +34174,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050278,
+        500010278,
         'acute ovarian cyst',
         '急性卵巢囊肿',
         'acute ovarian cyst 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性卵巢囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34189,7 +34189,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050279,
+        500010279,
         'acute adnexal mass',
         '急性附件包块',
         'acute adnexal mass 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性附件包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34204,7 +34204,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050280,
+        500010280,
         'acute pelvic mass',
         '急性盆腔包块',
         'acute pelvic mass 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性盆腔包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34219,7 +34219,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050281,
+        500010281,
         'acute infertility',
         '急性不孕',
         'acute infertility 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性不孕”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34234,7 +34234,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050282,
+        500010282,
         'acute menstrual disorder',
         '急性月经紊乱',
         'acute menstrual disorder 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性月经紊乱”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34249,7 +34249,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050283,
+        500010283,
         'acute dysmenorrhea',
         '急性痛经',
         'acute dysmenorrhea 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性痛经”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34264,7 +34264,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050284,
+        500010284,
         'acute amenorrhea',
         '急性闭经',
         'acute amenorrhea 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性闭经”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34279,7 +34279,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050285,
+        500010285,
         'acute abnormal uterine bleeding',
         '急性异常子宫出血',
         'acute abnormal uterine bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性异常子宫出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34294,7 +34294,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050286,
+        500010286,
         'acute endometrial lesion',
         '急性子宫内膜病变',
         'acute endometrial lesion 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性子宫内膜病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34309,7 +34309,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050287,
+        500010287,
         'acute vulvar pain',
         '急性外阴痛',
         'acute vulvar pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性外阴痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34324,7 +34324,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050288,
+        500010288,
         'acute breast pain',
         '急性乳房痛',
         'acute breast pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性乳房痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34339,7 +34339,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050289,
+        500010289,
         'acute pelvic infection',
         '急性盆腔感染',
         'acute pelvic infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性盆腔感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34354,7 +34354,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050290,
+        500010290,
         'acute tubo-ovarian abscess',
         '急性输卵管卵巢脓肿',
         'acute tubo-ovarian abscess 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“急性输卵管卵巢脓肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34369,7 +34369,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050291,
+        500010291,
         'chronic pelvic pain',
         '慢性盆腔痛',
         'chronic pelvic pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性盆腔痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34384,7 +34384,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050292,
+        500010292,
         'chronic vaginal bleeding',
         '慢性阴道出血',
         'chronic vaginal bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性阴道出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34399,7 +34399,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050293,
+        500010293,
         'chronic vaginal discharge',
         '慢性阴道分泌物',
         'chronic vaginal discharge 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性阴道分泌物”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34414,7 +34414,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050294,
+        500010294,
         'chronic cervicitis',
         '慢性宫颈炎',
         'chronic cervicitis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性宫颈炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34429,7 +34429,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050295,
+        500010295,
         'chronic vaginitis',
         '慢性阴道炎',
         'chronic vaginitis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性阴道炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34444,7 +34444,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050296,
+        500010296,
         'chronic endometriosis',
         '慢性子宫内膜异位症',
         'chronic endometriosis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性子宫内膜异位症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34459,7 +34459,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050297,
+        500010297,
         'chronic adenomyosis',
         '慢性子宫腺肌病',
         'chronic adenomyosis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性子宫腺肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34474,7 +34474,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050298,
+        500010298,
         'chronic ovarian cyst',
         '慢性卵巢囊肿',
         'chronic ovarian cyst 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性卵巢囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34489,7 +34489,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050299,
+        500010299,
         'chronic adnexal mass',
         '慢性附件包块',
         'chronic adnexal mass 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性附件包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34504,7 +34504,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050300,
+        500010300,
         'chronic pelvic mass',
         '慢性盆腔包块',
         'chronic pelvic mass 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性盆腔包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34519,7 +34519,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050301,
+        500010301,
         'chronic infertility',
         '慢性不孕',
         'chronic infertility 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性不孕”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34534,7 +34534,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050302,
+        500010302,
         'chronic menstrual disorder',
         '慢性月经紊乱',
         'chronic menstrual disorder 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性月经紊乱”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34549,7 +34549,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050303,
+        500010303,
         'chronic dysmenorrhea',
         '慢性痛经',
         'chronic dysmenorrhea 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性痛经”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34564,7 +34564,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050304,
+        500010304,
         'chronic amenorrhea',
         '慢性闭经',
         'chronic amenorrhea 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性闭经”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34579,7 +34579,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050305,
+        500010305,
         'chronic abnormal uterine bleeding',
         '慢性异常子宫出血',
         'chronic abnormal uterine bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性异常子宫出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34594,7 +34594,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050306,
+        500010306,
         'chronic endometrial lesion',
         '慢性子宫内膜病变',
         'chronic endometrial lesion 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性子宫内膜病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34609,7 +34609,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050307,
+        500010307,
         'chronic vulvar pain',
         '慢性外阴痛',
         'chronic vulvar pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性外阴痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34624,7 +34624,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050308,
+        500010308,
         'chronic breast pain',
         '慢性乳房痛',
         'chronic breast pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性乳房痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34639,7 +34639,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050309,
+        500010309,
         'chronic pelvic infection',
         '慢性盆腔感染',
         'chronic pelvic infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性盆腔感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34654,7 +34654,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050310,
+        500010310,
         'chronic tubo-ovarian abscess',
         '慢性输卵管卵巢脓肿',
         'chronic tubo-ovarian abscess 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“慢性输卵管卵巢脓肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34669,7 +34669,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050311,
+        500010311,
         'recurrent pelvic pain',
         '复发性盆腔痛',
         'recurrent pelvic pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性盆腔痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34684,7 +34684,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050312,
+        500010312,
         'recurrent vaginal bleeding',
         '复发性阴道出血',
         'recurrent vaginal bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性阴道出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34699,7 +34699,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050313,
+        500010313,
         'recurrent vaginal discharge',
         '复发性阴道分泌物',
         'recurrent vaginal discharge 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性阴道分泌物”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34714,7 +34714,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050314,
+        500010314,
         'recurrent cervicitis',
         '复发性宫颈炎',
         'recurrent cervicitis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性宫颈炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34729,7 +34729,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050315,
+        500010315,
         'recurrent vaginitis',
         '复发性阴道炎',
         'recurrent vaginitis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性阴道炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34744,7 +34744,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050316,
+        500010316,
         'recurrent endometriosis',
         '复发性子宫内膜异位症',
         'recurrent endometriosis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性子宫内膜异位症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34759,7 +34759,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050317,
+        500010317,
         'recurrent adenomyosis',
         '复发性子宫腺肌病',
         'recurrent adenomyosis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性子宫腺肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34774,7 +34774,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050318,
+        500010318,
         'recurrent ovarian cyst',
         '复发性卵巢囊肿',
         'recurrent ovarian cyst 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性卵巢囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34789,7 +34789,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050319,
+        500010319,
         'recurrent adnexal mass',
         '复发性附件包块',
         'recurrent adnexal mass 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性附件包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34804,7 +34804,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050320,
+        500010320,
         'recurrent pelvic mass',
         '复发性盆腔包块',
         'recurrent pelvic mass 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性盆腔包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34819,7 +34819,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050321,
+        500010321,
         'recurrent infertility',
         '复发性不孕',
         'recurrent infertility 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性不孕”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34834,7 +34834,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050322,
+        500010322,
         'recurrent menstrual disorder',
         '复发性月经紊乱',
         'recurrent menstrual disorder 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性月经紊乱”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34849,7 +34849,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050323,
+        500010323,
         'recurrent dysmenorrhea',
         '复发性痛经',
         'recurrent dysmenorrhea 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性痛经”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34864,7 +34864,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050324,
+        500010324,
         'recurrent amenorrhea',
         '复发性闭经',
         'recurrent amenorrhea 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性闭经”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34879,7 +34879,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050325,
+        500010325,
         'recurrent abnormal uterine bleeding',
         '复发性异常子宫出血',
         'recurrent abnormal uterine bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性异常子宫出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34894,7 +34894,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050326,
+        500010326,
         'recurrent endometrial lesion',
         '复发性子宫内膜病变',
         'recurrent endometrial lesion 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性子宫内膜病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34909,7 +34909,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050327,
+        500010327,
         'recurrent vulvar pain',
         '复发性外阴痛',
         'recurrent vulvar pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性外阴痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34924,7 +34924,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050328,
+        500010328,
         'recurrent breast pain',
         '复发性乳房痛',
         'recurrent breast pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性乳房痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34939,7 +34939,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050329,
+        500010329,
         'recurrent pelvic infection',
         '复发性盆腔感染',
         'recurrent pelvic infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性盆腔感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34954,7 +34954,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050330,
+        500010330,
         'recurrent tubo-ovarian abscess',
         '复发性输卵管卵巢脓肿',
         'recurrent tubo-ovarian abscess 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“复发性输卵管卵巢脓肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34969,7 +34969,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050331,
+        500010331,
         'severe pelvic pain',
         '重度盆腔痛',
         'severe pelvic pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度盆腔痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34984,7 +34984,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050332,
+        500010332,
         'severe vaginal bleeding',
         '重度阴道出血',
         'severe vaginal bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度阴道出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -34999,7 +34999,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050333,
+        500010333,
         'severe vaginal discharge',
         '重度阴道分泌物',
         'severe vaginal discharge 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度阴道分泌物”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35014,7 +35014,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050334,
+        500010334,
         'severe cervicitis',
         '重度宫颈炎',
         'severe cervicitis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度宫颈炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35029,7 +35029,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050335,
+        500010335,
         'severe vaginitis',
         '重度阴道炎',
         'severe vaginitis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度阴道炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35044,7 +35044,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050336,
+        500010336,
         'severe endometriosis',
         '重度子宫内膜异位症',
         'severe endometriosis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度子宫内膜异位症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35059,7 +35059,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050337,
+        500010337,
         'severe adenomyosis',
         '重度子宫腺肌病',
         'severe adenomyosis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度子宫腺肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35074,7 +35074,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050338,
+        500010338,
         'severe ovarian cyst',
         '重度卵巢囊肿',
         'severe ovarian cyst 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度卵巢囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35089,7 +35089,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050339,
+        500010339,
         'severe adnexal mass',
         '重度附件包块',
         'severe adnexal mass 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度附件包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35104,7 +35104,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050340,
+        500010340,
         'severe pelvic mass',
         '重度盆腔包块',
         'severe pelvic mass 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度盆腔包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35119,7 +35119,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050341,
+        500010341,
         'severe infertility',
         '重度不孕',
         'severe infertility 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度不孕”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35134,7 +35134,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050342,
+        500010342,
         'severe menstrual disorder',
         '重度月经紊乱',
         'severe menstrual disorder 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度月经紊乱”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35149,7 +35149,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050343,
+        500010343,
         'severe dysmenorrhea',
         '重度痛经',
         'severe dysmenorrhea 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度痛经”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35164,7 +35164,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050344,
+        500010344,
         'severe amenorrhea',
         '重度闭经',
         'severe amenorrhea 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度闭经”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35179,7 +35179,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050345,
+        500010345,
         'severe abnormal uterine bleeding',
         '重度异常子宫出血',
         'severe abnormal uterine bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度异常子宫出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35194,7 +35194,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050346,
+        500010346,
         'severe endometrial lesion',
         '重度子宫内膜病变',
         'severe endometrial lesion 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度子宫内膜病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35209,7 +35209,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050347,
+        500010347,
         'severe vulvar pain',
         '重度外阴痛',
         'severe vulvar pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度外阴痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35224,7 +35224,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050348,
+        500010348,
         'severe breast pain',
         '重度乳房痛',
         'severe breast pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度乳房痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35239,7 +35239,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050349,
+        500010349,
         'severe pelvic infection',
         '重度盆腔感染',
         'severe pelvic infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度盆腔感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35254,7 +35254,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050350,
+        500010350,
         'severe tubo-ovarian abscess',
         '重度输卵管卵巢脓肿',
         'severe tubo-ovarian abscess 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度输卵管卵巢脓肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35269,7 +35269,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050351,
+        500010351,
         'mild pelvic pain',
         '轻度盆腔痛',
         'mild pelvic pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度盆腔痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35284,7 +35284,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050352,
+        500010352,
         'mild vaginal bleeding',
         '轻度阴道出血',
         'mild vaginal bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度阴道出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35299,7 +35299,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050353,
+        500010353,
         'mild vaginal discharge',
         '轻度阴道分泌物',
         'mild vaginal discharge 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度阴道分泌物”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35314,7 +35314,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050354,
+        500010354,
         'mild cervicitis',
         '轻度宫颈炎',
         'mild cervicitis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度宫颈炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35329,7 +35329,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050355,
+        500010355,
         'mild vaginitis',
         '轻度阴道炎',
         'mild vaginitis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度阴道炎”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35344,7 +35344,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050356,
+        500010356,
         'mild endometriosis',
         '轻度子宫内膜异位症',
         'mild endometriosis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度子宫内膜异位症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35359,7 +35359,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050357,
+        500010357,
         'mild adenomyosis',
         '轻度子宫腺肌病',
         'mild adenomyosis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度子宫腺肌病”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35374,7 +35374,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050358,
+        500010358,
         'mild ovarian cyst',
         '轻度卵巢囊肿',
         'mild ovarian cyst 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度卵巢囊肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35389,7 +35389,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050359,
+        500010359,
         'mild adnexal mass',
         '轻度附件包块',
         'mild adnexal mass 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度附件包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35404,7 +35404,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050360,
+        500010360,
         'mild pelvic mass',
         '轻度盆腔包块',
         'mild pelvic mass 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度盆腔包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35419,7 +35419,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050361,
+        500010361,
         'mild infertility',
         '轻度不孕',
         'mild infertility 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度不孕”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35434,7 +35434,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050362,
+        500010362,
         'mild menstrual disorder',
         '轻度月经紊乱',
         'mild menstrual disorder 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度月经紊乱”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35449,7 +35449,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050363,
+        500010363,
         'mild dysmenorrhea',
         '轻度痛经',
         'mild dysmenorrhea 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度痛经”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35464,7 +35464,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050364,
+        500010364,
         'mild amenorrhea',
         '轻度闭经',
         'mild amenorrhea 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度闭经”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35479,7 +35479,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050365,
+        500010365,
         'mild abnormal uterine bleeding',
         '轻度异常子宫出血',
         'mild abnormal uterine bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度异常子宫出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35494,7 +35494,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050366,
+        500010366,
         'mild endometrial lesion',
         '轻度子宫内膜病变',
         'mild endometrial lesion 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度子宫内膜病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35509,7 +35509,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050367,
+        500010367,
         'mild vulvar pain',
         '轻度外阴痛',
         'mild vulvar pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度外阴痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35524,7 +35524,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050368,
+        500010368,
         'mild breast pain',
         '轻度乳房痛',
         'mild breast pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度乳房痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35539,7 +35539,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050369,
+        500010369,
         'mild pelvic infection',
         '轻度盆腔感染',
         'mild pelvic infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度盆腔感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35554,7 +35554,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050370,
+        500010370,
         'mild tubo-ovarian abscess',
         '轻度输卵管卵巢脓肿',
         'mild tubo-ovarian abscess 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“轻度输卵管卵巢脓肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35569,7 +35569,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050371,
+        500010371,
         'early postpartum bleeding',
         '早期产后出血',
         'early postpartum bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期产后出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35584,7 +35584,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050372,
+        500010372,
         'early postpartum infection',
         '早期产后感染',
         'early postpartum infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期产后感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35599,7 +35599,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050373,
+        500010373,
         'early postpartum fever',
         '早期产后发热',
         'early postpartum fever 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期产后发热”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35614,7 +35614,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050374,
+        500010374,
         'early postpartum pain',
         '早期产后疼痛',
         'early postpartum pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期产后疼痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35629,7 +35629,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050375,
+        500010375,
         'early postpartum uterine atony',
         '早期产后子宫收缩乏力',
         'early postpartum uterine atony 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期产后子宫收缩乏力”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35644,7 +35644,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050376,
+        500010376,
         'early postpartum lactation problem',
         '早期产后哺乳问题',
         'early postpartum lactation problem 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期产后哺乳问题”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35659,7 +35659,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050377,
+        500010377,
         'early postpartum wound infection',
         '早期产后切口感染',
         'early postpartum wound infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期产后切口感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35674,7 +35674,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050378,
+        500010378,
         'early postpartum depression',
         '早期产后抑郁',
         'early postpartum depression 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期产后抑郁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35689,7 +35689,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050379,
+        500010379,
         'early postpartum thrombosis',
         '早期产后血栓形成',
         'early postpartum thrombosis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期产后血栓形成”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35704,7 +35704,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050380,
+        500010380,
         'early postpartum anemia',
         '早期产后贫血',
         'early postpartum anemia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“早期产后贫血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35719,7 +35719,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050381,
+        500010381,
         'late postpartum bleeding',
         '晚期产后出血',
         'late postpartum bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期产后出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35734,7 +35734,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050382,
+        500010382,
         'late postpartum infection',
         '晚期产后感染',
         'late postpartum infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期产后感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35749,7 +35749,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050383,
+        500010383,
         'late postpartum fever',
         '晚期产后发热',
         'late postpartum fever 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期产后发热”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35764,7 +35764,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050384,
+        500010384,
         'late postpartum pain',
         '晚期产后疼痛',
         'late postpartum pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期产后疼痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35779,7 +35779,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050385,
+        500010385,
         'late postpartum uterine atony',
         '晚期产后子宫收缩乏力',
         'late postpartum uterine atony 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期产后子宫收缩乏力”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35794,7 +35794,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050386,
+        500010386,
         'late postpartum lactation problem',
         '晚期产后哺乳问题',
         'late postpartum lactation problem 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期产后哺乳问题”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35809,7 +35809,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050387,
+        500010387,
         'late postpartum wound infection',
         '晚期产后切口感染',
         'late postpartum wound infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期产后切口感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35824,7 +35824,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050388,
+        500010388,
         'late postpartum depression',
         '晚期产后抑郁',
         'late postpartum depression 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期产后抑郁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35839,7 +35839,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050389,
+        500010389,
         'late postpartum thrombosis',
         '晚期产后血栓形成',
         'late postpartum thrombosis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期产后血栓形成”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35854,7 +35854,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050390,
+        500010390,
         'late postpartum anemia',
         '晚期产后贫血',
         'late postpartum anemia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“晚期产后贫血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35869,7 +35869,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050391,
+        500010391,
         'severe postpartum bleeding',
         '重度产后出血',
         'severe postpartum bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度产后出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35884,7 +35884,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050392,
+        500010392,
         'severe postpartum infection',
         '重度产后感染',
         'severe postpartum infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度产后感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35899,7 +35899,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050393,
+        500010393,
         'severe postpartum fever',
         '重度产后发热',
         'severe postpartum fever 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度产后发热”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35914,7 +35914,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050394,
+        500010394,
         'severe postpartum pain',
         '重度产后疼痛',
         'severe postpartum pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度产后疼痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35929,7 +35929,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050395,
+        500010395,
         'severe postpartum uterine atony',
         '重度产后子宫收缩乏力',
         'severe postpartum uterine atony 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度产后子宫收缩乏力”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35944,7 +35944,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050396,
+        500010396,
         'severe postpartum lactation problem',
         '重度产后哺乳问题',
         'severe postpartum lactation problem 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度产后哺乳问题”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35959,7 +35959,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050397,
+        500010397,
         'severe postpartum wound infection',
         '重度产后切口感染',
         'severe postpartum wound infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度产后切口感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35974,7 +35974,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050398,
+        500010398,
         'severe postpartum depression',
         '重度产后抑郁',
         'severe postpartum depression 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度产后抑郁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -35989,7 +35989,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050399,
+        500010399,
         'severe postpartum thrombosis',
         '重度产后血栓形成',
         'severe postpartum thrombosis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度产后血栓形成”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36004,7 +36004,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050400,
+        500010400,
         'severe postpartum anemia',
         '重度产后贫血',
         'severe postpartum anemia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“重度产后贫血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36019,7 +36019,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050401,
+        500010401,
         'recurrent postpartum bleeding',
         '复发性产后出血',
         'recurrent postpartum bleeding 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“复发性产后出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36034,7 +36034,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050402,
+        500010402,
         'recurrent postpartum infection',
         '复发性产后感染',
         'recurrent postpartum infection 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“复发性产后感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36049,7 +36049,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050403,
+        500010403,
         'recurrent postpartum fever',
         '复发性产后发热',
         'recurrent postpartum fever 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“复发性产后发热”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36064,7 +36064,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050404,
+        500010404,
         'recurrent postpartum pain',
         '复发性产后疼痛',
         'recurrent postpartum pain 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“复发性产后疼痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36079,7 +36079,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050405,
+        500010405,
         'recurrent postpartum uterine atony',
         '复发性产后子宫收缩乏力',
         'recurrent postpartum uterine atony 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“复发性产后子宫收缩乏力”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36094,7 +36094,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050406,
+        500010406,
         'recurrent postpartum lactation problem',
         '复发性产后哺乳问题',
         'recurrent postpartum lactation problem 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“复发性产后哺乳问题”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36109,7 +36109,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050407,
+        500010407,
         'recurrent postpartum wound infection',
         '复发性产后切口感染',
         'recurrent postpartum wound infection 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“复发性产后切口感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36124,7 +36124,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050408,
+        500010408,
         'recurrent postpartum depression',
         '复发性产后抑郁',
         'recurrent postpartum depression 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“复发性产后抑郁”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36139,7 +36139,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050409,
+        500010409,
         'recurrent postpartum thrombosis',
         '复发性产后血栓形成',
         'recurrent postpartum thrombosis 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“复发性产后血栓形成”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36154,7 +36154,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050410,
+        500010410,
         'recurrent postpartum anemia',
         '复发性产后贫血',
         'recurrent postpartum anemia 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“复发性产后贫血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36169,7 +36169,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050411,
+        500010411,
         'uterine bleeding',
         '子宫出血',
         'uterine bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“子宫出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36184,7 +36184,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050412,
+        500010412,
         'uterine infection',
         '子宫感染',
         'uterine infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“子宫感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36199,7 +36199,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050413,
+        500010413,
         'uterine inflammation',
         '子宫炎症',
         'uterine inflammation 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“子宫炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36214,7 +36214,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050414,
+        500010414,
         'uterine mass',
         '子宫包块',
         'uterine mass 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“子宫包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36229,7 +36229,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050415,
+        500010415,
         'uterine prolapse',
         '子宫脱垂',
         'uterine prolapse 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“子宫脱垂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36244,7 +36244,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050416,
+        500010416,
         'uterine dysfunction',
         '子宫功能障碍',
         'uterine dysfunction 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“子宫功能障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36259,7 +36259,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050417,
+        500010417,
         'uterine hyperplasia',
         '子宫增生',
         'uterine hyperplasia 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“子宫增生”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36274,7 +36274,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050418,
+        500010418,
         'uterine atrophy',
         '子宫萎缩',
         'uterine atrophy 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“子宫萎缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36289,7 +36289,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050419,
+        500010419,
         'uterine pain',
         '子宫疼痛',
         'uterine pain 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“子宫疼痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36304,7 +36304,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050420,
+        500010420,
         'uterine scar dehiscence',
         '子宫瘢痕裂开',
         'uterine scar dehiscence 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“子宫瘢痕裂开”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36319,7 +36319,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050421,
+        500010421,
         'cervical bleeding',
         '宫颈出血',
         'cervical bleeding 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“宫颈出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36334,7 +36334,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050422,
+        500010422,
         'cervical infection',
         '宫颈感染',
         'cervical infection 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“宫颈感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36349,7 +36349,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050423,
+        500010423,
         'cervical inflammation',
         '宫颈炎症',
         'cervical inflammation 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“宫颈炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36364,7 +36364,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050424,
+        500010424,
         'cervical mass',
         '宫颈包块',
         'cervical mass 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“宫颈包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36379,7 +36379,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050425,
+        500010425,
         'cervical insufficiency',
         '宫颈机能不全',
         'cervical insufficiency 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“宫颈机能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36394,7 +36394,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050426,
+        500010426,
         'cervical stenosis',
         '宫颈狭窄',
         'cervical stenosis 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“宫颈狭窄”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36409,7 +36409,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050427,
+        500010427,
         'cervical discharge',
         '宫颈分泌物',
         'cervical discharge 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“宫颈分泌物”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36424,7 +36424,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050428,
+        500010428,
         'cervical shortening',
         '宫颈缩短',
         'cervical shortening 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“宫颈缩短”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36439,7 +36439,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050429,
+        500010429,
         'ovarian mass',
         '卵巢包块',
         'ovarian mass 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“卵巢包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36454,7 +36454,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050430,
+        500010430,
         'ovarian hyperstimulation',
         '卵巢过度刺激',
         'ovarian hyperstimulation 是妇产科学中的临床常用词汇，属于组合医学表达；中文释义为“卵巢过度刺激”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36469,7 +36469,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050431,
+        500010431,
         'ovarian dysfunction',
         '卵巢功能障碍',
         'ovarian dysfunction 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“卵巢功能障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36484,7 +36484,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050432,
+        500010432,
         'ovarian reserve decline',
         '卵巢储备下降',
         'ovarian reserve decline 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“卵巢储备下降”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36499,7 +36499,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050433,
+        500010433,
         'ovarian follicle rupture',
         '卵巢卵泡破裂',
         'ovarian follicle rupture 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“卵巢卵泡破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36514,7 +36514,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050434,
+        500010434,
         'ovarian neoplasm',
         '卵巢肿瘤',
         'ovarian neoplasm 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“卵巢肿瘤”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36529,7 +36529,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050435,
+        500010435,
         'fallopian tube obstruction',
         '输卵管梗阻',
         'fallopian tube obstruction 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“输卵管梗阻”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36544,7 +36544,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050436,
+        500010436,
         'fallopian tube infection',
         '输卵管感染',
         'fallopian tube infection 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“输卵管感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36559,7 +36559,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050437,
+        500010437,
         'fallopian tube inflammation',
         '输卵管炎症',
         'fallopian tube inflammation 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“输卵管炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36574,7 +36574,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050438,
+        500010438,
         'fallopian tube torsion',
         '输卵管扭转',
         'fallopian tube torsion 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“输卵管扭转”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36589,7 +36589,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050439,
+        500010439,
         'fallopian tube rupture',
         '输卵管破裂',
         'fallopian tube rupture 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“输卵管破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36604,7 +36604,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050440,
+        500010440,
         'fallopian tube ectopic implantation',
         '输卵管异位着床',
         'fallopian tube ectopic implantation 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“输卵管异位着床”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36619,7 +36619,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050441,
+        500010441,
         'fallopian tube adhesion',
         '输卵管粘连',
         'fallopian tube adhesion 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“输卵管粘连”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36634,7 +36634,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050442,
+        500010442,
         'fallopian tube hydrosalpinx',
         '输卵管积水',
         'fallopian tube hydrosalpinx 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“输卵管积水”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36649,7 +36649,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050443,
+        500010443,
         'endometrial bleeding',
         '子宫内膜出血',
         'endometrial bleeding 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“子宫内膜出血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36664,7 +36664,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050444,
+        500010444,
         'endometrial atrophy',
         '子宫内膜萎缩',
         'endometrial atrophy 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“子宫内膜萎缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36679,7 +36679,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050445,
+        500010445,
         'endometrial lesion',
         '子宫内膜病变',
         'endometrial lesion 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“子宫内膜病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36694,7 +36694,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050446,
+        500010446,
         'endometrial polyp',
         '子宫内膜息肉',
         'endometrial polyp 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“子宫内膜息肉”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36709,7 +36709,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050447,
+        500010447,
         'endometrial carcinoma',
         '子宫内膜癌',
         'endometrial carcinoma 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“子宫内膜癌”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36724,7 +36724,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050448,
+        500010448,
         'endometrial thickening',
         '子宫内膜增厚',
         'endometrial thickening 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“子宫内膜增厚”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36739,7 +36739,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050449,
+        500010449,
         'endometrial receptivity',
         '子宫内膜容受性',
         'endometrial receptivity 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“子宫内膜容受性”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36754,7 +36754,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050450,
+        500010450,
         'vaginal infection',
         '阴道感染',
         'vaginal infection 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“阴道感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36769,7 +36769,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050451,
+        500010451,
         'vaginal inflammation',
         '阴道炎症',
         'vaginal inflammation 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“阴道炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36784,7 +36784,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050452,
+        500010452,
         'vaginal discharge',
         '阴道分泌物',
         'vaginal discharge 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“阴道分泌物”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36799,7 +36799,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050453,
+        500010453,
         'vaginal atrophy',
         '阴道萎缩',
         'vaginal atrophy 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“阴道萎缩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36814,7 +36814,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050454,
+        500010454,
         'vaginal pain',
         '阴道疼痛',
         'vaginal pain 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“阴道疼痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36829,7 +36829,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050455,
+        500010455,
         'vaginal prolapse',
         '阴道脱垂',
         'vaginal prolapse 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“阴道脱垂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36844,7 +36844,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050456,
+        500010456,
         'vaginal dryness',
         '阴道干涩',
         'vaginal dryness 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“阴道干涩”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36859,7 +36859,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050457,
+        500010457,
         'vulvar pain',
         '外阴疼痛',
         'vulvar pain 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“外阴疼痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36874,7 +36874,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050458,
+        500010458,
         'vulvar pruritus',
         '外阴瘙痒',
         'vulvar pruritus 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“外阴瘙痒”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36889,7 +36889,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050459,
+        500010459,
         'vulvar infection',
         '外阴感染',
         'vulvar infection 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“外阴感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36904,7 +36904,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050460,
+        500010460,
         'vulvar inflammation',
         '外阴炎症',
         'vulvar inflammation 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“外阴炎症”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36919,7 +36919,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050461,
+        500010461,
         'vulvar lesion',
         '外阴病变',
         'vulvar lesion 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“外阴病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36934,7 +36934,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050462,
+        500010462,
         'vulvar mass',
         '外阴包块',
         'vulvar mass 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“外阴包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36949,7 +36949,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050463,
+        500010463,
         'vulvar ulcer',
         '外阴溃疡',
         'vulvar ulcer 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“外阴溃疡”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36964,7 +36964,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050464,
+        500010464,
         'placental insufficiency',
         '胎盘功能不全',
         'placental insufficiency 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎盘功能不全”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36979,7 +36979,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050465,
+        500010465,
         'placental previa',
         '胎盘前置',
         'placental previa 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎盘前置”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -36994,7 +36994,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050466,
+        500010466,
         'placental invasion',
         '胎盘侵袭',
         'placental invasion 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎盘侵袭”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37009,7 +37009,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050467,
+        500010467,
         'placental infarction',
         '胎盘梗死',
         'placental infarction 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎盘梗死”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37024,7 +37024,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050468,
+        500010468,
         'placental hematoma',
         '胎盘血肿',
         'placental hematoma 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎盘血肿”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37039,7 +37039,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050469,
+        500010469,
         'placental calcification',
         '胎盘钙化',
         'placental calcification 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎盘钙化”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37054,7 +37054,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050470,
+        500010470,
         'placental accreta',
         '胎盘植入',
         'placental accreta 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎盘植入”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37069,7 +37069,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050471,
+        500010471,
         'placental increta',
         '胎盘植入穿透肌层',
         'placental increta 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎盘植入穿透肌层”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37084,7 +37084,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050472,
+        500010472,
         'placental percreta',
         '胎盘穿透性植入',
         'placental percreta 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎盘穿透性植入”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37099,7 +37099,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050473,
+        500010473,
         'umbilical cord prolapse',
         '脐带脱垂',
         'umbilical cord prolapse 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“脐带脱垂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37114,7 +37114,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050474,
+        500010474,
         'umbilical cord compression',
         '脐带受压',
         'umbilical cord compression 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“脐带受压”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37129,7 +37129,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050475,
+        500010475,
         'umbilical cord knot',
         '脐带打结',
         'umbilical cord knot 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“脐带打结”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37144,7 +37144,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050476,
+        500010476,
         'umbilical cord insertion abnormality',
         '脐带附着异常',
         'umbilical cord insertion abnormality 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“脐带附着异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37159,7 +37159,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050477,
+        500010477,
         'umbilical cord entanglement',
         '脐带缠绕',
         'umbilical cord entanglement 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“脐带缠绕”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37174,7 +37174,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050478,
+        500010478,
         'umbilical cord thrombosis',
         '脐带血栓形成',
         'umbilical cord thrombosis 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“脐带血栓形成”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37189,7 +37189,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050479,
+        500010479,
         'amniotic fluid excess',
         '羊水/羊膜羊水过多',
         'amniotic fluid excess 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“羊水/羊膜羊水过多”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37204,7 +37204,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050480,
+        500010480,
         'amniotic fluid deficiency',
         '羊水/羊膜羊水过少',
         'amniotic fluid deficiency 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“羊水/羊膜羊水过少”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37219,7 +37219,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050481,
+        500010481,
         'amniotic infection',
         '羊水/羊膜感染',
         'amniotic infection 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“羊水/羊膜感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37234,7 +37234,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050482,
+        500010482,
         'amniotic band sequence',
         '羊水/羊膜束带综合征',
         'amniotic band sequence 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“羊水/羊膜束带综合征”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37249,7 +37249,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050483,
+        500010483,
         'amniotic membrane rupture',
         '羊水/羊膜胎膜破裂',
         'amniotic membrane rupture 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“羊水/羊膜胎膜破裂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37264,7 +37264,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050484,
+        500010484,
         'fetal distress',
         '胎儿窘迫',
         'fetal distress 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎儿窘迫”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37279,7 +37279,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050485,
+        500010485,
         'fetal anomaly',
         '胎儿异常',
         'fetal anomaly 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎儿异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37294,7 +37294,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050486,
+        500010486,
         'fetal anemia',
         '胎儿贫血',
         'fetal anemia 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎儿贫血”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37309,7 +37309,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050487,
+        500010487,
         'fetal tachycardia',
         '胎儿心动过速',
         'fetal tachycardia 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎儿心动过速”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37324,7 +37324,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050488,
+        500010488,
         'fetal bradycardia',
         '胎儿心动过缓',
         'fetal bradycardia 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎儿心动过缓”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37339,7 +37339,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050489,
+        500010489,
         'fetal malpresentation',
         '胎儿胎位异常',
         'fetal malpresentation 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎儿胎位异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37354,7 +37354,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050490,
+        500010490,
         'fetal movement decrease',
         '胎儿胎动减少',
         'fetal movement decrease 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎儿胎动减少”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37369,7 +37369,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050491,
+        500010491,
         'fetal surveillance abnormality',
         '胎儿监测异常',
         'fetal surveillance abnormality 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“胎儿监测异常”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37384,7 +37384,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050492,
+        500010492,
         'pelvic mass',
         '盆腔包块',
         'pelvic mass 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“盆腔包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37399,7 +37399,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050493,
+        500010493,
         'pelvic infection',
         '盆腔感染',
         'pelvic infection 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“盆腔感染”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37414,7 +37414,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050494,
+        500010494,
         'pelvic adhesion',
         '盆腔粘连',
         'pelvic adhesion 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“盆腔粘连”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37429,7 +37429,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050495,
+        500010495,
         'pelvic floor dysfunction',
         '盆腔盆底功能障碍',
         'pelvic floor dysfunction 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“盆腔盆底功能障碍”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37444,7 +37444,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050496,
+        500010496,
         'pelvic organ prolapse',
         '盆腔器官脱垂',
         'pelvic organ prolapse 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“盆腔器官脱垂”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37459,7 +37459,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050497,
+        500010497,
         'adnexal mass',
         '附件包块',
         'adnexal mass 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“附件包块”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37474,7 +37474,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050498,
+        500010498,
         'adnexal torsion',
         '附件扭转',
         'adnexal torsion 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“附件扭转”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37489,7 +37489,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050499,
+        500010499,
         'adnexal tenderness',
         '附件压痛',
         'adnexal tenderness 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“附件压痛”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37504,7 +37504,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     ),
     (
-        100050500,
+        500010500,
         'adnexal lesion',
         '附件病变',
         'adnexal lesion 是妇产科学中的进阶词汇，属于组合医学表达；中文释义为“附件病变”，学习时可以先拆分修饰词、部位词或检查/病理发现，再理解整体临床含义。',
@@ -37519,6 +37519,7 @@ INSERT INTO `edu_medical_term` (
         CURRENT_TIMESTAMP(3)
     )
 ON DUPLICATE KEY UPDATE
+    `id` = VALUES(`id`),
     `chinese_definition` = VALUES(`chinese_definition`),
     `term_description` = VALUES(`term_description`),
     `pronunciation` = VALUES(`pronunciation`),
