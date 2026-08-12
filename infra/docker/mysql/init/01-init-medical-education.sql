@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS `edu_learner_study_progress` (
         `deleted`
     ),
     KEY `idx_edu_progress_due_review` (`status`, `next_review_at`),
+    KEY `idx_edu_progress_learner_due` (`learner_id`, `status`, `next_review_at`),
     KEY `idx_edu_progress_item` (`study_item_type`, `study_item_id`)
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4
