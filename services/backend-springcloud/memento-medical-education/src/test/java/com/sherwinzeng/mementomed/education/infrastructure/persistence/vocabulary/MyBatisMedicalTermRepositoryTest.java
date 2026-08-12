@@ -30,6 +30,7 @@ class MyBatisMedicalTermRepositoryTest {
         MedicalTerm foundTerm = term.orElseThrow();
         assertThat(foundTerm.termId()).isEqualTo(2001L);
         assertThat(foundTerm.englishTerm()).isEqualTo("myocardial infarction");
+        assertThat(foundTerm.termDescription()).isEqualTo("A common cardiovascular emergency term.");
         assertThat(foundTerm.department()).isEqualTo(MedicalDepartment.CARDIOVASCULAR_MEDICINE);
         assertThat(foundTerm.difficulty()).isEqualTo(MedicalTermDifficulty.CLINICAL);
         assertThat(foundTerm.compoundTerm()).isFalse();
@@ -71,6 +72,7 @@ class MyBatisMedicalTermRepositoryTest {
         assertThat(savedTerm).isSameAs(term);
         assertThat(insertedEntity).isNotNull();
         assertThat(insertedEntity.getId()).isEqualTo(2001L);
+        assertThat(insertedEntity.getTermDescription()).isEqualTo("A common cardiovascular emergency term.");
         assertThat(insertedEntity.getDepartmentCode()).isEqualTo("cardiovascular_medicine");
         assertThat(insertedEntity.getDifficultyCode()).isEqualTo("clinical");
         assertThat(insertedEntity.getCompoundTerm()).isFalse();
@@ -102,6 +104,7 @@ class MyBatisMedicalTermRepositoryTest {
                 2001L,
                 "myocardial infarction",
                 "myocardial necrosis caused by ischemia",
+                "A common cardiovascular emergency term.",
                 "mai-uh-KAAR-dee-uhl in-FARK-shun",
                 "MI",
                 MedicalDepartment.CARDIOVASCULAR_MEDICINE,
@@ -115,6 +118,7 @@ class MyBatisMedicalTermRepositoryTest {
         entity.setId(2001L);
         entity.setEnglishTerm("myocardial infarction");
         entity.setChineseDefinition("myocardial necrosis caused by ischemia");
+        entity.setTermDescription("A common cardiovascular emergency term.");
         entity.setPronunciation("mai-uh-KAAR-dee-uhl in-FARK-shun");
         entity.setAbbreviation("MI");
         entity.setDepartmentCode("cardiovascular_medicine");
@@ -133,6 +137,7 @@ class MyBatisMedicalTermRepositoryTest {
         entity.setId(3001L);
         entity.setEnglishTerm("peripheral arterial inflammation");
         entity.setChineseDefinition("外周动脉炎症");
+        entity.setTermDescription("A compound cardiovascular expression.");
         entity.setAbbreviation(null);
         entity.setDifficultyCode("advanced");
         entity.setCompoundTerm(Boolean.TRUE);

@@ -70,6 +70,7 @@ class VocabularyQueryApplicationServiceTest {
         assertThat(term.studyItemId()).isEqualTo(2001L);
         assertThat(term.studyItemTypeCode()).isEqualTo("vocabulary_card");
         assertThat(term.studyItemTypeDisplayName()).isEqualTo("医学英语词卡");
+        assertThat(term.termDescription()).isEqualTo("A common cardiovascular emergency term.");
         assertThat(term.departmentCode()).isEqualTo("cardiovascular_medicine");
         assertThat(term.departmentMessageKey()).isEqualTo("medical.department.cardiovascular-medicine");
         assertThat(term.departmentDisplayName()).isEqualTo("心血管");
@@ -109,6 +110,7 @@ class VocabularyQueryApplicationServiceTest {
                 2001L,
                 "myocardial infarction",
                 "myocardial necrosis caused by ischemia",
+                "A common cardiovascular emergency term.",
                 "mai-uh-KAAR-dee-uhl in-FARK-shun",
                 "MI",
                 MedicalDepartment.CARDIOVASCULAR_MEDICINE,

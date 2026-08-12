@@ -18,8 +18,9 @@ import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTerm;
  * @param studyItemTypeDisplayName localized study item type name resolved by the backend
  * @param englishTerm English medical term
  * @param chineseDefinition Chinese learner-facing definition
+ * @param termDescription learner-facing explanation of the medical term
  * @param pronunciation pronunciation or phonetic transcription
- * @param abbreviation common clinical abbreviation
+ * @param abbreviation common clinical abbreviation or short form
  * @param departmentCode medical department code
  * @param departmentMessageKey backend i18n message key for the department
  * @param departmentDisplayName localized department name resolved by the backend
@@ -39,6 +40,7 @@ public record MedicalTermView(
         String studyItemTypeDisplayName,
         String englishTerm,
         String chineseDefinition,
+        String termDescription,
         String pronunciation,
         String abbreviation,
         String departmentCode,
@@ -68,6 +70,7 @@ public record MedicalTermView(
                 messageLocalizer.resolve(term.studyItemType().messageKey()),
                 term.englishTerm(),
                 term.chineseDefinition(),
+                term.termDescription(),
                 term.pronunciation(),
                 term.abbreviation(),
                 term.department().code(),

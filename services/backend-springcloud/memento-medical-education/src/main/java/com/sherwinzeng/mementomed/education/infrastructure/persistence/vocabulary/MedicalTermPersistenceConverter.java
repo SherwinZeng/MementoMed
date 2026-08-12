@@ -20,6 +20,7 @@ final class MedicalTermPersistenceConverter {
         entity.setId(term.termId());
         entity.setEnglishTerm(term.englishTerm());
         entity.setChineseDefinition(term.chineseDefinition());
+        entity.setTermDescription(term.termDescription());
         entity.setPronunciation(term.pronunciation());
         entity.setAbbreviation(term.abbreviation());
         entity.setDepartmentCode(term.department().code());
@@ -36,6 +37,7 @@ final class MedicalTermPersistenceConverter {
                 entity.getId(),
                 entity.getEnglishTerm(),
                 entity.getChineseDefinition(),
+                entity.getTermDescription(),
                 entity.getPronunciation(),
                 entity.getAbbreviation(),
                 MedicalDepartment.fromCode(entity.getDepartmentCode()),

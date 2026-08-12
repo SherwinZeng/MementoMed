@@ -61,6 +61,7 @@ class VocabularyControllerTest {
         assertThat(response.message()).isEqualTo("成功");
         assertThat(response.data()).hasSize(1);
         assertThat(response.data().get(0).englishTerm()).isEqualTo("myocardial infarction");
+        assertThat(response.data().get(0).termDescription()).isEqualTo("A common cardiovascular emergency term.");
         assertThat(response.data().get(0).departmentDisplayName()).isEqualTo("心血管");
         assertThat(response.data().get(0).compoundTerm()).isFalse();
     }
@@ -80,6 +81,7 @@ class VocabularyControllerTest {
                 2001L,
                 "myocardial infarction",
                 "myocardial necrosis caused by ischemia",
+                "A common cardiovascular emergency term.",
                 "mai-uh-KAAR-dee-uhl in-FARK-shun",
                 "MI",
                 MedicalDepartment.CARDIOVASCULAR_MEDICINE,

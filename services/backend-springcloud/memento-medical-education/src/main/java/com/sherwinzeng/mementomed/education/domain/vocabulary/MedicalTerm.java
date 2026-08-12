@@ -21,6 +21,7 @@ public class MedicalTerm {
     private final Long termId;
     private String englishTerm;
     private String chineseDefinition;
+    private String termDescription;
     private String pronunciation;
     private String abbreviation;
     private MedicalDepartment department;
@@ -33,6 +34,7 @@ public class MedicalTerm {
             Long termId,
             String englishTerm,
             String chineseDefinition,
+            String termDescription,
             String pronunciation,
             String abbreviation,
             MedicalDepartment department,
@@ -44,6 +46,7 @@ public class MedicalTerm {
         this.termId = requirePositive(termId, "termId");
         this.englishTerm = requireNotBlank(englishTerm, "englishTerm");
         this.chineseDefinition = requireNotBlank(chineseDefinition, "chineseDefinition");
+        this.termDescription = normalizeOptionalText(termDescription);
         this.pronunciation = normalizeOptionalText(pronunciation);
         this.abbreviation = normalizeOptionalText(abbreviation);
         this.department = Objects.requireNonNull(department, "department must not be null");
@@ -60,7 +63,7 @@ public class MedicalTerm {
      * @param englishTerm English medical term
      * @param chineseDefinition Chinese definition used by learners
      * @param pronunciation pronunciation or phonetic transcription
-     * @param abbreviation common clinical abbreviation
+     * @param abbreviation common clinical abbreviation or short form
      * @param department medical department classification
      * @param difficulty curriculum difficulty
      * @param clinicalExample clinical usage example
@@ -76,10 +79,49 @@ public class MedicalTerm {
             MedicalTermDifficulty difficulty,
             String clinicalExample
     ) {
+        return create(
+                termId,
+                englishTerm,
+                chineseDefinition,
+                null,
+                pronunciation,
+                abbreviation,
+                department,
+                difficulty,
+                clinicalExample
+        );
+    }
+
+    /**
+     * Creates an enabled medical English term for vocabulary learning.
+     *
+     * @param termId vocabulary term identifier
+     * @param englishTerm English medical term
+     * @param chineseDefinition Chinese definition used by learners
+     * @param termDescription learner-facing explanation of the term
+     * @param pronunciation pronunciation or phonetic transcription
+     * @param abbreviation common clinical abbreviation or short form
+     * @param department medical department classification
+     * @param difficulty curriculum difficulty
+     * @param clinicalExample clinical usage example
+     * @return enabled medical term aggregate
+     */
+    public static MedicalTerm create(
+            Long termId,
+            String englishTerm,
+            String chineseDefinition,
+            String termDescription,
+            String pronunciation,
+            String abbreviation,
+            MedicalDepartment department,
+            MedicalTermDifficulty difficulty,
+            String clinicalExample
+    ) {
         return new MedicalTerm(
                 termId,
                 englishTerm,
                 chineseDefinition,
+                termDescription,
                 pronunciation,
                 abbreviation,
                 department,
@@ -97,7 +139,7 @@ public class MedicalTerm {
      * @param englishTerm English medical term
      * @param chineseDefinition Chinese definition used by learners
      * @param pronunciation pronunciation or phonetic transcription
-     * @param abbreviation common clinical abbreviation
+     * @param abbreviation common clinical abbreviation or short form
      * @param department medical department classification
      * @param difficulty curriculum difficulty
      * @param clinicalExample clinical usage example
@@ -113,10 +155,49 @@ public class MedicalTerm {
             MedicalTermDifficulty difficulty,
             String clinicalExample
     ) {
+        return createCompound(
+                termId,
+                englishTerm,
+                chineseDefinition,
+                null,
+                pronunciation,
+                abbreviation,
+                department,
+                difficulty,
+                clinicalExample
+        );
+    }
+
+    /**
+     * Creates an enabled compound medical English term for vocabulary learning.
+     *
+     * @param termId vocabulary term identifier
+     * @param englishTerm English medical term
+     * @param chineseDefinition Chinese definition used by learners
+     * @param termDescription learner-facing explanation of the term
+     * @param pronunciation pronunciation or phonetic transcription
+     * @param abbreviation common clinical abbreviation or short form
+     * @param department medical department classification
+     * @param difficulty curriculum difficulty
+     * @param clinicalExample clinical usage example
+     * @return enabled compound medical term aggregate
+     */
+    public static MedicalTerm createCompound(
+            Long termId,
+            String englishTerm,
+            String chineseDefinition,
+            String termDescription,
+            String pronunciation,
+            String abbreviation,
+            MedicalDepartment department,
+            MedicalTermDifficulty difficulty,
+            String clinicalExample
+    ) {
         return new MedicalTerm(
                 termId,
                 englishTerm,
                 chineseDefinition,
+                termDescription,
                 pronunciation,
                 abbreviation,
                 department,
@@ -133,8 +214,9 @@ public class MedicalTerm {
      * @param termId vocabulary term identifier
      * @param englishTerm English medical term
      * @param chineseDefinition Chinese definition used by learners
+     * @param termDescription learner-facing explanation of the term
      * @param pronunciation pronunciation or phonetic transcription
-     * @param abbreviation common clinical abbreviation
+     * @param abbreviation common clinical abbreviation or short form
      * @param department medical department classification
      * @param difficulty curriculum difficulty
      * @param compoundTerm whether the term is a compound medical expression
@@ -146,6 +228,7 @@ public class MedicalTerm {
             Long termId,
             String englishTerm,
             String chineseDefinition,
+            String termDescription,
             String pronunciation,
             String abbreviation,
             MedicalDepartment department,
@@ -158,6 +241,7 @@ public class MedicalTerm {
                 termId,
                 englishTerm,
                 chineseDefinition,
+                termDescription,
                 pronunciation,
                 abbreviation,
                 department,
@@ -198,6 +282,23 @@ public class MedicalTerm {
     }
 
     /**
+     * Revises all learner-facing learning content of this medical term.
+     *
+     * @param chineseDefinition Chinese definition used by learners
+     * @param termDescription learner-facing explanation of the term
+     * @param clinicalExample clinical usage example
+     */
+    public void reviseLearningContent(
+            String chineseDefinition,
+            String termDescription,
+            String clinicalExample
+    ) {
+        this.chineseDefinition = requireNotBlank(chineseDefinition, "chineseDefinition");
+        this.termDescription = normalizeOptionalText(termDescription);
+        this.clinicalExample = normalizeOptionalText(clinicalExample);
+    }
+
+    /**
      * Updates pronunciation metadata without changing the medical meaning.
      *
      * @param pronunciation pronunciation or phonetic transcription
@@ -207,9 +308,9 @@ public class MedicalTerm {
     }
 
     /**
-     * Updates the common clinical abbreviation for this term.
+     * Updates the common clinical abbreviation or short form for this term.
      *
-     * @param abbreviation clinical abbreviation
+     * @param abbreviation clinical abbreviation or short form
      */
     public void updateAbbreviation(String abbreviation) {
         this.abbreviation = normalizeOptionalText(abbreviation);

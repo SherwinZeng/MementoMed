@@ -33,6 +33,7 @@ class MedicalTermTest {
         assertThat(term.studyItemId()).isEqualTo(2001L);
         assertThat(term.studyItemType()).isEqualTo(StudyItemType.VOCABULARY_CARD);
         assertThat(term.englishTerm()).isEqualTo("myocardial infarction");
+        assertThat(term.termDescription()).isEqualTo("A common cardiovascular emergency term.");
         assertThat(term.abbreviation()).isEqualTo("MI");
         assertThat(term.department()).isEqualTo(MedicalDepartment.CARDIOVASCULAR_MEDICINE);
         assertThat(term.difficulty()).isEqualTo(MedicalTermDifficulty.CLINICAL);
@@ -46,6 +47,7 @@ class MedicalTermTest {
                 3001L,
                 "peripheral arterial inflammation",
                 "外周动脉炎症",
+                "A compound cardiovascular expression.",
                 null,
                 null,
                 MedicalDepartment.CARDIOVASCULAR_MEDICINE,
@@ -54,6 +56,7 @@ class MedicalTermTest {
         );
 
         assertThat(term.compoundTerm()).isTrue();
+        assertThat(term.termDescription()).isEqualTo("A compound cardiovascular expression.");
         assertThat(term.chineseDefinition()).isEqualTo("外周动脉炎症");
     }
 
@@ -61,7 +64,11 @@ class MedicalTermTest {
     void revisesMedicalLearningMetadataThroughDomainBehavior() {
         MedicalTerm term = newCardiovascularTerm();
 
-        term.reviseLearningContent("acute myocardial necrosis", "ECG changes suggested infarction.");
+        term.reviseLearningContent(
+                "acute myocardial necrosis",
+                "A revised description for a cardiac injury term.",
+                "ECG changes suggested infarction."
+        );
         term.moveToDepartment(MedicalDepartment.LABORATORY_MEDICINE);
         term.adjustDifficulty(MedicalTermDifficulty.ADVANCED);
         term.updatePronunciation("mai-uh-KAAR-dee-uhl in-FARK-shun");
@@ -69,6 +76,7 @@ class MedicalTermTest {
         term.disable();
 
         assertThat(term.chineseDefinition()).isEqualTo("acute myocardial necrosis");
+        assertThat(term.termDescription()).isEqualTo("A revised description for a cardiac injury term.");
         assertThat(term.clinicalExample()).isEqualTo("ECG changes suggested infarction.");
         assertThat(term.department()).isEqualTo(MedicalDepartment.LABORATORY_MEDICINE);
         assertThat(term.difficulty()).isEqualTo(MedicalTermDifficulty.ADVANCED);
@@ -102,6 +110,7 @@ class MedicalTermTest {
                 2001L,
                 "myocardial infarction",
                 "myocardial necrosis caused by ischemia",
+                "A common cardiovascular emergency term.",
                 "mai-uh-KAAR-dee-uhl in-FARK-shun",
                 "MI",
                 MedicalDepartment.CARDIOVASCULAR_MEDICINE,

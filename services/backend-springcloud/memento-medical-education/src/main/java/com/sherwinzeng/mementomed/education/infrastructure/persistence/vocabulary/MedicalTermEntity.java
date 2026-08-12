@@ -30,6 +30,9 @@ public class MedicalTermEntity {
     @TableField("chinese_definition")
     private String chineseDefinition;
 
+    @TableField("term_description")
+    private String termDescription;
+
     @TableField("pronunciation")
     private String pronunciation;
 
