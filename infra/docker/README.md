@@ -13,6 +13,21 @@ cd infra/docker
 docker compose --env-file .env.example up -d
 ```
 
+## MySQL SQL 目录规范
+
+- `mysql/schema/memento_medical_education.sql`：医学教育库唯一 schema 文件，只放建库和建表 DDL。
+- `mysql/data/*.sql`：医学教育库初始化数据文件，只放可重复导入的 DML。
+- Docker 首次初始化 MySQL 时会先执行 schema，再执行 data 中当前挂载的种子数据。
+
+如果本地已经创建过 `memento-med-mysql-data` volume，MySQL 官方镜像不会重复执行初始化脚本。需要重新按最新 SQL 初始化时，先确认没有重要数据，再执行：
+
+```bash
+cd infra/docker
+docker compose --env-file .env.example down
+docker volume rm memento-med-mysql-data
+docker compose --env-file .env.example up -d
+```
+
 ## 地址
 
 - MySQL：`127.0.0.1:3306`

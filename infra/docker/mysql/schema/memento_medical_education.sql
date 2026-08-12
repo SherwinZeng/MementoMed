@@ -1,9 +1,9 @@
+-- Memento Med medical education database schema.
+-- Author: sherwinzeng <zengxiangruiit@gmail.com>
+
 CREATE DATABASE IF NOT EXISTS `memento_medical_education`
     DEFAULT CHARACTER SET utf8mb4
     DEFAULT COLLATE utf8mb4_0900_ai_ci;
-
-GRANT ALL PRIVILEGES ON `memento_medical_education`.*
-    TO 'memento_med'@'%';
 
 USE `memento_medical_education`;
 
@@ -62,5 +62,3 @@ CREATE TABLE IF NOT EXISTS `edu_medical_term` (
   DEFAULT CHARSET = utf8mb4
   COLLATE = utf8mb4_0900_ai_ci
   COMMENT = 'Medical English vocabulary terms';
-
-FLUSH PRIVILEGES;
