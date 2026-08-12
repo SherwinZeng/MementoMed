@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -23,6 +24,7 @@ import com.sherwinzeng.mementomed.education.domain.study.StudyItemType;
 public class MyBatisLearnerStudyProgressRepository implements LearnerStudyProgressRepository {
     private final LearnerStudyProgressMapper progressMapper;
 
+    @Autowired
     public MyBatisLearnerStudyProgressRepository(LearnerStudyProgressMapper progressMapper) {
         this.progressMapper = Objects.requireNonNull(progressMapper, "progressMapper must not be null");
     }

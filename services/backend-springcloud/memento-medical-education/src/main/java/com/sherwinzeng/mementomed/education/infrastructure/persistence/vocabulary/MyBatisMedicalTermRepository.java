@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -24,6 +25,7 @@ import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermReposit
 public class MyBatisMedicalTermRepository implements MedicalTermRepository {
     private final MedicalTermMapper termMapper;
 
+    @Autowired
     public MyBatisMedicalTermRepository(MedicalTermMapper termMapper) {
         this.termMapper = Objects.requireNonNull(termMapper, "termMapper must not be null");
     }

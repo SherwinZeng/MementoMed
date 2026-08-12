@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 /**
@@ -26,6 +27,7 @@ public class MemorySchedulingPolicyRegistry {
      *
      * @param policies available policy implementations
      */
+    @Autowired
     public MemorySchedulingPolicyRegistry(List<MemorySchedulingPolicy> policies) {
         Objects.requireNonNull(policies, "policies must not be null");
         this.policies = Map.copyOf(indexPolicies(policies));

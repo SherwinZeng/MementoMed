@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,6 +33,7 @@ import com.sherwinzeng.mementomed.education.interfaces.rest.common.ApiResponse;
 public class VocabularyController {
     private final VocabularyQueryApplicationService vocabularyQueryApplicationService;
 
+    @Autowired
     public VocabularyController(VocabularyQueryApplicationService vocabularyQueryApplicationService) {
         this.vocabularyQueryApplicationService = vocabularyQueryApplicationService;
     }

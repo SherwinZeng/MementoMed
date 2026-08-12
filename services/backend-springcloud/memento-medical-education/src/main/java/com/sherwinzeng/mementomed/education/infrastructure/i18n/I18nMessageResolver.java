@@ -3,6 +3,7 @@ package com.sherwinzeng.mementomed.education.infrastructure.i18n;
 import java.util.Locale;
 import java.util.Objects;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
@@ -19,6 +20,7 @@ import org.springframework.stereotype.Component;
 public class I18nMessageResolver {
     private final MessageSource messageSource;
 
+    @Autowired
     public I18nMessageResolver(MessageSource messageSource) {
         this.messageSource = messageSource;
     }

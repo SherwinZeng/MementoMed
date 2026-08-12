@@ -6,6 +6,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.IntStream;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,6 +28,7 @@ import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermReposit
 public class VocabularyQueryApplicationService {
     private final MedicalTermRepository termRepository;
 
+    @Autowired
     public VocabularyQueryApplicationService(MedicalTermRepository termRepository) {
         this.termRepository = Objects.requireNonNull(termRepository, "termRepository must not be null");
     }
