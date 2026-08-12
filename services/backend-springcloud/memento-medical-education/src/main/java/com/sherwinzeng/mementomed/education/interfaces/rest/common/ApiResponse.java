@@ -40,6 +40,18 @@ public record ApiResponse<T>(
     }
 
     /**
+     * Builds a successful response with a localized response message.
+     *
+     * @param data response payload
+     * @param message localized response message
+     * @param <T> response payload type
+     * @return successful API response
+     */
+    public static <T> ApiResponse<T> success(T data, String message) {
+        return new ApiResponse<>("SUCCESS", message, data, Instant.now());
+    }
+
+    /**
      * Builds a failed response.
      *
      * @param code stable error code

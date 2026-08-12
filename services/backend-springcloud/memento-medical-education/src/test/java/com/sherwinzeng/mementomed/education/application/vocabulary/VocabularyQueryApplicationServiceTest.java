@@ -9,15 +9,23 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 
+import com.sherwinzeng.mementomed.education.application.common.MessageLocalizer;
 import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalDepartment;
 import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTerm;
 import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermDifficulty;
 import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermRepository;
 
 class VocabularyQueryApplicationServiceTest {
+    private static final MessageLocalizer MESSAGE_LOCALIZER = (messageKey, args) -> switch (messageKey) {
+        case "medical.department.cardiovascular-medicine" -> "心血管";
+        case "medical-term.difficulty.clinical" -> "临床";
+        case "study.item-type.vocabulary-card" -> "医学英语词卡";
+        default -> messageKey;
+    };
+
     private final InMemoryMedicalTermRepository termRepository = new InMemoryMedicalTermRepository();
     private final VocabularyQueryApplicationService applicationService =
-            new VocabularyQueryApplicationService(termRepository);
+            new VocabularyQueryApplicationService(termRepository, MESSAGE_LOCALIZER);
 
     @Test
     void listsMedicalDepartmentOptionsInCurriculumOrder() {
@@ -31,6 +39,7 @@ class VocabularyQueryApplicationServiceTest {
                 "obstetrics_and_gynecology"
         );
         assertThat(options.get(0).messageKey()).isEqualTo("medical.department.cardiovascular-medicine");
+        assertThat(options.get(0).displayName()).isEqualTo("心血管");
         assertThat(options.get(0).displayOrder()).isEqualTo(1);
     }
 
@@ -44,6 +53,7 @@ class VocabularyQueryApplicationServiceTest {
                 "advanced"
         );
         assertThat(options).extracting(MedicalTermDifficultyOption::level).containsExactly(1, 2, 3);
+        assertThat(options.get(1).displayName()).isEqualTo("临床");
     }
 
     @Test
@@ -59,10 +69,13 @@ class VocabularyQueryApplicationServiceTest {
         assertThat(term.termId()).isEqualTo(2001L);
         assertThat(term.studyItemId()).isEqualTo(2001L);
         assertThat(term.studyItemTypeCode()).isEqualTo("vocabulary_card");
+        assertThat(term.studyItemTypeDisplayName()).isEqualTo("医学英语词卡");
         assertThat(term.departmentCode()).isEqualTo("cardiovascular_medicine");
         assertThat(term.departmentMessageKey()).isEqualTo("medical.department.cardiovascular-medicine");
+        assertThat(term.departmentDisplayName()).isEqualTo("心血管");
         assertThat(term.difficultyCode()).isEqualTo("clinical");
         assertThat(term.difficultyMessageKey()).isEqualTo("medical-term.difficulty.clinical");
+        assertThat(term.difficultyDisplayName()).isEqualTo("临床");
     }
 
     @Test

@@ -8,6 +8,8 @@ import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
+import com.sherwinzeng.mementomed.education.application.common.MessageLocalizer;
+
 /**
  * Resolves backend i18n message keys for medical education responses.
  *
@@ -17,7 +19,7 @@ import org.springframework.stereotype.Component;
  * @author sherwinzeng <zengxiangruiit@gmail.com>
  */
 @Component
-public class I18nMessageResolver {
+public class I18nMessageResolver implements MessageLocalizer {
     private final MessageSource messageSource;
 
     @Autowired
@@ -32,6 +34,7 @@ public class I18nMessageResolver {
      * @param args optional message arguments
      * @return localized message
      */
+    @Override
     public String resolve(String messageKey, Object... args) {
         return resolve(messageKey, LocaleContextHolder.getLocale(), args);
     }

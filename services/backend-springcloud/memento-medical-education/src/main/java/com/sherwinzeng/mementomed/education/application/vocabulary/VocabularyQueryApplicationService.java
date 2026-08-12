@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.sherwinzeng.mementomed.education.application.common.MessageLocalizer;
 import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalDepartment;
 import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermDifficulty;
 import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermRepository;
@@ -27,10 +28,15 @@ import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermReposit
 @Transactional(readOnly = true)
 public class VocabularyQueryApplicationService {
     private final MedicalTermRepository termRepository;
+    private final MessageLocalizer messageLocalizer;
 
     @Autowired
-    public VocabularyQueryApplicationService(MedicalTermRepository termRepository) {
+    public VocabularyQueryApplicationService(
+            MedicalTermRepository termRepository,
+            MessageLocalizer messageLocalizer
+    ) {
         this.termRepository = Objects.requireNonNull(termRepository, "termRepository must not be null");
+        this.messageLocalizer = Objects.requireNonNull(messageLocalizer, "messageLocalizer must not be null");
     }
 
     /**
@@ -41,7 +47,11 @@ public class VocabularyQueryApplicationService {
     public List<MedicalDepartmentOption> listDepartmentOptions() {
         MedicalDepartment[] departments = MedicalDepartment.values();
         return IntStream.range(0, departments.length)
-                .mapToObj(index -> MedicalDepartmentOption.from(departments[index], index + 1))
+                .mapToObj(index -> MedicalDepartmentOption.from(
+                        departments[index],
+                        messageLocalizer,
+                        index + 1
+                ))
                 .toList();
     }
 
@@ -52,7 +62,7 @@ public class VocabularyQueryApplicationService {
      */
     public List<MedicalTermDifficultyOption> listDifficultyOptions() {
         return Arrays.stream(MedicalTermDifficulty.values())
-                .map(MedicalTermDifficultyOption::from)
+                .map(difficulty -> MedicalTermDifficultyOption.from(difficulty, messageLocalizer))
                 .toList();
     }
 
@@ -69,7 +79,7 @@ public class VocabularyQueryApplicationService {
         ));
         return termRepository.findEnabledByDepartment(department)
                 .stream()
-                .map(MedicalTermView::from)
+                .map(term -> MedicalTermView.from(term, messageLocalizer))
                 .toList();
     }
 
@@ -81,7 +91,7 @@ public class VocabularyQueryApplicationService {
      */
     public Optional<MedicalTermView> findTermById(Long termId) {
         return termRepository.findById(requirePositive(termId, "termId"))
-                .map(MedicalTermView::from);
+                .map(term -> MedicalTermView.from(term, messageLocalizer));
     }
 
     /**

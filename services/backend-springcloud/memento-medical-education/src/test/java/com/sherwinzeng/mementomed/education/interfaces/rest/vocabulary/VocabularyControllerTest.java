@@ -8,6 +8,7 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 
+import com.sherwinzeng.mementomed.education.application.common.MessageLocalizer;
 import com.sherwinzeng.mementomed.education.application.vocabulary.MedicalDepartmentOption;
 import com.sherwinzeng.mementomed.education.application.vocabulary.MedicalTermView;
 import com.sherwinzeng.mementomed.education.application.vocabulary.VocabularyQueryApplicationService;
@@ -18,9 +19,18 @@ import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermReposit
 import com.sherwinzeng.mementomed.education.interfaces.rest.common.ApiResponse;
 
 class VocabularyControllerTest {
+    private static final MessageLocalizer MESSAGE_LOCALIZER = (messageKey, args) -> switch (messageKey) {
+        case "api.response.success" -> "成功";
+        case "medical.department.cardiovascular-medicine" -> "心血管";
+        case "medical-term.difficulty.clinical" -> "临床";
+        case "study.item-type.vocabulary-card" -> "医学英语词卡";
+        default -> messageKey;
+    };
+
     private final InMemoryMedicalTermRepository termRepository = new InMemoryMedicalTermRepository();
     private final VocabularyController controller = new VocabularyController(
-            new VocabularyQueryApplicationService(termRepository)
+            new VocabularyQueryApplicationService(termRepository, MESSAGE_LOCALIZER),
+            MESSAGE_LOCALIZER
     );
 
     @Test
@@ -28,6 +38,7 @@ class VocabularyControllerTest {
         ApiResponse<List<MedicalDepartmentOption>> response = controller.listDepartments();
 
         assertThat(response.code()).isEqualTo("SUCCESS");
+        assertThat(response.message()).isEqualTo("成功");
         assertThat(response.data()).extracting(MedicalDepartmentOption::code).containsExactly(
                 "cardiovascular_medicine",
                 "neurology",
@@ -35,6 +46,7 @@ class VocabularyControllerTest {
                 "medical_imaging",
                 "obstetrics_and_gynecology"
         );
+        assertThat(response.data().get(0).displayName()).isEqualTo("心血管");
     }
 
     @Test
@@ -46,8 +58,10 @@ class VocabularyControllerTest {
         );
 
         assertThat(response.code()).isEqualTo("SUCCESS");
+        assertThat(response.message()).isEqualTo("成功");
         assertThat(response.data()).hasSize(1);
         assertThat(response.data().get(0).englishTerm()).isEqualTo("myocardial infarction");
+        assertThat(response.data().get(0).departmentDisplayName()).isEqualTo("心血管");
     }
 
     @Test

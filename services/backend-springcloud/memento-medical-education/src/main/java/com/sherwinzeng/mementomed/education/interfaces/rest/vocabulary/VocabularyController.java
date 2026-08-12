@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sherwinzeng.mementomed.education.application.common.MessageLocalizer;
 import com.sherwinzeng.mementomed.education.application.vocabulary.MedicalDepartmentOption;
 import com.sherwinzeng.mementomed.education.application.vocabulary.MedicalTermDifficultyOption;
 import com.sherwinzeng.mementomed.education.application.vocabulary.MedicalTermView;
@@ -32,10 +33,15 @@ import com.sherwinzeng.mementomed.education.interfaces.rest.common.ApiResponse;
 @Tag(name = "Medical Vocabulary", description = "Medical English vocabulary query APIs")
 public class VocabularyController {
     private final VocabularyQueryApplicationService vocabularyQueryApplicationService;
+    private final MessageLocalizer messageLocalizer;
 
     @Autowired
-    public VocabularyController(VocabularyQueryApplicationService vocabularyQueryApplicationService) {
+    public VocabularyController(
+            VocabularyQueryApplicationService vocabularyQueryApplicationService,
+            MessageLocalizer messageLocalizer
+    ) {
         this.vocabularyQueryApplicationService = vocabularyQueryApplicationService;
+        this.messageLocalizer = messageLocalizer;
     }
 
     /**
@@ -46,7 +52,10 @@ public class VocabularyController {
     @GetMapping("/departments")
     @Operation(summary = "List medical departments", description = "Returns the first five vocabulary departments.")
     public ApiResponse<List<MedicalDepartmentOption>> listDepartments() {
-        return ApiResponse.success(vocabularyQueryApplicationService.listDepartmentOptions());
+        return ApiResponse.success(
+                vocabularyQueryApplicationService.listDepartmentOptions(),
+                successMessage()
+        );
     }
 
     /**
@@ -57,7 +66,10 @@ public class VocabularyController {
     @GetMapping("/difficulties")
     @Operation(summary = "List medical term difficulties", description = "Returns vocabulary difficulty options.")
     public ApiResponse<List<MedicalTermDifficultyOption>> listDifficulties() {
-        return ApiResponse.success(vocabularyQueryApplicationService.listDifficultyOptions());
+        return ApiResponse.success(
+                vocabularyQueryApplicationService.listDifficultyOptions(),
+                successMessage()
+        );
     }
 
     /**
@@ -78,7 +90,8 @@ public class VocabularyController {
             String departmentCode
     ) {
         return ApiResponse.success(
-                vocabularyQueryApplicationService.listEnabledTermsByDepartment(departmentCode)
+                vocabularyQueryApplicationService.listEnabledTermsByDepartment(departmentCode),
+                successMessage()
         );
     }
 
@@ -96,6 +109,10 @@ public class VocabularyController {
             @Positive
             Long termId
     ) {
-        return ApiResponse.success(vocabularyQueryApplicationService.getTermById(termId));
+        return ApiResponse.success(vocabularyQueryApplicationService.getTermById(termId), successMessage());
+    }
+
+    private String successMessage() {
+        return messageLocalizer.resolve("api.response.success");
     }
 }

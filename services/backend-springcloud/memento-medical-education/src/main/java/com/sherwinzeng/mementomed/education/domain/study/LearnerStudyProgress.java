@@ -265,32 +265,34 @@ public class LearnerStudyProgress {
         /**
          * The learner has not practiced this item yet.
          */
-        NEW(true),
+        NEW(true, "study.progress.status.new"),
 
         /**
          * The learner is still building initial memory for the item.
          */
-        LEARNING(true),
+        LEARNING(true, "study.progress.status.learning"),
 
         /**
          * The item has entered scheduled review.
          */
-        REVIEWING(true),
+        REVIEWING(true, "study.progress.status.reviewing"),
 
         /**
          * The item has reached the configured mastery threshold and remains reviewable.
          */
-        MASTERED(true),
+        MASTERED(true, "study.progress.status.mastered"),
 
         /**
          * The learner or system has paused the item from review.
          */
-        SUSPENDED(false);
+        SUSPENDED(false, "study.progress.status.suspended");
 
         private final boolean reviewable;
+        private final String messageKey;
 
-        Status(boolean reviewable) {
+        Status(boolean reviewable, String messageKey) {
             this.reviewable = reviewable;
+            this.messageKey = messageKey;
         }
 
         /**
@@ -300,6 +302,15 @@ public class LearnerStudyProgress {
          */
         public boolean reviewable() {
             return reviewable;
+        }
+
+        /**
+         * Returns the i18n message key used by interface assemblers or DTO converters.
+         *
+         * @return message key that can be resolved by the backend message source
+         */
+        public String messageKey() {
+            return messageKey;
         }
     }
 }
