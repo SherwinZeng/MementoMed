@@ -33,7 +33,8 @@ public class MedicalEducationApplication {
         log.info("\n----------------------------------------------------------\n\t"
             + "Memento Med Medical Education is running!\n\t"
             + "Application: \t" + applicationName + "\n\t"
-            + "Team: \t\t杨铭 & 曾祥瑞\n\t"
+            + "Team: \t\tsherwinzeng\n\t"
+            + "Email: \t\tzengxiangruiit@gmail.com\n\t"
             + "Domain: \thttps://mingmingzeng.com\n\t"
             + "Local API: \t" + localBaseUrl + "\n\t"
             + "External API: \t" + externalBaseUrl + "\n\t"
@@ -42,7 +43,7 @@ public class MedicalEducationApplication {
             + "Health: \t" + localBaseUrl + "/actuator/health\n\t"
             + "Nacos: \thttp://127.0.0.1:8080/index.html\n"
             + "----------------------------------------------------------\n"
-            + "========== 杨铭曾祥瑞 · Memento Med 医学学习服务启动成功 ==========");
+            + "========== sherwinzeng · Memento Med 医学学习服务启动成功 ==========");
     }
 
     private static String normalizeContextPath(String contextPath) {
