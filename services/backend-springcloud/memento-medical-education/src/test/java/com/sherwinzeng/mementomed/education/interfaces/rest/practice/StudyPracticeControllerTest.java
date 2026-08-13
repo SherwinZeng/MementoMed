@@ -4,12 +4,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.ObjectProvider;
 
 import com.sherwinzeng.mementomed.education.application.common.MessageLocalizer;
+import com.sherwinzeng.mementomed.education.application.memory.MemoryAlgorithmOption;
+import com.sherwinzeng.mementomed.education.application.memory.MemoryAlgorithmQueryApplicationService;
 import com.sherwinzeng.mementomed.education.application.practice.StudyPracticeApplicationService;
 import com.sherwinzeng.mementomed.education.domain.memory.EbbinghausMemorySchedulingPolicy;
 import com.sherwinzeng.mementomed.education.domain.memory.FsrsMemorySchedulingPolicy;
@@ -25,6 +28,8 @@ class StudyPracticeControllerTest {
     private static final Instant PRACTICED_AT = Instant.parse("2026-08-12T01:30:00Z");
     private static final MessageLocalizer MESSAGE_LOCALIZER = (messageKey, args) -> switch (messageKey) {
         case "api.response.success" -> "成功";
+        case "memory.algorithm.ebbinghaus" -> "艾宾浩斯记忆曲线";
+        case "memory.algorithm.sm2" -> "SM-2 间隔重复算法";
         case "study.item-type.vocabulary-card" -> "医学英语词卡";
         case "memory.algorithm.fsrs" -> "FSRS 自由间隔重复算法";
         case "study.progress.status.learning" -> "学习中";
@@ -33,17 +38,34 @@ class StudyPracticeControllerTest {
 
     private final InMemoryLearnerStudyProgressRepository progressRepository =
             new InMemoryLearnerStudyProgressRepository();
+    private final MemorySchedulingPolicyRegistry memorySchedulingPolicyRegistry =
+            new MemorySchedulingPolicyRegistry(java.util.List.of(
+                    new EbbinghausMemorySchedulingPolicy(),
+                    new Sm2MemorySchedulingPolicy(),
+                    new FsrsMemorySchedulingPolicy()
+            ));
     private final StudyPracticeController controller = new StudyPracticeController(
             new StudyPracticeApplicationService(
                     new FixedObjectProvider(progressRepository),
-                    new MemorySchedulingPolicyRegistry(java.util.List.of(
-                            new EbbinghausMemorySchedulingPolicy(),
-                            new Sm2MemorySchedulingPolicy(),
-                            new FsrsMemorySchedulingPolicy()
-                    ))
+                    memorySchedulingPolicyRegistry
             ),
+            new MemoryAlgorithmQueryApplicationService(memorySchedulingPolicyRegistry, MESSAGE_LOCALIZER),
             MESSAGE_LOCALIZER
     );
+
+    @Test
+    void listsSupportedMemoryAlgorithms() {
+        ApiResponse<List<MemoryAlgorithmOption>> response = controller.listSupportedMemoryAlgorithms();
+
+        assertThat(response.code()).isEqualTo("SUCCESS");
+        assertThat(response.message()).isEqualTo("成功");
+        assertThat(response.data())
+                .extracting(MemoryAlgorithmOption::code)
+                .containsExactly("ebbinghaus", "sm2", "fsrs");
+        assertThat(response.data())
+                .extracting(MemoryAlgorithmOption::displayName)
+                .containsExactly("艾宾浩斯记忆曲线", "SM-2 间隔重复算法", "FSRS 自由间隔重复算法");
+    }
 
     @Test
     void submitsPracticeAttemptAndReturnsProgressView() {
