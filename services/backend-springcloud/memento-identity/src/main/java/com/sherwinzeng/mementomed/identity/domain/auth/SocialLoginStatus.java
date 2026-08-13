@@ -9,7 +9,12 @@ public enum SocialLoginStatus {
     /**
      * The external provider has verified the learner identity, but local account issuing is pending.
      */
-    PROVIDER_IDENTITY_VERIFIED("identity.auth.alipay.sandbox-login.verified");
+    PROVIDER_IDENTITY_VERIFIED("identity.auth.alipay.sandbox-login.verified"),
+
+    /**
+     * Memento Med has issued its own login tokens for the verified provider identity.
+     */
+    APPLICATION_TOKEN_ISSUED("identity.auth.login.token-issued");
 
     private final String messageKey;
 

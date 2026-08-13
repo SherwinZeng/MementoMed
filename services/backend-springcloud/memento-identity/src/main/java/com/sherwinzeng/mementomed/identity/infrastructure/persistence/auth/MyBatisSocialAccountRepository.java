@@ -1,0 +1,75 @@
+package com.sherwinzeng.mementomed.identity.infrastructure.persistence.auth;
+
+import java.time.Instant;
+import java.util.Objects;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.sherwinzeng.mementomed.identity.domain.auth.SocialAccount;
+import com.sherwinzeng.mementomed.identity.domain.auth.SocialAccountRepository;
+import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginProvider;
+
+/**
+ * MyBatis-Plus implementation of third-party social account persistence.
+ *
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
+ */
+@Repository
+public class MyBatisSocialAccountRepository implements SocialAccountRepository {
+    private final SocialAccountMapper socialAccountMapper;
+
+    @Autowired
+    public MyBatisSocialAccountRepository(SocialAccountMapper socialAccountMapper) {
+        this.socialAccountMapper = Objects.requireNonNull(socialAccountMapper, "socialAccountMapper must not be null");
+    }
+
+    /**
+     * Finds one social account binding by provider identity.
+     *
+     * @param provider social login provider
+     * @param providerUserId stable provider user identifier
+     * @param sandbox whether the provider identity came from sandbox
+     * @return social account binding when found
+     */
+    @Override
+    public Optional<SocialAccount> findByProviderIdentity(
+            SocialLoginProvider provider,
+            String providerUserId,
+            boolean sandbox
+    ) {
+        Objects.requireNonNull(provider, "provider must not be null");
+        Objects.requireNonNull(providerUserId, "providerUserId must not be null");
+        LambdaQueryWrapper<SocialAccountEntity> queryWrapper = new LambdaQueryWrapper<SocialAccountEntity>()
+                .eq(SocialAccountEntity::getProvider, provider.name())
+                .eq(SocialAccountEntity::getProviderUserId, providerUserId.trim())
+                .eq(SocialAccountEntity::getSandbox, sandbox);
+        return Optional.ofNullable(socialAccountMapper.selectOne(queryWrapper))
+                .map(SocialAccountPersistenceConverter::toDomain);
+    }
+
+    /**
+     * Persists one social account binding.
+     *
+     * @param socialAccount social account binding
+     * @return saved social account binding
+     */
+    @Override
+    public SocialAccount save(SocialAccount socialAccount) {
+        Objects.requireNonNull(socialAccount, "socialAccount must not be null");
+        SocialAccountEntity entity = SocialAccountPersistenceConverter.toEntity(socialAccount);
+        Instant now = Instant.now();
+        entity.setUpdatedAt(now);
+        if (entity.getId() == null) {
+            entity.setCreatedAt(now);
+            socialAccountMapper.insert(entity);
+            return SocialAccountPersistenceConverter.toDomain(entity);
+        }
+        SocialAccountEntity existingEntity = socialAccountMapper.selectById(entity.getId());
+        entity.setCreatedAt(existingEntity == null ? now : existingEntity.getCreatedAt());
+        socialAccountMapper.updateById(entity);
+        return SocialAccountPersistenceConverter.toDomain(entity);
+    }
+}

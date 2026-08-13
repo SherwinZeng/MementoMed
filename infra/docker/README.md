@@ -76,6 +76,7 @@ MYSQL_PASSWORD=mingmingzeng
 REDIS_HOST=127.0.0.1
 REDIS_PORT=6379
 REDIS_PASSWORD=mingmingzeng
+IDENTITY_TOKEN_SECRET=replace-with-at-least-32-byte-secret
 ```
 
 ## 说明

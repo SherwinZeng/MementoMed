@@ -82,6 +82,7 @@ public class RestExceptionHandler {
         return switch (code) {
             case "ALIPAY_CONFIGURATION_MISSING", "ALIPAY_CONFIGURATION_INVALID", "ALIPAY_LOGIN_DISABLED" ->
                     HttpStatus.SERVICE_UNAVAILABLE;
+            case "LOCAL_IDENTITY_DISABLED" -> HttpStatus.FORBIDDEN;
             case "ALIPAY_AUTHORIZATION_FAILED", "ALIPAY_IDENTITY_MISSING" -> HttpStatus.UNAUTHORIZED;
             default -> HttpStatus.BAD_GATEWAY;
         };

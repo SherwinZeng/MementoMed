@@ -2,11 +2,24 @@ package com.sherwinzeng.mementomed.identity.application.auth;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
 import org.junit.jupiter.api.Test;
 
+import com.sherwinzeng.mementomed.identity.domain.auth.IdentityClientType;
+import com.sherwinzeng.mementomed.identity.domain.auth.IssuedLoginTokens;
+import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenRepository;
+import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenSession;
+import com.sherwinzeng.mementomed.identity.domain.auth.SocialAccount;
+import com.sherwinzeng.mementomed.identity.domain.auth.SocialAccountRepository;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginPrincipal;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginProvider;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginStatus;
+import com.sherwinzeng.mementomed.identity.domain.user.IdentityUser;
+import com.sherwinzeng.mementomed.identity.domain.user.IdentityUserRepository;
 
 /**
  * Unit tests for Alipay sandbox login application orchestration.
@@ -15,10 +28,10 @@ import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginStatus;
  */
 class AlipaySandboxLoginApplicationServiceTest {
     /**
-     * Ensures the first Alipay login iteration only verifies provider identity.
+     * Ensures a first Alipay login creates local identity data and stores the refresh token hash.
      */
     @Test
-    void loginShouldVerifyAlipayIdentityWithoutIssuingApplicationToken() {
+    void loginShouldCreateUserBindSocialAccountAndIssueMementoTokens() {
         AlipayOAuthGateway gateway = authorizationCode -> new SocialLoginPrincipal(
                 SocialLoginProvider.ALIPAY,
                 "2088721052419135",
@@ -26,13 +39,142 @@ class AlipaySandboxLoginApplicationServiceTest {
                 300L,
                 300L
         );
-        AlipaySandboxLoginApplicationService service = new AlipaySandboxLoginApplicationService(gateway);
+        InMemoryIdentityUserRepository identityUserRepository = new InMemoryIdentityUserRepository();
+        InMemorySocialAccountRepository socialAccountRepository = new InMemorySocialAccountRepository();
+        InMemoryRefreshTokenRepository refreshTokenRepository = new InMemoryRefreshTokenRepository();
+        LoginTokenIssuer loginTokenIssuer = (user, principal, clientType, issuedAt) -> new IssuedLoginTokens(
+                "Bearer",
+                "access-token",
+                "refresh-token",
+                "refresh-token-id",
+                "refresh-token-hash",
+                7200L,
+                2592000L,
+                issuedAt,
+                issuedAt.plusSeconds(7200L),
+                issuedAt.plusSeconds(2592000L)
+        );
+        AlipaySandboxLoginApplicationService service = new AlipaySandboxLoginApplicationService(
+                gateway,
+                identityUserRepository,
+                socialAccountRepository,
+                refreshTokenRepository,
+                loginTokenIssuer
+        );
 
-        AlipaySandboxLoginResult result = service.login(new AlipaySandboxLoginCommand("auth-code"));
+        AlipaySandboxLoginResult result = service.login(new AlipaySandboxLoginCommand(
+                "auth-code",
+                IdentityClientType.APP,
+                "iphone-17-pro-max",
+                "iPhone 17 Pro Max"
+        ));
 
-        assertThat(result.status()).isEqualTo(SocialLoginStatus.PROVIDER_IDENTITY_VERIFIED);
-        assertThat(result.applicationTokenIssued()).isFalse();
+        assertThat(result.status()).isEqualTo(SocialLoginStatus.APPLICATION_TOKEN_ISSUED);
+        assertThat(result.applicationTokenIssued()).isTrue();
+        assertThat(result.newUser()).isTrue();
+        assertThat(result.user().id()).isEqualTo(1L);
+        assertThat(result.tokens().accessToken()).isEqualTo("access-token");
+        assertThat(result.tokens().refreshToken()).isEqualTo("refresh-token");
         assertThat(result.principal().provider()).isEqualTo(SocialLoginProvider.ALIPAY);
         assertThat(result.principal().providerUserId()).isEqualTo("2088721052419135");
+        assertThat(identityUserRepository.users).hasSize(1);
+        assertThat(socialAccountRepository.socialAccounts).hasSize(1);
+        assertThat(refreshTokenRepository.refreshTokenSessions).hasSize(1);
+        assertThat(refreshTokenRepository.refreshTokenSessions.get(0).tokenHash())
+                .isEqualTo("refresh-token-hash");
+        assertThat(refreshTokenRepository.refreshTokenSessions.get(0).deviceName())
+                .isEqualTo("iPhone 17 Pro Max");
+    }
+
+    private static final class InMemoryIdentityUserRepository implements IdentityUserRepository {
+        private final List<IdentityUser> users = new ArrayList<>();
+
+        @Override
+        public Optional<IdentityUser> findById(Long userId) {
+            return users.stream()
+                    .filter(user -> user.id().equals(userId))
+                    .findFirst();
+        }
+
+        @Override
+        public IdentityUser save(IdentityUser user) {
+            IdentityUser savedUser = user.id() == null
+                    ? new IdentityUser(
+                            1L,
+                            user.displayName(),
+                            user.avatarUrl(),
+                            user.accountStatus(),
+                            user.registrationProvider(),
+                            user.lastLoginAt()
+                    )
+                    : user;
+            users.removeIf(existingUser -> existingUser.id().equals(savedUser.id()));
+            users.add(savedUser);
+            return savedUser;
+        }
+    }
+
+    private static final class InMemorySocialAccountRepository implements SocialAccountRepository {
+        private final List<SocialAccount> socialAccounts = new ArrayList<>();
+
+        @Override
+        public Optional<SocialAccount> findByProviderIdentity(
+                SocialLoginProvider provider,
+                String providerUserId,
+                boolean sandbox
+        ) {
+            return socialAccounts.stream()
+                    .filter(socialAccount -> socialAccount.provider() == provider)
+                    .filter(socialAccount -> socialAccount.providerUserId().equals(providerUserId))
+                    .filter(socialAccount -> socialAccount.sandbox() == sandbox)
+                    .findFirst();
+        }
+
+        @Override
+        public SocialAccount save(SocialAccount socialAccount) {
+            SocialAccount savedSocialAccount = socialAccount.id() == null
+                    ? new SocialAccount(
+                            1L,
+                            socialAccount.userId(),
+                            socialAccount.provider(),
+                            socialAccount.providerUserId(),
+                            socialAccount.providerOpenId(),
+                            socialAccount.providerUnionId(),
+                            socialAccount.providerDisplayName(),
+                            socialAccount.providerAvatarUrl(),
+                            socialAccount.sandbox(),
+                            socialAccount.boundAt(),
+                            socialAccount.lastLoginAt()
+                    )
+                    : socialAccount;
+            socialAccounts.removeIf(existingSocialAccount -> existingSocialAccount.id().equals(savedSocialAccount.id()));
+            socialAccounts.add(savedSocialAccount);
+            return savedSocialAccount;
+        }
+    }
+
+    private static final class InMemoryRefreshTokenRepository implements RefreshTokenRepository {
+        private final List<RefreshTokenSession> refreshTokenSessions = new ArrayList<>();
+
+        @Override
+        public RefreshTokenSession save(RefreshTokenSession refreshTokenSession) {
+            RefreshTokenSession savedRefreshTokenSession = new RefreshTokenSession(
+                    1L,
+                    refreshTokenSession.userId(),
+                    refreshTokenSession.tokenId(),
+                    refreshTokenSession.tokenHash(),
+                    refreshTokenSession.clientType(),
+                    refreshTokenSession.deviceId(),
+                    refreshTokenSession.deviceName(),
+                    refreshTokenSession.issuedAt() == null ? Instant.now() : refreshTokenSession.issuedAt(),
+                    refreshTokenSession.expiresAt(),
+                    refreshTokenSession.lastUsedAt(),
+                    refreshTokenSession.revokedAt(),
+                    refreshTokenSession.revokeReason(),
+                    refreshTokenSession.replacedByTokenId()
+            );
+            refreshTokenSessions.add(savedRefreshTokenSession);
+            return savedRefreshTokenSession;
+        }
     }
 }
