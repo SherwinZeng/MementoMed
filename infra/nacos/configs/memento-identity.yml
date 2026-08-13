@@ -1,0 +1,59 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${IDENTITY_MYSQL_HOST:${MYSQL_HOST:127.0.0.1}}:${IDENTITY_MYSQL_PORT:${MYSQL_PORT:3306}}/${IDENTITY_MYSQL_DATABASE:memento_identity}?useUnicode=true&characterEncoding=utf8&connectionCollation=utf8mb4_0900_ai_ci&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${IDENTITY_MYSQL_USER:${MYSQL_USER:memento_med}}
+    password: ${IDENTITY_MYSQL_PASSWORD:${MYSQL_PASSWORD:mingmingzeng}}
+    hikari:
+      pool-name: memento-identity-hikari
+      maximum-pool-size: ${MYSQL_MAXIMUM_POOL_SIZE:10}
+      minimum-idle: ${MYSQL_MINIMUM_IDLE:2}
+      connection-timeout: ${MYSQL_CONNECTION_TIMEOUT:30000}
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:mingmingzeng}
+      database: ${REDIS_DATABASE:1}
+      timeout: ${REDIS_TIMEOUT:3s}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: ASSIGN_ID
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+memento:
+  identity:
+    token:
+      issuer: ${IDENTITY_TOKEN_ISSUER:memento-identity}
+      access-token-ttl: ${IDENTITY_ACCESS_TOKEN_TTL:PT2H}
+      refresh-token-ttl: ${IDENTITY_REFRESH_TOKEN_TTL:P30D}
+    social-login:
+      alipay:
+        enabled: ${ALIPAY_LOGIN_ENABLED:true}
+        sandbox: ${ALIPAY_SANDBOX_ENABLED:true}
+        app-id: ${ALIPAY_APP_ID:9021000142664161}
+        gateway: ${ALIPAY_GATEWAY:https://openapi-sandbox.dl.alipaydev.com/gateway.do}
+        public-key: ${ALIPAY_PUBLIC_KEY:MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA49ciiiIKGjxicpAXGMYauhi0TNZXe2793XUcWPOl+I9QtiLxG7Ni3SbGlvf910JbBUDGKQaIVFxNzZMIPl3Q4f0ShZqRX2TKZLHEe7dffhxbHW2lxBDPrpdaUkt4fPHWegs2CuuWMfX4p35t05N6Ztm6aZOHLCExZ+mYS3Ezm+WdA9TiraCB3Mh1nUGrJQGXmBWOp8ijFqR0bsyon+5W+VhErGKdHb07kOVO5p1QITjE6JzHXqkc9Of7sc2D/tNsMcIkD15D35YbkfQgmCXZJhyIHsqESf8b3Mx2cej5F7223rs3WsjthToH/FngsK4i/7KGQBEj9hRPHs6cnxLX8QIDAQAB}
+        private-key: ${ALIPAY_PRIVATE_KEY:}
+        private-key-path: ${ALIPAY_PRIVATE_KEY_PATH:}
+        charset: ${ALIPAY_CHARSET:UTF-8}
+        format: ${ALIPAY_FORMAT:json}
+        sign-type: ${ALIPAY_SIGN_TYPE:RSA2}
+      apple:
+        enabled: ${APPLE_LOGIN_ENABLED:false}
+      wechat:
+        enabled: ${WECHAT_LOGIN_ENABLED:false}
+      qq:
+        enabled: ${QQ_LOGIN_ENABLED:false}
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
