@@ -1,0 +1,174 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:memento_med_app/l10n/app_localizations.dart';
+import 'package:memento_med_app/src/app/memento_med_app.dart';
+import 'package:memento_med_app/src/core/localization/memento_locale_controller.dart';
+import 'package:memento_med_app/src/core/theme/memento_theme_controller.dart';
+import 'package:memento_med_app/src/features/learning/domain/entities/memory_algorithm_option.dart';
+import 'package:memento_med_app/src/features/learning/infrastructure/memory_algorithm_api_client.dart';
+import 'package:memento_med_app/src/features/learning/presentation/pages/medical_learning_page.dart';
+
+void main() {
+  testWidgets('renders Mingming home dashboard', (tester) async {
+    await tester.pumpWidget(MementoMedApp(locale: const Locale('zh')));
+
+    expect(find.text('MementoMed · 铭铭'), findsOneWidget);
+    expect(find.text('医学成长助手'), findsOneWidget);
+    expect(find.text('开始今日任务'), findsOneWidget);
+    expect(find.text('学习模块'), findsOneWidget);
+    expect(find.text('铭铭提醒'), findsOneWidget);
+  });
+
+  testWidgets('opens primary medical workspaces from home modules', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(430, 932));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(MementoMedApp(locale: const Locale('zh')));
+
+    await tester.ensureVisible(find.text('学习模块'));
+    await tester.tap(find.text('学习模块'));
+    await tester.pumpAndSettle();
+    expect(find.text('今天 12 个词卡到期'), findsOneWidget);
+    expect(find.text('科室词库'), findsOneWidget);
+
+    await tester.tap(find.text('首页'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('临床训练'));
+    await tester.tap(find.text('临床训练'));
+    await tester.pumpAndSettle();
+    expect(find.text('病例推理'), findsOneWidget);
+    expect(find.text('今日病例'), findsOneWidget);
+
+    await tester.tap(find.text('首页'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('规培工具'));
+    await tester.tap(find.text('规培工具'));
+    await tester.pumpAndSettle();
+    expect(find.text('交班模板'), findsOneWidget);
+    expect(find.text('值班清单'), findsOneWidget);
+  });
+
+  testWidgets('shows backend supported algorithms when FSRS is tapped', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(430, 932));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: MedicalLearningPage(
+            memoryAlgorithmApiClient: _FakeMemoryAlgorithmApiClient(),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('FSRS').first);
+    await tester.pump();
+    await tester.pumpAndSettle();
+
+    expect(find.text('后端支持的记忆算法'), findsOneWidget);
+    expect(find.text('艾宾浩斯记忆曲线'), findsOneWidget);
+    expect(find.text('SM-2 间隔重复算法'), findsOneWidget);
+    expect(find.text('FSRS 自由间隔重复算法'), findsOneWidget);
+  });
+
+  testWidgets('keeps theme and language settings under profile', (
+    tester,
+  ) async {
+    final localeController = MementoLocaleController(
+      initialPreference: MementoLocalePreference.simplifiedChinese,
+    );
+    final themeController = MementoThemeController();
+
+    await tester.pumpWidget(
+      MementoMedApp(
+        localeController: localeController,
+        themeController: themeController,
+      ),
+    );
+
+    await tester.tap(find.text('我的'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('主任模式'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.pumpAndSettle();
+
+    expect(themeController.value, ThemeMode.system);
+    expect(find.text('铭铭主任'), findsOneWidget);
+    expect(find.text('设置'), findsOneWidget);
+    expect(find.text('主题'), findsOneWidget);
+    expect(find.text('语言'), findsOneWidget);
+    expect(find.text('跟随系统'), findsAtLeastNWidgets(1));
+  });
+
+  testWidgets('keeps English disabled while Mingming is learning', (
+    tester,
+  ) async {
+    final localeController = MementoLocaleController(
+      initialPreference: MementoLocalePreference.simplifiedChinese,
+    );
+
+    await tester.binding.setSurfaceSize(const Size(430, 932));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(MementoMedApp(localeController: localeController));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('我的'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English'));
+    await tester.pump();
+
+    expect(localeController.value, MementoLocalePreference.simplifiedChinese);
+    expect(find.text('铭铭学习中...'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}
+
+class _FakeMemoryAlgorithmApiClient extends MemoryAlgorithmApiClient {
+  _FakeMemoryAlgorithmApiClient()
+    : super(baseUri: Uri.parse('http://localhost'));
+
+  @override
+  Future<List<MemoryAlgorithmOption>> listSupportedAlgorithms({
+    LocaleHeader localeHeader = LocaleHeader.simplifiedChinese,
+  }) async {
+    return const [
+      MemoryAlgorithmOption(
+        code: 'ebbinghaus',
+        messageKey: 'memory.algorithm.ebbinghaus',
+        displayName: '艾宾浩斯记忆曲线',
+        displayOrder: 1,
+      ),
+      MemoryAlgorithmOption(
+        code: 'sm2',
+        messageKey: 'memory.algorithm.sm2',
+        displayName: 'SM-2 间隔重复算法',
+        displayOrder: 2,
+      ),
+      MemoryAlgorithmOption(
+        code: 'fsrs',
+        messageKey: 'memory.algorithm.fsrs',
+        displayName: 'FSRS 自由间隔重复算法',
+        displayOrder: 3,
+      ),
+    ];
+  }
+}

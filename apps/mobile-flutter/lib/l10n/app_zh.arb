@@ -1,0 +1,159 @@
+{
+  "@@locale": "zh",
+  "appTitle": "Memento Med",
+  "brandLockup": "MementoMed · 铭铭",
+  "homeHeadline": "医学成长助手",
+  "homeSubtitle": "医学英语、临床应用题、规培工具箱",
+  "notificationsTooltip": "通知",
+  "mingmingOnDuty": "铭铭值班中",
+  "dailyFocusTitle": "把难背、难用、难规培的事拆小",
+  "dailyFocusDescription": "铭铭会把词卡、临床题和规培工具放到不同模块里，首页只提醒今天该做什么。",
+  "dailyFocusCompanion": "你的临床学习搭子",
+  "startTodayTask": "开始今日任务",
+  "dueReviewCards": "待复习词卡",
+  "clinicalPracticeCases": "临床应用题",
+  "residencyTodo": "规培待办",
+  "featureSectionTitle": "功能分区",
+  "more": "更多",
+  "mingmingReminderTitle": "铭铭提醒",
+  "todayFirst": "今天优先",
+  "navHome": "首页",
+  "navLearning": "学习",
+  "navClinical": "临床",
+  "navResidency": "规培",
+  "navProfile": "我的",
+  "learningPageTitle": "学习",
+  "learningPageSubtitle": "医学英语词卡、科室词库、缩写和组合词专项。",
+  "learningHeroTitle": "今天 {count} 个词卡到期",
+  "@learningHeroTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "learningHeroDescription": "铭铭会按记忆曲线安排复习，再把词汇放回临床语境里。",
+  "learningEstimatedMinutes": "预计分钟",
+  "learningCurrentAlgorithm": "当前算法",
+  "learningDepartmentSectionTitle": "科室词库",
+  "learningFiveDepartments": "五个科室",
+  "learningSpecialtySectionTitle": "专项学习",
+  "learningMemoryCurve": "记忆曲线",
+  "learningCardPreviewSectionTitle": "词卡预览",
+  "learningMingmingNote": "铭铭有话说",
+  "learningCompoundTerm": "组合词",
+  "learningSingleTerm": "单词",
+  "learningAlgorithmTooltip": "查看后端支持的记忆算法",
+  "learningAlgorithmSheetTitle": "后端支持的记忆算法",
+  "learningAlgorithmSheetDescription": "这里直接读取医学教育服务当前注册的排程策略。",
+  "learningAlgorithmLoading": "正在读取后端算法列表",
+  "learningAlgorithmBackendUnavailable": "后端服务暂时没有连上，请确认 Java 服务已启动在 8201 端口。",
+  "clinicalPageTitle": "临床",
+  "clinicalPageSubtitle": "病例推理、检验影像和药物计算放在同一条训练线上。",
+  "clinicalHeroBadge": "临床思维训练",
+  "clinicalHeroTitle": "先判断病情，再选择下一步",
+  "clinicalHeroDescription": "题目做完会回流到错题本，并推荐关联词卡继续复习。",
+  "clinicalTodayCases": "今日题量",
+  "clinicalAccuracy": "正确率",
+  "clinicalAverageMinutes": "平均分钟",
+  "clinicalTrackSectionTitle": "训练专项",
+  "clinicalReasoningMap": "推理路径",
+  "clinicalCaseQueueSectionTitle": "今日病例",
+  "residencyPageTitle": "规培",
+  "residencyPageSubtitle": "交班、病历、抢救流程和出科考试变成可复用工具。",
+  "residencyHeroTitle": "把今天值班要做的事列清楚",
+  "residencyHeroDescription": "还有 {count} 个规培待办，铭铭会优先提醒交班和出科复盘。",
+  "@residencyHeroDescription": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "residencyOpenChecklist": "打开清单",
+  "residencyToolkitSectionTitle": "规培工具",
+  "residencyPocketTools": "口袋工具",
+  "residencyChecklistSectionTitle": "值班清单",
+  "themeTooltip": "切换主题",
+  "settingsTooltip": "设置",
+  "profileTitle": "我的",
+  "profileModeBadge": "主任模式",
+  "profileHeroTitle": "林同学，今天也稳住节奏",
+  "profileHeroDescription": "内科轮转第 3 周，铭铭已帮你整理今日复习、临床题和交班待办。",
+  "profileEditStudyArchive": "编辑学习档案",
+  "profileCompanion": "铭铭陪你规培",
+  "profileCumulativeDays": "累计天数",
+  "profileMasteredVocabulary": "掌握词汇",
+  "profileMistakeReview": "错题复盘",
+  "rotationProgressTitle": "轮转进度",
+  "rotationStageLabel": "内科 · 第 3 周",
+  "rotationCardTitle": "内科规培阶段",
+  "rotationProgressSubtitle": "本阶段目标完成 66%，剩余重点：病历书写、出科题库、夜班交接。",
+  "rotationCasePractice": "病历练习",
+  "rotationDutyChecklist": "值班清单",
+  "rotationVocabularyMastery": "词汇掌握",
+  "profileContentTitle": "我的内容",
+  "learningSettlement": "学习沉淀",
+  "favoritesTitle": "我的收藏",
+  "favoritesSubtitle": "词卡、病例题、抢救流程口袋卡",
+  "mistakeBookTitle": "错题本",
+  "mistakeBookSubtitle": "临床应用题和医学英语薄弱项",
+  "reviewPlanTitle": "复习计划",
+  "reviewPlanSubtitle": "FSRS 排程、每日提醒、薄弱科室优先",
+  "graduationExamRecordTitle": "出科考试记录",
+  "graduationExamRecordSubtitle": "题库进度、分数趋势、带教反馈",
+  "today": "今日",
+  "residency": "规培",
+  "mingmingAdviceTitle": "铭铭建议",
+  "nextStep": "下一步",
+  "profileAdviceBody": "今晚先补交班清单，再复盘 6 道错题",
+  "settingsTitle": "设置",
+  "loginUserName": "铭铭主任",
+  "loginStatusDescription": "已登录，学习数据会同步到你的医学成长档案。",
+  "settingsDescription": "主题和语言默认跟随系统，也可以在这里固定为你的学习习惯。",
+  "themeSettingTitle": "主题",
+  "preferenceSystem": "跟随系统",
+  "themeLight": "浅色",
+  "themeDark": "深色",
+  "languageSettingTitle": "语言",
+  "languageChinese": "中文",
+  "languageEnglish": "English",
+  "notificationScheduleMessage": "铭铭提醒会接入学习日程。",
+  "profileNotificationMessage": "铭铭会把今日复习和规培提醒推给你。",
+  "todayTaskStartedMessage": "已进入今日学习任务。",
+  "profileArchiveUpdatedMessage": "学习档案稍后接入编辑功能。",
+  "moreFeaturesMessage": "更多功能稍后接入。",
+  "todayPriorityFilteredMessage": "已筛选今天优先事项。",
+  "moduleComingSoonMessage": "{moduleName}稍后接入真实功能。",
+  "@moduleComingSoonMessage": {
+    "placeholders": {
+      "moduleName": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderPreparingMessage": "准备处理：{reminderTitle}",
+  "@reminderPreparingMessage": {
+    "placeholders": {
+      "reminderTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "navigationComingSoonMessage": "“{moduleName}”模块稍后接入。",
+  "@navigationComingSoonMessage": {
+    "placeholders": {
+      "moduleName": {
+        "type": "String"
+      }
+    }
+  },
+  "profileItemSelected": "准备打开：{itemTitle}",
+  "@profileItemSelected": {
+    "placeholders": {
+      "itemTitle": {
+        "type": "String"
+      }
+    }
+  }
+}

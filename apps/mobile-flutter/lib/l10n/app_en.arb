@@ -1,0 +1,159 @@
+{
+  "@@locale": "en",
+  "appTitle": "Memento Med",
+  "brandLockup": "MementoMed · Mingming",
+  "homeHeadline": "Medical Growth Assistant",
+  "homeSubtitle": "Medical English, cases, and residency tools",
+  "notificationsTooltip": "Notifications",
+  "mingmingOnDuty": "Mingming on duty",
+  "dailyFocusTitle": "Break clinical study into steps",
+  "dailyFocusDescription": "Flashcards, clinical cases, and residency tasks stay in clear modules. Home shows only today's priorities.",
+  "dailyFocusCompanion": "Clinical buddy",
+  "startTodayTask": "Start Today",
+  "dueReviewCards": "Review cards",
+  "clinicalPracticeCases": "Clinical cases",
+  "residencyTodo": "Residency tasks",
+  "featureSectionTitle": "Features",
+  "more": "More",
+  "mingmingReminderTitle": "Mingming Reminders",
+  "todayFirst": "Today First",
+  "navHome": "Home",
+  "navLearning": "Learning",
+  "navClinical": "Clinical",
+  "navResidency": "Residency",
+  "navProfile": "Profile",
+  "learningPageTitle": "Learning",
+  "learningPageSubtitle": "Medical English flashcards, department libraries, abbreviations, and compound terms.",
+  "learningHeroTitle": "{count} cards due today",
+  "@learningHeroTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "learningHeroDescription": "Mingming schedules reviews by memory curve and puts terms back into clinical context.",
+  "learningEstimatedMinutes": "Est. minutes",
+  "learningCurrentAlgorithm": "Algorithm",
+  "learningDepartmentSectionTitle": "Department Libraries",
+  "learningFiveDepartments": "Five departments",
+  "learningSpecialtySectionTitle": "Specialty Tracks",
+  "learningMemoryCurve": "Memory Curve",
+  "learningCardPreviewSectionTitle": "Card Preview",
+  "learningMingmingNote": "Mingming Says",
+  "learningCompoundTerm": "Compound",
+  "learningSingleTerm": "Single term",
+  "learningAlgorithmTooltip": "View backend-supported memory algorithms",
+  "learningAlgorithmSheetTitle": "Backend-supported memory algorithms",
+  "learningAlgorithmSheetDescription": "This list is read from the medical education service's registered scheduling policies.",
+  "learningAlgorithmLoading": "Loading backend algorithm list",
+  "learningAlgorithmBackendUnavailable": "The backend service is not connected. Confirm the Java service is running on port 8201.",
+  "clinicalPageTitle": "Clinical",
+  "clinicalPageSubtitle": "Case reasoning, lab imaging, and drug calculations sit on one training path.",
+  "clinicalHeroBadge": "Clinical reasoning",
+  "clinicalHeroTitle": "Judge severity first, then choose the next step",
+  "clinicalHeroDescription": "Finished cases flow into the mistake book and recommend linked flashcards.",
+  "clinicalTodayCases": "Cases",
+  "clinicalAccuracy": "Accuracy",
+  "clinicalAverageMinutes": "Avg. min",
+  "clinicalTrackSectionTitle": "Training Tracks",
+  "clinicalReasoningMap": "Reasoning Map",
+  "clinicalCaseQueueSectionTitle": "Today's Cases",
+  "residencyPageTitle": "Residency",
+  "residencyPageSubtitle": "Handoff, records, rescue flows, and rotation exams become reusable tools.",
+  "residencyHeroTitle": "Make today's duty work clear",
+  "residencyHeroDescription": "{count} residency tasks remain. Mingming prioritizes handoff and exam review.",
+  "@residencyHeroDescription": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "residencyOpenChecklist": "Open Checklist",
+  "residencyToolkitSectionTitle": "Residency Tools",
+  "residencyPocketTools": "Pocket Tools",
+  "residencyChecklistSectionTitle": "Duty Checklist",
+  "themeTooltip": "Switch theme",
+  "settingsTooltip": "Settings",
+  "profileTitle": "Profile",
+  "profileModeBadge": "Chief Mode",
+  "profileHeroTitle": "Lin, keep your rhythm today",
+  "profileHeroDescription": "Week 3 of internal medicine rotation. Today's reviews, clinical cases, and handoff tasks are ready.",
+  "profileEditStudyArchive": "Edit Profile",
+  "profileCompanion": "Residency buddy",
+  "profileCumulativeDays": "Total days",
+  "profileMasteredVocabulary": "Terms mastered",
+  "profileMistakeReview": "Mistake review",
+  "rotationProgressTitle": "Rotation Progress",
+  "rotationStageLabel": "Internal Medicine · Week 3",
+  "rotationCardTitle": "Internal Medicine Residency Stage",
+  "rotationProgressSubtitle": "This stage is 66% complete. Remaining focus: medical records, discharge exam bank, and night-shift handoff.",
+  "rotationCasePractice": "Case writing",
+  "rotationDutyChecklist": "Duty checklist",
+  "rotationVocabularyMastery": "Term mastery",
+  "profileContentTitle": "My Content",
+  "learningSettlement": "Learning Archive",
+  "favoritesTitle": "Favorites",
+  "favoritesSubtitle": "Flashcards, clinical cases, emergency pocket cards",
+  "mistakeBookTitle": "Mistake Book",
+  "mistakeBookSubtitle": "Weak points in clinical cases and medical English",
+  "reviewPlanTitle": "Review Plan",
+  "reviewPlanSubtitle": "FSRS schedule, daily reminders, weak departments first",
+  "graduationExamRecordTitle": "Rotation Exam Records",
+  "graduationExamRecordSubtitle": "Question bank progress, score trends, mentor feedback",
+  "today": "Today",
+  "residency": "Residency",
+  "mingmingAdviceTitle": "Mingming Advice",
+  "nextStep": "Next",
+  "profileAdviceBody": "Finish the handoff checklist first tonight, then review 6 missed questions",
+  "settingsTitle": "Settings",
+  "loginUserName": "Chief Mingming",
+  "loginStatusDescription": "Signed in. Study data will sync to your medical growth profile.",
+  "settingsDescription": "Theme and language follow the system by default, and you can pin them here for your study habits.",
+  "themeSettingTitle": "Theme",
+  "preferenceSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "languageSettingTitle": "Language",
+  "languageChinese": "中文",
+  "languageEnglish": "English",
+  "notificationScheduleMessage": "Mingming reminders will connect to your study schedule.",
+  "profileNotificationMessage": "Mingming will send today's reviews and residency reminders.",
+  "todayTaskStartedMessage": "Today's study task is ready.",
+  "profileArchiveUpdatedMessage": "Study profile editing is coming soon.",
+  "moreFeaturesMessage": "More features are coming soon.",
+  "todayPriorityFilteredMessage": "Today's priorities are filtered.",
+  "moduleComingSoonMessage": "{moduleName} will connect to real features soon.",
+  "@moduleComingSoonMessage": {
+    "placeholders": {
+      "moduleName": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderPreparingMessage": "Preparing: {reminderTitle}",
+  "@reminderPreparingMessage": {
+    "placeholders": {
+      "reminderTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "navigationComingSoonMessage": "{moduleName} is coming soon.",
+  "@navigationComingSoonMessage": {
+    "placeholders": {
+      "moduleName": {
+        "type": "String"
+      }
+    }
+  },
+  "profileItemSelected": "Preparing to open: {itemTitle}",
+  "@profileItemSelected": {
+    "placeholders": {
+      "itemTitle": {
+        "type": "String"
+      }
+    }
+  }
+}
