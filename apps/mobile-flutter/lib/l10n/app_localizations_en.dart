@@ -320,7 +320,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Signed in. Study data will sync to your medical growth profile.';
 
   @override
-  String get loginAvatarTooltip => 'View login information';
+  String get loginAvatarTooltip => 'View account security';
+
+  @override
+  String get accountSecurityPageTitle => 'Account Security';
+
+  @override
+  String get accountSecurityPageDescription =>
+      'Manage your login method, phone number, and current device.';
 
   @override
   String get loginPageTitle => 'Login Information';
@@ -328,6 +335,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get loginPageDescription =>
       'View the current account, provider binding, tokens, and device session.';
+
+  @override
+  String loginSignedInWithProvider(String provider) {
+    return 'Signed in with $provider';
+  }
+
+  @override
+  String get loginAccountSectionTitle => 'Account Information';
+
+  @override
+  String get loginAccountStatusLabel => 'Account status';
+
+  @override
+  String get loginAccountNormal => 'Normal';
+
+  @override
+  String get loginRecentLoginLabel => 'Recent login';
 
   @override
   String get loginProviderSectionTitle => 'Provider Login';
@@ -346,6 +370,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginDisabled => 'Disabled';
+
+  @override
+  String get loginPhoneNotBound => 'Not bound';
+
+  @override
+  String get loginSecuritySectionTitle => 'Security Settings';
+
+  @override
+  String get loginCurrentDeviceLabel => 'Login device';
+
+  @override
+  String get loginCurrentDeviceValue => 'Current device';
+
+  @override
+  String get loginBindPhoneActionTitle => 'Bind phone number';
+
+  @override
+  String get loginBindPhoneActionSubtitle =>
+      'Used for SMS login, account recovery, and security verification.';
+
+  @override
+  String get loginManageDevicesActionTitle => 'Manage login devices';
+
+  @override
+  String get loginManageDevicesActionSubtitle =>
+      'View the current device. Forced logout and trusted devices will come later.';
+
+  @override
+  String get loginDeveloperSectionTitle => 'Developer Information';
+
+  @override
+  String get loginDeveloperSectionDescription =>
+      'Only shown in debug mode for login API integration.';
+
+  @override
+  String get loginSecurityFeaturePreparingMessage =>
+      'Account security features are coming soon.';
 
   @override
   String get loginTokenSectionTitle => 'Token Status';

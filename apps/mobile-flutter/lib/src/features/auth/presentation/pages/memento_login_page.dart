@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/localization/build_context_localizations.dart';
@@ -6,7 +7,7 @@ import '../../../dashboard/presentation/widgets/medical_grid_background.dart';
 import '../../application/login_session_service.dart';
 import '../../domain/entities/login_session_snapshot.dart';
 
-/// Login account page showing current authentication and token information.
+/// Account security page showing user-facing login and device information.
 ///
 /// @author Sherwin Zeng
 /// @email zengxiangruiit@gmail.com
@@ -42,103 +43,67 @@ class MementoLoginPage extends StatelessWidget {
                           _LoginStatusCard(session: session),
                           const SizedBox(height: 14),
                           _LoginInfoCard(
-                            title: context.l10n.loginProviderSectionTitle,
-                            icon: Icons.verified_user_outlined,
+                            title: context.l10n.loginAccountSectionTitle,
+                            icon: Icons.badge_outlined,
                             rows: [
                               _LoginInfoRow(
                                 label: context.l10n.loginProviderLabel,
                                 value: session.provider,
                               ),
                               _LoginInfoRow(
-                                label: context.l10n.loginEnvironmentLabel,
-                                value: session.environment,
-                              ),
-                              _LoginInfoRow(
-                                label: context.l10n.loginProviderBoundLabel,
-                                value: session.providerBound
+                                label: context.l10n.loginPhoneBoundLabel,
+                                value: session.phoneBound
                                     ? context.l10n.loginEnabled
-                                    : context.l10n.loginDisabled,
+                                    : context.l10n.loginPhoneNotBound,
+                              ),
+                              _LoginInfoRow(
+                                label: context.l10n.loginRecentLoginLabel,
+                                value: _formatDateTime(session.lastLoginAt),
+                              ),
+                              _LoginInfoRow(
+                                label: context.l10n.loginAccountStatusLabel,
+                                value: session.authenticated
+                                    ? context.l10n.loginAccountNormal
+                                    : context.l10n.loginUnauthenticated,
                               ),
                             ],
                           ),
                           const SizedBox(height: 14),
                           _LoginInfoCard(
-                            title: context.l10n.loginTokenSectionTitle,
-                            icon: Icons.key_outlined,
+                            title: context.l10n.loginSecuritySectionTitle,
+                            icon: Icons.security_outlined,
                             rows: [
-                              _LoginInfoRow(
-                                label: context.l10n.loginTokenTypeLabel,
-                                value: session.tokenType,
-                              ),
-                              _LoginInfoRow(
-                                label: context.l10n.loginAccessTokenLabel,
-                                value: session.accessTokenStatus,
-                              ),
-                              _LoginInfoRow(
-                                label: context.l10n.loginAccessTokenExpireLabel,
-                                value: _formatDateTime(
-                                  session.accessTokenExpiresAt,
-                                ),
-                              ),
-                              _LoginInfoRow(
-                                label: context.l10n.loginRefreshTokenLabel,
-                                value: session.refreshTokenStatus,
-                              ),
-                              _LoginInfoRow(
-                                label:
-                                    context.l10n.loginRefreshTokenExpireLabel,
-                                value: _formatDateTime(
-                                  session.refreshTokenExpiresAt,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 14),
-                          _LoginInfoCard(
-                            title: context.l10n.loginDeviceSectionTitle,
-                            icon: Icons.phone_iphone_rounded,
-                            rows: [
-                              _LoginInfoRow(
-                                label: context.l10n.loginClientTypeLabel,
-                                value: session.clientType,
-                              ),
-                              _LoginInfoRow(
-                                label: context.l10n.loginDeviceNameLabel,
-                                value: session.deviceName,
-                              ),
-                              _LoginInfoRow(
-                                label: context.l10n.loginDeviceIdLabel,
-                                value: session.deviceId,
-                              ),
                               _LoginInfoRow(
                                 label: context.l10n.loginTrustedDeviceLabel,
                                 value: session.trustedDeviceEnabled
                                     ? context.l10n.loginEnabled
                                     : context.l10n.loginDisabled,
                               ),
+                              _LoginInfoRow(
+                                label: context.l10n.loginCurrentDeviceLabel,
+                                value: context.l10n.loginCurrentDeviceValue,
+                              ),
                             ],
                           ),
                           const SizedBox(height: 14),
-                          _LoginInfoCard(
-                            title: context.l10n.loginPrivacySectionTitle,
-                            icon: Icons.privacy_tip_outlined,
-                            rows: [
-                              _LoginInfoRow(
-                                label: context.l10n.loginPhoneBoundLabel,
-                                value: session.phoneBound
-                                    ? context.l10n.loginEnabled
-                                    : context.l10n.loginDisabled,
-                              ),
-                              _LoginInfoRow(
-                                label: context.l10n.loginPublicUserIdLabel,
-                                value: session.publicUserId,
-                              ),
-                              _LoginInfoRow(
-                                label: context.l10n.loginBackendEndpointLabel,
-                                value: session.backendEndpoint,
-                              ),
-                            ],
+                          _SecurityActionCard(
+                            title: context.l10n.loginBindPhoneActionTitle,
+                            subtitle: context.l10n.loginBindPhoneActionSubtitle,
+                            icon: Icons.phone_android_outlined,
+                            onPressed: () => _showComingSoonMessage(context),
                           ),
+                          const SizedBox(height: 14),
+                          _SecurityActionCard(
+                            title: context.l10n.loginManageDevicesActionTitle,
+                            subtitle:
+                                context.l10n.loginManageDevicesActionSubtitle,
+                            icon: Icons.devices_other_outlined,
+                            onPressed: () => _showComingSoonMessage(context),
+                          ),
+                          if (kDebugMode) ...[
+                            const SizedBox(height: 14),
+                            _DeveloperInfoExpansionCard(session: session),
+                          ],
                           const SizedBox(height: 18),
                           _LogoutButton(
                             onPressed: () => _showLogoutMessage(context),
@@ -172,6 +137,18 @@ class MementoLoginPage extends StatelessWidget {
       ..showSnackBar(
         SnackBar(
           content: Text(context.l10n.loginLogoutPreparingMessage),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(milliseconds: 1400),
+        ),
+      );
+  }
+
+  void _showComingSoonMessage(BuildContext context) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(context.l10n.loginSecurityFeaturePreparingMessage),
           behavior: SnackBarBehavior.floating,
           duration: const Duration(milliseconds: 1400),
         ),
@@ -218,12 +195,12 @@ class _LoginPageHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 Text(
-                  context.l10n.loginPageTitle,
+                  context.l10n.accountSecurityPageTitle,
                   style: Theme.of(context).textTheme.headlineLarge,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  context.l10n.loginPageDescription,
+                  context.l10n.accountSecurityPageDescription,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
@@ -285,9 +262,7 @@ class _LoginStatusCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  context.l10n.loginLastLoginLabel(
-                    _formatDateTime(session.lastLoginAt),
-                  ),
+                  context.l10n.loginSignedInWithProvider(session.provider),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ],
@@ -301,15 +276,6 @@ class _LoginStatusCard extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  String _formatDateTime(DateTime dateTime) {
-    final local = dateTime.toLocal();
-
-    return '${local.month.toString().padLeft(2, '0')}-'
-        '${local.day.toString().padLeft(2, '0')} '
-        '${local.hour.toString().padLeft(2, '0')}:'
-        '${local.minute.toString().padLeft(2, '0')}';
   }
 }
 
@@ -378,6 +344,188 @@ class _LoginInfoCard extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+class _SecurityActionCard extends StatelessWidget {
+  const _SecurityActionCard({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.onPressed,
+  });
+
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Material(
+      color: colorScheme.surface,
+      borderRadius: BorderRadius.circular(8),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: onPressed,
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: colorScheme.outlineVariant),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: colorScheme.primary.withAlpha(22),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(icon, color: colorScheme.primary, size: 23),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: Theme.of(context).textTheme.titleMedium),
+                    const SizedBox(height: 5),
+                    Text(
+                      subtitle,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DeveloperInfoExpansionCard extends StatelessWidget {
+  const _DeveloperInfoExpansionCard({required this.session});
+
+  final LoginSessionSnapshot session;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: colorScheme.surface,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: colorScheme.outlineVariant),
+      ),
+      child: ExpansionTile(
+        leading: Icon(Icons.code_rounded, color: colorScheme.primary),
+        title: Text(
+          context.l10n.loginDeveloperSectionTitle,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        subtitle: Text(
+          context.l10n.loginDeveloperSectionDescription,
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        collapsedShape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+        ),
+        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        children: [
+          _LoginInfoTile(
+            row: _LoginInfoRow(
+              label: context.l10n.loginPublicUserIdLabel,
+              value: session.publicUserId,
+            ),
+          ),
+          const Divider(height: 18),
+          _LoginInfoTile(
+            row: _LoginInfoRow(
+              label: context.l10n.loginEnvironmentLabel,
+              value: session.environment,
+            ),
+          ),
+          const Divider(height: 18),
+          _LoginInfoTile(
+            row: _LoginInfoRow(
+              label: context.l10n.loginClientTypeLabel,
+              value: session.clientType,
+            ),
+          ),
+          const Divider(height: 18),
+          _LoginInfoTile(
+            row: _LoginInfoRow(
+              label: context.l10n.loginDeviceIdLabel,
+              value: session.deviceId,
+            ),
+          ),
+          const Divider(height: 18),
+          _LoginInfoTile(
+            row: _LoginInfoRow(
+              label: context.l10n.loginTokenTypeLabel,
+              value: session.tokenType,
+            ),
+          ),
+          const Divider(height: 18),
+          _LoginInfoTile(
+            row: _LoginInfoRow(
+              label: context.l10n.loginAccessTokenLabel,
+              value: session.accessTokenStatus,
+            ),
+          ),
+          const Divider(height: 18),
+          _LoginInfoTile(
+            row: _LoginInfoRow(
+              label: context.l10n.loginAccessTokenExpireLabel,
+              value: _formatDateTime(session.accessTokenExpiresAt),
+            ),
+          ),
+          const Divider(height: 18),
+          _LoginInfoTile(
+            row: _LoginInfoRow(
+              label: context.l10n.loginRefreshTokenLabel,
+              value: session.refreshTokenStatus,
+            ),
+          ),
+          const Divider(height: 18),
+          _LoginInfoTile(
+            row: _LoginInfoRow(
+              label: context.l10n.loginRefreshTokenExpireLabel,
+              value: _formatDateTime(session.refreshTokenExpiresAt),
+            ),
+          ),
+          const Divider(height: 18),
+          _LoginInfoTile(
+            row: _LoginInfoRow(
+              label: context.l10n.loginBackendEndpointLabel,
+              value: session.backendEndpoint,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _formatDateTime(DateTime dateTime) {
+    final local = dateTime.toLocal();
+
+    return '${local.year.toString().padLeft(4, '0')}-'
+        '${local.month.toString().padLeft(2, '0')}-'
+        '${local.day.toString().padLeft(2, '0')} '
+        '${local.hour.toString().padLeft(2, '0')}:'
+        '${local.minute.toString().padLeft(2, '0')}';
   }
 }
 

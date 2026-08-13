@@ -677,8 +677,20 @@ abstract class AppLocalizations {
   /// No description provided for @loginAvatarTooltip.
   ///
   /// In zh, this message translates to:
-  /// **'查看登录信息'**
+  /// **'查看账号与安全'**
   String get loginAvatarTooltip;
+
+  /// No description provided for @accountSecurityPageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号与安全'**
+  String get accountSecurityPageTitle;
+
+  /// No description provided for @accountSecurityPageDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'管理你的登录方式、手机号和当前设备。'**
+  String get accountSecurityPageDescription;
 
   /// No description provided for @loginPageTitle.
   ///
@@ -691,6 +703,36 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'这里展示当前账号、三方绑定、令牌和设备会话状态。'**
   String get loginPageDescription;
+
+  /// No description provided for @loginSignedInWithProvider.
+  ///
+  /// In zh, this message translates to:
+  /// **'已通过 {provider} 登录'**
+  String loginSignedInWithProvider(String provider);
+
+  /// No description provided for @loginAccountSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号信息'**
+  String get loginAccountSectionTitle;
+
+  /// No description provided for @loginAccountStatusLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号状态'**
+  String get loginAccountStatusLabel;
+
+  /// No description provided for @loginAccountNormal.
+  ///
+  /// In zh, this message translates to:
+  /// **'正常'**
+  String get loginAccountNormal;
+
+  /// No description provided for @loginRecentLoginLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近登录'**
+  String get loginRecentLoginLabel;
 
   /// No description provided for @loginProviderSectionTitle.
   ///
@@ -727,6 +769,72 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'未开启'**
   String get loginDisabled;
+
+  /// No description provided for @loginPhoneNotBound.
+  ///
+  /// In zh, this message translates to:
+  /// **'未绑定'**
+  String get loginPhoneNotBound;
+
+  /// No description provided for @loginSecuritySectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'安全设置'**
+  String get loginSecuritySectionTitle;
+
+  /// No description provided for @loginCurrentDeviceLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录设备'**
+  String get loginCurrentDeviceLabel;
+
+  /// No description provided for @loginCurrentDeviceValue.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前设备'**
+  String get loginCurrentDeviceValue;
+
+  /// No description provided for @loginBindPhoneActionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'绑定手机号'**
+  String get loginBindPhoneActionTitle;
+
+  /// No description provided for @loginBindPhoneActionSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'用于验证码登录、账号找回和安全验证。'**
+  String get loginBindPhoneActionSubtitle;
+
+  /// No description provided for @loginManageDevicesActionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'管理登录设备'**
+  String get loginManageDevicesActionTitle;
+
+  /// No description provided for @loginManageDevicesActionSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看当前设备，后面会支持互踢和可信设备。'**
+  String get loginManageDevicesActionSubtitle;
+
+  /// No description provided for @loginDeveloperSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'开发者信息'**
+  String get loginDeveloperSectionTitle;
+
+  /// No description provided for @loginDeveloperSectionDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'仅调试模式显示，用于联调登录接口。'**
+  String get loginDeveloperSectionDescription;
+
+  /// No description provided for @loginSecurityFeaturePreparingMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号安全功能稍后接入。'**
+  String get loginSecurityFeaturePreparingMessage;
 
   /// No description provided for @loginTokenSectionTitle.
   ///

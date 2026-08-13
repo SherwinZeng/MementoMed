@@ -129,13 +129,22 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('查看登录信息'));
+    await tester.tap(find.byTooltip('查看账号与安全'));
     await tester.pumpAndSettle();
 
-    expect(find.text('登录信息'), findsOneWidget);
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -680));
+    expect(find.text('账号与安全'), findsOneWidget);
+    expect(find.text('账号信息'), findsOneWidget);
+    expect(find.text('安全设置'), findsOneWidget);
+    expect(find.text('公开用户ID'), findsNothing);
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -560));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('开发者信息'));
+    await tester.pumpAndSettle();
+
     expect(find.text('公开用户ID'), findsOneWidget);
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -520));
+    await tester.pumpAndSettle();
     expect(find.text('退出登录'), findsOneWidget);
   });
 

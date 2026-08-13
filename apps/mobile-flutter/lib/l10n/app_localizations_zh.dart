@@ -302,13 +302,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginStatusDescription => '已登录，学习数据会同步到你的医学成长档案。';
 
   @override
-  String get loginAvatarTooltip => '查看登录信息';
+  String get loginAvatarTooltip => '查看账号与安全';
+
+  @override
+  String get accountSecurityPageTitle => '账号与安全';
+
+  @override
+  String get accountSecurityPageDescription => '管理你的登录方式、手机号和当前设备。';
 
   @override
   String get loginPageTitle => '登录信息';
 
   @override
   String get loginPageDescription => '这里展示当前账号、三方绑定、令牌和设备会话状态。';
+
+  @override
+  String loginSignedInWithProvider(String provider) {
+    return '已通过 $provider 登录';
+  }
+
+  @override
+  String get loginAccountSectionTitle => '账号信息';
+
+  @override
+  String get loginAccountStatusLabel => '账号状态';
+
+  @override
+  String get loginAccountNormal => '正常';
+
+  @override
+  String get loginRecentLoginLabel => '最近登录';
 
   @override
   String get loginProviderSectionTitle => '三方登录';
@@ -327,6 +350,39 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get loginDisabled => '未开启';
+
+  @override
+  String get loginPhoneNotBound => '未绑定';
+
+  @override
+  String get loginSecuritySectionTitle => '安全设置';
+
+  @override
+  String get loginCurrentDeviceLabel => '登录设备';
+
+  @override
+  String get loginCurrentDeviceValue => '当前设备';
+
+  @override
+  String get loginBindPhoneActionTitle => '绑定手机号';
+
+  @override
+  String get loginBindPhoneActionSubtitle => '用于验证码登录、账号找回和安全验证。';
+
+  @override
+  String get loginManageDevicesActionTitle => '管理登录设备';
+
+  @override
+  String get loginManageDevicesActionSubtitle => '查看当前设备，后面会支持互踢和可信设备。';
+
+  @override
+  String get loginDeveloperSectionTitle => '开发者信息';
+
+  @override
+  String get loginDeveloperSectionDescription => '仅调试模式显示，用于联调登录接口。';
+
+  @override
+  String get loginSecurityFeaturePreparingMessage => '账号安全功能稍后接入。';
 
   @override
   String get loginTokenSectionTitle => '令牌状态';
