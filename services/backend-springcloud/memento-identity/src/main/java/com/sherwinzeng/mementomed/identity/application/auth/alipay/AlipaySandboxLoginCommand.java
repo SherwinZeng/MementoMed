@@ -1,4 +1,4 @@
-package com.sherwinzeng.mementomed.identity.application.auth;
+package com.sherwinzeng.mementomed.identity.application.auth.alipay;
 
 import java.util.Objects;
 

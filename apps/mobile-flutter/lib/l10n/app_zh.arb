@@ -43,11 +43,11 @@
   "learningMingmingNote": "铭铭有话说",
   "learningCompoundTerm": "组合词",
   "learningSingleTerm": "单词",
-  "learningAlgorithmTooltip": "查看后端支持的记忆算法",
-  "learningAlgorithmSheetTitle": "后端支持的记忆算法",
-  "learningAlgorithmSheetDescription": "这里直接读取医学教育服务当前注册的排程策略。",
-  "learningAlgorithmLoading": "正在读取后端算法列表",
-  "learningAlgorithmBackendUnavailable": "后端服务暂时没有连上，请确认 Java 服务已启动在 8201 端口。",
+  "learningAlgorithmTooltip": "查看当前支持的记忆算法",
+  "learningAlgorithmSheetTitle": "当前支持的记忆算法",
+  "learningAlgorithmSheetDescription": "这里展示医学教育服务当前可选择的复习排程策略。",
+  "learningAlgorithmLoading": "正在整理记忆算法",
+  "learningAlgorithmBackendUnavailable": "记忆算法暂时加载不了，请稍后再试。",
   "clinicalPageTitle": "临床",
   "clinicalPageSubtitle": "病例推理、检验影像和药物计算放在同一条训练线上。",
   "clinicalHeroBadge": "临床思维训练",
@@ -115,6 +115,8 @@
   "loginAvatarTooltip": "查看账号与安全",
   "accountSecurityPageTitle": "账号与安全",
   "accountSecurityPageDescription": "管理你的登录方式、手机号和当前设备。",
+  "loginSignInPageTitle": "登录 Memento Med",
+  "loginSignInPageDescription": "登录后同步词卡复习、临床练习和规培进度。",
   "loginPageTitle": "登录信息",
   "loginPageDescription": "这里展示当前账号、三方绑定、令牌和设备会话状态。",
   "loginSignedInWithProvider": "已通过 {provider} 登录",
@@ -131,22 +133,40 @@
   "loginRecentLoginLabel": "最近登录",
   "loginNotSignedIn": "未登录",
   "loginNotAvailable": "暂无",
-  "loginAlipaySandboxCardTitle": "支付宝沙箱登录联调",
-  "loginAlipaySandboxCardSubtitle": "先从支付宝 SDK 或沙箱工具拿到 authCode，再调用 identity 服务完成登录。",
-  "loginAuthorizationCodeLabel": "支付宝 authCode",
-  "loginAuthorizationCodeHint": "粘贴支付宝返回的授权码",
-  "loginCallBackendButton": "调用后端登录",
-  "loginLoggingIn": "正在登录",
-  "loginAuthorizationCodeRequired": "请先填写支付宝 authCode。",
-  "loginBackendLoginSucceeded": "后端登录已跑通。",
-  "loginBackendLoginFailed": "后端登录失败：{reason}",
-  "@loginBackendLoginFailed": {
+  "loginMethodPanelTitle": "选择登录方式",
+  "loginMethodPanelSubtitle": "铭铭会把学习记录、安全设置和多端进度同步到你的账号。",
+  "loginAppleProviderName": "Apple",
+  "loginWechatProviderName": "微信",
+  "loginAlipayProviderName": "支付宝",
+  "loginPhoneProviderName": "手机号",
+  "loginAppleButton": "通过 Apple 登录",
+  "loginWechatButton": "通过微信登录",
+  "loginAlipayButton": "通过支付宝登录",
+  "loginPhoneCodeSectionTitle": "手机号验证码",
+  "loginPhoneNumberLabel": "手机号",
+  "loginVerificationCodeLabel": "验证码",
+  "loginSendCodeButton": "获取验证码",
+  "loginSlideVerifyTitle": "滑块验证",
+  "loginSlideVerifySubtitle": "拖动滑块完成验证，成功后铭铭会发送短信验证码。",
+  "loginSlideVerifyButton": "滑动验证后发送",
+  "loginSlideVerificationFailed": "请先完成滑块验证。",
+  "loginSmsCodeDebugHint": "验证码已发送，开发验证码：{code}",
+  "@loginSmsCodeDebugHint": {
     "placeholders": {
-      "reason": {
+      "code": {
         "type": "String"
       }
     }
   },
+  "loginPhoneLoginButton": "手机号登录",
+  "loginPhoneRequired": "请先填写手机号。",
+  "loginVerificationCodeRequired": "请先填写验证码。",
+  "loginVerificationCodeSent": "验证码已发送。",
+  "loginAgreementText": "登录即表示你同意服务协议和隐私政策。",
+  "loginLoggingIn": "正在登录",
+  "loginSucceeded": "登录成功。",
+  "loginFailedMessage": "登录没有成功，请检查网络后再试。",
+  "loginCodeSendFailedMessage": "验证码暂时没有发出去，请稍后再试。",
   "loginProviderSectionTitle": "三方登录",
   "loginProviderLabel": "登录方式",
   "loginEnvironmentLabel": "环境",
@@ -163,7 +183,7 @@
   "loginManageDevicesActionSubtitle": "查看当前设备，后面会支持互踢和可信设备。",
   "loginDeveloperSectionTitle": "开发者信息",
   "loginDeveloperSectionDescription": "仅调试模式显示，用于联调登录接口。",
-  "loginSecurityFeaturePreparingMessage": "账号安全功能稍后接入。",
+  "loginSecurityFeaturePreparingMessage": "这个安全功能正在准备中。",
   "loginTokenSectionTitle": "令牌状态",
   "loginTokenTypeLabel": "令牌类型",
   "loginAccessTokenLabel": "访问令牌",
@@ -178,9 +198,10 @@
   "loginPrivacySectionTitle": "隐私边界",
   "loginPhoneBoundLabel": "手机号",
   "loginPublicUserIdLabel": "公开用户ID",
-  "loginBackendEndpointLabel": "后端接口",
+  "loginBackendEndpointLabel": "接口来源",
   "loginLogoutButton": "退出登录",
-  "loginLogoutPreparingMessage": "退出登录稍后接入服务端令牌撤销。",
+  "loginLogoutPreparingMessage": "正在退出登录。",
+  "loginLogoutSucceededMessage": "已退出登录。",
   "loginAuthenticated": "已登录",
   "loginUnauthenticated": "未登录",
   "loginLastLoginLabel": "最近登录 {dateTime}",
@@ -199,13 +220,14 @@
   "languageSettingTitle": "语言",
   "languageChinese": "中文",
   "languageEnglish": "English",
-  "notificationScheduleMessage": "铭铭提醒会接入学习日程。",
-  "profileNotificationMessage": "铭铭会把今日复习和规培提醒推给你。",
+  "languageEnglishPreparingMessage": "铭铭正在学习英文界面，先用中文继续。",
+  "notificationScheduleMessage": "今日提醒正在整理中。",
+  "profileNotificationMessage": "今日复习提醒会在这里通知你。",
   "todayTaskStartedMessage": "已进入今日学习任务。",
-  "profileArchiveUpdatedMessage": "学习档案稍后接入编辑功能。",
-  "moreFeaturesMessage": "更多功能稍后接入。",
+  "profileArchiveUpdatedMessage": "学习档案编辑正在准备中。",
+  "moreFeaturesMessage": "更多学习工具正在准备中。",
   "todayPriorityFilteredMessage": "已筛选今天优先事项。",
-  "moduleComingSoonMessage": "{moduleName}稍后接入真实功能。",
+  "moduleComingSoonMessage": "“{moduleName}”正在准备中。",
   "@moduleComingSoonMessage": {
     "placeholders": {
       "moduleName": {
@@ -213,7 +235,7 @@
       }
     }
   },
-  "reminderPreparingMessage": "准备处理：{reminderTitle}",
+  "reminderPreparingMessage": "已记下“{reminderTitle}”。",
   "@reminderPreparingMessage": {
     "placeholders": {
       "reminderTitle": {
@@ -221,7 +243,7 @@
       }
     }
   },
-  "navigationComingSoonMessage": "“{moduleName}”模块稍后接入。",
+  "navigationComingSoonMessage": "“{moduleName}”正在准备中。",
   "@navigationComingSoonMessage": {
     "placeholders": {
       "moduleName": {
@@ -229,7 +251,7 @@
       }
     }
   },
-  "profileItemSelected": "准备打开：{itemTitle}",
+  "profileItemSelected": "“{itemTitle}”正在准备中。",
   "@profileItemSelected": {
     "placeholders": {
       "itemTitle": {

@@ -13,6 +13,7 @@
 
     <modules>
         <module>memento-common</module>
+        <module>memento-gateway</module>
         <module>memento-identity</module>
         <module>memento-medical-education</module>
     </modules>

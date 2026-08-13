@@ -1,0 +1,22 @@
+PODS:
+  - Flutter (1.0.0)
+  - gocaptcha (0.0.1):
+    - Flutter
+
+DEPENDENCIES:
+  - Flutter (from `Flutter`)
+  - gocaptcha (from `.symlinks/plugins/gocaptcha/ios`)
+
+EXTERNAL SOURCES:
+  Flutter:
+    :path: Flutter
+  gocaptcha:
+    :path: ".symlinks/plugins/gocaptcha/ios"
+
+SPEC CHECKSUMS:
+  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
+  gocaptcha: 8e4c2395a38cc16b79b3799e001c578c27407231
+
+PODFILE CHECKSUM: 3c63482e143d1b91d2d2560aee9fb04ecc74ac7e
+
+COCOAPODS: 1.17.0

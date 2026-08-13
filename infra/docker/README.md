@@ -27,6 +27,7 @@ docker compose --env-file .env.example up -d
 
 - `identity_user`：Memento Med 本地用户。
 - `identity_social_account`：支付宝、微信、Apple、QQ 等第三方账号与本地用户的绑定关系。
+- `identity_phone_credential`：手机号验证码登录凭证，只保存手机号哈希和加密手机号。
 - `identity_refresh_token`：服务端刷新令牌记录，用于续期、退出登录、强制下线和多设备管理。
 
 ## 医学词汇数据生成规则

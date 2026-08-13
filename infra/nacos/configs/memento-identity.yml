@@ -34,6 +34,26 @@ memento:
       access-token-ttl: ${IDENTITY_ACCESS_TOKEN_TTL:PT2H}
       refresh-token-ttl: ${IDENTITY_REFRESH_TOKEN_TTL:P30D}
       secret: ${IDENTITY_TOKEN_SECRET:}
+    dev-login:
+      enabled: ${IDENTITY_DEV_LOGIN_ENABLED:true}
+      public-user-id: ${IDENTITY_DEV_PUBLIC_USER_ID:usr_dev_mingming}
+      display-name: ${IDENTITY_DEV_DISPLAY_NAME:Memento Med Dev Learner}
+    phone-login:
+      enabled: ${PHONE_LOGIN_ENABLED:true}
+      send-interval-seconds: ${PHONE_LOGIN_SEND_INTERVAL_SECONDS:60}
+      code-valid-minutes: ${PHONE_LOGIN_CODE_VALID_MINUTES:5}
+      debug-code-in-response: ${PHONE_LOGIN_DEBUG_CODE_IN_RESPONSE:false}
+      sms-code-key-prefix: ${PHONE_LOGIN_SMS_CODE_KEY_PREFIX:memento-med:identity:phone:sms-code:}
+      sms-lock-key-prefix: ${PHONE_LOGIN_SMS_LOCK_KEY_PREFIX:memento-med:identity:phone:sms-lock:}
+      display-name: ${PHONE_LOGIN_DISPLAY_NAME:Memento Med Learner}
+      aliyun:
+        access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+        access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
+        endpoint: ${ALIYUN_PHONE_AUTH_ENDPOINT:${ALIYUN_SMS_ENDPOINT:dypnsapi.aliyuncs.com}}
+        sign-name: ${ALIYUN_PHONE_AUTH_SIGN_NAME:${AUTH_SMS_SIGN_NAME:}}
+        template-code: ${ALIYUN_PHONE_AUTH_TEMPLATE_CODE:${AUTH_SMS_TEMPLATE_CODE:100001}}
+        bind-new-phone-template-code: ${ALIYUN_BIND_NEW_PHONE_TEMPLATE_CODE:100004}
+        verify-phone-binding-template-code: ${ALIYUN_VERIFY_PHONE_BINDING_TEMPLATE_CODE:100005}
     privacy:
       provider-id-pepper: ${IDENTITY_PROVIDER_ID_PEPPER:${IDENTITY_TOKEN_SECRET:}}
       provider-id-encryption-key: ${IDENTITY_PROVIDER_ID_ENCRYPTION_KEY:${IDENTITY_TOKEN_SECRET:}}

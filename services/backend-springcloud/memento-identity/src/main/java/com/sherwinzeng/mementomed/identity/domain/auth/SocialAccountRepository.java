@@ -1,5 +1,6 @@
 package com.sherwinzeng.mementomed.identity.domain.auth;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -21,6 +22,14 @@ public interface SocialAccountRepository {
             String providerUserIdHash,
             boolean sandbox
     );
+
+    /**
+     * Finds active social account bindings owned by one local user.
+     *
+     * @param userId local Memento Med user identifier
+     * @return social account bindings for the user
+     */
+    List<SocialAccount> findByUserId(Long userId);
 
     /**
      * Persists one social account binding.

@@ -1,6 +1,7 @@
 package com.sherwinzeng.mementomed.identity.infrastructure.persistence.auth;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -48,6 +49,24 @@ public class MyBatisSocialAccountRepository implements SocialAccountRepository {
                 .eq(SocialAccountEntity::getSandbox, sandbox);
         return Optional.ofNullable(socialAccountMapper.selectOne(queryWrapper))
                 .map(SocialAccountPersistenceConverter::toDomain);
+    }
+
+    /**
+     * Finds active social account bindings owned by one local user.
+     *
+     * @param userId local Memento Med user identifier
+     * @return social account bindings for the user
+     */
+    @Override
+    public List<SocialAccount> findByUserId(Long userId) {
+        Objects.requireNonNull(userId, "userId must not be null");
+        LambdaQueryWrapper<SocialAccountEntity> queryWrapper = new LambdaQueryWrapper<SocialAccountEntity>()
+                .eq(SocialAccountEntity::getUserId, userId)
+                .orderByAsc(SocialAccountEntity::getBoundAt);
+        return socialAccountMapper.selectList(queryWrapper)
+                .stream()
+                .map(SocialAccountPersistenceConverter::toDomain)
+                .toList();
     }
 
     /**

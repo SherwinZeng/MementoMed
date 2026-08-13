@@ -45,7 +45,10 @@ public class MedicalIdentityApplication {
                 + "Swagger UI: \t" + swaggerUiUrl + "\n\t"
                 + "OpenAPI: \t" + openApiUrl + "\n\t"
                 + "Health: \t" + localBaseUrl + "/actuator/health\n\t"
+                + "Phone SMS Code: \t" + localBaseUrl + "/api/v1/identity/auth/phone/sms-code\n\t"
+                + "Phone SMS Login: \t" + localBaseUrl + "/api/v1/identity/auth/phone/login\n\t"
                 + "Alipay Sandbox Login: \t" + localBaseUrl + "/api/v1/identity/auth/alipay/sandbox-login\n\t"
+                + "Development Login: \t" + localBaseUrl + "/api/v1/identity/auth/dev-login\n\t"
                 + "Nacos: \thttp://127.0.0.1:8080/index.html\n"
                 + "----------------------------------------------------------\n"
                 + "========== sherwinzeng · Memento Med 身份认证服务启动成功 ==========");

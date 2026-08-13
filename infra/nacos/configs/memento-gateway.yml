@@ -1,0 +1,40 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+          routes:
+            - id: memento-identity-api
+              uri: lb://memento-identity
+              predicates:
+                - Path=/api/v1/identity/**
+            - id: memento-medical-education-api
+              uri: lb://memento-medical-education
+              predicates:
+                - Path=/api/v1/medical-education/**
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+memento:
+  gateway:
+    auth:
+      enabled: ${GATEWAY_TOKEN_AUTH_ENABLED:true}
+      issuer: ${IDENTITY_TOKEN_ISSUER:memento-identity}
+      # Must match memento.identity.token.secret from the identity service.
+      token-secret: ${IDENTITY_TOKEN_SECRET:}
+      permit-paths:
+        - /actuator/**
+        - /v3/api-docs/**
+        - /swagger-ui/**
+        - /swagger-ui.html
+        - /api/v1/identity/auth/alipay/sandbox-login
+        - /api/v1/identity/auth/dev-login
+        - /api/v1/identity/auth/phone/sms-code
+        - /api/v1/identity/auth/phone/login

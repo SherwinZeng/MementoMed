@@ -66,8 +66,8 @@ public class JwtLoginTokenIssuer implements LoginTokenIssuer {
 
         Instant accessTokenExpiresAt = issuedAt.plus(properties.getAccessTokenTtl());
         Instant refreshTokenExpiresAt = issuedAt.plus(properties.getRefreshTokenTtl());
-        String accessToken = encodeAccessToken(user, principal, clientType, issuedAt, accessTokenExpiresAt);
         String refreshTokenId = UUID.randomUUID().toString().replace("-", "");
+        String accessToken = encodeAccessToken(user, principal, clientType, refreshTokenId, issuedAt, accessTokenExpiresAt);
         String refreshToken = refreshTokenId + "." + randomUrlSafeSecret();
         String refreshTokenHash = sha256(refreshToken);
 
@@ -89,6 +89,7 @@ public class JwtLoginTokenIssuer implements LoginTokenIssuer {
             IdentityUser user,
             SocialLoginPrincipal principal,
             IdentityClientType clientType,
+            String refreshTokenId,
             Instant issuedAt,
             Instant expiresAt
     ) {
@@ -96,9 +97,12 @@ public class JwtLoginTokenIssuer implements LoginTokenIssuer {
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer(properties.getIssuer())
                 .subject(user.publicUserId())
+                .id(refreshTokenId)
                 .issuedAt(issuedAt)
                 .expiresAt(expiresAt)
+                .claim("identity_user_id", String.valueOf(user.id()))
                 .claim("public_user_id", user.publicUserId())
+                .claim("session_id", refreshTokenId)
                 .claim("display_name", user.displayName())
                 .claim("login_provider", principal.provider().name())
                 .claim("sandbox", principal.sandbox())

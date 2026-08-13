@@ -7,6 +7,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.sherwinzeng.mementomed.identity.domain.user.IdentityUser;
 import com.sherwinzeng.mementomed.identity.domain.user.IdentityUserRepository;
 
@@ -34,6 +35,21 @@ public class MyBatisIdentityUserRepository implements IdentityUserRepository {
     public Optional<IdentityUser> findById(Long userId) {
         Objects.requireNonNull(userId, "userId must not be null");
         return Optional.ofNullable(identityUserMapper.selectById(userId))
+                .map(IdentityUserPersistenceConverter::toDomain);
+    }
+
+    /**
+     * Finds one local user by public identifier.
+     *
+     * @param publicUserId non-sequential identifier exposed to clients
+     * @return local user when found
+     */
+    @Override
+    public Optional<IdentityUser> findByPublicUserId(String publicUserId) {
+        Objects.requireNonNull(publicUserId, "publicUserId must not be null");
+        LambdaQueryWrapper<IdentityUserEntity> queryWrapper = new LambdaQueryWrapper<IdentityUserEntity>()
+                .eq(IdentityUserEntity::getPublicUserId, publicUserId.trim());
+        return Optional.ofNullable(identityUserMapper.selectOne(queryWrapper))
                 .map(IdentityUserPersistenceConverter::toDomain);
     }
 

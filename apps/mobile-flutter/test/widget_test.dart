@@ -7,6 +7,8 @@ import 'package:memento_med_app/src/core/localization/memento_locale_controller.
 import 'package:memento_med_app/src/core/theme/memento_theme_controller.dart';
 import 'package:memento_med_app/src/features/auth/application/login_session_service.dart';
 import 'package:memento_med_app/src/features/auth/application/memento_auth_controller.dart';
+import 'package:memento_med_app/src/features/auth/domain/entities/login_session_snapshot.dart';
+import 'package:memento_med_app/src/features/auth/domain/login_session_storage.dart';
 import 'package:memento_med_app/src/features/auth/infrastructure/identity_auth_api_client.dart';
 import 'package:memento_med_app/src/features/learning/domain/entities/memory_algorithm_option.dart';
 import 'package:memento_med_app/src/features/learning/infrastructure/memory_algorithm_api_client.dart';
@@ -54,7 +56,7 @@ void main() {
     expect(find.text('值班清单'), findsOneWidget);
   });
 
-  testWidgets('shows backend supported algorithms when FSRS is tapped', (
+  testWidgets('shows available memory algorithms when FSRS is tapped', (
     tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(430, 932));
@@ -82,7 +84,7 @@ void main() {
     await tester.pump();
     await tester.pumpAndSettle();
 
-    expect(find.text('后端支持的记忆算法'), findsOneWidget);
+    expect(find.text('当前支持的记忆算法'), findsOneWidget);
     expect(find.text('艾宾浩斯记忆曲线'), findsOneWidget);
     expect(find.text('SM-2 间隔重复算法'), findsOneWidget);
     expect(find.text('FSRS 自由间隔重复算法'), findsOneWidget);
@@ -133,26 +135,26 @@ void main() {
     await tester.tap(find.byTooltip('查看账号与安全'));
     await tester.pumpAndSettle();
 
-    expect(find.text('账号与安全'), findsOneWidget);
-    expect(find.text('支付宝沙箱登录联调'), findsOneWidget);
-    expect(find.text('调用后端登录'), findsOneWidget);
-    expect(find.text('账号信息'), findsOneWidget);
-    expect(find.text('安全设置'), findsOneWidget);
+    expect(find.text('登录 Memento Med'), findsOneWidget);
+    expect(find.text('选择登录方式'), findsOneWidget);
+    expect(find.text('通过 Apple 登录'), findsOneWidget);
+    expect(find.text('通过微信登录'), findsOneWidget);
+    expect(find.text('通过支付宝登录'), findsOneWidget);
+    expect(find.text('手机号登录'), findsOneWidget);
+    expect(find.text('账号信息'), findsNothing);
+    expect(find.text('安全设置'), findsNothing);
     expect(find.text('公开用户ID'), findsNothing);
-
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -560));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('开发者信息'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('公开用户ID'), findsOneWidget);
     expect(find.text('退出登录'), findsNothing);
   });
 
-  testWidgets('logs in with backend Alipay sandbox response', (tester) async {
+  testWidgets('logs in with Alipay and then shows account security', (
+    tester,
+  ) async {
+    final loginSessionStorage = _MemoryLoginSessionStorage();
     final authController = MementoAuthController(
       loginSessionService: LoginSessionService(
         identityAuthApiClient: _FakeIdentityAuthApiClient(),
+        loginSessionStorage: loginSessionStorage,
       ),
     );
 
@@ -171,16 +173,110 @@ void main() {
     await tester.tap(find.byTooltip('查看账号与安全'));
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.byType(TextField), 'sandbox-auth-code');
-    await tester.tap(find.text('调用后端登录'));
+    await tester.tap(find.text('通过支付宝登录'));
     await tester.pumpAndSettle();
 
+    expect(find.text('账号与安全'), findsOneWidget);
+    expect(find.text('账号信息'), findsOneWidget);
+    expect(find.text('安全设置'), findsOneWidget);
     expect(find.text('正常'), findsOneWidget);
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -520));
     await tester.pumpAndSettle();
     expect(find.text('退出登录'), findsOneWidget);
     expect(authController.value.authenticated, isTrue);
-    expect(authController.value.publicUserId, 'usr_backend_001');
+    expect(authController.value.provider, '支付宝');
+    expect(authController.value.publicUserId, 'usr_dev_mingming');
+    expect(loginSessionStorage.cachedSession?.publicUserId, 'usr_dev_mingming');
+  });
+
+  test('logout revokes backend refresh token and clears local cache', () async {
+    final identityAuthApiClient = _FakeIdentityAuthApiClient();
+    final loginSessionStorage = _MemoryLoginSessionStorage();
+    final loginSessionService = LoginSessionService(
+      identityAuthApiClient: identityAuthApiClient,
+      loginSessionStorage: loginSessionStorage,
+    );
+    final authController = MementoAuthController(
+      loginSessionService: loginSessionService,
+    );
+    await authController.loginWithDevelopmentAccount(displayProvider: '支付宝');
+
+    await authController.logout();
+
+    expect(identityAuthApiClient.logoutRequestCount, 1);
+    expect(identityAuthApiClient.lastLogoutRefreshToken, 'dev-refresh-token');
+    expect(identityAuthApiClient.lastLogoutAccessToken, 'dev-access-token');
+    expect(authController.value.authenticated, isFalse);
+    expect(loginSessionStorage.cachedSession, isNull);
+  });
+
+  test('logout clears local cache when backend logout fails', () async {
+    final identityAuthApiClient = _FakeIdentityAuthApiClient()
+      ..rejectLogoutRequests = true;
+    final loginSessionStorage = _MemoryLoginSessionStorage();
+    final loginSessionService = LoginSessionService(
+      identityAuthApiClient: identityAuthApiClient,
+      loginSessionStorage: loginSessionStorage,
+    );
+    final authController = MementoAuthController(
+      loginSessionService: loginSessionService,
+    );
+    await authController.loginWithDevelopmentAccount(displayProvider: '支付宝');
+
+    await authController.logout();
+
+    expect(identityAuthApiClient.logoutRequestCount, 1);
+    expect(authController.value.authenticated, isFalse);
+    expect(loginSessionStorage.cachedSession, isNull);
+  });
+
+  test('logs in with phone verification service flow', () async {
+    final identityAuthApiClient = _FakeIdentityAuthApiClient();
+    final loginSessionService = LoginSessionService(
+      identityAuthApiClient: identityAuthApiClient,
+      loginSessionStorage: _MemoryLoginSessionStorage(),
+    );
+
+    final smsCodePayload = await loginSessionService.sendPhoneSmsCode(
+      '13800138000',
+    );
+    final session = await loginSessionService.loginWithPhoneSmsCode(
+      phoneNumber: '13800138000',
+      verificationCode: smsCodePayload.debugCode,
+      displayProvider: '手机号',
+    );
+
+    expect(identityAuthApiClient.smsCodeRequestCount, 1);
+    expect(session.authenticated, isTrue);
+    expect(session.provider, '手机号');
+    expect(session.publicUserId, 'usr_phone_001');
+    expect(session.phoneBound, isTrue);
+  });
+
+  test('restores cached session without requesting account profile', () async {
+    final identityAuthApiClient = _FakeIdentityAuthApiClient();
+    final loginSessionStorage = _MemoryLoginSessionStorage();
+    final loginSessionService = LoginSessionService(
+      identityAuthApiClient: identityAuthApiClient,
+      loginSessionStorage: loginSessionStorage,
+    );
+
+    final signedInSession = await loginSessionService
+        .loginWithDevelopmentAccount(displayProvider: '支付宝');
+    expect(signedInSession.authenticated, isTrue);
+    expect(identityAuthApiClient.profileRequestCount, 1);
+
+    identityAuthApiClient.rejectProfileRequests = true;
+    identityAuthApiClient.profileRequestCount = 0;
+    final restoredSession = await LoginSessionService(
+      identityAuthApiClient: identityAuthApiClient,
+      loginSessionStorage: loginSessionStorage,
+    ).loadCurrentSession();
+
+    expect(restoredSession.authenticated, isTrue);
+    expect(restoredSession.publicUserId, 'usr_dev_mingming');
+    expect(restoredSession.provider, '支付宝');
+    expect(identityAuthApiClient.profileRequestCount, 0);
   });
 
   testWidgets('keeps English disabled while Mingming is learning', (
@@ -204,9 +300,28 @@ void main() {
     await tester.pump();
 
     expect(localeController.value, MementoLocalePreference.simplifiedChinese);
-    expect(find.text('铭铭学习中...'), findsOneWidget);
+    expect(find.text('铭铭正在学习英文界面，先用中文继续。'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+}
+
+class _MemoryLoginSessionStorage implements LoginSessionStorage {
+  LoginSessionSnapshot? cachedSession;
+
+  @override
+  Future<LoginSessionSnapshot?> read() async {
+    return cachedSession;
+  }
+
+  @override
+  Future<void> write(LoginSessionSnapshot session) async {
+    cachedSession = session;
+  }
+
+  @override
+  Future<void> clear() async {
+    cachedSession = null;
+  }
 }
 
 class _FakeMemoryAlgorithmApiClient extends MemoryAlgorithmApiClient {
@@ -243,8 +358,16 @@ class _FakeMemoryAlgorithmApiClient extends MemoryAlgorithmApiClient {
 class _FakeIdentityAuthApiClient extends IdentityAuthApiClient {
   _FakeIdentityAuthApiClient() : super(baseUri: Uri.parse('http://localhost'));
 
+  int profileRequestCount = 0;
+  bool rejectProfileRequests = false;
+  int smsCodeRequestCount = 0;
+  int logoutRequestCount = 0;
+  bool rejectLogoutRequests = false;
+  String? lastLogoutRefreshToken;
+  String? lastLogoutAccessToken;
+
   @override
-  Future<AlipaySandboxLoginPayload> loginWithAlipaySandboxCode({
+  Future<IdentityLoginPayload> loginWithAlipaySandboxCode({
     required String authorizationCode,
     String clientType = 'APP',
     String? deviceId,
@@ -254,7 +377,7 @@ class _FakeIdentityAuthApiClient extends IdentityAuthApiClient {
     expect(authorizationCode, 'sandbox-auth-code');
     expect(clientType, 'APP');
 
-    return AlipaySandboxLoginPayload(
+    return IdentityLoginPayload(
       provider: 'ALIPAY',
       sandbox: true,
       publicUserId: 'usr_backend_001',
@@ -269,6 +392,154 @@ class _FakeIdentityAuthApiClient extends IdentityAuthApiClient {
       expiresIn: 7200,
       refreshExpiresIn: 2592000,
       timestamp: DateTime.parse('2026-08-13T02:30:00Z'),
+    );
+  }
+
+  @override
+  Future<IdentityLoginPayload> loginWithDevelopmentAccount({
+    String clientType = 'APP',
+    String? deviceId,
+    String? deviceName,
+    IdentityLocaleHeader localeHeader = IdentityLocaleHeader.simplifiedChinese,
+  }) async {
+    expect(clientType, 'APP');
+
+    return IdentityLoginPayload(
+      provider: 'DEV',
+      sandbox: true,
+      publicUserId: 'usr_dev_mingming',
+      providerBound: false,
+      newUser: false,
+      status: 'APPLICATION_TOKEN_ISSUED',
+      statusMessage: 'Memento Med 登录令牌签发成功',
+      applicationTokenIssued: true,
+      tokenType: 'Bearer',
+      accessToken: 'dev-access-token',
+      refreshToken: 'dev-refresh-token',
+      expiresIn: 7200,
+      refreshExpiresIn: 2592000,
+      timestamp: DateTime.parse('2026-08-13T03:30:00Z'),
+    );
+  }
+
+  @override
+  Future<PhoneSmsCodePayload> sendPhoneSmsCode({
+    required String phoneNumber,
+    required bool slideVerified,
+    IdentityLocaleHeader localeHeader = IdentityLocaleHeader.simplifiedChinese,
+  }) async {
+    expect(phoneNumber, '13800138000');
+    expect(slideVerified, isTrue);
+    smsCodeRequestCount += 1;
+    return const PhoneSmsCodePayload(
+      sent: true,
+      expiresIn: 300,
+      retryAfter: 60,
+      debugCode: '123456',
+    );
+  }
+
+  @override
+  Future<IdentityLoginPayload> loginWithPhoneSmsCode({
+    required String phoneNumber,
+    required String verificationCode,
+    String clientType = 'APP',
+    String? deviceId,
+    String? deviceName,
+    IdentityLocaleHeader localeHeader = IdentityLocaleHeader.simplifiedChinese,
+  }) async {
+    expect(phoneNumber, '13800138000');
+    expect(verificationCode, '123456');
+    expect(clientType, 'APP');
+
+    return IdentityLoginPayload(
+      provider: 'PHONE',
+      sandbox: false,
+      publicUserId: 'usr_phone_001',
+      providerBound: true,
+      newUser: true,
+      status: 'APPLICATION_TOKEN_ISSUED',
+      statusMessage: 'Memento Med 登录令牌签发成功',
+      applicationTokenIssued: true,
+      tokenType: 'Bearer',
+      accessToken: 'phone-access-token',
+      refreshToken: 'phone-refresh-token',
+      expiresIn: 7200,
+      refreshExpiresIn: 2592000,
+      timestamp: DateTime.parse('2026-08-13T04:30:00Z'),
+    );
+  }
+
+  @override
+  Future<IdentityAccountProfilePayload> getCurrentAccountProfile({
+    required String accessToken,
+    IdentityLocaleHeader localeHeader = IdentityLocaleHeader.simplifiedChinese,
+  }) async {
+    expect(accessToken, isNotEmpty);
+    profileRequestCount += 1;
+    if (rejectProfileRequests) {
+      throw const IdentityAuthApiException('Profile refresh disabled in test.');
+    }
+
+    if (accessToken == 'access-token') {
+      return IdentityAccountProfilePayload(
+        publicUserId: 'usr_backend_001',
+        displayName: 'Memento Med Learner',
+        avatarUrl: '',
+        accountStatus: 'ENABLED',
+        registrationProvider: 'ALIPAY',
+        lastLoginAt: DateTime.parse('2026-08-13T02:30:00Z'),
+        phoneBound: false,
+        trustedDeviceEnabled: false,
+        boundProviders: const ['ALIPAY'],
+      );
+    }
+
+    if (accessToken == 'phone-access-token') {
+      return IdentityAccountProfilePayload(
+        publicUserId: 'usr_phone_001',
+        displayName: 'Memento Med Learner',
+        avatarUrl: '',
+        accountStatus: 'ENABLED',
+        registrationProvider: 'PHONE',
+        lastLoginAt: DateTime.parse('2026-08-13T04:30:00Z'),
+        phoneBound: true,
+        trustedDeviceEnabled: false,
+        boundProviders: const [],
+      );
+    }
+
+    return IdentityAccountProfilePayload(
+      publicUserId: 'usr_dev_mingming',
+      displayName: 'Memento Med Dev Learner',
+      avatarUrl: '',
+      accountStatus: 'ENABLED',
+      registrationProvider: 'DEV',
+      lastLoginAt: DateTime.parse('2026-08-13T03:30:00Z'),
+      phoneBound: false,
+      trustedDeviceEnabled: false,
+      boundProviders: const [],
+    );
+  }
+
+  @override
+  Future<IdentityLogoutPayload> logout({
+    required String refreshToken,
+    required String accessToken,
+    String logoutScope = 'CURRENT_DEVICE',
+    IdentityLocaleHeader localeHeader = IdentityLocaleHeader.simplifiedChinese,
+  }) async {
+    logoutRequestCount += 1;
+    lastLogoutRefreshToken = refreshToken;
+    lastLogoutAccessToken = accessToken;
+    expect(logoutScope, 'CURRENT_DEVICE');
+    if (rejectLogoutRequests) {
+      throw const IdentityAuthApiException('Logout disabled in test.');
+    }
+    return const IdentityLogoutPayload(
+      logoutAccepted: true,
+      refreshTokenRevoked: true,
+      logoutScope: 'CURRENT_DEVICE',
     );
   }
 }

@@ -17,6 +17,14 @@ public interface IdentityUserRepository {
     Optional<IdentityUser> findById(Long userId);
 
     /**
+     * Finds one local user by public identifier.
+     *
+     * @param publicUserId non-sequential identifier exposed to clients
+     * @return local user when found
+     */
+    Optional<IdentityUser> findByPublicUserId(String publicUserId);
+
+    /**
      * Persists a local identity user.
      *
      * @param user local identity user

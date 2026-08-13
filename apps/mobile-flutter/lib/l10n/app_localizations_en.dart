@@ -122,23 +122,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get learningSingleTerm => 'Single term';
 
   @override
-  String get learningAlgorithmTooltip =>
-      'View backend-supported memory algorithms';
+  String get learningAlgorithmTooltip => 'View available memory algorithms';
 
   @override
-  String get learningAlgorithmSheetTitle =>
-      'Backend-supported memory algorithms';
+  String get learningAlgorithmSheetTitle => 'Available memory algorithms';
 
   @override
   String get learningAlgorithmSheetDescription =>
-      'This list is read from the medical education service\'s registered scheduling policies.';
+      'Choose from the review scheduling policies currently supported by the medical education service.';
 
   @override
-  String get learningAlgorithmLoading => 'Loading backend algorithm list';
+  String get learningAlgorithmLoading => 'Preparing memory algorithms';
 
   @override
   String get learningAlgorithmBackendUnavailable =>
-      'The backend service is not connected. Confirm the Java service is running on port 8201.';
+      'Memory algorithms are temporarily unavailable. Try again later.';
 
   @override
   String get clinicalPageTitle => 'Clinical';
@@ -337,6 +335,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Manage your login method, phone number, and current device.';
 
   @override
+  String get loginSignInPageTitle => 'Sign In To Memento Med';
+
+  @override
+  String get loginSignInPageDescription =>
+      'Sync flashcards, clinical practice, and residency progress after signing in.';
+
+  @override
   String get loginPageTitle => 'Login Information';
 
   @override
@@ -367,36 +372,94 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginNotAvailable => 'Not available';
 
   @override
-  String get loginAlipaySandboxCardTitle => 'Alipay sandbox login test';
+  String get loginMethodPanelTitle => 'Choose a login method';
 
   @override
-  String get loginAlipaySandboxCardSubtitle =>
-      'Get an authCode from the Alipay SDK or sandbox tool, then call the identity service.';
+  String get loginMethodPanelSubtitle =>
+      'Mingming will sync study records, security settings, and multi-device progress to your account.';
 
   @override
-  String get loginAuthorizationCodeLabel => 'Alipay authCode';
+  String get loginAppleProviderName => 'Apple';
 
   @override
-  String get loginAuthorizationCodeHint =>
-      'Paste the authorization code returned by Alipay';
+  String get loginWechatProviderName => 'WeChat';
 
   @override
-  String get loginCallBackendButton => 'Call Backend Login';
+  String get loginAlipayProviderName => 'Alipay';
+
+  @override
+  String get loginPhoneProviderName => 'Phone';
+
+  @override
+  String get loginAppleButton => 'Continue with Apple';
+
+  @override
+  String get loginWechatButton => 'Continue with WeChat';
+
+  @override
+  String get loginAlipayButton => 'Continue with Alipay';
+
+  @override
+  String get loginPhoneCodeSectionTitle => 'Phone verification';
+
+  @override
+  String get loginPhoneNumberLabel => 'Phone number';
+
+  @override
+  String get loginVerificationCodeLabel => 'Verification code';
+
+  @override
+  String get loginSendCodeButton => 'Send code';
+
+  @override
+  String get loginSlideVerifyTitle => 'Slide verification';
+
+  @override
+  String get loginSlideVerifySubtitle =>
+      'Drag the slider to verify, then Mingming will send an SMS code.';
+
+  @override
+  String get loginSlideVerifyButton => 'Slide to send code';
+
+  @override
+  String get loginSlideVerificationFailed =>
+      'Complete slide verification first.';
+
+  @override
+  String loginSmsCodeDebugHint(String code) {
+    return 'Verification code sent. Development code: $code';
+  }
+
+  @override
+  String get loginPhoneLoginButton => 'Sign in with phone';
+
+  @override
+  String get loginPhoneRequired => 'Enter your phone number first.';
+
+  @override
+  String get loginVerificationCodeRequired =>
+      'Enter the verification code first.';
+
+  @override
+  String get loginVerificationCodeSent => 'Verification code sent.';
+
+  @override
+  String get loginAgreementText =>
+      'By signing in, you agree to the Terms of Service and Privacy Policy.';
 
   @override
   String get loginLoggingIn => 'Signing in';
 
   @override
-  String get loginAuthorizationCodeRequired =>
-      'Enter the Alipay authCode first.';
+  String get loginSucceeded => 'Signed in.';
 
   @override
-  String get loginBackendLoginSucceeded => 'Backend login completed.';
+  String get loginFailedMessage =>
+      'Sign-in did not complete. Check your connection and try again.';
 
   @override
-  String loginBackendLoginFailed(String reason) {
-    return 'Backend login failed: $reason';
-  }
+  String get loginCodeSendFailedMessage =>
+      'The verification code could not be sent. Try again later.';
 
   @override
   String get loginProviderSectionTitle => 'Provider Login';
@@ -451,7 +514,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginSecurityFeaturePreparingMessage =>
-      'Account security features are coming soon.';
+      'This security feature is being prepared.';
 
   @override
   String get loginTokenSectionTitle => 'Token Status';
@@ -496,14 +559,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginPublicUserIdLabel => 'Public user ID';
 
   @override
-  String get loginBackendEndpointLabel => 'Backend API';
+  String get loginBackendEndpointLabel => 'API source';
 
   @override
   String get loginLogoutButton => 'Log Out';
 
   @override
-  String get loginLogoutPreparingMessage =>
-      'Logout will connect to server-side token revocation soon.';
+  String get loginLogoutPreparingMessage => 'Signing out.';
+
+  @override
+  String get loginLogoutSucceededMessage => 'Signed out.';
 
   @override
   String get loginAuthenticated => 'Signed in';
@@ -542,22 +607,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageEnglish => 'English';
 
   @override
+  String get languageEnglishPreparingMessage =>
+      'Mingming is still learning the English interface. Please continue in Chinese for now.';
+
+  @override
   String get notificationScheduleMessage =>
-      'Mingming reminders will connect to your study schedule.';
+      'Today\'s reminders are being organized.';
 
   @override
   String get profileNotificationMessage =>
-      'Mingming will send today\'s reviews and residency reminders.';
+      'Today\'s review reminders will appear here.';
 
   @override
   String get todayTaskStartedMessage => 'Today\'s study task is ready.';
 
   @override
   String get profileArchiveUpdatedMessage =>
-      'Study profile editing is coming soon.';
+      'Study profile editing is being prepared.';
 
   @override
-  String get moreFeaturesMessage => 'More features are coming soon.';
+  String get moreFeaturesMessage => 'More study tools are being prepared.';
 
   @override
   String get todayPriorityFilteredMessage =>
@@ -565,21 +634,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String moduleComingSoonMessage(String moduleName) {
-    return '$moduleName will connect to real features soon.';
+    return '$moduleName is being prepared.';
   }
 
   @override
   String reminderPreparingMessage(String reminderTitle) {
-    return 'Preparing: $reminderTitle';
+    return '$reminderTitle has been noted.';
   }
 
   @override
   String navigationComingSoonMessage(String moduleName) {
-    return '$moduleName is coming soon.';
+    return '$moduleName is being prepared.';
   }
 
   @override
   String profileItemSelected(String itemTitle) {
-    return 'Preparing to open: $itemTitle';
+    return '$itemTitle is being prepared.';
   }
 }

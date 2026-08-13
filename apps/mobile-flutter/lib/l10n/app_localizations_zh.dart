@@ -119,20 +119,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get learningSingleTerm => '单词';
 
   @override
-  String get learningAlgorithmTooltip => '查看后端支持的记忆算法';
+  String get learningAlgorithmTooltip => '查看当前支持的记忆算法';
 
   @override
-  String get learningAlgorithmSheetTitle => '后端支持的记忆算法';
+  String get learningAlgorithmSheetTitle => '当前支持的记忆算法';
 
   @override
-  String get learningAlgorithmSheetDescription => '这里直接读取医学教育服务当前注册的排程策略。';
+  String get learningAlgorithmSheetDescription => '这里展示医学教育服务当前可选择的复习排程策略。';
 
   @override
-  String get learningAlgorithmLoading => '正在读取后端算法列表';
+  String get learningAlgorithmLoading => '正在整理记忆算法';
 
   @override
-  String get learningAlgorithmBackendUnavailable =>
-      '后端服务暂时没有连上，请确认 Java 服务已启动在 8201 端口。';
+  String get learningAlgorithmBackendUnavailable => '记忆算法暂时加载不了，请稍后再试。';
 
   @override
   String get clinicalPageTitle => '临床';
@@ -317,6 +316,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountSecurityPageDescription => '管理你的登录方式、手机号和当前设备。';
 
   @override
+  String get loginSignInPageTitle => '登录 Memento Med';
+
+  @override
+  String get loginSignInPageDescription => '登录后同步词卡复习、临床练习和规培进度。';
+
+  @override
   String get loginPageTitle => '登录信息';
 
   @override
@@ -346,34 +351,87 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginNotAvailable => '暂无';
 
   @override
-  String get loginAlipaySandboxCardTitle => '支付宝沙箱登录联调';
+  String get loginMethodPanelTitle => '选择登录方式';
 
   @override
-  String get loginAlipaySandboxCardSubtitle =>
-      '先从支付宝 SDK 或沙箱工具拿到 authCode，再调用 identity 服务完成登录。';
+  String get loginMethodPanelSubtitle => '铭铭会把学习记录、安全设置和多端进度同步到你的账号。';
 
   @override
-  String get loginAuthorizationCodeLabel => '支付宝 authCode';
+  String get loginAppleProviderName => 'Apple';
 
   @override
-  String get loginAuthorizationCodeHint => '粘贴支付宝返回的授权码';
+  String get loginWechatProviderName => '微信';
 
   @override
-  String get loginCallBackendButton => '调用后端登录';
+  String get loginAlipayProviderName => '支付宝';
+
+  @override
+  String get loginPhoneProviderName => '手机号';
+
+  @override
+  String get loginAppleButton => '通过 Apple 登录';
+
+  @override
+  String get loginWechatButton => '通过微信登录';
+
+  @override
+  String get loginAlipayButton => '通过支付宝登录';
+
+  @override
+  String get loginPhoneCodeSectionTitle => '手机号验证码';
+
+  @override
+  String get loginPhoneNumberLabel => '手机号';
+
+  @override
+  String get loginVerificationCodeLabel => '验证码';
+
+  @override
+  String get loginSendCodeButton => '获取验证码';
+
+  @override
+  String get loginSlideVerifyTitle => '滑块验证';
+
+  @override
+  String get loginSlideVerifySubtitle => '拖动滑块完成验证，成功后铭铭会发送短信验证码。';
+
+  @override
+  String get loginSlideVerifyButton => '滑动验证后发送';
+
+  @override
+  String get loginSlideVerificationFailed => '请先完成滑块验证。';
+
+  @override
+  String loginSmsCodeDebugHint(String code) {
+    return '验证码已发送，开发验证码：$code';
+  }
+
+  @override
+  String get loginPhoneLoginButton => '手机号登录';
+
+  @override
+  String get loginPhoneRequired => '请先填写手机号。';
+
+  @override
+  String get loginVerificationCodeRequired => '请先填写验证码。';
+
+  @override
+  String get loginVerificationCodeSent => '验证码已发送。';
+
+  @override
+  String get loginAgreementText => '登录即表示你同意服务协议和隐私政策。';
 
   @override
   String get loginLoggingIn => '正在登录';
 
   @override
-  String get loginAuthorizationCodeRequired => '请先填写支付宝 authCode。';
+  String get loginSucceeded => '登录成功。';
 
   @override
-  String get loginBackendLoginSucceeded => '后端登录已跑通。';
+  String get loginFailedMessage => '登录没有成功，请检查网络后再试。';
 
   @override
-  String loginBackendLoginFailed(String reason) {
-    return '后端登录失败：$reason';
-  }
+  String get loginCodeSendFailedMessage => '验证码暂时没有发出去，请稍后再试。';
 
   @override
   String get loginProviderSectionTitle => '三方登录';
@@ -424,7 +482,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginDeveloperSectionDescription => '仅调试模式显示，用于联调登录接口。';
 
   @override
-  String get loginSecurityFeaturePreparingMessage => '账号安全功能稍后接入。';
+  String get loginSecurityFeaturePreparingMessage => '这个安全功能正在准备中。';
 
   @override
   String get loginTokenSectionTitle => '令牌状态';
@@ -469,13 +527,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginPublicUserIdLabel => '公开用户ID';
 
   @override
-  String get loginBackendEndpointLabel => '后端接口';
+  String get loginBackendEndpointLabel => '接口来源';
 
   @override
   String get loginLogoutButton => '退出登录';
 
   @override
-  String get loginLogoutPreparingMessage => '退出登录稍后接入服务端令牌撤销。';
+  String get loginLogoutPreparingMessage => '正在退出登录。';
+
+  @override
+  String get loginLogoutSucceededMessage => '已退出登录。';
 
   @override
   String get loginAuthenticated => '已登录';
@@ -513,40 +574,43 @@ class AppLocalizationsZh extends AppLocalizations {
   String get languageEnglish => 'English';
 
   @override
-  String get notificationScheduleMessage => '铭铭提醒会接入学习日程。';
+  String get languageEnglishPreparingMessage => '铭铭正在学习英文界面，先用中文继续。';
 
   @override
-  String get profileNotificationMessage => '铭铭会把今日复习和规培提醒推给你。';
+  String get notificationScheduleMessage => '今日提醒正在整理中。';
+
+  @override
+  String get profileNotificationMessage => '今日复习提醒会在这里通知你。';
 
   @override
   String get todayTaskStartedMessage => '已进入今日学习任务。';
 
   @override
-  String get profileArchiveUpdatedMessage => '学习档案稍后接入编辑功能。';
+  String get profileArchiveUpdatedMessage => '学习档案编辑正在准备中。';
 
   @override
-  String get moreFeaturesMessage => '更多功能稍后接入。';
+  String get moreFeaturesMessage => '更多学习工具正在准备中。';
 
   @override
   String get todayPriorityFilteredMessage => '已筛选今天优先事项。';
 
   @override
   String moduleComingSoonMessage(String moduleName) {
-    return '$moduleName稍后接入真实功能。';
+    return '“$moduleName”正在准备中。';
   }
 
   @override
   String reminderPreparingMessage(String reminderTitle) {
-    return '准备处理：$reminderTitle';
+    return '已记下“$reminderTitle”。';
   }
 
   @override
   String navigationComingSoonMessage(String moduleName) {
-    return '“$moduleName”模块稍后接入。';
+    return '“$moduleName”正在准备中。';
   }
 
   @override
   String profileItemSelected(String itemTitle) {
-    return '准备打开：$itemTitle';
+    return '“$itemTitle”正在准备中。';
   }
 }

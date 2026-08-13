@@ -7,7 +7,17 @@ package com.sherwinzeng.mementomed.identity.domain.auth;
  */
 public enum SocialLoginProvider {
     /**
+     * Phone number verification code login for app, H5, and future PC clients.
+     */
+    PHONE,
+
+    /**
      * Alipay account authorization for Chinese medical learners.
      */
-    ALIPAY
+    ALIPAY,
+
+    /**
+     * Local development login for simulator and frontend integration.
+     */
+    DEV
 }

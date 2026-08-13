@@ -36,6 +36,7 @@ class JwtLoginTokenIssuerTest {
         JwtEncoder jwtEncoder = configuration.identityJwtEncoder(secretKey);
         JwtDecoder jwtDecoder = configuration.identityJwtDecoder(secretKey);
         JwtLoginTokenIssuer issuer = new JwtLoginTokenIssuer(jwtEncoder, properties);
+        Instant issuedAt = Instant.now();
         IdentityUser user = new IdentityUser(
                 10001L,
                 "usr_test_public",
@@ -43,7 +44,7 @@ class JwtLoginTokenIssuerTest {
                 null,
                 IdentityAccountStatus.ENABLED,
                 "ALIPAY",
-                Instant.parse("2026-08-13T02:00:00Z")
+                issuedAt
         );
         SocialLoginPrincipal principal = new SocialLoginPrincipal(
                 SocialLoginProvider.ALIPAY,
@@ -57,12 +58,15 @@ class JwtLoginTokenIssuerTest {
                 user,
                 principal,
                 IdentityClientType.APP,
-                Instant.parse("2026-08-13T02:00:00Z")
+                issuedAt
         );
         Jwt decodedAccessToken = jwtDecoder.decode(tokens.accessToken());
 
         assertThat(decodedAccessToken.getSubject()).isEqualTo("usr_test_public");
+        assertThat(decodedAccessToken.getId()).isEqualTo(tokens.refreshTokenId());
+        assertThat(decodedAccessToken.getClaimAsString("identity_user_id")).isEqualTo("10001");
         assertThat(decodedAccessToken.getClaimAsString("public_user_id")).isEqualTo("usr_test_public");
+        assertThat(decodedAccessToken.getClaimAsString("session_id")).isEqualTo(tokens.refreshTokenId());
         assertThat(decodedAccessToken.getClaimAsString("login_provider")).isEqualTo("ALIPAY");
         assertThat(decodedAccessToken.hasClaim("provider_user_id")).isFalse();
         assertThat(tokens.refreshToken()).isNotBlank();

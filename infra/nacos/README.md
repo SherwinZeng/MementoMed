@@ -1,7 +1,9 @@
 # Memento Med Nacos Config
 
-医学教育学习服务使用下面这个 Nacos 配置：
+目前本地 Java 服务使用下面这些 Nacos 配置：
 
+- Data ID：`memento-gateway.yml`
+- Data ID：`memento-identity.yml`
 - Data ID：`memento-medical-education.yml`
 - Group：`DEFAULT_GROUP`
 - Namespace：`public`
@@ -20,7 +22,15 @@ docker compose --env-file .env.example up -d
 
 ```bash
 cd ../nacos
+./publish-identity-config.sh
 ./publish-medical-education-config.sh
+```
+
+网关配置发布：
+
+```bash
+cd ../nacos
+./publish-gateway-config.sh
 ```
 
 脚本会在首次运行时初始化本地 Nacos 管理员密码，默认账号为 `nacos`，密码为 `mingmingzeng`。这只适合本地开发，生产环境必须替换。

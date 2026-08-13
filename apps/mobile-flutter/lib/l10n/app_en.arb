@@ -43,11 +43,11 @@
   "learningMingmingNote": "Mingming Says",
   "learningCompoundTerm": "Compound",
   "learningSingleTerm": "Single term",
-  "learningAlgorithmTooltip": "View backend-supported memory algorithms",
-  "learningAlgorithmSheetTitle": "Backend-supported memory algorithms",
-  "learningAlgorithmSheetDescription": "This list is read from the medical education service's registered scheduling policies.",
-  "learningAlgorithmLoading": "Loading backend algorithm list",
-  "learningAlgorithmBackendUnavailable": "The backend service is not connected. Confirm the Java service is running on port 8201.",
+  "learningAlgorithmTooltip": "View available memory algorithms",
+  "learningAlgorithmSheetTitle": "Available memory algorithms",
+  "learningAlgorithmSheetDescription": "Choose from the review scheduling policies currently supported by the medical education service.",
+  "learningAlgorithmLoading": "Preparing memory algorithms",
+  "learningAlgorithmBackendUnavailable": "Memory algorithms are temporarily unavailable. Try again later.",
   "clinicalPageTitle": "Clinical",
   "clinicalPageSubtitle": "Case reasoning, lab imaging, and drug calculations sit on one training path.",
   "clinicalHeroBadge": "Clinical reasoning",
@@ -115,6 +115,8 @@
   "loginAvatarTooltip": "View account security",
   "accountSecurityPageTitle": "Account Security",
   "accountSecurityPageDescription": "Manage your login method, phone number, and current device.",
+  "loginSignInPageTitle": "Sign In To Memento Med",
+  "loginSignInPageDescription": "Sync flashcards, clinical practice, and residency progress after signing in.",
   "loginPageTitle": "Login Information",
   "loginPageDescription": "View the current account, provider binding, tokens, and device session.",
   "loginSignedInWithProvider": "Signed in with {provider}",
@@ -131,22 +133,40 @@
   "loginRecentLoginLabel": "Recent login",
   "loginNotSignedIn": "Signed out",
   "loginNotAvailable": "Not available",
-  "loginAlipaySandboxCardTitle": "Alipay sandbox login test",
-  "loginAlipaySandboxCardSubtitle": "Get an authCode from the Alipay SDK or sandbox tool, then call the identity service.",
-  "loginAuthorizationCodeLabel": "Alipay authCode",
-  "loginAuthorizationCodeHint": "Paste the authorization code returned by Alipay",
-  "loginCallBackendButton": "Call Backend Login",
-  "loginLoggingIn": "Signing in",
-  "loginAuthorizationCodeRequired": "Enter the Alipay authCode first.",
-  "loginBackendLoginSucceeded": "Backend login completed.",
-  "loginBackendLoginFailed": "Backend login failed: {reason}",
-  "@loginBackendLoginFailed": {
+  "loginMethodPanelTitle": "Choose a login method",
+  "loginMethodPanelSubtitle": "Mingming will sync study records, security settings, and multi-device progress to your account.",
+  "loginAppleProviderName": "Apple",
+  "loginWechatProviderName": "WeChat",
+  "loginAlipayProviderName": "Alipay",
+  "loginPhoneProviderName": "Phone",
+  "loginAppleButton": "Continue with Apple",
+  "loginWechatButton": "Continue with WeChat",
+  "loginAlipayButton": "Continue with Alipay",
+  "loginPhoneCodeSectionTitle": "Phone verification",
+  "loginPhoneNumberLabel": "Phone number",
+  "loginVerificationCodeLabel": "Verification code",
+  "loginSendCodeButton": "Send code",
+  "loginSlideVerifyTitle": "Slide verification",
+  "loginSlideVerifySubtitle": "Drag the slider to verify, then Mingming will send an SMS code.",
+  "loginSlideVerifyButton": "Slide to send code",
+  "loginSlideVerificationFailed": "Complete slide verification first.",
+  "loginSmsCodeDebugHint": "Verification code sent. Development code: {code}",
+  "@loginSmsCodeDebugHint": {
     "placeholders": {
-      "reason": {
+      "code": {
         "type": "String"
       }
     }
   },
+  "loginPhoneLoginButton": "Sign in with phone",
+  "loginPhoneRequired": "Enter your phone number first.",
+  "loginVerificationCodeRequired": "Enter the verification code first.",
+  "loginVerificationCodeSent": "Verification code sent.",
+  "loginAgreementText": "By signing in, you agree to the Terms of Service and Privacy Policy.",
+  "loginLoggingIn": "Signing in",
+  "loginSucceeded": "Signed in.",
+  "loginFailedMessage": "Sign-in did not complete. Check your connection and try again.",
+  "loginCodeSendFailedMessage": "The verification code could not be sent. Try again later.",
   "loginProviderSectionTitle": "Provider Login",
   "loginProviderLabel": "Provider",
   "loginEnvironmentLabel": "Environment",
@@ -163,7 +183,7 @@
   "loginManageDevicesActionSubtitle": "View the current device. Forced logout and trusted devices will come later.",
   "loginDeveloperSectionTitle": "Developer Information",
   "loginDeveloperSectionDescription": "Only shown in debug mode for login API integration.",
-  "loginSecurityFeaturePreparingMessage": "Account security features are coming soon.",
+  "loginSecurityFeaturePreparingMessage": "This security feature is being prepared.",
   "loginTokenSectionTitle": "Token Status",
   "loginTokenTypeLabel": "Token type",
   "loginAccessTokenLabel": "Access token",
@@ -178,9 +198,10 @@
   "loginPrivacySectionTitle": "Privacy Boundary",
   "loginPhoneBoundLabel": "Phone",
   "loginPublicUserIdLabel": "Public user ID",
-  "loginBackendEndpointLabel": "Backend API",
+  "loginBackendEndpointLabel": "API source",
   "loginLogoutButton": "Log Out",
-  "loginLogoutPreparingMessage": "Logout will connect to server-side token revocation soon.",
+  "loginLogoutPreparingMessage": "Signing out.",
+  "loginLogoutSucceededMessage": "Signed out.",
   "loginAuthenticated": "Signed in",
   "loginUnauthenticated": "Signed out",
   "loginLastLoginLabel": "Last login {dateTime}",
@@ -199,13 +220,14 @@
   "languageSettingTitle": "Language",
   "languageChinese": "中文",
   "languageEnglish": "English",
-  "notificationScheduleMessage": "Mingming reminders will connect to your study schedule.",
-  "profileNotificationMessage": "Mingming will send today's reviews and residency reminders.",
+  "languageEnglishPreparingMessage": "Mingming is still learning the English interface. Please continue in Chinese for now.",
+  "notificationScheduleMessage": "Today's reminders are being organized.",
+  "profileNotificationMessage": "Today's review reminders will appear here.",
   "todayTaskStartedMessage": "Today's study task is ready.",
-  "profileArchiveUpdatedMessage": "Study profile editing is coming soon.",
-  "moreFeaturesMessage": "More features are coming soon.",
+  "profileArchiveUpdatedMessage": "Study profile editing is being prepared.",
+  "moreFeaturesMessage": "More study tools are being prepared.",
   "todayPriorityFilteredMessage": "Today's priorities are filtered.",
-  "moduleComingSoonMessage": "{moduleName} will connect to real features soon.",
+  "moduleComingSoonMessage": "{moduleName} is being prepared.",
   "@moduleComingSoonMessage": {
     "placeholders": {
       "moduleName": {
@@ -213,7 +235,7 @@
       }
     }
   },
-  "reminderPreparingMessage": "Preparing: {reminderTitle}",
+  "reminderPreparingMessage": "{reminderTitle} has been noted.",
   "@reminderPreparingMessage": {
     "placeholders": {
       "reminderTitle": {
@@ -221,7 +243,7 @@
       }
     }
   },
-  "navigationComingSoonMessage": "{moduleName} is coming soon.",
+  "navigationComingSoonMessage": "{moduleName} is being prepared.",
   "@navigationComingSoonMessage": {
     "placeholders": {
       "moduleName": {
@@ -229,7 +251,7 @@
       }
     }
   },
-  "profileItemSelected": "Preparing to open: {itemTitle}",
+  "profileItemSelected": "{itemTitle} is being prepared.",
   "@profileItemSelected": {
     "placeholders": {
       "itemTitle": {

@@ -1,4 +1,4 @@
-package com.sherwinzeng.mementomed.identity.application.auth;
+package com.sherwinzeng.mementomed.identity.application.auth.alipay;
 
 import java.time.Instant;
 
@@ -6,6 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.sherwinzeng.mementomed.identity.application.auth.LoginTokenIssuer;
+import com.sherwinzeng.mementomed.identity.application.auth.SocialIdentityProtector;
+import com.sherwinzeng.mementomed.identity.application.auth.SocialLoginException;
 import com.sherwinzeng.mementomed.identity.domain.auth.IssuedLoginTokens;
 import com.sherwinzeng.mementomed.identity.domain.auth.ProtectedSocialIdentity;
 import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenRepository;

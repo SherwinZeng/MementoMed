@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/memento_med_theme.dart';
 import '../../../../core/localization/build_context_localizations.dart';
+import '../../../../shared/presentation/widgets/memento_auth_feedback.dart';
 import '../../application/home_dashboard_service.dart';
 import '../../domain/entities/home_dashboard_snapshot.dart';
 import '../widgets/daily_focus_card.dart';
@@ -122,15 +123,7 @@ class _MementoHomePageState extends State<MementoHomePage> {
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          behavior: SnackBarBehavior.floating,
-          duration: const Duration(milliseconds: 1200),
-        ),
-      );
+    MementoAuthFeedback.info(context, message);
   }
 }
 

@@ -1,4 +1,4 @@
-package com.sherwinzeng.mementomed.identity.application.auth;
+package com.sherwinzeng.mementomed.identity.application.auth.alipay;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -9,6 +9,8 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 
+import com.sherwinzeng.mementomed.identity.application.auth.LoginTokenIssuer;
+import com.sherwinzeng.mementomed.identity.application.auth.SocialIdentityProtector;
 import com.sherwinzeng.mementomed.identity.domain.auth.IdentityClientType;
 import com.sherwinzeng.mementomed.identity.domain.auth.IssuedLoginTokens;
 import com.sherwinzeng.mementomed.identity.domain.auth.ProtectedSocialIdentity;
@@ -111,6 +113,13 @@ class AlipaySandboxLoginApplicationServiceTest {
         }
 
         @Override
+        public Optional<IdentityUser> findByPublicUserId(String publicUserId) {
+            return users.stream()
+                    .filter(user -> user.publicUserId().equals(publicUserId))
+                    .findFirst();
+        }
+
+        @Override
         public IdentityUser save(IdentityUser user) {
             IdentityUser savedUser = user.id() == null
                     ? new IdentityUser(
@@ -143,6 +152,13 @@ class AlipaySandboxLoginApplicationServiceTest {
                     .filter(socialAccount -> socialAccount.providerUserIdHash().equals(providerUserIdHash))
                     .filter(socialAccount -> socialAccount.sandbox() == sandbox)
                     .findFirst();
+        }
+
+        @Override
+        public List<SocialAccount> findByUserId(Long userId) {
+            return socialAccounts.stream()
+                    .filter(socialAccount -> socialAccount.userId().equals(userId))
+                    .toList();
         }
 
         @Override
@@ -191,6 +207,11 @@ class AlipaySandboxLoginApplicationServiceTest {
             );
             refreshTokenSessions.add(savedRefreshTokenSession);
             return savedRefreshTokenSession;
+        }
+
+        @Override
+        public boolean revokeByTokenHash(String tokenHash, String revokeReason) {
+            return false;
         }
     }
 }

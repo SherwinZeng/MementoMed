@@ -79,6 +79,60 @@ public record IdentityUser(
     }
 
     /**
+     * Creates a local development account without binding any external provider identity.
+     *
+     * @param publicUserId non-sequential identifier exposed to clients
+     * @param displayName display name shown in development clients
+     * @param loginTime login time
+     * @return local development identity user ready to persist
+     */
+    public static IdentityUser registerDevelopmentUser(
+            String publicUserId,
+            String displayName,
+            Instant loginTime
+    ) {
+        Objects.requireNonNull(publicUserId, "publicUserId must not be null");
+        Objects.requireNonNull(displayName, "displayName must not be null");
+        Objects.requireNonNull(loginTime, "loginTime must not be null");
+        return new IdentityUser(
+                null,
+                publicUserId,
+                displayName,
+                null,
+                IdentityAccountStatus.ENABLED,
+                "DEV",
+                loginTime
+        );
+    }
+
+    /**
+     * Creates a local account registered by verified phone number login.
+     *
+     * @param publicUserId non-sequential identifier exposed to clients
+     * @param displayName display name shown to medical learners
+     * @param loginTime login time
+     * @return phone-registered identity user ready to persist
+     */
+    public static IdentityUser registerPhoneUser(
+            String publicUserId,
+            String displayName,
+            Instant loginTime
+    ) {
+        Objects.requireNonNull(publicUserId, "publicUserId must not be null");
+        Objects.requireNonNull(displayName, "displayName must not be null");
+        Objects.requireNonNull(loginTime, "loginTime must not be null");
+        return new IdentityUser(
+                null,
+                publicUserId,
+                displayName,
+                null,
+                IdentityAccountStatus.ENABLED,
+                "PHONE",
+                loginTime
+        );
+    }
+
+    /**
      * Records a successful application login.
      *
      * @param loginTime login time

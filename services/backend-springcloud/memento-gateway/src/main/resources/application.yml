@@ -1,0 +1,64 @@
+server:
+  port: ${GATEWAY_SERVER_PORT:10000}
+
+spring:
+  application:
+    name: memento-gateway
+  config:
+    import:
+      - optional:nacos:memento-gateway.yml?group=DEFAULT_GROUP&refreshEnabled=true
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+      username: ${NACOS_USERNAME:nacos}
+      password: ${NACOS_PASSWORD:mingmingzeng}
+      config:
+        server-addr: ${spring.cloud.nacos.server-addr}
+        namespace: ${NACOS_NAMESPACE:}
+        group: ${NACOS_CONFIG_GROUP:DEFAULT_GROUP}
+        file-extension: yml
+      discovery:
+        server-addr: ${spring.cloud.nacos.server-addr}
+        namespace: ${NACOS_NAMESPACE:}
+        group: ${NACOS_DISCOVERY_GROUP:DEFAULT_GROUP}
+        service: ${spring.application.name}
+        metadata:
+          gateway-domain: api-routing
+          auth-mode: bearer-token
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+          routes:
+            - id: memento-identity-api
+              uri: lb://memento-identity
+              predicates:
+                - Path=/api/v1/identity/**
+            - id: memento-medical-education-api
+              uri: lb://memento-medical-education
+              predicates:
+                - Path=/api/v1/medical-education/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,nacosdiscovery,nacosconfig,gateway
+
+memento:
+  gateway:
+    auth:
+      enabled: ${GATEWAY_TOKEN_AUTH_ENABLED:true}
+      issuer: ${IDENTITY_TOKEN_ISSUER:memento-identity}
+      token-secret: ${IDENTITY_TOKEN_SECRET:}
+      permit-paths:
+        - /actuator/**
+        - /v3/api-docs/**
+        - /swagger-ui/**
+        - /swagger-ui.html
+        - /api/v1/identity/auth/alipay/sandbox-login
+        - /api/v1/identity/auth/dev-login
+        - /api/v1/identity/auth/phone/sms-code
+        - /api/v1/identity/auth/phone/login

@@ -6,9 +6,12 @@ class LoginSessionSnapshot {
   const LoginSessionSnapshot({
     required this.authenticated,
     required this.displayName,
+    required this.avatarUrl,
     required this.provider,
     required this.environment,
     required this.publicUserId,
+    required this.boundProviders,
+    required this.accountStatus,
     required this.providerBound,
     required this.clientType,
     required this.deviceId,
@@ -28,9 +31,12 @@ class LoginSessionSnapshot {
 
   final bool authenticated;
   final String displayName;
+  final String avatarUrl;
   final String provider;
   final String environment;
   final String publicUserId;
+  final List<String> boundProviders;
+  final String accountStatus;
   final bool providerBound;
   final String clientType;
   final String deviceId;
@@ -47,6 +53,62 @@ class LoginSessionSnapshot {
   final bool phoneBound;
   final String backendEndpoint;
 
+  /// Builds a copy with selected account or token fields replaced.
+  ///
+  /// @return copied login session snapshot
+  LoginSessionSnapshot copyWith({
+    bool? authenticated,
+    String? displayName,
+    String? avatarUrl,
+    String? provider,
+    String? environment,
+    String? publicUserId,
+    List<String>? boundProviders,
+    String? accountStatus,
+    bool? providerBound,
+    String? clientType,
+    String? deviceId,
+    String? deviceName,
+    String? tokenType,
+    String? accessTokenStatus,
+    String? refreshTokenStatus,
+    String? accessToken,
+    String? refreshToken,
+    DateTime? lastLoginAt,
+    DateTime? accessTokenExpiresAt,
+    DateTime? refreshTokenExpiresAt,
+    bool? trustedDeviceEnabled,
+    bool? phoneBound,
+    String? backendEndpoint,
+  }) {
+    return LoginSessionSnapshot(
+      authenticated: authenticated ?? this.authenticated,
+      displayName: displayName ?? this.displayName,
+      avatarUrl: avatarUrl ?? this.avatarUrl,
+      provider: provider ?? this.provider,
+      environment: environment ?? this.environment,
+      publicUserId: publicUserId ?? this.publicUserId,
+      boundProviders: boundProviders ?? this.boundProviders,
+      accountStatus: accountStatus ?? this.accountStatus,
+      providerBound: providerBound ?? this.providerBound,
+      clientType: clientType ?? this.clientType,
+      deviceId: deviceId ?? this.deviceId,
+      deviceName: deviceName ?? this.deviceName,
+      tokenType: tokenType ?? this.tokenType,
+      accessTokenStatus: accessTokenStatus ?? this.accessTokenStatus,
+      refreshTokenStatus: refreshTokenStatus ?? this.refreshTokenStatus,
+      accessToken: accessToken ?? this.accessToken,
+      refreshToken: refreshToken ?? this.refreshToken,
+      lastLoginAt: lastLoginAt ?? this.lastLoginAt,
+      accessTokenExpiresAt: accessTokenExpiresAt ?? this.accessTokenExpiresAt,
+      refreshTokenExpiresAt:
+          refreshTokenExpiresAt ?? this.refreshTokenExpiresAt,
+      trustedDeviceEnabled: trustedDeviceEnabled ?? this.trustedDeviceEnabled,
+      phoneBound: phoneBound ?? this.phoneBound,
+      backendEndpoint: backendEndpoint ?? this.backendEndpoint,
+    );
+  }
+
   /// Builds a signed-out login session snapshot for first launch and logout.
   ///
   /// @return unauthenticated login session snapshot
@@ -56,9 +118,12 @@ class LoginSessionSnapshot {
     return LoginSessionSnapshot(
       authenticated: false,
       displayName: '',
+      avatarUrl: '',
       provider: '',
       environment: '',
       publicUserId: '',
+      boundProviders: const [],
+      accountStatus: '',
       providerBound: false,
       clientType: 'APP',
       deviceId: '',

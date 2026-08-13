@@ -317,31 +317,31 @@ abstract class AppLocalizations {
   /// No description provided for @learningAlgorithmTooltip.
   ///
   /// In zh, this message translates to:
-  /// **'查看后端支持的记忆算法'**
+  /// **'查看当前支持的记忆算法'**
   String get learningAlgorithmTooltip;
 
   /// No description provided for @learningAlgorithmSheetTitle.
   ///
   /// In zh, this message translates to:
-  /// **'后端支持的记忆算法'**
+  /// **'当前支持的记忆算法'**
   String get learningAlgorithmSheetTitle;
 
   /// No description provided for @learningAlgorithmSheetDescription.
   ///
   /// In zh, this message translates to:
-  /// **'这里直接读取医学教育服务当前注册的排程策略。'**
+  /// **'这里展示医学教育服务当前可选择的复习排程策略。'**
   String get learningAlgorithmSheetDescription;
 
   /// No description provided for @learningAlgorithmLoading.
   ///
   /// In zh, this message translates to:
-  /// **'正在读取后端算法列表'**
+  /// **'正在整理记忆算法'**
   String get learningAlgorithmLoading;
 
   /// No description provided for @learningAlgorithmBackendUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'后端服务暂时没有连上，请确认 Java 服务已启动在 8201 端口。'**
+  /// **'记忆算法暂时加载不了，请稍后再试。'**
   String get learningAlgorithmBackendUnavailable;
 
   /// No description provided for @clinicalPageTitle.
@@ -704,6 +704,18 @@ abstract class AppLocalizations {
   /// **'管理你的登录方式、手机号和当前设备。'**
   String get accountSecurityPageDescription;
 
+  /// No description provided for @loginSignInPageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录 Memento Med'**
+  String get loginSignInPageTitle;
+
+  /// No description provided for @loginSignInPageDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录后同步词卡复习、临床练习和规培进度。'**
+  String get loginSignInPageDescription;
+
   /// No description provided for @loginPageTitle.
   ///
   /// In zh, this message translates to:
@@ -758,35 +770,143 @@ abstract class AppLocalizations {
   /// **'暂无'**
   String get loginNotAvailable;
 
-  /// No description provided for @loginAlipaySandboxCardTitle.
+  /// No description provided for @loginMethodPanelTitle.
   ///
   /// In zh, this message translates to:
-  /// **'支付宝沙箱登录联调'**
-  String get loginAlipaySandboxCardTitle;
+  /// **'选择登录方式'**
+  String get loginMethodPanelTitle;
 
-  /// No description provided for @loginAlipaySandboxCardSubtitle.
+  /// No description provided for @loginMethodPanelSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'先从支付宝 SDK 或沙箱工具拿到 authCode，再调用 identity 服务完成登录。'**
-  String get loginAlipaySandboxCardSubtitle;
+  /// **'铭铭会把学习记录、安全设置和多端进度同步到你的账号。'**
+  String get loginMethodPanelSubtitle;
 
-  /// No description provided for @loginAuthorizationCodeLabel.
+  /// No description provided for @loginAppleProviderName.
   ///
   /// In zh, this message translates to:
-  /// **'支付宝 authCode'**
-  String get loginAuthorizationCodeLabel;
+  /// **'Apple'**
+  String get loginAppleProviderName;
 
-  /// No description provided for @loginAuthorizationCodeHint.
+  /// No description provided for @loginWechatProviderName.
   ///
   /// In zh, this message translates to:
-  /// **'粘贴支付宝返回的授权码'**
-  String get loginAuthorizationCodeHint;
+  /// **'微信'**
+  String get loginWechatProviderName;
 
-  /// No description provided for @loginCallBackendButton.
+  /// No description provided for @loginAlipayProviderName.
   ///
   /// In zh, this message translates to:
-  /// **'调用后端登录'**
-  String get loginCallBackendButton;
+  /// **'支付宝'**
+  String get loginAlipayProviderName;
+
+  /// No description provided for @loginPhoneProviderName.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机号'**
+  String get loginPhoneProviderName;
+
+  /// No description provided for @loginAppleButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'通过 Apple 登录'**
+  String get loginAppleButton;
+
+  /// No description provided for @loginWechatButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'通过微信登录'**
+  String get loginWechatButton;
+
+  /// No description provided for @loginAlipayButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'通过支付宝登录'**
+  String get loginAlipayButton;
+
+  /// No description provided for @loginPhoneCodeSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机号验证码'**
+  String get loginPhoneCodeSectionTitle;
+
+  /// No description provided for @loginPhoneNumberLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机号'**
+  String get loginPhoneNumberLabel;
+
+  /// No description provided for @loginVerificationCodeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码'**
+  String get loginVerificationCodeLabel;
+
+  /// No description provided for @loginSendCodeButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'获取验证码'**
+  String get loginSendCodeButton;
+
+  /// No description provided for @loginSlideVerifyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'滑块验证'**
+  String get loginSlideVerifyTitle;
+
+  /// No description provided for @loginSlideVerifySubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'拖动滑块完成验证，成功后铭铭会发送短信验证码。'**
+  String get loginSlideVerifySubtitle;
+
+  /// No description provided for @loginSlideVerifyButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'滑动验证后发送'**
+  String get loginSlideVerifyButton;
+
+  /// No description provided for @loginSlideVerificationFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先完成滑块验证。'**
+  String get loginSlideVerificationFailed;
+
+  /// No description provided for @loginSmsCodeDebugHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码已发送，开发验证码：{code}'**
+  String loginSmsCodeDebugHint(String code);
+
+  /// No description provided for @loginPhoneLoginButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机号登录'**
+  String get loginPhoneLoginButton;
+
+  /// No description provided for @loginPhoneRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先填写手机号。'**
+  String get loginPhoneRequired;
+
+  /// No description provided for @loginVerificationCodeRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先填写验证码。'**
+  String get loginVerificationCodeRequired;
+
+  /// No description provided for @loginVerificationCodeSent.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码已发送。'**
+  String get loginVerificationCodeSent;
+
+  /// No description provided for @loginAgreementText.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录即表示你同意服务协议和隐私政策。'**
+  String get loginAgreementText;
 
   /// No description provided for @loginLoggingIn.
   ///
@@ -794,23 +914,23 @@ abstract class AppLocalizations {
   /// **'正在登录'**
   String get loginLoggingIn;
 
-  /// No description provided for @loginAuthorizationCodeRequired.
+  /// No description provided for @loginSucceeded.
   ///
   /// In zh, this message translates to:
-  /// **'请先填写支付宝 authCode。'**
-  String get loginAuthorizationCodeRequired;
+  /// **'登录成功。'**
+  String get loginSucceeded;
 
-  /// No description provided for @loginBackendLoginSucceeded.
+  /// No description provided for @loginFailedMessage.
   ///
   /// In zh, this message translates to:
-  /// **'后端登录已跑通。'**
-  String get loginBackendLoginSucceeded;
+  /// **'登录没有成功，请检查网络后再试。'**
+  String get loginFailedMessage;
 
-  /// No description provided for @loginBackendLoginFailed.
+  /// No description provided for @loginCodeSendFailedMessage.
   ///
   /// In zh, this message translates to:
-  /// **'后端登录失败：{reason}'**
-  String loginBackendLoginFailed(String reason);
+  /// **'验证码暂时没有发出去，请稍后再试。'**
+  String get loginCodeSendFailedMessage;
 
   /// No description provided for @loginProviderSectionTitle.
   ///
@@ -911,7 +1031,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginSecurityFeaturePreparingMessage.
   ///
   /// In zh, this message translates to:
-  /// **'账号安全功能稍后接入。'**
+  /// **'这个安全功能正在准备中。'**
   String get loginSecurityFeaturePreparingMessage;
 
   /// No description provided for @loginTokenSectionTitle.
@@ -1001,7 +1121,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginBackendEndpointLabel.
   ///
   /// In zh, this message translates to:
-  /// **'后端接口'**
+  /// **'接口来源'**
   String get loginBackendEndpointLabel;
 
   /// No description provided for @loginLogoutButton.
@@ -1013,8 +1133,14 @@ abstract class AppLocalizations {
   /// No description provided for @loginLogoutPreparingMessage.
   ///
   /// In zh, this message translates to:
-  /// **'退出登录稍后接入服务端令牌撤销。'**
+  /// **'正在退出登录。'**
   String get loginLogoutPreparingMessage;
+
+  /// No description provided for @loginLogoutSucceededMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'已退出登录。'**
+  String get loginLogoutSucceededMessage;
 
   /// No description provided for @loginAuthenticated.
   ///
@@ -1082,16 +1208,22 @@ abstract class AppLocalizations {
   /// **'English'**
   String get languageEnglish;
 
+  /// No description provided for @languageEnglishPreparingMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭正在学习英文界面，先用中文继续。'**
+  String get languageEnglishPreparingMessage;
+
   /// No description provided for @notificationScheduleMessage.
   ///
   /// In zh, this message translates to:
-  /// **'铭铭提醒会接入学习日程。'**
+  /// **'今日提醒正在整理中。'**
   String get notificationScheduleMessage;
 
   /// No description provided for @profileNotificationMessage.
   ///
   /// In zh, this message translates to:
-  /// **'铭铭会把今日复习和规培提醒推给你。'**
+  /// **'今日复习提醒会在这里通知你。'**
   String get profileNotificationMessage;
 
   /// No description provided for @todayTaskStartedMessage.
@@ -1103,13 +1235,13 @@ abstract class AppLocalizations {
   /// No description provided for @profileArchiveUpdatedMessage.
   ///
   /// In zh, this message translates to:
-  /// **'学习档案稍后接入编辑功能。'**
+  /// **'学习档案编辑正在准备中。'**
   String get profileArchiveUpdatedMessage;
 
   /// No description provided for @moreFeaturesMessage.
   ///
   /// In zh, this message translates to:
-  /// **'更多功能稍后接入。'**
+  /// **'更多学习工具正在准备中。'**
   String get moreFeaturesMessage;
 
   /// No description provided for @todayPriorityFilteredMessage.
@@ -1121,25 +1253,25 @@ abstract class AppLocalizations {
   /// No description provided for @moduleComingSoonMessage.
   ///
   /// In zh, this message translates to:
-  /// **'{moduleName}稍后接入真实功能。'**
+  /// **'“{moduleName}”正在准备中。'**
   String moduleComingSoonMessage(String moduleName);
 
   /// No description provided for @reminderPreparingMessage.
   ///
   /// In zh, this message translates to:
-  /// **'准备处理：{reminderTitle}'**
+  /// **'已记下“{reminderTitle}”。'**
   String reminderPreparingMessage(String reminderTitle);
 
   /// No description provided for @navigationComingSoonMessage.
   ///
   /// In zh, this message translates to:
-  /// **'“{moduleName}”模块稍后接入。'**
+  /// **'“{moduleName}”正在准备中。'**
   String navigationComingSoonMessage(String moduleName);
 
   /// No description provided for @profileItemSelected.
   ///
   /// In zh, this message translates to:
-  /// **'准备打开：{itemTitle}'**
+  /// **'“{itemTitle}”正在准备中。'**
   String profileItemSelected(String itemTitle);
 }
 

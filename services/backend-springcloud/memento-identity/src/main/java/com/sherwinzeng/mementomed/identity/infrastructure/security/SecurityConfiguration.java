@@ -35,7 +35,10 @@ public class SecurityConfiguration {
                                 "/v3/api-docs/**",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
-                                "/api/v1/identity/auth/**"
+                                "/api/v1/identity/auth/alipay/sandbox-login",
+                                "/api/v1/identity/auth/dev-login",
+                                "/api/v1/identity/auth/phone/sms-code",
+                                "/api/v1/identity/auth/phone/login"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )

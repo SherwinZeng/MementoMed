@@ -1,9 +1,9 @@
-package com.sherwinzeng.mementomed.identity.interfaces.rest.auth;
+package com.sherwinzeng.mementomed.identity.interfaces.rest.auth.alipay;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 
-import com.sherwinzeng.mementomed.identity.application.auth.AlipaySandboxLoginCommand;
+import com.sherwinzeng.mementomed.identity.application.auth.alipay.AlipaySandboxLoginCommand;
 import com.sherwinzeng.mementomed.identity.domain.auth.IdentityClientType;
 
 /**

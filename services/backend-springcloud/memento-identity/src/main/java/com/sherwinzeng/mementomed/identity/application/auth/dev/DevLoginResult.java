@@ -1,4 +1,4 @@
-package com.sherwinzeng.mementomed.identity.application.auth;
+package com.sherwinzeng.mementomed.identity.application.auth.dev;
 
 import java.util.Objects;
 
@@ -8,17 +8,17 @@ import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginStatus;
 import com.sherwinzeng.mementomed.identity.domain.user.IdentityUser;
 
 /**
- * Application result returned after verifying an Alipay sandbox login.
+ * Application result returned after a local development login.
  *
  * @author Sherwin Zeng <zengxiangruiit@gmail.com>
- * @param principal verified Alipay identity principal
+ * @param principal development login principal
  * @param user local Memento Med user
  * @param status login verification status
  * @param newUser whether this login created a new local account
  * @param applicationTokenIssued whether Memento Med has issued its own access token
  * @param tokens issued Memento Med login tokens
  */
-public record AlipaySandboxLoginResult(
+public record DevLoginResult(
         SocialLoginPrincipal principal,
         IdentityUser user,
         SocialLoginStatus status,
@@ -27,21 +27,21 @@ public record AlipaySandboxLoginResult(
         IssuedLoginTokens tokens
 ) {
     /**
-     * Creates an authenticated sandbox login result.
+     * Creates an authenticated development login result.
      *
-     * @param principal verified external identity
+     * @param principal development login principal
      * @param user local Memento Med user
      * @param newUser whether this login created a new local account
      * @param tokens issued Memento Med login tokens
-     * @return authenticated login result
+     * @return authenticated development login result
      */
-    public static AlipaySandboxLoginResult authenticated(
+    public static DevLoginResult authenticated(
             SocialLoginPrincipal principal,
             IdentityUser user,
             boolean newUser,
             IssuedLoginTokens tokens
     ) {
-        return new AlipaySandboxLoginResult(
+        return new DevLoginResult(
                 Objects.requireNonNull(principal, "principal must not be null"),
                 Objects.requireNonNull(user, "user must not be null"),
                 SocialLoginStatus.APPLICATION_TOKEN_ISSUED,

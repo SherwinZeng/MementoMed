@@ -5,6 +5,7 @@ import '../../../../core/localization/memento_locale_controller.dart';
 import '../../../../core/theme/memento_med_theme.dart';
 import '../../../../core/theme/memento_theme_controller.dart';
 import '../../../../shared/presentation/widgets/mingming_brand_image.dart';
+import '../../../../shared/presentation/widgets/memento_auth_feedback.dart';
 import '../../../auth/application/memento_auth_controller.dart';
 import '../../../auth/presentation/pages/memento_login_page.dart';
 import '../../../dashboard/presentation/widgets/medical_grid_background.dart';
@@ -172,15 +173,7 @@ class MementoProfilePage extends StatelessWidget {
   }
 
   void _showMessage(BuildContext context, String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          behavior: SnackBarBehavior.floating,
-          duration: const Duration(milliseconds: 1200),
-        ),
-      );
+    MementoAuthFeedback.info(context, message);
   }
 }
 
@@ -398,15 +391,10 @@ class MementoProfileSettingsSheet extends StatelessWidget {
   }
 
   void _showMingmingLearningMessage(BuildContext context) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        const SnackBar(
-          content: Text('铭铭学习中...'),
-          behavior: SnackBarBehavior.floating,
-          duration: Duration(milliseconds: 1200),
-        ),
-      );
+    MementoAuthFeedback.info(
+      context,
+      context.l10n.languageEnglishPreparingMessage,
+    );
   }
 }
 

@@ -13,4 +13,13 @@ public interface RefreshTokenRepository {
      * @return saved refresh token session
      */
     RefreshTokenSession save(RefreshTokenSession refreshTokenSession);
+
+    /**
+     * Revokes an active refresh token by its SHA-256 hash.
+     *
+     * @param tokenHash SHA-256 hash of the raw refresh token
+     * @param revokeReason stable revocation reason
+     * @return true when an active refresh token was revoked
+     */
+    boolean revokeByTokenHash(String tokenHash, String revokeReason);
 }
