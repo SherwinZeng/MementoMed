@@ -42,28 +42,6 @@ docker compose --env-file .env.example up -d
 - `40`：医学影像，范围 `400010001` - `400010500`
 - `50`：妇产科学，范围 `500010001` - `500010500`
 
-补全音标和缩写使用脚本：
-
-```bash
-python3 infra/docker/mysql/tools/enrich_medical_terms.py
-```
-
-默认只规范 ID，不调用外部 API。需要补全音标和缩写时，先配置 API key：
-
-```bash
-export MW_LEARNERS_API_KEY=your_merriam_webster_learners_key
-export UMLS_API_KEY=your_umls_api_key
-
-python3 infra/docker/mysql/tools/enrich_medical_terms.py \
-  --enrich-pronunciation \
-  --enrich-abbreviation
-```
-
-- Merriam-Webster Learner's Dictionary API 用于补全 `pronunciation`，只在拿到 IPA 时写入。
-- UMLS REST API 用于尽量补全 `abbreviation`，脚本只在候选值像临床缩写或短写时写入。
-- 默认不会覆盖已有 `pronunciation` 和 `abbreviation`。需要覆盖时显式加
-  `--overwrite-pronunciation` 或 `--overwrite-abbreviation`。
-
 如果本地已经创建过 `memento-med-mysql-data` volume，MySQL 官方镜像不会重复执行初始化脚本。需要重新按最新 SQL 初始化时，先确认没有重要数据，再执行：
 
 ```bash
