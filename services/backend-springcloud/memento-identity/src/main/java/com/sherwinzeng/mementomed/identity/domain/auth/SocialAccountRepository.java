@@ -9,16 +9,16 @@ import java.util.Optional;
  */
 public interface SocialAccountRepository {
     /**
-     * Finds one social account binding by provider identity.
+     * Finds one social account binding by protected provider identity hash.
      *
      * @param provider social login provider
-     * @param providerUserId stable provider user identifier
+     * @param providerUserIdHash deterministic provider user identifier hash
      * @param sandbox whether the provider identity came from sandbox
      * @return social account binding when found
      */
-    Optional<SocialAccount> findByProviderIdentity(
+    Optional<SocialAccount> findByProviderIdentityHash(
             SocialLoginProvider provider,
-            String providerUserId,
+            String providerUserIdHash,
             boolean sandbox
     );
 

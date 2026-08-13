@@ -38,6 +38,7 @@ class JwtLoginTokenIssuerTest {
         JwtLoginTokenIssuer issuer = new JwtLoginTokenIssuer(jwtEncoder, properties);
         IdentityUser user = new IdentityUser(
                 10001L,
+                "usr_test_public",
                 "Memento Med Learner",
                 null,
                 IdentityAccountStatus.ENABLED,
@@ -60,8 +61,10 @@ class JwtLoginTokenIssuerTest {
         );
         Jwt decodedAccessToken = jwtDecoder.decode(tokens.accessToken());
 
-        assertThat(decodedAccessToken.getSubject()).isEqualTo("10001");
+        assertThat(decodedAccessToken.getSubject()).isEqualTo("usr_test_public");
+        assertThat(decodedAccessToken.getClaimAsString("public_user_id")).isEqualTo("usr_test_public");
         assertThat(decodedAccessToken.getClaimAsString("login_provider")).isEqualTo("ALIPAY");
+        assertThat(decodedAccessToken.hasClaim("provider_user_id")).isFalse();
         assertThat(tokens.refreshToken()).isNotBlank();
         assertThat(tokens.refreshTokenHash()).hasSize(64);
         assertThat(tokens.refreshTokenHash()).isNotEqualTo(tokens.refreshToken());

@@ -14,8 +14,8 @@ import com.sherwinzeng.mementomed.identity.domain.user.IdentityUser;
  * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  * @param provider social login provider code
  * @param sandbox whether the sandbox gateway verified the identity
- * @param providerUserId unique Alipay user identifier
- * @param userId local Memento Med user identifier
+ * @param publicUserId non-sequential Memento Med user identifier exposed to clients
+ * @param providerBound whether the provider account is bound to the local identity
  * @param newUser whether this login created a new local user
  * @param status stable login status code
  * @param statusMessage localized login status message
@@ -34,11 +34,11 @@ public record AlipaySandboxLoginResponse(
         @Schema(description = "Whether sandbox mode verified the identity", example = "true")
         boolean sandbox,
 
-        @Schema(description = "Unique Alipay user identifier", example = "2088721052419135")
-        String providerUserId,
+        @Schema(description = "Public Memento Med user identifier", example = "usr_B9xJ4pYzQb3r7nD2")
+        String publicUserId,
 
-        @Schema(description = "Local Memento Med user identifier", example = "1934476679474753538")
-        Long userId,
+        @Schema(description = "Whether this provider account is bound to the local identity", example = "true")
+        boolean providerBound,
 
         @Schema(description = "Whether this login created a new local Memento Med user", example = "false")
         boolean newUser,
@@ -84,8 +84,8 @@ public record AlipaySandboxLoginResponse(
         return new AlipaySandboxLoginResponse(
                 principal.provider().name(),
                 principal.sandbox(),
-                principal.providerUserId(),
-                user.id(),
+                user.publicUserId(),
+                true,
                 result.newUser(),
                 result.status().name(),
                 messageLocalizer.resolve(result.status().messageKey()),

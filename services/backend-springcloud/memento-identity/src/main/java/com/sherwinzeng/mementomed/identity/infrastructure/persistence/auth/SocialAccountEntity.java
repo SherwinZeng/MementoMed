@@ -28,8 +28,11 @@ public class SocialAccountEntity {
     @TableField("provider")
     private String provider;
 
-    @TableField("provider_user_id")
-    private String providerUserId;
+    @TableField("provider_user_id_hash")
+    private String providerUserIdHash;
+
+    @TableField("provider_user_id_encrypted")
+    private String providerUserIdEncrypted;
 
     @TableField("provider_open_id")
     private String providerOpenId;

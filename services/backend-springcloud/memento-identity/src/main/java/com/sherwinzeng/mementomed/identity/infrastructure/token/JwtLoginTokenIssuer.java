@@ -95,12 +95,12 @@ public class JwtLoginTokenIssuer implements LoginTokenIssuer {
         JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer(properties.getIssuer())
-                .subject(String.valueOf(user.id()))
+                .subject(user.publicUserId())
                 .issuedAt(issuedAt)
                 .expiresAt(expiresAt)
+                .claim("public_user_id", user.publicUserId())
                 .claim("display_name", user.displayName())
                 .claim("login_provider", principal.provider().name())
-                .claim("provider_user_id", principal.providerUserId())
                 .claim("sandbox", principal.sandbox())
                 .claim("client_type", clientType.name())
                 .build();

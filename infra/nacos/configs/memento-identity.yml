@@ -34,6 +34,9 @@ memento:
       access-token-ttl: ${IDENTITY_ACCESS_TOKEN_TTL:PT2H}
       refresh-token-ttl: ${IDENTITY_REFRESH_TOKEN_TTL:P30D}
       secret: ${IDENTITY_TOKEN_SECRET:}
+    privacy:
+      provider-id-pepper: ${IDENTITY_PROVIDER_ID_PEPPER:${IDENTITY_TOKEN_SECRET:}}
+      provider-id-encryption-key: ${IDENTITY_PROVIDER_ID_ENCRYPTION_KEY:${IDENTITY_TOKEN_SECRET:}}
     social-login:
       alipay:
         enabled: ${ALIPAY_LOGIN_ENABLED:true}

@@ -21,6 +21,7 @@ final class IdentityUserPersistenceConverter {
     static IdentityUser toDomain(IdentityUserEntity entity) {
         return new IdentityUser(
                 entity.getId(),
+                entity.getPublicUserId(),
                 entity.getDisplayName(),
                 entity.getAvatarUrl(),
                 IdentityAccountStatus.valueOf(entity.getAccountStatus()),
@@ -38,6 +39,7 @@ final class IdentityUserPersistenceConverter {
     static IdentityUserEntity toEntity(IdentityUser user) {
         IdentityUserEntity entity = new IdentityUserEntity();
         entity.setId(user.id());
+        entity.setPublicUserId(user.publicUserId());
         entity.setDisplayName(user.displayName());
         entity.setAvatarUrl(user.avatarUrl());
         entity.setAccountStatus(user.accountStatus().name());

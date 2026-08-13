@@ -27,24 +27,24 @@ public class MyBatisSocialAccountRepository implements SocialAccountRepository {
     }
 
     /**
-     * Finds one social account binding by provider identity.
+     * Finds one social account binding by protected provider identity hash.
      *
      * @param provider social login provider
-     * @param providerUserId stable provider user identifier
+     * @param providerUserIdHash deterministic provider user identifier hash
      * @param sandbox whether the provider identity came from sandbox
      * @return social account binding when found
      */
     @Override
-    public Optional<SocialAccount> findByProviderIdentity(
+    public Optional<SocialAccount> findByProviderIdentityHash(
             SocialLoginProvider provider,
-            String providerUserId,
+            String providerUserIdHash,
             boolean sandbox
     ) {
         Objects.requireNonNull(provider, "provider must not be null");
-        Objects.requireNonNull(providerUserId, "providerUserId must not be null");
+        Objects.requireNonNull(providerUserIdHash, "providerUserIdHash must not be null");
         LambdaQueryWrapper<SocialAccountEntity> queryWrapper = new LambdaQueryWrapper<SocialAccountEntity>()
                 .eq(SocialAccountEntity::getProvider, provider.name())
-                .eq(SocialAccountEntity::getProviderUserId, providerUserId.trim())
+                .eq(SocialAccountEntity::getProviderUserIdHash, providerUserIdHash.trim())
                 .eq(SocialAccountEntity::getSandbox, sandbox);
         return Optional.ofNullable(socialAccountMapper.selectOne(queryWrapper))
                 .map(SocialAccountPersistenceConverter::toDomain);

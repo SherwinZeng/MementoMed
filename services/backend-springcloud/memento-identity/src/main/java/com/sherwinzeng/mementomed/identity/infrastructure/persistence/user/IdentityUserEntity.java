@@ -22,6 +22,9 @@ public class IdentityUserEntity {
     @TableId(value = "id", type = IdType.ASSIGN_ID)
     private Long id;
 
+    @TableField("public_user_id")
+    private String publicUserId;
+
     @TableField("display_name")
     private String displayName;
 

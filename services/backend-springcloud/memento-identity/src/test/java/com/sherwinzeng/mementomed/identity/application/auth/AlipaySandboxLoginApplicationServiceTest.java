@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 
 import com.sherwinzeng.mementomed.identity.domain.auth.IdentityClientType;
 import com.sherwinzeng.mementomed.identity.domain.auth.IssuedLoginTokens;
+import com.sherwinzeng.mementomed.identity.domain.auth.ProtectedSocialIdentity;
 import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenRepository;
 import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenSession;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialAccount;
@@ -20,6 +21,7 @@ import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginProvider;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginStatus;
 import com.sherwinzeng.mementomed.identity.domain.user.IdentityUser;
 import com.sherwinzeng.mementomed.identity.domain.user.IdentityUserRepository;
+import com.sherwinzeng.mementomed.identity.domain.user.PublicUserIdGenerator;
 
 /**
  * Unit tests for Alipay sandbox login application orchestration.
@@ -42,6 +44,11 @@ class AlipaySandboxLoginApplicationServiceTest {
         InMemoryIdentityUserRepository identityUserRepository = new InMemoryIdentityUserRepository();
         InMemorySocialAccountRepository socialAccountRepository = new InMemorySocialAccountRepository();
         InMemoryRefreshTokenRepository refreshTokenRepository = new InMemoryRefreshTokenRepository();
+        SocialIdentityProtector socialIdentityProtector = principal -> new ProtectedSocialIdentity(
+                "hashed-alipay-user-id",
+                "encrypted-alipay-user-id"
+        );
+        PublicUserIdGenerator publicUserIdGenerator = () -> "usr_test_public";
         LoginTokenIssuer loginTokenIssuer = (user, principal, clientType, issuedAt) -> new IssuedLoginTokens(
                 "Bearer",
                 "access-token",
@@ -59,7 +66,9 @@ class AlipaySandboxLoginApplicationServiceTest {
                 identityUserRepository,
                 socialAccountRepository,
                 refreshTokenRepository,
-                loginTokenIssuer
+                loginTokenIssuer,
+                socialIdentityProtector,
+                publicUserIdGenerator
         );
 
         AlipaySandboxLoginResult result = service.login(new AlipaySandboxLoginCommand(
@@ -73,12 +82,17 @@ class AlipaySandboxLoginApplicationServiceTest {
         assertThat(result.applicationTokenIssued()).isTrue();
         assertThat(result.newUser()).isTrue();
         assertThat(result.user().id()).isEqualTo(1L);
+        assertThat(result.user().publicUserId()).isEqualTo("usr_test_public");
         assertThat(result.tokens().accessToken()).isEqualTo("access-token");
         assertThat(result.tokens().refreshToken()).isEqualTo("refresh-token");
         assertThat(result.principal().provider()).isEqualTo(SocialLoginProvider.ALIPAY);
         assertThat(result.principal().providerUserId()).isEqualTo("2088721052419135");
         assertThat(identityUserRepository.users).hasSize(1);
         assertThat(socialAccountRepository.socialAccounts).hasSize(1);
+        assertThat(socialAccountRepository.socialAccounts.get(0).providerUserIdHash())
+                .isEqualTo("hashed-alipay-user-id");
+        assertThat(socialAccountRepository.socialAccounts.get(0).providerUserIdEncrypted())
+                .isEqualTo("encrypted-alipay-user-id");
         assertThat(refreshTokenRepository.refreshTokenSessions).hasSize(1);
         assertThat(refreshTokenRepository.refreshTokenSessions.get(0).tokenHash())
                 .isEqualTo("refresh-token-hash");
@@ -101,6 +115,7 @@ class AlipaySandboxLoginApplicationServiceTest {
             IdentityUser savedUser = user.id() == null
                     ? new IdentityUser(
                             1L,
+                            user.publicUserId(),
                             user.displayName(),
                             user.avatarUrl(),
                             user.accountStatus(),
@@ -118,14 +133,14 @@ class AlipaySandboxLoginApplicationServiceTest {
         private final List<SocialAccount> socialAccounts = new ArrayList<>();
 
         @Override
-        public Optional<SocialAccount> findByProviderIdentity(
+        public Optional<SocialAccount> findByProviderIdentityHash(
                 SocialLoginProvider provider,
-                String providerUserId,
+                String providerUserIdHash,
                 boolean sandbox
         ) {
             return socialAccounts.stream()
                     .filter(socialAccount -> socialAccount.provider() == provider)
-                    .filter(socialAccount -> socialAccount.providerUserId().equals(providerUserId))
+                    .filter(socialAccount -> socialAccount.providerUserIdHash().equals(providerUserIdHash))
                     .filter(socialAccount -> socialAccount.sandbox() == sandbox)
                     .findFirst();
         }
@@ -137,7 +152,8 @@ class AlipaySandboxLoginApplicationServiceTest {
                             1L,
                             socialAccount.userId(),
                             socialAccount.provider(),
-                            socialAccount.providerUserId(),
+                            socialAccount.providerUserIdHash(),
+                            socialAccount.providerUserIdEncrypted(),
                             socialAccount.providerOpenId(),
                             socialAccount.providerUnionId(),
                             socialAccount.providerDisplayName(),

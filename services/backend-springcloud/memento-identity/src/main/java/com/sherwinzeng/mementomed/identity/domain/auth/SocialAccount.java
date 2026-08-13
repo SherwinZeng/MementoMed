@@ -10,7 +10,8 @@ import java.util.Objects;
  * @param id binding identifier
  * @param userId local Memento Med user identifier
  * @param provider social login provider
- * @param providerUserId stable provider user identifier
+ * @param providerUserIdHash deterministic provider user identifier hash used for lookup
+ * @param providerUserIdEncrypted encrypted provider user identifier payload
  * @param providerOpenId optional provider open id
  * @param providerUnionId optional provider union id
  * @param providerDisplayName optional provider display name
@@ -23,7 +24,8 @@ public record SocialAccount(
         Long id,
         Long userId,
         SocialLoginProvider provider,
-        String providerUserId,
+        String providerUserIdHash,
+        String providerUserIdEncrypted,
         String providerOpenId,
         String providerUnionId,
         String providerDisplayName,
@@ -38,7 +40,8 @@ public record SocialAccount(
      * @param id binding identifier
      * @param userId local Memento Med user identifier
      * @param provider social login provider
-     * @param providerUserId stable provider user identifier
+     * @param providerUserIdHash deterministic provider user identifier hash used for lookup
+     * @param providerUserIdEncrypted encrypted provider user identifier payload
      * @param providerOpenId optional provider open id
      * @param providerUnionId optional provider union id
      * @param providerDisplayName optional provider display name
@@ -50,10 +53,15 @@ public record SocialAccount(
     public SocialAccount {
         Objects.requireNonNull(userId, "userId must not be null");
         Objects.requireNonNull(provider, "provider must not be null");
-        Objects.requireNonNull(providerUserId, "providerUserId must not be null");
-        providerUserId = providerUserId.trim();
-        if (providerUserId.isBlank()) {
-            throw new IllegalArgumentException("providerUserId must not be blank");
+        Objects.requireNonNull(providerUserIdHash, "providerUserIdHash must not be null");
+        Objects.requireNonNull(providerUserIdEncrypted, "providerUserIdEncrypted must not be null");
+        providerUserIdHash = providerUserIdHash.trim();
+        providerUserIdEncrypted = providerUserIdEncrypted.trim();
+        if (providerUserIdHash.isBlank()) {
+            throw new IllegalArgumentException("providerUserIdHash must not be blank");
+        }
+        if (providerUserIdEncrypted.isBlank()) {
+            throw new IllegalArgumentException("providerUserIdEncrypted must not be blank");
         }
         Objects.requireNonNull(boundAt, "boundAt must not be null");
     }
@@ -63,17 +71,25 @@ public record SocialAccount(
      *
      * @param userId local Memento Med user identifier
      * @param principal verified social login principal
+     * @param protectedIdentity protected provider identity
      * @param loginTime login time
      * @return social account binding ready to persist
      */
-    public static SocialAccount bind(Long userId, SocialLoginPrincipal principal, Instant loginTime) {
+    public static SocialAccount bind(
+            Long userId,
+            SocialLoginPrincipal principal,
+            ProtectedSocialIdentity protectedIdentity,
+            Instant loginTime
+    ) {
         Objects.requireNonNull(principal, "principal must not be null");
+        Objects.requireNonNull(protectedIdentity, "protectedIdentity must not be null");
         Objects.requireNonNull(loginTime, "loginTime must not be null");
         return new SocialAccount(
                 null,
                 userId,
                 principal.provider(),
-                principal.providerUserId(),
+                protectedIdentity.providerUserIdHash(),
+                protectedIdentity.providerUserIdEncrypted(),
                 null,
                 null,
                 null,
@@ -96,7 +112,8 @@ public record SocialAccount(
                 id,
                 userId,
                 provider,
-                providerUserId,
+                providerUserIdHash,
+                providerUserIdEncrypted,
                 providerOpenId,
                 providerUnionId,
                 providerDisplayName,

@@ -23,7 +23,8 @@ final class SocialAccountPersistenceConverter {
                 entity.getId(),
                 entity.getUserId(),
                 SocialLoginProvider.valueOf(entity.getProvider()),
-                entity.getProviderUserId(),
+                entity.getProviderUserIdHash(),
+                entity.getProviderUserIdEncrypted(),
                 entity.getProviderOpenId(),
                 entity.getProviderUnionId(),
                 entity.getProviderDisplayName(),
@@ -45,7 +46,8 @@ final class SocialAccountPersistenceConverter {
         entity.setId(socialAccount.id());
         entity.setUserId(socialAccount.userId());
         entity.setProvider(socialAccount.provider().name());
-        entity.setProviderUserId(socialAccount.providerUserId());
+        entity.setProviderUserIdHash(socialAccount.providerUserIdHash());
+        entity.setProviderUserIdEncrypted(socialAccount.providerUserIdEncrypted());
         entity.setProviderOpenId(socialAccount.providerOpenId());
         entity.setProviderUnionId(socialAccount.providerUnionId());
         entity.setProviderDisplayName(socialAccount.providerDisplayName());

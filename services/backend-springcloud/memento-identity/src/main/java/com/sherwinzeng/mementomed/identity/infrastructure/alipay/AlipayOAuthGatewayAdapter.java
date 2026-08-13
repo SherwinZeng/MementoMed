@@ -65,7 +65,7 @@ public class AlipayOAuthGatewayAdapter implements AlipayOAuthGateway {
                     "Alipay sandbox response did not contain user_id."
             );
         }
-        log.info("Alipay sandbox login verified for userId={}", providerUserId);
+        log.info("Alipay sandbox login verified for provider={}", SocialLoginProvider.ALIPAY);
         return new SocialLoginPrincipal(
                 SocialLoginProvider.ALIPAY,
                 providerUserId,

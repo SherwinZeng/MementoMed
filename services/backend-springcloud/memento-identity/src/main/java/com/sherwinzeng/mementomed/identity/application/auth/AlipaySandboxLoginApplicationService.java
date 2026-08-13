@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.sherwinzeng.mementomed.identity.domain.auth.IssuedLoginTokens;
+import com.sherwinzeng.mementomed.identity.domain.auth.ProtectedSocialIdentity;
 import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenRepository;
 import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenSession;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialAccount;
@@ -14,6 +15,7 @@ import com.sherwinzeng.mementomed.identity.domain.auth.SocialAccountRepository;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginPrincipal;
 import com.sherwinzeng.mementomed.identity.domain.user.IdentityUser;
 import com.sherwinzeng.mementomed.identity.domain.user.IdentityUserRepository;
+import com.sherwinzeng.mementomed.identity.domain.user.PublicUserIdGenerator;
 
 /**
  * Application service for verifying Alipay sandbox login identities.
@@ -30,6 +32,8 @@ public class AlipaySandboxLoginApplicationService {
     private final SocialAccountRepository socialAccountRepository;
     private final RefreshTokenRepository refreshTokenRepository;
     private final LoginTokenIssuer loginTokenIssuer;
+    private final SocialIdentityProtector socialIdentityProtector;
+    private final PublicUserIdGenerator publicUserIdGenerator;
 
     @Autowired
     public AlipaySandboxLoginApplicationService(
@@ -37,13 +41,17 @@ public class AlipaySandboxLoginApplicationService {
             IdentityUserRepository identityUserRepository,
             SocialAccountRepository socialAccountRepository,
             RefreshTokenRepository refreshTokenRepository,
-            LoginTokenIssuer loginTokenIssuer
+            LoginTokenIssuer loginTokenIssuer,
+            SocialIdentityProtector socialIdentityProtector,
+            PublicUserIdGenerator publicUserIdGenerator
     ) {
         this.alipayOAuthGateway = alipayOAuthGateway;
         this.identityUserRepository = identityUserRepository;
         this.socialAccountRepository = socialAccountRepository;
         this.refreshTokenRepository = refreshTokenRepository;
         this.loginTokenIssuer = loginTokenIssuer;
+        this.socialIdentityProtector = socialIdentityProtector;
+        this.publicUserIdGenerator = publicUserIdGenerator;
     }
 
     /**
@@ -56,7 +64,8 @@ public class AlipaySandboxLoginApplicationService {
     public AlipaySandboxLoginResult login(AlipaySandboxLoginCommand command) {
         SocialLoginPrincipal principal = alipayOAuthGateway.exchangeAuthorizationCode(command.authorizationCode());
         Instant loginTime = Instant.now();
-        LoginIdentity loginIdentity = loadOrCreateLocalIdentity(principal, loginTime);
+        ProtectedSocialIdentity protectedIdentity = socialIdentityProtector.protect(principal);
+        LoginIdentity loginIdentity = loadOrCreateLocalIdentity(principal, protectedIdentity, loginTime);
         IssuedLoginTokens tokens = loginTokenIssuer.issue(
                 loginIdentity.user(),
                 principal,
@@ -78,14 +87,18 @@ public class AlipaySandboxLoginApplicationService {
         );
     }
 
-    private LoginIdentity loadOrCreateLocalIdentity(SocialLoginPrincipal principal, Instant loginTime) {
-        return socialAccountRepository.findByProviderIdentity(
+    private LoginIdentity loadOrCreateLocalIdentity(
+            SocialLoginPrincipal principal,
+            ProtectedSocialIdentity protectedIdentity,
+            Instant loginTime
+    ) {
+        return socialAccountRepository.findByProviderIdentityHash(
                         principal.provider(),
-                        principal.providerUserId(),
+                        protectedIdentity.providerUserIdHash(),
                         principal.sandbox()
                 )
                 .map(socialAccount -> loginExistingUser(socialAccount, loginTime))
-                .orElseGet(() -> createUserAndBinding(principal, loginTime));
+                .orElseGet(() -> createUserAndBinding(principal, protectedIdentity, loginTime));
     }
 
     private LoginIdentity loginExistingUser(SocialAccount socialAccount, Instant loginTime) {
@@ -105,9 +118,17 @@ public class AlipaySandboxLoginApplicationService {
         return new LoginIdentity(savedUser, false);
     }
 
-    private LoginIdentity createUserAndBinding(SocialLoginPrincipal principal, Instant loginTime) {
-        IdentityUser savedUser = identityUserRepository.save(IdentityUser.registerFrom(principal, loginTime));
-        socialAccountRepository.save(SocialAccount.bind(savedUser.id(), principal, loginTime));
+    private LoginIdentity createUserAndBinding(
+            SocialLoginPrincipal principal,
+            ProtectedSocialIdentity protectedIdentity,
+            Instant loginTime
+    ) {
+        IdentityUser savedUser = identityUserRepository.save(IdentityUser.registerFrom(
+                principal,
+                publicUserIdGenerator.generate(),
+                loginTime
+        ));
+        socialAccountRepository.save(SocialAccount.bind(savedUser.id(), principal, protectedIdentity, loginTime));
         return new LoginIdentity(savedUser, true);
     }
 

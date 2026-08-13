@@ -10,6 +10,7 @@ import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginPrincipal;
  *
  * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  * @param id local user identifier
+ * @param publicUserId non-sequential identifier exposed to clients
  * @param displayName user-facing display name
  * @param avatarUrl optional user avatar URL
  * @param accountStatus local account status
@@ -18,6 +19,7 @@ import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginPrincipal;
  */
 public record IdentityUser(
         Long id,
+        String publicUserId,
         String displayName,
         String avatarUrl,
         IdentityAccountStatus accountStatus,
@@ -28,6 +30,7 @@ public record IdentityUser(
      * Creates a normalized local user identity.
      *
      * @param id local user identifier
+     * @param publicUserId non-sequential identifier exposed to clients
      * @param displayName user-facing display name
      * @param avatarUrl optional user avatar URL
      * @param accountStatus local account status
@@ -35,6 +38,11 @@ public record IdentityUser(
      * @param lastLoginAt latest successful application login time
      */
     public IdentityUser {
+        Objects.requireNonNull(publicUserId, "publicUserId must not be null");
+        publicUserId = publicUserId.trim();
+        if (publicUserId.isBlank()) {
+            throw new IllegalArgumentException("publicUserId must not be blank");
+        }
         Objects.requireNonNull(displayName, "displayName must not be null");
         displayName = displayName.trim();
         if (displayName.isBlank()) {
@@ -47,14 +55,21 @@ public record IdentityUser(
      * Creates a first local account from a verified social login principal.
      *
      * @param principal verified third-party identity
+     * @param publicUserId non-sequential identifier exposed to clients
      * @param loginTime login time
      * @return local identity user ready to persist
      */
-    public static IdentityUser registerFrom(SocialLoginPrincipal principal, Instant loginTime) {
+    public static IdentityUser registerFrom(
+            SocialLoginPrincipal principal,
+            String publicUserId,
+            Instant loginTime
+    ) {
         Objects.requireNonNull(principal, "principal must not be null");
+        Objects.requireNonNull(publicUserId, "publicUserId must not be null");
         Objects.requireNonNull(loginTime, "loginTime must not be null");
         return new IdentityUser(
                 null,
+                publicUserId,
                 "Memento Med Learner",
                 null,
                 IdentityAccountStatus.ENABLED,
@@ -73,6 +88,7 @@ public record IdentityUser(
         Objects.requireNonNull(loginTime, "loginTime must not be null");
         return new IdentityUser(
                 id,
+                publicUserId,
                 displayName,
                 avatarUrl,
                 accountStatus,
