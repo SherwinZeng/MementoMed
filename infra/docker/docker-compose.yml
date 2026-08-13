@@ -24,8 +24,12 @@ services:
         target: /docker-entrypoint-initdb.d/01-memento_medical_education.sql
         read_only: true
       - type: bind
+        source: ./mysql/schema/memento_identity.sql
+        target: /docker-entrypoint-initdb.d/02-memento_identity.sql
+        read_only: true
+      - type: bind
         source: ./mysql/data/memento_medical_education_medical_terms.sql
-        target: /docker-entrypoint-initdb.d/02-memento_medical_education_medical_terms.sql
+        target: /docker-entrypoint-initdb.d/10-memento_medical_education_medical_terms.sql
         read_only: true
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]

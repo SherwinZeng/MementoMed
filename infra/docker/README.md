@@ -3,6 +3,7 @@
 Java 服务本地运行依赖：
 
 - MySQL 8.4：医学教育学习服务业务库
+- MySQL 8.4：身份认证服务业务库
 - Redis 7.4：缓存、会话、学习任务队列预留
 - Nacos 3.0.3：Spring Cloud Alibaba 服务发现与配置中心
 
@@ -16,8 +17,17 @@ docker compose --env-file .env.example up -d
 ## MySQL SQL 目录规范
 
 - `mysql/schema/memento_medical_education.sql`：医学教育库唯一 schema 文件，只放建库和建表 DDL。
-- `mysql/data/*.sql`：医学教育库初始化数据文件，只放可重复导入的 DML。
+- `mysql/schema/memento_identity.sql`：身份认证库唯一 schema 文件，只放建库和建表 DDL。
+- `mysql/data/*.sql`：初始化数据文件，只放可重复导入的 DML。
 - Docker 首次初始化 MySQL 时会先执行 schema，再执行 data 中当前挂载的种子数据。
+
+## 身份认证表
+
+`mysql/schema/memento_identity.sql` 当前只包含登录闭环需要的表，不包含 RBAC：
+
+- `identity_user`：Memento Med 本地用户。
+- `identity_social_account`：支付宝、微信、Apple、QQ 等第三方账号与本地用户的绑定关系。
+- `identity_refresh_token`：服务端刷新令牌记录，用于续期、退出登录、强制下线和多设备管理。
 
 ## 医学词汇数据生成规则
 
@@ -82,6 +92,7 @@ NACOS_DISCOVERY_GROUP=DEFAULT_GROUP
 MYSQL_HOST=127.0.0.1
 MYSQL_PORT=3306
 MYSQL_DATABASE=memento_medical_education
+IDENTITY_MYSQL_DATABASE=memento_identity
 MYSQL_USER=memento_med
 MYSQL_PASSWORD=mingmingzeng
 REDIS_HOST=127.0.0.1
