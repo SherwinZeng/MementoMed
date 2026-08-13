@@ -302,6 +302,95 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginStatusDescription => '已登录，学习数据会同步到你的医学成长档案。';
 
   @override
+  String get loginAvatarTooltip => '查看登录信息';
+
+  @override
+  String get loginPageTitle => '登录信息';
+
+  @override
+  String get loginPageDescription => '这里展示当前账号、三方绑定、令牌和设备会话状态。';
+
+  @override
+  String get loginProviderSectionTitle => '三方登录';
+
+  @override
+  String get loginProviderLabel => '登录方式';
+
+  @override
+  String get loginEnvironmentLabel => '环境';
+
+  @override
+  String get loginProviderBoundLabel => '绑定状态';
+
+  @override
+  String get loginEnabled => '已开启';
+
+  @override
+  String get loginDisabled => '未开启';
+
+  @override
+  String get loginTokenSectionTitle => '令牌状态';
+
+  @override
+  String get loginTokenTypeLabel => '令牌类型';
+
+  @override
+  String get loginAccessTokenLabel => '访问令牌';
+
+  @override
+  String get loginAccessTokenExpireLabel => '访问过期';
+
+  @override
+  String get loginRefreshTokenLabel => '刷新令牌';
+
+  @override
+  String get loginRefreshTokenExpireLabel => '刷新过期';
+
+  @override
+  String get loginDeviceSectionTitle => '设备会话';
+
+  @override
+  String get loginClientTypeLabel => '客户端';
+
+  @override
+  String get loginDeviceNameLabel => '设备名称';
+
+  @override
+  String get loginDeviceIdLabel => '设备标识';
+
+  @override
+  String get loginTrustedDeviceLabel => '可信设备';
+
+  @override
+  String get loginPrivacySectionTitle => '隐私边界';
+
+  @override
+  String get loginPhoneBoundLabel => '手机号';
+
+  @override
+  String get loginPublicUserIdLabel => '公开用户ID';
+
+  @override
+  String get loginBackendEndpointLabel => '后端接口';
+
+  @override
+  String get loginLogoutButton => '退出登录';
+
+  @override
+  String get loginLogoutPreparingMessage => '退出登录稍后接入服务端令牌撤销。';
+
+  @override
+  String get loginAuthenticated => '已登录';
+
+  @override
+  String get loginUnauthenticated => '未登录';
+
+  @override
+  String loginLastLoginLabel(String dateTime) {
+    return '最近登录 $dateTime';
+  }
+
+  @override
   String get settingsDescription => '主题和语言默认跟随系统，也可以在这里固定为你的学习习惯。';
 
   @override

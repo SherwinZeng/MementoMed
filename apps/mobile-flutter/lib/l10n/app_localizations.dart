@@ -674,6 +674,180 @@ abstract class AppLocalizations {
   /// **'已登录，学习数据会同步到你的医学成长档案。'**
   String get loginStatusDescription;
 
+  /// No description provided for @loginAvatarTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看登录信息'**
+  String get loginAvatarTooltip;
+
+  /// No description provided for @loginPageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录信息'**
+  String get loginPageTitle;
+
+  /// No description provided for @loginPageDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'这里展示当前账号、三方绑定、令牌和设备会话状态。'**
+  String get loginPageDescription;
+
+  /// No description provided for @loginProviderSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'三方登录'**
+  String get loginProviderSectionTitle;
+
+  /// No description provided for @loginProviderLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录方式'**
+  String get loginProviderLabel;
+
+  /// No description provided for @loginEnvironmentLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'环境'**
+  String get loginEnvironmentLabel;
+
+  /// No description provided for @loginProviderBoundLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'绑定状态'**
+  String get loginProviderBoundLabel;
+
+  /// No description provided for @loginEnabled.
+  ///
+  /// In zh, this message translates to:
+  /// **'已开启'**
+  String get loginEnabled;
+
+  /// No description provided for @loginDisabled.
+  ///
+  /// In zh, this message translates to:
+  /// **'未开启'**
+  String get loginDisabled;
+
+  /// No description provided for @loginTokenSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'令牌状态'**
+  String get loginTokenSectionTitle;
+
+  /// No description provided for @loginTokenTypeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'令牌类型'**
+  String get loginTokenTypeLabel;
+
+  /// No description provided for @loginAccessTokenLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'访问令牌'**
+  String get loginAccessTokenLabel;
+
+  /// No description provided for @loginAccessTokenExpireLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'访问过期'**
+  String get loginAccessTokenExpireLabel;
+
+  /// No description provided for @loginRefreshTokenLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'刷新令牌'**
+  String get loginRefreshTokenLabel;
+
+  /// No description provided for @loginRefreshTokenExpireLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'刷新过期'**
+  String get loginRefreshTokenExpireLabel;
+
+  /// No description provided for @loginDeviceSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'设备会话'**
+  String get loginDeviceSectionTitle;
+
+  /// No description provided for @loginClientTypeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'客户端'**
+  String get loginClientTypeLabel;
+
+  /// No description provided for @loginDeviceNameLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'设备名称'**
+  String get loginDeviceNameLabel;
+
+  /// No description provided for @loginDeviceIdLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'设备标识'**
+  String get loginDeviceIdLabel;
+
+  /// No description provided for @loginTrustedDeviceLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'可信设备'**
+  String get loginTrustedDeviceLabel;
+
+  /// No description provided for @loginPrivacySectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'隐私边界'**
+  String get loginPrivacySectionTitle;
+
+  /// No description provided for @loginPhoneBoundLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机号'**
+  String get loginPhoneBoundLabel;
+
+  /// No description provided for @loginPublicUserIdLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'公开用户ID'**
+  String get loginPublicUserIdLabel;
+
+  /// No description provided for @loginBackendEndpointLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'后端接口'**
+  String get loginBackendEndpointLabel;
+
+  /// No description provided for @loginLogoutButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'退出登录'**
+  String get loginLogoutButton;
+
+  /// No description provided for @loginLogoutPreparingMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'退出登录稍后接入服务端令牌撤销。'**
+  String get loginLogoutPreparingMessage;
+
+  /// No description provided for @loginAuthenticated.
+  ///
+  /// In zh, this message translates to:
+  /// **'已登录'**
+  String get loginAuthenticated;
+
+  /// No description provided for @loginUnauthenticated.
+  ///
+  /// In zh, this message translates to:
+  /// **'未登录'**
+  String get loginUnauthenticated;
+
+  /// No description provided for @loginLastLoginLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近登录 {dateTime}'**
+  String loginLastLoginLabel(String dateTime);
+
   /// No description provided for @settingsDescription.
   ///
   /// In zh, this message translates to:

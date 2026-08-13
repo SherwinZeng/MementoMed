@@ -116,6 +116,29 @@ void main() {
     expect(find.text('跟随系统'), findsAtLeastNWidgets(1));
   });
 
+  testWidgets('opens login information from the profile avatar', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(430, 932));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(MementoMedApp(locale: const Locale('zh')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('我的'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('查看登录信息'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('登录信息'), findsOneWidget);
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -680));
+    await tester.pumpAndSettle();
+    expect(find.text('公开用户ID'), findsOneWidget);
+    expect(find.text('退出登录'), findsOneWidget);
+  });
+
   testWidgets('keeps English disabled while Mingming is learning', (
     tester,
   ) async {

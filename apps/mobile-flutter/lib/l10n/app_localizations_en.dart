@@ -320,6 +320,97 @@ class AppLocalizationsEn extends AppLocalizations {
       'Signed in. Study data will sync to your medical growth profile.';
 
   @override
+  String get loginAvatarTooltip => 'View login information';
+
+  @override
+  String get loginPageTitle => 'Login Information';
+
+  @override
+  String get loginPageDescription =>
+      'View the current account, provider binding, tokens, and device session.';
+
+  @override
+  String get loginProviderSectionTitle => 'Provider Login';
+
+  @override
+  String get loginProviderLabel => 'Provider';
+
+  @override
+  String get loginEnvironmentLabel => 'Environment';
+
+  @override
+  String get loginProviderBoundLabel => 'Binding';
+
+  @override
+  String get loginEnabled => 'Enabled';
+
+  @override
+  String get loginDisabled => 'Disabled';
+
+  @override
+  String get loginTokenSectionTitle => 'Token Status';
+
+  @override
+  String get loginTokenTypeLabel => 'Token type';
+
+  @override
+  String get loginAccessTokenLabel => 'Access token';
+
+  @override
+  String get loginAccessTokenExpireLabel => 'Access expires';
+
+  @override
+  String get loginRefreshTokenLabel => 'Refresh token';
+
+  @override
+  String get loginRefreshTokenExpireLabel => 'Refresh expires';
+
+  @override
+  String get loginDeviceSectionTitle => 'Device Session';
+
+  @override
+  String get loginClientTypeLabel => 'Client';
+
+  @override
+  String get loginDeviceNameLabel => 'Device name';
+
+  @override
+  String get loginDeviceIdLabel => 'Device ID';
+
+  @override
+  String get loginTrustedDeviceLabel => 'Trusted device';
+
+  @override
+  String get loginPrivacySectionTitle => 'Privacy Boundary';
+
+  @override
+  String get loginPhoneBoundLabel => 'Phone';
+
+  @override
+  String get loginPublicUserIdLabel => 'Public user ID';
+
+  @override
+  String get loginBackendEndpointLabel => 'Backend API';
+
+  @override
+  String get loginLogoutButton => 'Log Out';
+
+  @override
+  String get loginLogoutPreparingMessage =>
+      'Logout will connect to server-side token revocation soon.';
+
+  @override
+  String get loginAuthenticated => 'Signed in';
+
+  @override
+  String get loginUnauthenticated => 'Signed out';
+
+  @override
+  String loginLastLoginLabel(String dateTime) {
+    return 'Last login $dateTime';
+  }
+
+  @override
   String get settingsDescription =>
       'Theme and language follow the system by default, and you can pin them here for your study habits.';
 

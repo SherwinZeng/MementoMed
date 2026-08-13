@@ -5,6 +5,7 @@ import '../../../../core/localization/memento_locale_controller.dart';
 import '../../../../core/theme/memento_med_theme.dart';
 import '../../../../core/theme/memento_theme_controller.dart';
 import '../../../../shared/presentation/widgets/mingming_brand_image.dart';
+import '../../../auth/presentation/pages/memento_login_page.dart';
 import '../../../dashboard/presentation/widgets/medical_grid_background.dart';
 
 /// Profile page for residency progress, saved medical content, and settings.
@@ -141,6 +142,8 @@ class MementoProfilePage extends StatelessWidget {
   }
 
   void _openSettings(BuildContext context) {
+    final pageContext = context;
+
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: false,
@@ -150,6 +153,14 @@ class MementoProfilePage extends StatelessWidget {
         return MementoProfileSettingsSheet(
           localeController: localeController,
           themeController: themeController,
+          onAvatarPressed: () {
+            Navigator.of(context).pop();
+            Navigator.of(pageContext).push(
+              MaterialPageRoute<void>(
+                builder: (context) => const MementoLoginPage(),
+              ),
+            );
+          },
         );
       },
     );
@@ -176,11 +187,13 @@ class MementoProfileSettingsSheet extends StatelessWidget {
   const MementoProfileSettingsSheet({
     required this.localeController,
     required this.themeController,
+    required this.onAvatarPressed,
     super.key,
   });
 
   final MementoLocaleController localeController;
   final MementoThemeController themeController;
+  final VoidCallback onAvatarPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -215,6 +228,8 @@ class MementoProfileSettingsSheet extends StatelessWidget {
                       right: 0,
                       child: _FloatingAccountAvatar(
                         backgroundColor: colorScheme.surface,
+                        onPressed: onAvatarPressed,
+                        tooltip: l10n.loginAvatarTooltip,
                       ),
                     ),
                     SafeArea(
@@ -407,35 +422,52 @@ class _SettingsAccountHeader extends StatelessWidget {
 }
 
 class _FloatingAccountAvatar extends StatelessWidget {
-  const _FloatingAccountAvatar({required this.backgroundColor});
+  const _FloatingAccountAvatar({
+    required this.backgroundColor,
+    required this.onPressed,
+    required this.tooltip,
+  });
 
   final Color backgroundColor;
+  final VoidCallback onPressed;
+  final String tooltip;
 
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Container(
-        width: 96,
-        height: 96,
-        padding: const EdgeInsets.all(5),
-        decoration: BoxDecoration(
-          color: backgroundColor,
-          shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withAlpha(34),
-              blurRadius: 18,
-              offset: const Offset(0, 8),
+      child: Tooltip(
+        message: tooltip,
+        child: Material(
+          color: Colors.transparent,
+          shape: const CircleBorder(),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onPressed,
+            child: Container(
+              width: 96,
+              height: 96,
+              padding: const EdgeInsets.all(5),
+              decoration: BoxDecoration(
+                color: backgroundColor,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withAlpha(34),
+                    blurRadius: 18,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: const MingmingBrandImage(
+                width: 86,
+                height: 86,
+                borderShape: BoxShape.circle,
+                padding: EdgeInsets.all(4),
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+              ),
             ),
-          ],
-        ),
-        child: const MingmingBrandImage(
-          width: 86,
-          height: 86,
-          borderShape: BoxShape.circle,
-          padding: EdgeInsets.all(4),
-          fit: BoxFit.cover,
-          alignment: Alignment.topCenter,
+          ),
         ),
       ),
     );
