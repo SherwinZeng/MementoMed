@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.sherwinzeng.mementomed.identity.application.auth.AlipaySandboxLoginApplicationService;
 import com.sherwinzeng.mementomed.identity.application.auth.AlipaySandboxLoginResult;
-import com.sherwinzeng.mementomed.identity.application.common.MessageLocalizer;
-import com.sherwinzeng.mementomed.identity.interfaces.rest.common.ApiResponse;
+import com.sherwinzeng.mementomed.common.application.i18n.MessageLocalizer;
+import com.sherwinzeng.mementomed.common.interfaces.rest.ApiResponse;
 
 /**
  * REST APIs for Alipay sandbox authentication.

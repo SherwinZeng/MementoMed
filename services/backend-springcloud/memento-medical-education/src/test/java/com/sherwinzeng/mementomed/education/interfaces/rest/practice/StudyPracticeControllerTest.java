@@ -10,7 +10,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.ObjectProvider;
 
-import com.sherwinzeng.mementomed.education.application.common.MessageLocalizer;
+import com.sherwinzeng.mementomed.common.application.i18n.MessageLocalizer;
 import com.sherwinzeng.mementomed.education.application.memory.MemoryAlgorithmOption;
 import com.sherwinzeng.mementomed.education.application.memory.MemoryAlgorithmQueryApplicationService;
 import com.sherwinzeng.mementomed.education.application.practice.StudyPracticeApplicationService;
@@ -22,7 +22,7 @@ import com.sherwinzeng.mementomed.education.domain.study.LearnerStudyProgress;
 import com.sherwinzeng.mementomed.education.domain.study.LearnerStudyProgressRepository;
 import com.sherwinzeng.mementomed.education.domain.study.PracticeFeedback;
 import com.sherwinzeng.mementomed.education.domain.study.StudyItemType;
-import com.sherwinzeng.mementomed.education.interfaces.rest.common.ApiResponse;
+import com.sherwinzeng.mementomed.common.interfaces.rest.ApiResponse;
 
 class StudyPracticeControllerTest {
     private static final Instant PRACTICED_AT = Instant.parse("2026-08-12T01:30:00Z");

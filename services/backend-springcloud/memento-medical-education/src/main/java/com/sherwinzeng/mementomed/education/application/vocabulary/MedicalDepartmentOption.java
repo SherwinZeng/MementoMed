@@ -1,6 +1,6 @@
 package com.sherwinzeng.mementomed.education.application.vocabulary;
 
-import com.sherwinzeng.mementomed.education.application.common.MessageLocalizer;
+import com.sherwinzeng.mementomed.common.application.i18n.MessageLocalizer;
 import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalDepartment;
 
 /**

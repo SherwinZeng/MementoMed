@@ -15,12 +15,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.sherwinzeng.mementomed.education.application.common.MessageLocalizer;
+import com.sherwinzeng.mementomed.common.application.i18n.MessageLocalizer;
 import com.sherwinzeng.mementomed.education.application.vocabulary.MedicalDepartmentOption;
 import com.sherwinzeng.mementomed.education.application.vocabulary.MedicalTermDifficultyOption;
 import com.sherwinzeng.mementomed.education.application.vocabulary.MedicalTermView;
 import com.sherwinzeng.mementomed.education.application.vocabulary.VocabularyQueryApplicationService;
-import com.sherwinzeng.mementomed.education.interfaces.rest.common.ApiResponse;
+import com.sherwinzeng.mementomed.common.interfaces.rest.ApiResponse;
 
 /**
  * REST API for medical English vocabulary queries.

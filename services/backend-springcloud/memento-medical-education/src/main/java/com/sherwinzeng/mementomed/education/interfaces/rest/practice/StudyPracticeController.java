@@ -12,12 +12,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.sherwinzeng.mementomed.education.application.common.MessageLocalizer;
+import com.sherwinzeng.mementomed.common.application.i18n.MessageLocalizer;
 import com.sherwinzeng.mementomed.education.application.memory.MemoryAlgorithmOption;
 import com.sherwinzeng.mementomed.education.application.memory.MemoryAlgorithmQueryApplicationService;
 import com.sherwinzeng.mementomed.education.application.practice.StudyPracticeApplicationService;
 import com.sherwinzeng.mementomed.education.domain.study.LearnerStudyProgress;
-import com.sherwinzeng.mementomed.education.interfaces.rest.common.ApiResponse;
+import com.sherwinzeng.mementomed.common.interfaces.rest.ApiResponse;
 
 /**
  * REST API for submitting medical study practice attempts.

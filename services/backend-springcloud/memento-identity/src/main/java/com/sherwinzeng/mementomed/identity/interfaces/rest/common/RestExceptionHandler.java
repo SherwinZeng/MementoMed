@@ -1,16 +1,15 @@
 package com.sherwinzeng.mementomed.identity.interfaces.rest.common;
 
-import java.util.stream.Collectors;
-
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.sherwinzeng.mementomed.common.interfaces.rest.ApiResponse;
+import com.sherwinzeng.mementomed.common.interfaces.rest.CommonRestExceptionSupport;
 import com.sherwinzeng.mementomed.identity.application.auth.SocialLoginException;
 
 /**
@@ -29,12 +28,7 @@ public class RestExceptionHandler {
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ApiResponse<Void> handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
-        String message = ex.getBindingResult()
-                .getFieldErrors()
-                .stream()
-                .map(this::formatFieldError)
-                .collect(Collectors.joining("; "));
-        return ApiResponse.failure("VALIDATION_ERROR", message);
+        return CommonRestExceptionSupport.methodArgumentNotValid(ex);
     }
 
     /**
@@ -46,7 +40,7 @@ public class RestExceptionHandler {
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(ConstraintViolationException.class)
     public ApiResponse<Void> handleConstraintViolation(ConstraintViolationException ex) {
-        return ApiResponse.failure("VALIDATION_ERROR", ex.getMessage());
+        return CommonRestExceptionSupport.constraintViolation(ex);
     }
 
     /**
@@ -58,7 +52,7 @@ public class RestExceptionHandler {
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(IllegalArgumentException.class)
     public ApiResponse<Void> handleIllegalArgument(IllegalArgumentException ex) {
-        return ApiResponse.failure("BAD_REQUEST", ex.getMessage());
+        return CommonRestExceptionSupport.illegalArgument(ex);
     }
 
     /**
@@ -72,10 +66,6 @@ public class RestExceptionHandler {
         return ResponseEntity
                 .status(resolveSocialLoginStatus(ex.code()))
                 .body(ApiResponse.failure(ex.code(), ex.getMessage()));
-    }
-
-    private String formatFieldError(FieldError fieldError) {
-        return fieldError.getField() + " " + fieldError.getDefaultMessage();
     }
 
     private HttpStatus resolveSocialLoginStatus(String code) {

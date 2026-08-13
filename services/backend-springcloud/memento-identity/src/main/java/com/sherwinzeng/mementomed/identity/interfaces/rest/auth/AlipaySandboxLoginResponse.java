@@ -3,7 +3,7 @@ package com.sherwinzeng.mementomed.identity.interfaces.rest.auth;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import com.sherwinzeng.mementomed.identity.application.auth.AlipaySandboxLoginResult;
-import com.sherwinzeng.mementomed.identity.application.common.MessageLocalizer;
+import com.sherwinzeng.mementomed.common.application.i18n.MessageLocalizer;
 import com.sherwinzeng.mementomed.identity.domain.auth.IssuedLoginTokens;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginPrincipal;
 import com.sherwinzeng.mementomed.identity.domain.user.IdentityUser;

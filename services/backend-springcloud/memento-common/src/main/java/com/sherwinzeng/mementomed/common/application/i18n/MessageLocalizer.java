@@ -1,10 +1,10 @@
-package com.sherwinzeng.mementomed.identity.application.common;
+package com.sherwinzeng.mementomed.common.application.i18n;
 
 /**
- * Application port for resolving backend i18n message keys into user-facing identity text.
+ * Application port for resolving backend i18n message keys into user-facing text.
  *
- * <p>Application and interface layers depend on this port instead of Spring's message source so the
- * core use cases stay independent from infrastructure details.</p>
+ * <p>This port belongs to the shared kernel because every bounded context can expose stable message
+ * keys while keeping Spring message infrastructure outside domain and application services.</p>
  *
  * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */

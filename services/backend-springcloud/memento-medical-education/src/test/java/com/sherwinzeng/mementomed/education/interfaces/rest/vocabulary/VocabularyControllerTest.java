@@ -8,7 +8,7 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 
-import com.sherwinzeng.mementomed.education.application.common.MessageLocalizer;
+import com.sherwinzeng.mementomed.common.application.i18n.MessageLocalizer;
 import com.sherwinzeng.mementomed.education.application.vocabulary.MedicalDepartmentOption;
 import com.sherwinzeng.mementomed.education.application.vocabulary.MedicalTermView;
 import com.sherwinzeng.mementomed.education.application.vocabulary.VocabularyQueryApplicationService;
@@ -16,7 +16,7 @@ import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalDepartment;
 import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTerm;
 import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermDifficulty;
 import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermRepository;
-import com.sherwinzeng.mementomed.education.interfaces.rest.common.ApiResponse;
+import com.sherwinzeng.mementomed.common.interfaces.rest.ApiResponse;
 
 class VocabularyControllerTest {
     private static final MessageLocalizer MESSAGE_LOCALIZER = (messageKey, args) -> switch (messageKey) {

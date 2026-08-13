@@ -5,7 +5,7 @@ import java.time.Instant;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
-import com.sherwinzeng.mementomed.education.application.common.MessageLocalizer;
+import com.sherwinzeng.mementomed.common.application.i18n.MessageLocalizer;
 import com.sherwinzeng.mementomed.education.domain.memory.MemoryAlgorithmCode;
 import com.sherwinzeng.mementomed.education.domain.study.LearnerStudyProgress;
 

@@ -1,13 +1,16 @@
-package com.sherwinzeng.mementomed.education.interfaces.rest.common;
+package com.sherwinzeng.mementomed.common.interfaces.rest;
 
 import java.time.Instant;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
- * Standard REST response wrapper for medical education APIs.
+ * Standard REST response wrapper shared by Memento Med bounded contexts.
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * <p>This DTO is intentionally generic and contains no bounded-context-specific concepts, keeping
+ * service boundaries clean under DDD.</p>
+ *
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  * @param code stable response code
  * @param message human-readable response message
  * @param data response payload
@@ -25,7 +28,7 @@ public record ApiResponse<T>(
         @Schema(description = "Response payload")
         T data,
 
-        @Schema(description = "Response creation time", example = "2026-08-12T01:30:00Z")
+        @Schema(description = "Response creation time", example = "2026-08-13T02:30:00Z")
         Instant timestamp
 ) {
     /**
