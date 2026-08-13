@@ -674,6 +674,18 @@ abstract class AppLocalizations {
   /// **'已登录，学习数据会同步到你的医学成长档案。'**
   String get loginStatusDescription;
 
+  /// No description provided for @loginGuestName.
+  ///
+  /// In zh, this message translates to:
+  /// **'未登录'**
+  String get loginGuestName;
+
+  /// No description provided for @loginSignedOutDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录后会同步词卡复习、临床练习和规培进度。'**
+  String get loginSignedOutDescription;
+
   /// No description provided for @loginAvatarTooltip.
   ///
   /// In zh, this message translates to:
@@ -733,6 +745,72 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'最近登录'**
   String get loginRecentLoginLabel;
+
+  /// No description provided for @loginNotSignedIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'未登录'**
+  String get loginNotSignedIn;
+
+  /// No description provided for @loginNotAvailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无'**
+  String get loginNotAvailable;
+
+  /// No description provided for @loginAlipaySandboxCardTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'支付宝沙箱登录联调'**
+  String get loginAlipaySandboxCardTitle;
+
+  /// No description provided for @loginAlipaySandboxCardSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'先从支付宝 SDK 或沙箱工具拿到 authCode，再调用 identity 服务完成登录。'**
+  String get loginAlipaySandboxCardSubtitle;
+
+  /// No description provided for @loginAuthorizationCodeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'支付宝 authCode'**
+  String get loginAuthorizationCodeLabel;
+
+  /// No description provided for @loginAuthorizationCodeHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'粘贴支付宝返回的授权码'**
+  String get loginAuthorizationCodeHint;
+
+  /// No description provided for @loginCallBackendButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'调用后端登录'**
+  String get loginCallBackendButton;
+
+  /// No description provided for @loginLoggingIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在登录'**
+  String get loginLoggingIn;
+
+  /// No description provided for @loginAuthorizationCodeRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先填写支付宝 authCode。'**
+  String get loginAuthorizationCodeRequired;
+
+  /// No description provided for @loginBackendLoginSucceeded.
+  ///
+  /// In zh, this message translates to:
+  /// **'后端登录已跑通。'**
+  String get loginBackendLoginSucceeded;
+
+  /// No description provided for @loginBackendLoginFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'后端登录失败：{reason}'**
+  String loginBackendLoginFailed(String reason);
 
   /// No description provided for @loginProviderSectionTitle.
   ///

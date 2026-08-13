@@ -110,6 +110,8 @@
   "settingsTitle": "Settings",
   "loginUserName": "Chief Mingming",
   "loginStatusDescription": "Signed in. Study data will sync to your medical growth profile.",
+  "loginGuestName": "Signed out",
+  "loginSignedOutDescription": "Sign in to sync flashcards, clinical practice, and residency progress.",
   "loginAvatarTooltip": "View account security",
   "accountSecurityPageTitle": "Account Security",
   "accountSecurityPageDescription": "Manage your login method, phone number, and current device.",
@@ -127,6 +129,24 @@
   "loginAccountStatusLabel": "Account status",
   "loginAccountNormal": "Normal",
   "loginRecentLoginLabel": "Recent login",
+  "loginNotSignedIn": "Signed out",
+  "loginNotAvailable": "Not available",
+  "loginAlipaySandboxCardTitle": "Alipay sandbox login test",
+  "loginAlipaySandboxCardSubtitle": "Get an authCode from the Alipay SDK or sandbox tool, then call the identity service.",
+  "loginAuthorizationCodeLabel": "Alipay authCode",
+  "loginAuthorizationCodeHint": "Paste the authorization code returned by Alipay",
+  "loginCallBackendButton": "Call Backend Login",
+  "loginLoggingIn": "Signing in",
+  "loginAuthorizationCodeRequired": "Enter the Alipay authCode first.",
+  "loginBackendLoginSucceeded": "Backend login completed.",
+  "loginBackendLoginFailed": "Backend login failed: {reason}",
+  "@loginBackendLoginFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "loginProviderSectionTitle": "Provider Login",
   "loginProviderLabel": "Provider",
   "loginEnvironmentLabel": "Environment",

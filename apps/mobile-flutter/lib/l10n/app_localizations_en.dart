@@ -320,6 +320,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Signed in. Study data will sync to your medical growth profile.';
 
   @override
+  String get loginGuestName => 'Signed out';
+
+  @override
+  String get loginSignedOutDescription =>
+      'Sign in to sync flashcards, clinical practice, and residency progress.';
+
+  @override
   String get loginAvatarTooltip => 'View account security';
 
   @override
@@ -352,6 +359,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginRecentLoginLabel => 'Recent login';
+
+  @override
+  String get loginNotSignedIn => 'Signed out';
+
+  @override
+  String get loginNotAvailable => 'Not available';
+
+  @override
+  String get loginAlipaySandboxCardTitle => 'Alipay sandbox login test';
+
+  @override
+  String get loginAlipaySandboxCardSubtitle =>
+      'Get an authCode from the Alipay SDK or sandbox tool, then call the identity service.';
+
+  @override
+  String get loginAuthorizationCodeLabel => 'Alipay authCode';
+
+  @override
+  String get loginAuthorizationCodeHint =>
+      'Paste the authorization code returned by Alipay';
+
+  @override
+  String get loginCallBackendButton => 'Call Backend Login';
+
+  @override
+  String get loginLoggingIn => 'Signing in';
+
+  @override
+  String get loginAuthorizationCodeRequired =>
+      'Enter the Alipay authCode first.';
+
+  @override
+  String get loginBackendLoginSucceeded => 'Backend login completed.';
+
+  @override
+  String loginBackendLoginFailed(String reason) {
+    return 'Backend login failed: $reason';
+  }
 
   @override
   String get loginProviderSectionTitle => 'Provider Login';

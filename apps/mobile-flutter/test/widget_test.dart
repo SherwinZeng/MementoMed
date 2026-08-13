@@ -5,6 +5,9 @@ import 'package:memento_med_app/l10n/app_localizations.dart';
 import 'package:memento_med_app/src/app/memento_med_app.dart';
 import 'package:memento_med_app/src/core/localization/memento_locale_controller.dart';
 import 'package:memento_med_app/src/core/theme/memento_theme_controller.dart';
+import 'package:memento_med_app/src/features/auth/application/login_session_service.dart';
+import 'package:memento_med_app/src/features/auth/application/memento_auth_controller.dart';
+import 'package:memento_med_app/src/features/auth/infrastructure/identity_auth_api_client.dart';
 import 'package:memento_med_app/src/features/learning/domain/entities/memory_algorithm_option.dart';
 import 'package:memento_med_app/src/features/learning/infrastructure/memory_algorithm_api_client.dart';
 import 'package:memento_med_app/src/features/learning/presentation/pages/medical_learning_page.dart';
@@ -109,16 +112,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(themeController.value, ThemeMode.system);
-    expect(find.text('铭铭主任'), findsOneWidget);
+    expect(find.text('未登录'), findsOneWidget);
     expect(find.text('设置'), findsOneWidget);
     expect(find.text('主题'), findsOneWidget);
     expect(find.text('语言'), findsOneWidget);
     expect(find.text('跟随系统'), findsAtLeastNWidgets(1));
   });
 
-  testWidgets('opens login information from the profile avatar', (
-    tester,
-  ) async {
+  testWidgets('opens account security from the profile avatar', (tester) async {
     await tester.binding.setSurfaceSize(const Size(430, 932));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
@@ -133,6 +134,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('账号与安全'), findsOneWidget);
+    expect(find.text('支付宝沙箱登录联调'), findsOneWidget);
+    expect(find.text('调用后端登录'), findsOneWidget);
     expect(find.text('账号信息'), findsOneWidget);
     expect(find.text('安全设置'), findsOneWidget);
     expect(find.text('公开用户ID'), findsNothing);
@@ -143,9 +146,41 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('公开用户ID'), findsOneWidget);
+    expect(find.text('退出登录'), findsNothing);
+  });
+
+  testWidgets('logs in with backend Alipay sandbox response', (tester) async {
+    final authController = MementoAuthController(
+      loginSessionService: LoginSessionService(
+        identityAuthApiClient: _FakeIdentityAuthApiClient(),
+      ),
+    );
+
+    await tester.binding.setSurfaceSize(const Size(430, 932));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(
+      MementoMedApp(locale: const Locale('zh'), authController: authController),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('我的'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('查看账号与安全'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'sandbox-auth-code');
+    await tester.tap(find.text('调用后端登录'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('正常'), findsOneWidget);
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -520));
     await tester.pumpAndSettle();
     expect(find.text('退出登录'), findsOneWidget);
+    expect(authController.value.authenticated, isTrue);
+    expect(authController.value.publicUserId, 'usr_backend_001');
   });
 
   testWidgets('keeps English disabled while Mingming is learning', (
@@ -202,5 +237,38 @@ class _FakeMemoryAlgorithmApiClient extends MemoryAlgorithmApiClient {
         displayOrder: 3,
       ),
     ];
+  }
+}
+
+class _FakeIdentityAuthApiClient extends IdentityAuthApiClient {
+  _FakeIdentityAuthApiClient() : super(baseUri: Uri.parse('http://localhost'));
+
+  @override
+  Future<AlipaySandboxLoginPayload> loginWithAlipaySandboxCode({
+    required String authorizationCode,
+    String clientType = 'APP',
+    String? deviceId,
+    String? deviceName,
+    IdentityLocaleHeader localeHeader = IdentityLocaleHeader.simplifiedChinese,
+  }) async {
+    expect(authorizationCode, 'sandbox-auth-code');
+    expect(clientType, 'APP');
+
+    return AlipaySandboxLoginPayload(
+      provider: 'ALIPAY',
+      sandbox: true,
+      publicUserId: 'usr_backend_001',
+      providerBound: true,
+      newUser: true,
+      status: 'APPLICATION_TOKEN_ISSUED',
+      statusMessage: 'Memento Med 登录令牌签发成功',
+      applicationTokenIssued: true,
+      tokenType: 'Bearer',
+      accessToken: 'access-token',
+      refreshToken: 'refresh-token',
+      expiresIn: 7200,
+      refreshExpiresIn: 2592000,
+      timestamp: DateTime.parse('2026-08-13T02:30:00Z'),
+    );
   }
 }

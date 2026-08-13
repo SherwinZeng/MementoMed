@@ -4,119 +4,156 @@ import 'package:flutter/material.dart';
 import '../../../../core/localization/build_context_localizations.dart';
 import '../../../../shared/presentation/widgets/mingming_brand_image.dart';
 import '../../../dashboard/presentation/widgets/medical_grid_background.dart';
-import '../../application/login_session_service.dart';
+import '../../application/memento_auth_controller.dart';
 import '../../domain/entities/login_session_snapshot.dart';
 
 /// Account security page showing user-facing login and device information.
 ///
 /// @author Sherwin Zeng
 /// @email zengxiangruiit@gmail.com
-class MementoLoginPage extends StatelessWidget {
-  const MementoLoginPage({
-    this.loginSessionService = const LoginSessionService(),
-    super.key,
-  });
+class MementoLoginPage extends StatefulWidget {
+  MementoLoginPage({MementoAuthController? authController, super.key})
+    : authController = authController ?? MementoAuthController();
 
-  final LoginSessionService loginSessionService;
+  final MementoAuthController authController;
+
+  @override
+  State<MementoLoginPage> createState() => _MementoLoginPageState();
+}
+
+class _MementoLoginPageState extends State<MementoLoginPage> {
+  final TextEditingController _authorizationCodeController =
+      TextEditingController();
+
+  bool _loggingIn = false;
+
+  @override
+  void dispose() {
+    _authorizationCodeController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final session = loginSessionService.loadCurrentSession();
-
     return Scaffold(
-      body: Stack(
-        children: [
-          const Positioned.fill(child: MedicalGridBackground()),
-          SafeArea(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 430),
-                child: CustomScrollView(
-                  slivers: [
-                    SliverToBoxAdapter(
-                      child: _LoginPageHeader(session: session),
-                    ),
-                    SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
-                      sliver: SliverList.list(
-                        children: [
-                          _LoginStatusCard(session: session),
-                          const SizedBox(height: 14),
-                          _LoginInfoCard(
-                            title: context.l10n.loginAccountSectionTitle,
-                            icon: Icons.badge_outlined,
-                            rows: [
-                              _LoginInfoRow(
-                                label: context.l10n.loginProviderLabel,
-                                value: session.provider,
+      body: ValueListenableBuilder<LoginSessionSnapshot>(
+        valueListenable: widget.authController,
+        builder: (context, session, child) {
+          return Stack(
+            children: [
+              const Positioned.fill(child: MedicalGridBackground()),
+              SafeArea(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 430),
+                    child: CustomScrollView(
+                      slivers: [
+                        SliverToBoxAdapter(
+                          child: _LoginPageHeader(session: session),
+                        ),
+                        SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
+                          sliver: SliverList.list(
+                            children: [
+                              _LoginStatusCard(session: session),
+                              if (!session.authenticated) ...[
+                                const SizedBox(height: 14),
+                                _AlipaySandboxLoginCard(
+                                  authorizationCodeController:
+                                      _authorizationCodeController,
+                                  loggingIn: _loggingIn,
+                                  onSubmit: _loginWithAlipaySandboxCode,
+                                ),
+                              ],
+                              const SizedBox(height: 14),
+                              _LoginInfoCard(
+                                title: context.l10n.loginAccountSectionTitle,
+                                icon: Icons.badge_outlined,
+                                rows: [
+                                  _LoginInfoRow(
+                                    label: context.l10n.loginProviderLabel,
+                                    value: session.authenticated
+                                        ? session.provider
+                                        : context.l10n.loginNotSignedIn,
+                                  ),
+                                  _LoginInfoRow(
+                                    label: context.l10n.loginPhoneBoundLabel,
+                                    value: session.phoneBound
+                                        ? context.l10n.loginEnabled
+                                        : context.l10n.loginPhoneNotBound,
+                                  ),
+                                  _LoginInfoRow(
+                                    label: context.l10n.loginRecentLoginLabel,
+                                    value: session.authenticated
+                                        ? _formatDateTime(session.lastLoginAt)
+                                        : context.l10n.loginNotAvailable,
+                                  ),
+                                  _LoginInfoRow(
+                                    label: context.l10n.loginAccountStatusLabel,
+                                    value: session.authenticated
+                                        ? context.l10n.loginAccountNormal
+                                        : context.l10n.loginUnauthenticated,
+                                  ),
+                                ],
                               ),
-                              _LoginInfoRow(
-                                label: context.l10n.loginPhoneBoundLabel,
-                                value: session.phoneBound
-                                    ? context.l10n.loginEnabled
-                                    : context.l10n.loginPhoneNotBound,
+                              const SizedBox(height: 14),
+                              _LoginInfoCard(
+                                title: context.l10n.loginSecuritySectionTitle,
+                                icon: Icons.security_outlined,
+                                rows: [
+                                  _LoginInfoRow(
+                                    label: context.l10n.loginTrustedDeviceLabel,
+                                    value: session.trustedDeviceEnabled
+                                        ? context.l10n.loginEnabled
+                                        : context.l10n.loginDisabled,
+                                  ),
+                                  _LoginInfoRow(
+                                    label: context.l10n.loginCurrentDeviceLabel,
+                                    value: context.l10n.loginCurrentDeviceValue,
+                                  ),
+                                ],
                               ),
-                              _LoginInfoRow(
-                                label: context.l10n.loginRecentLoginLabel,
-                                value: _formatDateTime(session.lastLoginAt),
+                              const SizedBox(height: 14),
+                              _SecurityActionCard(
+                                title: context.l10n.loginBindPhoneActionTitle,
+                                subtitle:
+                                    context.l10n.loginBindPhoneActionSubtitle,
+                                icon: Icons.phone_android_outlined,
+                                onPressed: () =>
+                                    _showComingSoonMessage(context),
                               ),
-                              _LoginInfoRow(
-                                label: context.l10n.loginAccountStatusLabel,
-                                value: session.authenticated
-                                    ? context.l10n.loginAccountNormal
-                                    : context.l10n.loginUnauthenticated,
+                              const SizedBox(height: 14),
+                              _SecurityActionCard(
+                                title:
+                                    context.l10n.loginManageDevicesActionTitle,
+                                subtitle: context
+                                    .l10n
+                                    .loginManageDevicesActionSubtitle,
+                                icon: Icons.devices_other_outlined,
+                                onPressed: () =>
+                                    _showComingSoonMessage(context),
                               ),
+                              if (kDebugMode) ...[
+                                const SizedBox(height: 14),
+                                _DeveloperInfoExpansionCard(session: session),
+                              ],
+                              if (session.authenticated) ...[
+                                const SizedBox(height: 18),
+                                _LogoutButton(
+                                  onPressed: () => _logout(context),
+                                ),
+                              ],
                             ],
                           ),
-                          const SizedBox(height: 14),
-                          _LoginInfoCard(
-                            title: context.l10n.loginSecuritySectionTitle,
-                            icon: Icons.security_outlined,
-                            rows: [
-                              _LoginInfoRow(
-                                label: context.l10n.loginTrustedDeviceLabel,
-                                value: session.trustedDeviceEnabled
-                                    ? context.l10n.loginEnabled
-                                    : context.l10n.loginDisabled,
-                              ),
-                              _LoginInfoRow(
-                                label: context.l10n.loginCurrentDeviceLabel,
-                                value: context.l10n.loginCurrentDeviceValue,
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 14),
-                          _SecurityActionCard(
-                            title: context.l10n.loginBindPhoneActionTitle,
-                            subtitle: context.l10n.loginBindPhoneActionSubtitle,
-                            icon: Icons.phone_android_outlined,
-                            onPressed: () => _showComingSoonMessage(context),
-                          ),
-                          const SizedBox(height: 14),
-                          _SecurityActionCard(
-                            title: context.l10n.loginManageDevicesActionTitle,
-                            subtitle:
-                                context.l10n.loginManageDevicesActionSubtitle,
-                            icon: Icons.devices_other_outlined,
-                            onPressed: () => _showComingSoonMessage(context),
-                          ),
-                          if (kDebugMode) ...[
-                            const SizedBox(height: 14),
-                            _DeveloperInfoExpansionCard(session: session),
-                          ],
-                          const SizedBox(height: 18),
-                          _LogoutButton(
-                            onPressed: () => _showLogoutMessage(context),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
-            ),
-          ),
-        ],
+            ],
+          );
+        },
       ),
     );
   }
@@ -131,7 +168,42 @@ class MementoLoginPage extends StatelessWidget {
         '${local.minute.toString().padLeft(2, '0')}';
   }
 
-  void _showLogoutMessage(BuildContext context) {
+  Future<void> _loginWithAlipaySandboxCode() async {
+    final authorizationCode = _authorizationCodeController.text.trim();
+    if (authorizationCode.isEmpty) {
+      _showSnackBar(context, context.l10n.loginAuthorizationCodeRequired);
+      return;
+    }
+
+    setState(() => _loggingIn = true);
+    try {
+      await widget.authController.loginWithAlipaySandboxCode(authorizationCode);
+      if (!mounted) {
+        return;
+      }
+      _authorizationCodeController.clear();
+      _showSnackBar(context, context.l10n.loginBackendLoginSucceeded);
+    } catch (error) {
+      if (!mounted) {
+        return;
+      }
+      _showSnackBar(
+        context,
+        context.l10n.loginBackendLoginFailed(error.toString()),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _loggingIn = false);
+      }
+    }
+  }
+
+  void _logout(BuildContext context) {
+    widget.authController.logout();
+    _showSnackBar(context, context.l10n.loginLogoutPreparingMessage);
+  }
+
+  void _showSnackBar(BuildContext context, String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
@@ -144,15 +216,7 @@ class MementoLoginPage extends StatelessWidget {
   }
 
   void _showComingSoonMessage(BuildContext context) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.loginSecurityFeaturePreparingMessage),
-          behavior: SnackBarBehavior.floating,
-          duration: const Duration(milliseconds: 1400),
-        ),
-      );
+    _showSnackBar(context, context.l10n.loginSecurityFeaturePreparingMessage);
   }
 }
 
@@ -257,12 +321,16 @@ class _LoginStatusCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  session.displayName,
+                  session.authenticated
+                      ? session.displayName
+                      : context.l10n.loginGuestName,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  context.l10n.loginSignedInWithProvider(session.provider),
+                  session.authenticated
+                      ? context.l10n.loginSignedInWithProvider(session.provider)
+                      : context.l10n.loginSignedOutDescription,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ],
@@ -341,6 +409,88 @@ class _LoginInfoCard extends StatelessWidget {
             _LoginInfoTile(row: row),
             if (row != rows.last) const Divider(height: 18),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+class _AlipaySandboxLoginCard extends StatelessWidget {
+  const _AlipaySandboxLoginCard({
+    required this.authorizationCodeController,
+    required this.loggingIn,
+    required this.onSubmit,
+  });
+
+  final TextEditingController authorizationCodeController;
+  final bool loggingIn;
+  final VoidCallback onSubmit;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: colorScheme.surface,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: colorScheme.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.payments_outlined, color: colorScheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  context.l10n.loginAlipaySandboxCardTitle,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            context.l10n.loginAlipaySandboxCardSubtitle,
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 14),
+          TextField(
+            controller: authorizationCodeController,
+            minLines: 1,
+            maxLines: 3,
+            enabled: !loggingIn,
+            decoration: InputDecoration(
+              labelText: context.l10n.loginAuthorizationCodeLabel,
+              hintText: context.l10n.loginAuthorizationCodeHint,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            height: 50,
+            child: FilledButton.icon(
+              onPressed: loggingIn ? null : onSubmit,
+              icon: loggingIn
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.login_rounded),
+              label: Text(
+                loggingIn
+                    ? context.l10n.loginLoggingIn
+                    : context.l10n.loginCallBackendButton,
+              ),
+            ),
+          ),
         ],
       ),
     );

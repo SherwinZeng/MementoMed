@@ -110,6 +110,8 @@
   "settingsTitle": "设置",
   "loginUserName": "铭铭主任",
   "loginStatusDescription": "已登录，学习数据会同步到你的医学成长档案。",
+  "loginGuestName": "未登录",
+  "loginSignedOutDescription": "登录后会同步词卡复习、临床练习和规培进度。",
   "loginAvatarTooltip": "查看账号与安全",
   "accountSecurityPageTitle": "账号与安全",
   "accountSecurityPageDescription": "管理你的登录方式、手机号和当前设备。",
@@ -127,6 +129,24 @@
   "loginAccountStatusLabel": "账号状态",
   "loginAccountNormal": "正常",
   "loginRecentLoginLabel": "最近登录",
+  "loginNotSignedIn": "未登录",
+  "loginNotAvailable": "暂无",
+  "loginAlipaySandboxCardTitle": "支付宝沙箱登录联调",
+  "loginAlipaySandboxCardSubtitle": "先从支付宝 SDK 或沙箱工具拿到 authCode，再调用 identity 服务完成登录。",
+  "loginAuthorizationCodeLabel": "支付宝 authCode",
+  "loginAuthorizationCodeHint": "粘贴支付宝返回的授权码",
+  "loginCallBackendButton": "调用后端登录",
+  "loginLoggingIn": "正在登录",
+  "loginAuthorizationCodeRequired": "请先填写支付宝 authCode。",
+  "loginBackendLoginSucceeded": "后端登录已跑通。",
+  "loginBackendLoginFailed": "后端登录失败：{reason}",
+  "@loginBackendLoginFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "loginProviderSectionTitle": "三方登录",
   "loginProviderLabel": "登录方式",
   "loginEnvironmentLabel": "环境",

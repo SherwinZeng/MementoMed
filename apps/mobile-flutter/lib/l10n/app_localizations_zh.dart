@@ -302,6 +302,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginStatusDescription => '已登录，学习数据会同步到你的医学成长档案。';
 
   @override
+  String get loginGuestName => '未登录';
+
+  @override
+  String get loginSignedOutDescription => '登录后会同步词卡复习、临床练习和规培进度。';
+
+  @override
   String get loginAvatarTooltip => '查看账号与安全';
 
   @override
@@ -332,6 +338,42 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get loginRecentLoginLabel => '最近登录';
+
+  @override
+  String get loginNotSignedIn => '未登录';
+
+  @override
+  String get loginNotAvailable => '暂无';
+
+  @override
+  String get loginAlipaySandboxCardTitle => '支付宝沙箱登录联调';
+
+  @override
+  String get loginAlipaySandboxCardSubtitle =>
+      '先从支付宝 SDK 或沙箱工具拿到 authCode，再调用 identity 服务完成登录。';
+
+  @override
+  String get loginAuthorizationCodeLabel => '支付宝 authCode';
+
+  @override
+  String get loginAuthorizationCodeHint => '粘贴支付宝返回的授权码';
+
+  @override
+  String get loginCallBackendButton => '调用后端登录';
+
+  @override
+  String get loginLoggingIn => '正在登录';
+
+  @override
+  String get loginAuthorizationCodeRequired => '请先填写支付宝 authCode。';
+
+  @override
+  String get loginBackendLoginSucceeded => '后端登录已跑通。';
+
+  @override
+  String loginBackendLoginFailed(String reason) {
+    return '后端登录失败：$reason';
+  }
 
   @override
   String get loginProviderSectionTitle => '三方登录';

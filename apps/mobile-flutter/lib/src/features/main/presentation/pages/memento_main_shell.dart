@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/localization/build_context_localizations.dart';
 import '../../../../core/localization/memento_locale_controller.dart';
 import '../../../../core/theme/memento_theme_controller.dart';
+import '../../../auth/application/memento_auth_controller.dart';
 import '../../../clinical/presentation/pages/clinical_training_page.dart';
 import '../../../dashboard/presentation/pages/memento_home_page.dart';
 import '../../../dashboard/presentation/widgets/memento_bottom_navigation.dart';
@@ -18,11 +19,13 @@ class MementoMainShell extends StatefulWidget {
   const MementoMainShell({
     required this.localeController,
     required this.themeController,
+    required this.authController,
     super.key,
   });
 
   final MementoLocaleController localeController;
   final MementoThemeController themeController;
+  final MementoAuthController authController;
 
   @override
   State<MementoMainShell> createState() => _MementoMainShellState();
@@ -46,6 +49,7 @@ class _MementoMainShellState extends State<MementoMainShell> {
           MementoProfilePage(
             localeController: widget.localeController,
             themeController: widget.themeController,
+            authController: widget.authController,
           ),
         ],
       ),

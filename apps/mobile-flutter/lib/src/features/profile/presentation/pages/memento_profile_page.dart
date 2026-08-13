@@ -5,6 +5,7 @@ import '../../../../core/localization/memento_locale_controller.dart';
 import '../../../../core/theme/memento_med_theme.dart';
 import '../../../../core/theme/memento_theme_controller.dart';
 import '../../../../shared/presentation/widgets/mingming_brand_image.dart';
+import '../../../auth/application/memento_auth_controller.dart';
 import '../../../auth/presentation/pages/memento_login_page.dart';
 import '../../../dashboard/presentation/widgets/medical_grid_background.dart';
 
@@ -16,11 +17,13 @@ class MementoProfilePage extends StatelessWidget {
   const MementoProfilePage({
     required this.localeController,
     required this.themeController,
+    required this.authController,
     super.key,
   });
 
   final MementoLocaleController localeController;
   final MementoThemeController themeController;
+  final MementoAuthController authController;
 
   @override
   Widget build(BuildContext context) {
@@ -153,11 +156,13 @@ class MementoProfilePage extends StatelessWidget {
         return MementoProfileSettingsSheet(
           localeController: localeController,
           themeController: themeController,
+          authController: authController,
           onAvatarPressed: () {
             Navigator.of(context).pop();
             Navigator.of(pageContext).push(
               MaterialPageRoute<void>(
-                builder: (context) => const MementoLoginPage(),
+                builder: (context) =>
+                    MementoLoginPage(authController: authController),
               ),
             );
           },
@@ -187,12 +192,14 @@ class MementoProfileSettingsSheet extends StatelessWidget {
   const MementoProfileSettingsSheet({
     required this.localeController,
     required this.themeController,
+    required this.authController,
     required this.onAvatarPressed,
     super.key,
   });
 
   final MementoLocaleController localeController;
   final MementoThemeController themeController;
+  final MementoAuthController authController;
   final VoidCallback onAvatarPressed;
 
   @override
@@ -245,9 +252,18 @@ class MementoProfileSettingsSheet extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _SettingsAccountHeader(
-                              userName: l10n.loginUserName,
-                              description: l10n.loginStatusDescription,
+                            ValueListenableBuilder(
+                              valueListenable: authController,
+                              builder: (context, session, child) {
+                                return _SettingsAccountHeader(
+                                  userName: session.authenticated
+                                      ? session.displayName
+                                      : l10n.loginGuestName,
+                                  description: session.authenticated
+                                      ? l10n.loginStatusDescription
+                                      : l10n.loginSignedOutDescription,
+                                );
+                              },
                             ),
                             const SizedBox(height: 20),
                             Text(

@@ -5,6 +5,7 @@ import 'package:memento_med_app/l10n/app_localizations.dart';
 import '../core/localization/memento_locale_controller.dart';
 import '../core/theme/memento_med_theme.dart';
 import '../core/theme/memento_theme_controller.dart';
+import '../features/auth/application/memento_auth_controller.dart';
 import '../features/main/presentation/pages/memento_main_shell.dart';
 
 /// Root widget for the Memento Med mobile client.
@@ -16,17 +17,20 @@ class MementoMedApp extends StatelessWidget {
     this.locale,
     MementoLocaleController? localeController,
     MementoThemeController? themeController,
+    MementoAuthController? authController,
     super.key,
   }) : localeController =
            localeController ??
            MementoLocaleController(
              initialPreference: _preferenceFromLocale(locale),
            ),
-       themeController = themeController ?? MementoThemeController();
+       themeController = themeController ?? MementoThemeController(),
+       authController = authController ?? MementoAuthController();
 
   final Locale? locale;
   final MementoLocaleController localeController;
   final MementoThemeController themeController;
+  final MementoAuthController authController;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +57,7 @@ class MementoMedApp extends StatelessWidget {
               home: MementoMainShell(
                 localeController: localeController,
                 themeController: themeController,
+                authController: authController,
               ),
             );
           },
