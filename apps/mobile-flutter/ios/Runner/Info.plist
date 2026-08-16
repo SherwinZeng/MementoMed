@@ -39,6 +39,10 @@
 			</dict>
 		</dict>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Memento Med uses the camera when you choose to take an account avatar.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Memento Med uses your photo library when you choose an account avatar.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

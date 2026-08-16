@@ -61,6 +61,8 @@ class SecureLoginSessionStorage implements LoginSessionStorage {
       trustedDeviceEnabled: _readBool(json, 'trustedDeviceEnabled'),
       phoneBound: _readBool(json, 'phoneBound'),
       backendEndpoint: _readString(json, 'backendEndpoint'),
+      clinicalTrainingStage: _readString(json, 'clinicalTrainingStage'),
+      primaryDepartment: _readString(json, 'primaryDepartment'),
     );
   }
 
@@ -107,6 +109,8 @@ class SecureLoginSessionStorage implements LoginSessionStorage {
       'trustedDeviceEnabled': session.trustedDeviceEnabled,
       'phoneBound': session.phoneBound,
       'backendEndpoint': session.backendEndpoint,
+      'clinicalTrainingStage': session.clinicalTrainingStage,
+      'primaryDepartment': session.primaryDepartment,
     };
   }
 

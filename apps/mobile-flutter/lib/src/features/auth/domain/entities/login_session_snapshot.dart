@@ -27,6 +27,8 @@ class LoginSessionSnapshot {
     required this.trustedDeviceEnabled,
     required this.phoneBound,
     required this.backendEndpoint,
+    this.clinicalTrainingStage = '',
+    this.primaryDepartment = '',
   });
 
   final bool authenticated;
@@ -52,6 +54,8 @@ class LoginSessionSnapshot {
   final bool trustedDeviceEnabled;
   final bool phoneBound;
   final String backendEndpoint;
+  final String clinicalTrainingStage;
+  final String primaryDepartment;
 
   /// Builds a copy with selected account or token fields replaced.
   ///
@@ -80,6 +84,8 @@ class LoginSessionSnapshot {
     bool? trustedDeviceEnabled,
     bool? phoneBound,
     String? backendEndpoint,
+    String? clinicalTrainingStage,
+    String? primaryDepartment,
   }) {
     return LoginSessionSnapshot(
       authenticated: authenticated ?? this.authenticated,
@@ -106,6 +112,9 @@ class LoginSessionSnapshot {
       trustedDeviceEnabled: trustedDeviceEnabled ?? this.trustedDeviceEnabled,
       phoneBound: phoneBound ?? this.phoneBound,
       backendEndpoint: backendEndpoint ?? this.backendEndpoint,
+      clinicalTrainingStage:
+          clinicalTrainingStage ?? this.clinicalTrainingStage,
+      primaryDepartment: primaryDepartment ?? this.primaryDepartment,
     );
   }
 

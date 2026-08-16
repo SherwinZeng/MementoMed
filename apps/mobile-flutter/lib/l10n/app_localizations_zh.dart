@@ -134,6 +134,48 @@ class AppLocalizationsZh extends AppLocalizations {
   String get learningAlgorithmBackendUnavailable => '记忆算法暂时加载不了，请稍后再试。';
 
   @override
+  String departmentVocabularyLoadedCount(int count) {
+    return '已加载 $count 个词汇';
+  }
+
+  @override
+  String get departmentVocabularyTotal => '总词汇';
+
+  @override
+  String get departmentVocabularyDue => '待复习';
+
+  @override
+  String get departmentVocabularyMastery => '掌握';
+
+  @override
+  String get departmentVocabularyLoadFailed => '词汇暂时加载不了，请稍后再试。';
+
+  @override
+  String get departmentVocabularyEmpty => '这个科室暂时没有词汇。';
+
+  @override
+  String get departmentVocabularyLoadingMore => '正在加载更多词汇';
+
+  @override
+  String get departmentVocabularyNoMore => '已加载全部词汇';
+
+  @override
+  String get departmentVocabularyNoPronunciation => '暂无音标';
+
+  @override
+  String get departmentVocabularyNoDefinition => '暂无释义';
+
+  @override
+  String get authenticationRequiredTitle => '铭铭还认不出你';
+
+  @override
+  String get authenticationRequiredDescription =>
+      '登录后，铭铭才能读取受保护的学习内容并同步你的学习进度。';
+
+  @override
+  String get authenticationRequiredAction => '去登录';
+
+  @override
   String get clinicalPageTitle => '临床';
 
   @override
@@ -310,10 +352,152 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginAvatarTooltip => '查看账号与安全';
 
   @override
+  String get avatarChangeTooltip => '更换头像';
+
+  @override
+  String get avatarPageTitle => '更换头像';
+
+  @override
+  String get avatarPageDescription => '选择一张清晰、容易辨认的照片，作为你的学习档案头像。';
+
+  @override
+  String get avatarMingmingMessage => '选好照片后交给铭铭，上传成功会自动同步到账号与安全页面。';
+
+  @override
+  String get avatarPreviewTitle => '你的新头像';
+
+  @override
+  String get avatarGalleryButton => '从相册选择';
+
+  @override
+  String get avatarCameraButton => '拍摄头像';
+
+  @override
+  String get avatarUploadButton => '保存新头像';
+
+  @override
+  String get avatarUploading => '正在上传';
+
+  @override
+  String get avatarFormatHint => '支持 JPG、PNG、WEBP，图片不超过 5 MB';
+
+  @override
+  String get avatarTooLargeMessage => '这张图片超过 5 MB，请重新选择。';
+
+  @override
+  String get avatarSelectionFailedMessage => '没有读取到图片，请检查相册或相机权限。';
+
+  @override
+  String get avatarUploadSucceededMessage => '新头像已经保存。';
+
+  @override
+  String get avatarUploadFailedMessage => '头像没有上传成功，请稍后再试。';
+
+  @override
+  String get mingmingAccountCompanionTitle => '铭铭在这里';
+
+  @override
+  String get mingmingLoginMessage => '选一种方便的方式登录，词卡、临床练习和规培进度就能安全同步。';
+
+  @override
+  String get mingmingAccountSecurityMessage => '头像和绑定方式都可以在这里管理，铭铭会帮你守住学习档案。';
+
+  @override
   String get accountSecurityPageTitle => '账号与安全';
 
   @override
   String get accountSecurityPageDescription => '管理你的登录方式、手机号和当前设备。';
+
+  @override
+  String get personalProfileSectionTitle => '个人资料';
+
+  @override
+  String get personalProfileSectionDescription => '昵称、医学学习阶段和主攻科室';
+
+  @override
+  String get personalProfileIncomplete => '待完善';
+
+  @override
+  String get personalProfileEditAction => '编辑资料';
+
+  @override
+  String get personalProfilePageTitle => '编辑个人资料';
+
+  @override
+  String get personalProfilePageDescription => '这些信息会帮助铭铭调整词卡、病例题和复习建议。';
+
+  @override
+  String get personalProfileMingmingTitle => '铭铭更懂你的学习节奏';
+
+  @override
+  String get personalProfileMingmingMessage =>
+      '选择当前阶段和主攻科室后，后续内容会优先贴近你的医学学习方向。';
+
+  @override
+  String get personalProfileNicknameLabel => '昵称';
+
+  @override
+  String get personalProfileNicknameHint => '你希望铭铭怎么称呼你';
+
+  @override
+  String get personalProfileNicknameRequired => '请输入昵称';
+
+  @override
+  String get personalProfileNicknameTooLong => '昵称不能超过 40 个字符';
+
+  @override
+  String get personalProfileTrainingStageLabel => '医学学习阶段';
+
+  @override
+  String get personalProfileDepartmentLabel => '主攻科室';
+
+  @override
+  String get personalProfileSelectionHint => '请选择';
+
+  @override
+  String get personalProfileSelectionRequired => '请选择一项';
+
+  @override
+  String get personalProfilePrivacyNote => '仅用于个性化学习内容，不收集真实姓名、生日、性别或所在医院。';
+
+  @override
+  String get personalProfileSaveButton => '保存个人资料';
+
+  @override
+  String get personalProfileSaving => '正在保存';
+
+  @override
+  String get personalProfileSaveSuccess => '个人资料已经更新。';
+
+  @override
+  String get personalProfileSaveFailed => '个人资料没有保存成功，请稍后再试。';
+
+  @override
+  String get clinicalTrainingStageMedicalStudent => '医学生';
+
+  @override
+  String get clinicalTrainingStageClinicalIntern => '临床实习生';
+
+  @override
+  String get clinicalTrainingStageResidentPhysician => '住院医师（规培）';
+
+  @override
+  String get clinicalTrainingStagePracticingClinician => '临床从业者';
+
+  @override
+  String get medicalDepartmentCardiovascularMedicine => '心血管内科';
+
+  @override
+  String get medicalDepartmentNeurology => '神经内科';
+
+  @override
+  String get medicalDepartmentLaboratoryMedicine => '检验医学';
+
+  @override
+  String get medicalDepartmentMedicalImaging => '医学影像';
+
+  @override
+  String get medicalDepartmentObstetricsGynecology => '妇产科';
 
   @override
   String get loginSignInPageTitle => '登录 Memento Med';
@@ -369,6 +553,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginPhoneProviderName => '手机号';
 
   @override
+  String get loginQqProviderName => 'QQ';
+
+  @override
   String get loginAppleButton => '通过 Apple 登录';
 
   @override
@@ -376,6 +563,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get loginAlipayButton => '通过支付宝登录';
+
+  @override
+  String get loginQqButton => '通过 QQ 登录';
 
   @override
   String get loginPhoneCodeSectionTitle => '手机号验证码';
@@ -410,13 +600,99 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginPhoneLoginButton => '手机号登录';
 
   @override
+  String get loginCompletePhoneBindingButton => '验证并绑定手机号';
+
+  @override
+  String loginPhoneBindingRequiredMessage(String provider) {
+    return '首次使用$provider登录，请先验证手机号。';
+  }
+
+  @override
+  String loginPhoneBindingBanner(String provider) {
+    return '正在绑定$provider，验证后将进入同一个 Memento Med 账号。';
+  }
+
+  @override
+  String get socialPhoneBindingPageTitle => '绑定手机号';
+
+  @override
+  String socialPhoneBindingPageDescription(String provider) {
+    return '$provider认证已完成，再验证手机号即可进入你的 Memento Med 账号。';
+  }
+
+  @override
+  String get socialPhoneBindingCompanionTitle => '铭铭帮你合并账号';
+
+  @override
+  String socialPhoneBindingCompanionMessage(String provider) {
+    return '手机号只用于确认这是同一个人，验证后$provider会成为这个账号的新登录方式。';
+  }
+
+  @override
+  String socialPhoneBindingVerifiedProvider(String provider) {
+    return '$provider身份已验证';
+  }
+
+  @override
+  String socialPhoneBindingExpiresIn(int minutes) {
+    return '请在 $minutes 分钟内完成手机号验证。';
+  }
+
+  @override
+  String get socialPhoneBindingSubmitting => '正在绑定';
+
+  @override
+  String socialPhoneBindingExpiredMessage(String provider) {
+    return '$provider授权已过期，请重新登录后再绑定手机号。';
+  }
+
+  @override
   String get loginPhoneRequired => '请先填写手机号。';
+
+  @override
+  String get loginPhoneInvalidMessage => '手机号格式不正确，请检查后重新填写。';
 
   @override
   String get loginVerificationCodeRequired => '请先填写验证码。';
 
   @override
+  String get loginVerificationCodeInvalidMessage => '验证码不正确或已过期，请重新获取。';
+
+  @override
   String get loginVerificationCodeSent => '验证码已发送。';
+
+  @override
+  String get loginSmsTooFrequentMessage => '验证码发送得太频繁，请稍后再试。';
+
+  @override
+  String get loginServiceUnavailableMessage => '登录服务暂时不可用，请稍后再试。';
+
+  @override
+  String get appleAccountAuthenticationFailedMessage =>
+      'Apple 账户验证失败，请检查 Apple ID、密码或双重认证后重试。';
+
+  @override
+  String get appleAuthorizationResponseInvalidMessage =>
+      'Apple 返回的登录信息无效，请重新发起登录。';
+
+  @override
+  String get appleAuthorizationSystemFailedMessage =>
+      '系统没有完成 Apple 登录，请返回后重新尝试。';
+
+  @override
+  String get appleAuthorizationServiceUnavailableMessage =>
+      '暂时无法连接 Apple 登录服务，请稍后再试。';
+
+  @override
+  String get appleAuthorizationExpiredMessage => 'Apple 登录凭证已失效，请重新授权。';
+
+  @override
+  String get loginAccountConflictMessage => '这个登录方式已绑定到其他账号，请更换登录方式或联系客服。';
+
+  @override
+  String oauthLoginFailedMessage(String provider) {
+    return '$provider登录没有完成，请重新尝试。';
+  }
 
   @override
   String get loginAgreementText => '登录即表示你同意服务协议和隐私政策。';
@@ -455,6 +731,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginPhoneNotBound => '未绑定';
 
   @override
+  String get loginBindingSectionTitle => '账号绑定';
+
+  @override
+  String get loginBindingSectionDescription => '绑定多个登录方式，换设备或更换手机号时更容易找回账号。';
+
+  @override
+  String get loginBoundStatus => '已绑定';
+
+  @override
+  String get loginBindAction => '绑定';
+
+  @override
   String get loginSecuritySectionTitle => '安全设置';
 
   @override
@@ -473,7 +761,116 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginManageDevicesActionTitle => '管理登录设备';
 
   @override
-  String get loginManageDevicesActionSubtitle => '查看当前设备，后面会支持互踢和可信设备。';
+  String get loginManageDevicesActionSubtitle => '查看登录设备，并让不再使用的设备退出登录。';
+
+  @override
+  String get deviceManagementTitle => '登录设备';
+
+  @override
+  String get deviceManagementDescription => '只有可信设备可以查看和管理账号的登录设备。';
+
+  @override
+  String get deviceManagementMingmingTitle => '铭铭守着你的学习档案';
+
+  @override
+  String get deviceManagementMingmingMessage =>
+      '这里只展示设备名称和活跃时间。发现陌生设备时，可以立即让它退出登录。';
+
+  @override
+  String get deviceTrustPromptTitle => '先验证这台设备';
+
+  @override
+  String get deviceTrustPromptMessage =>
+      '当前设备还不是可信设备。铭铭需要通过已绑定手机号确认是你本人，验证后才能打开设备管理。';
+
+  @override
+  String get deviceTrustPromptAction => '去验证';
+
+  @override
+  String get deviceTrustLater => '暂不验证';
+
+  @override
+  String get deviceTrustPageTitle => '验证当前设备';
+
+  @override
+  String get deviceTrustMingmingTitle => '铭铭陪你完成安全验证';
+
+  @override
+  String get deviceTrustMingmingMessage =>
+      '完成滑块后，验证码会发送到账号已绑定的手机号。铭铭不会读取设备序列号。';
+
+  @override
+  String get deviceTrustCodeLabel => '短信验证码';
+
+  @override
+  String get deviceTrustSendCode => '滑动验证后发送';
+
+  @override
+  String get deviceTrustVerifyAction => '验证并设为可信设备';
+
+  @override
+  String deviceTrustCodeSent(String maskedPhone) {
+    return '验证码已发送到 $maskedPhone';
+  }
+
+  @override
+  String deviceTrustDebugCode(String code) {
+    return '开发验证码：$code';
+  }
+
+  @override
+  String get deviceTrustSuccess => '当前设备已设为可信设备。';
+
+  @override
+  String get deviceTrustFailure => '设备验证没有完成，请稍后再试。';
+
+  @override
+  String get deviceListCurrent => '当前设备';
+
+  @override
+  String get deviceListTrusted => '可信';
+
+  @override
+  String get deviceListUntrusted => '未可信';
+
+  @override
+  String deviceLastActive(String dateTime) {
+    return '最近活跃：$dateTime';
+  }
+
+  @override
+  String deviceFirstSeen(String dateTime) {
+    return '首次登录：$dateTime';
+  }
+
+  @override
+  String get deviceRemoteLogout => '退出该设备';
+
+  @override
+  String get deviceRemoteLogoutTitle => '让这台设备退出登录？';
+
+  @override
+  String deviceRemoteLogoutMessage(String deviceName) {
+    return '$deviceName 的访问令牌和刷新令牌会立即失效。再次登录后，它仍然需要重新验证才能成为可信设备。';
+  }
+
+  @override
+  String get deviceCancel => '取消';
+
+  @override
+  String get deviceConfirm => '确认退出';
+
+  @override
+  String get deviceRemoteLogoutSuccess => '该设备已退出登录。';
+
+  @override
+  String get deviceLoadFailed => '设备列表暂时没有加载出来，请稍后重试。';
+
+  @override
+  String get deviceEmpty => '目前没有其他活跃设备。';
+
+  @override
+  String get deviceSessionEnded => '这台设备的登录状态已结束，请重新登录。';
 
   @override
   String get loginDeveloperSectionTitle => '开发者信息';
@@ -613,4 +1010,293 @@ class AppLocalizationsZh extends AppLocalizations {
   String profileItemSelected(String itemTitle) {
     return '“$itemTitle”正在准备中。';
   }
+
+  @override
+  String accountSocialBindTitle(String providerName) {
+    return '绑定$providerName';
+  }
+
+  @override
+  String accountSocialRebindTitle(String providerName) {
+    return '换绑$providerName';
+  }
+
+  @override
+  String get accountSocialMingmingTitle => '铭铭陪你守好账号';
+
+  @override
+  String accountSocialMingmingBindMessage(String providerName) {
+    return '先授权$providerName，再验证当前手机号。完成后，它会成为这个 Memento Med 账号的新登录方式。';
+  }
+
+  @override
+  String accountSocialMingmingRebindMessage(String providerName) {
+    return '先授权新的$providerName账号，再验证当前手机号。验证完成前，原来的登录方式不会改变。';
+  }
+
+  @override
+  String get accountSocialAuthorizationStep => '账号授权';
+
+  @override
+  String get accountSocialPhoneVerificationStep => '手机验证';
+
+  @override
+  String get accountSocialAuthorizationTitle => '授权第三方账号';
+
+  @override
+  String accountSocialAuthorizationDescription(String providerName) {
+    return '将打开$providerName完成 OAuth2 授权，授权本身不会立即修改账号绑定。';
+  }
+
+  @override
+  String accountSocialAuthorizationCompleted(String providerName) {
+    return '$providerName授权已完成，请继续验证当前手机号。';
+  }
+
+  @override
+  String accountSocialAuthorizeAction(String providerName) {
+    return '授权$providerName账号';
+  }
+
+  @override
+  String accountSocialAuthorizeAnotherAction(String providerName) {
+    return '重新授权$providerName账号';
+  }
+
+  @override
+  String get accountSocialPhoneVerificationTitle => '验证当前手机号';
+
+  @override
+  String get accountSocialPhoneVerificationDescription =>
+      '验证码将发送到当前账号已绑定的手机号，仅用于确认是你本人操作。';
+
+  @override
+  String accountSocialCurrentPhone(String maskedPhoneNumber) {
+    return '当前绑定手机号  $maskedPhoneNumber';
+  }
+
+  @override
+  String get accountSocialConfirmBindAction => '验证并完成绑定';
+
+  @override
+  String get accountSocialConfirmRebindAction => '验证并完成换绑';
+
+  @override
+  String get accountSocialAuthorizationSuccess => '账号授权完成，请继续验证手机号。';
+
+  @override
+  String get accountSocialAuthorizationFailed => '账号授权没有完成，请重试。';
+
+  @override
+  String get accountSocialPhoneAndCodeRequired => '请输入短信验证码。';
+
+  @override
+  String get accountSocialBindingSuccess => '新的登录方式已绑定。';
+
+  @override
+  String get accountSocialBindingFailed => '绑定没有完成，请检查验证码后重试。';
+
+  @override
+  String get legalDocumentsSectionTitle => '协议与隐私';
+
+  @override
+  String get legalDocumentsSectionDescription =>
+      '查看 Memento Med 的服务边界、信息处理规则和你的个人信息权利。';
+
+  @override
+  String get userServiceAgreementTitle => '用户服务协议';
+
+  @override
+  String get privacyPolicyTitle => '隐私政策';
+
+  @override
+  String get legalEffectiveDate => '生效日期：2026 年 8 月 16 日';
+
+  @override
+  String get legalLastUpdated => '最近更新：2026 年 8 月 16 日';
+
+  @override
+  String get legalSummaryTitle => '先看重点';
+
+  @override
+  String get privacyMingmingTitle => '铭铭认真保管你的学习档案';
+
+  @override
+  String get privacyMingmingMessage =>
+      '只为账号安全、学习同步和个性化复习处理必要信息；不会读取通讯录，也不会把第三方账号密码交给 Memento Med。';
+
+  @override
+  String get privacySummary =>
+      '你可以查看、更正或申请删除个人信息，也可以撤回非必要授权。医疗学习资料可能具有敏感性，请不要上传能够识别真实患者身份的内容。';
+
+  @override
+  String get privacySectionInformationTitle => '1. 我们处理哪些信息';
+
+  @override
+  String get privacySectionInformationBody =>
+      '账号与登录信息：手机号的加密或摘要结果、第三方平台账号标识、登录方式、账号状态和令牌状态。\n个人资料：昵称、头像、医学学习阶段和主攻科室。\n学习数据：词卡、练习、复习计划、记忆算法选择、答题表现和学习进度。\n设备与安全信息：随机生成的应用安装标识、设备型号、操作系统、应用版本、登录时间、网络地址及安全日志。我们不读取设备硬件序列号。';
+
+  @override
+  String get privacySectionPurposeTitle => '2. 信息使用目的';
+
+  @override
+  String get privacySectionPurposeBody =>
+      '我们使用上述信息创建并保护账号、同步多端学习进度、生成符合科室与学习阶段的复习安排、发现异常登录、处理反馈，以及履行适用法律法规要求。不会将个人信息用于与这些目的无关的营销画像。';
+
+  @override
+  String get privacySectionPermissionsTitle => '3. 系统权限';
+
+  @override
+  String get privacySectionPermissionsBody =>
+      '只有在你主动上传头像时，应用才会请求相册或相机权限。拒绝这些权限不会影响词汇学习、练习等基本功能。位置、通讯录、麦克风等权限如在未来功能中确有必要，我们会在调用前另行说明并请求授权。';
+
+  @override
+  String get privacySectionPartnersTitle => '4. 第三方与受托处理';
+
+  @override
+  String get privacySectionPartnersBody =>
+      '登录时，Apple、支付宝、微信或 QQ 依据你的选择完成身份授权；Memento Med 不会获得这些平台的登录密码。阿里云可受托提供短信验证码和对象存储服务。我们只向服务商提供完成对应功能所必需的信息，并通过配置、访问控制和合同要求限制其用途。';
+
+  @override
+  String get privacySectionAiTitle => '5. AI 与医疗学习内容';
+
+  @override
+  String get privacySectionAiBody =>
+      '当你主动使用 AI 辅助学习或病情分析功能时，相关输入可能被发送给已明确告知的模型服务商进行处理。正式启用前，我们会展示单独说明并在必要时取得单独同意。请先去除姓名、证件号、住院号、联系方式、面部图像等可识别患者的信息。AI 输出仅供学习参考，不构成诊断、处方或临床决策。';
+
+  @override
+  String get privacySectionStorageTitle => '6. 存储、期限与安全';
+
+  @override
+  String get privacySectionStorageBody =>
+      '我们在实现处理目的所需的最短期限内保存信息。验证码短期有效，登录令牌按安全策略自动失效；注销或删除申请完成后，将删除或匿名化不再需要的数据，但法律法规要求保留的安全日志除外。我们采用传输加密、字段加密或摘要、访问控制、可信设备和审计日志等措施降低风险。';
+
+  @override
+  String get privacySectionRightsTitle => '7. 你的个人信息权利';
+
+  @override
+  String get privacySectionRightsBody =>
+      '你可以在“我的—账号与安全”查看和更正资料、管理登录方式和设备，也可以申请查阅、复制、更正、补充、删除个人信息，撤回同意或注销账号。暂未提供页面入口的事项，可通过联系邮箱提交申请；我们会核验身份并在合理期限内处理。';
+
+  @override
+  String get privacySectionMinorsTitle => '8. 未成年人保护';
+
+  @override
+  String get privacySectionMinorsBody =>
+      'Memento Med 主要面向医学生、规培生和医疗从业学习者，并非专门面向儿童。不满十四周岁的用户应在监护人同意和指导下使用；如发现未经监护人同意处理了儿童信息，请联系我们删除。';
+
+  @override
+  String get privacySectionChangesTitle => '9. 政策更新与联系';
+
+  @override
+  String get privacySectionChangesBody =>
+      '处理目的、信息种类或共享对象发生实质变化时，我们会通过应用内提示等显著方式告知，并在法律要求时重新取得同意。个人信息保护、投诉或账号注销问题可发送至 zengxiangruiit@gmail.com，网站为 mingmingzeng.com。正式上线前，运营主体和注册地址将按实际登记信息更新。';
+
+  @override
+  String get termsMingmingTitle => '铭铭陪你学习，也帮你守住边界';
+
+  @override
+  String get termsMingmingMessage =>
+      'Memento Med 是医学学习工具，不替代执业医师判断。遇到真实患者问题，请遵循所在机构制度和专业规范。';
+
+  @override
+  String get termsSummary =>
+      '使用本服务即表示你同意遵守本协议。一个自然人应维护一个 Memento Med 账号，但可以绑定多个合法持有的登录方式。';
+
+  @override
+  String get termsSectionScopeTitle => '1. 服务内容与适用范围';
+
+  @override
+  String get termsSectionScopeBody =>
+      'Memento Med 提供医学英语词汇、间隔复习、临床与药物计算练习、规培工具及计划中的 AI 学习辅助能力。具体功能以应用当前展示为准，测试或开发功能可能调整、暂停或下线。';
+
+  @override
+  String get termsSectionAccountTitle => '2. 账号注册与安全';
+
+  @override
+  String get termsSectionAccountBody =>
+      '你应提供本人合法控制的手机号或第三方账号，并妥善保护验证码、设备和登录凭证。一个人可在同一系统账号下绑定 Apple、支付宝、微信、QQ 等多种登录方式，不应通过不同方式重复创建或转让账号。发现异常设备或未经授权操作时，请立即退出相关设备并联系我们。';
+
+  @override
+  String get termsSectionMedicalTitle => '3. 医学教育服务边界';
+
+  @override
+  String get termsSectionMedicalBody =>
+      '词汇释义、公式、题目、复习建议和病例分析仅用于教育与训练，可能存在遗漏或错误，不构成医疗诊断、治疗建议、处方、检验或影像结论。临床使用前必须由具备相应资质的人员结合指南、药品说明书、机构流程和患者实际情况独立核验。';
+
+  @override
+  String get termsSectionAiTitle => '4. AI 辅助功能';
+
+  @override
+  String get termsSectionAiBody =>
+      'AI 可能生成不准确、过时或不完整的内容。你不得将其作为紧急医疗处置或唯一临床依据，也不得输入患者可识别信息、国家秘密或无权处理的数据。高风险结论应由专业人员复核。';
+
+  @override
+  String get termsSectionConductTitle => '5. 使用规范与患者隐私';
+
+  @override
+  String get termsSectionConductBody =>
+      '不得利用服务实施违法活动、攻击系统、绕过安全验证、批量抓取内容、冒用他人身份或侵犯知识产权。录入病例与影像前应完成合法授权和充分去标识化；因违规上传、传播或使用患者信息产生的责任由行为人依法承担。';
+
+  @override
+  String get termsSectionIntellectualPropertyTitle => '6. 知识产权';
+
+  @override
+  String get termsSectionIntellectualPropertyBody =>
+      'Memento Med、铭铭形象、界面设计、程序和自制学习内容的相关权利归其合法权利人所有。用户依法保留对其合法上传内容的权利，并仅授予我们为提供、同步和保护服务所必需的处理权限。';
+
+  @override
+  String get termsSectionAvailabilityTitle => '7. 服务变更、费用与可用性';
+
+  @override
+  String get termsSectionAvailabilityBody =>
+      '我们会合理维护服务，但网络、第三方平台、维护或不可抗力可能造成短暂中断。新增收费功能会在购买前明确价格、期限和退款规则，不会因本协议直接产生未告知的收费。';
+
+  @override
+  String get termsSectionTerminationTitle => '8. 暂停、终止与注销';
+
+  @override
+  String get termsSectionTerminationBody =>
+      '违反法律、本协议或危害账号与系统安全时，我们可采取提醒、限制功能、退出设备、暂停或终止账号等必要措施。你可以申请注销账号；完成身份核验并处理法定留存事项后，我们将按隐私政策处理相关数据。';
+
+  @override
+  String get termsSectionLiabilityTitle => '9. 责任与争议处理';
+
+  @override
+  String get termsSectionLiabilityBody =>
+      '我们对因故意或重大过失、违法处理个人信息等依法应承担的责任不作不当排除。因使用未经核验的学习或 AI 内容直接作出临床决定造成的风险，应由实际决策者依法律和专业规范承担。争议应先友好协商；协商不成的，按中华人民共和国法律向有管辖权的人民法院处理。';
+
+  @override
+  String get termsSectionChangesTitle => '10. 协议更新与联系';
+
+  @override
+  String get termsSectionChangesBody =>
+      '重大变化会通过应用内显著提示告知；继续使用前需要重新同意的，我们会再次征求你的选择。服务、投诉或账号问题请联系 zengxiangruiit@gmail.com，网站为 mingmingzeng.com。';
+
+  @override
+  String get loginAgreementLead => '我已阅读并同意';
+
+  @override
+  String get loginAgreementAnd => '和';
+
+  @override
+  String get loginAgreementConsentRequired => '请先阅读并同意用户服务协议和隐私政策。';
+
+  @override
+  String get slideCaptchaMingmingTitle => '铭铭的安全拼图';
+
+  @override
+  String get slideCaptchaInstruction => '拖动铭铭拼图，把她送回正确的位置。';
+
+  @override
+  String get slideCaptchaDragHint => '按住铭铭向右滑动';
+
+  @override
+  String get slideCaptchaRetryMessage => '还差一点，铭铭换了一个新位置。';
+
+  @override
+  String get slideCaptchaRefreshTooltip => '换一张拼图';
+
+  @override
+  String get slideCaptchaAccessibilityLabel => '拖动铭铭拼图完成安全验证';
 }

@@ -48,6 +48,26 @@
   "learningAlgorithmSheetDescription": "Choose from the review scheduling policies currently supported by the medical education service.",
   "learningAlgorithmLoading": "Preparing memory algorithms",
   "learningAlgorithmBackendUnavailable": "Memory algorithms are temporarily unavailable. Try again later.",
+  "departmentVocabularyLoadedCount": "{count} terms loaded",
+  "@departmentVocabularyLoadedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "departmentVocabularyTotal": "Total",
+  "departmentVocabularyDue": "Due",
+  "departmentVocabularyMastery": "Mastery",
+  "departmentVocabularyLoadFailed": "Vocabulary is temporarily unavailable. Try again later.",
+  "departmentVocabularyEmpty": "No vocabulary is available for this department yet.",
+  "departmentVocabularyLoadingMore": "Loading more terms",
+  "departmentVocabularyNoMore": "All terms loaded",
+  "departmentVocabularyNoPronunciation": "No pronunciation yet",
+  "departmentVocabularyNoDefinition": "No definition yet",
+  "authenticationRequiredTitle": "Mingming does not know you yet",
+  "authenticationRequiredDescription": "Sign in so Mingming can load protected learning content and sync your progress.",
+  "authenticationRequiredAction": "Sign in",
   "clinicalPageTitle": "Clinical",
   "clinicalPageSubtitle": "Case reasoning, lab imaging, and drug calculations sit on one training path.",
   "clinicalHeroBadge": "Clinical reasoning",
@@ -113,8 +133,55 @@
   "loginGuestName": "Signed out",
   "loginSignedOutDescription": "Sign in to sync flashcards, clinical practice, and residency progress.",
   "loginAvatarTooltip": "View account security",
+  "avatarChangeTooltip": "Change avatar",
+  "avatarPageTitle": "Change Avatar",
+  "avatarPageDescription": "Choose a clear, recognizable photo for your learning profile.",
+  "avatarMingmingMessage": "Choose a photo and Mingming will upload it. Your account security page updates automatically.",
+  "avatarPreviewTitle": "Your New Avatar",
+  "avatarGalleryButton": "Choose Photo",
+  "avatarCameraButton": "Take Photo",
+  "avatarUploadButton": "Save Avatar",
+  "avatarUploading": "Uploading",
+  "avatarFormatHint": "JPG, PNG, or WEBP up to 5 MB",
+  "avatarTooLargeMessage": "This image is larger than 5 MB. Choose another one.",
+  "avatarSelectionFailedMessage": "The image could not be read. Check photo or camera permissions.",
+  "avatarUploadSucceededMessage": "Your new avatar has been saved.",
+  "avatarUploadFailedMessage": "The avatar could not be uploaded. Try again later.",
+  "mingmingAccountCompanionTitle": "Mingming Is Here",
+  "mingmingLoginMessage": "Choose a convenient sign-in method to securely sync flashcards, clinical practice, and residency progress.",
+  "mingmingAccountSecurityMessage": "Manage your avatar and linked sign-in methods here. Mingming will keep your learning profile together.",
   "accountSecurityPageTitle": "Account Security",
   "accountSecurityPageDescription": "Manage your login method, phone number, and current device.",
+  "personalProfileSectionTitle": "Personal Profile",
+  "personalProfileSectionDescription": "Nickname, clinical training stage, and primary department",
+  "personalProfileIncomplete": "Not completed",
+  "personalProfileEditAction": "Edit profile",
+  "personalProfilePageTitle": "Edit Personal Profile",
+  "personalProfilePageDescription": "This information helps Mingming tailor flashcards, clinical cases, and review guidance.",
+  "personalProfileMingmingTitle": "Mingming Learns Your Study Rhythm",
+  "personalProfileMingmingMessage": "Choose your current stage and primary department so future content can match your medical learning direction.",
+  "personalProfileNicknameLabel": "Nickname",
+  "personalProfileNicknameHint": "How should Mingming address you?",
+  "personalProfileNicknameRequired": "Enter a nickname",
+  "personalProfileNicknameTooLong": "The nickname cannot exceed 40 characters",
+  "personalProfileTrainingStageLabel": "Clinical training stage",
+  "personalProfileDepartmentLabel": "Primary medical department",
+  "personalProfileSelectionHint": "Choose an option",
+  "personalProfileSelectionRequired": "Choose an option",
+  "personalProfilePrivacyNote": "Used only to personalize learning. We do not collect your legal name, birthday, gender, or hospital.",
+  "personalProfileSaveButton": "Save Personal Profile",
+  "personalProfileSaving": "Saving",
+  "personalProfileSaveSuccess": "Your personal profile has been updated.",
+  "personalProfileSaveFailed": "Your personal profile could not be saved. Try again later.",
+  "clinicalTrainingStageMedicalStudent": "Medical student",
+  "clinicalTrainingStageClinicalIntern": "Clinical intern",
+  "clinicalTrainingStageResidentPhysician": "Resident physician",
+  "clinicalTrainingStagePracticingClinician": "Practicing clinician",
+  "medicalDepartmentCardiovascularMedicine": "Cardiovascular medicine",
+  "medicalDepartmentNeurology": "Neurology",
+  "medicalDepartmentLaboratoryMedicine": "Laboratory medicine",
+  "medicalDepartmentMedicalImaging": "Medical imaging",
+  "medicalDepartmentObstetricsGynecology": "Obstetrics and gynecology",
   "loginSignInPageTitle": "Sign In To Memento Med",
   "loginSignInPageDescription": "Sync flashcards, clinical practice, and residency progress after signing in.",
   "loginPageTitle": "Login Information",
@@ -139,9 +206,11 @@
   "loginWechatProviderName": "WeChat",
   "loginAlipayProviderName": "Alipay",
   "loginPhoneProviderName": "Phone",
+  "loginQqProviderName": "QQ",
   "loginAppleButton": "Continue with Apple",
   "loginWechatButton": "Continue with WeChat",
   "loginAlipayButton": "Continue with Alipay",
+  "loginQqButton": "Continue with QQ",
   "loginPhoneCodeSectionTitle": "Phone verification",
   "loginPhoneNumberLabel": "Phone number",
   "loginVerificationCodeLabel": "Verification code",
@@ -159,9 +228,87 @@
     }
   },
   "loginPhoneLoginButton": "Sign in with phone",
+  "loginCompletePhoneBindingButton": "Verify and link phone",
+  "loginPhoneBindingRequiredMessage": "Verify your phone before using {provider} for the first time.",
+  "@loginPhoneBindingRequiredMessage": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "loginPhoneBindingBanner": "Linking {provider}. Verification will connect it to your Memento Med account.",
+  "@loginPhoneBindingBanner": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "socialPhoneBindingPageTitle": "Link phone number",
+  "socialPhoneBindingPageDescription": "{provider} verification is complete. Verify your phone to continue to your Memento Med account.",
+  "@socialPhoneBindingPageDescription": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "socialPhoneBindingCompanionTitle": "Mingming keeps one account",
+  "socialPhoneBindingCompanionMessage": "Your phone confirms account ownership. After verification, {provider} becomes another sign-in method for this account.",
+  "@socialPhoneBindingCompanionMessage": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "socialPhoneBindingVerifiedProvider": "{provider} identity verified",
+  "@socialPhoneBindingVerifiedProvider": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "socialPhoneBindingExpiresIn": "Complete phone verification within {minutes} minutes.",
+  "@socialPhoneBindingExpiresIn": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "socialPhoneBindingSubmitting": "Linking",
+  "socialPhoneBindingExpiredMessage": "Your {provider} authorization expired. Sign in again before linking your phone.",
+  "@socialPhoneBindingExpiredMessage": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
   "loginPhoneRequired": "Enter your phone number first.",
+  "loginPhoneInvalidMessage": "Check the phone number and enter it again.",
   "loginVerificationCodeRequired": "Enter the verification code first.",
+  "loginVerificationCodeInvalidMessage": "The verification code is incorrect or expired. Request a new code.",
   "loginVerificationCodeSent": "Verification code sent.",
+  "loginSmsTooFrequentMessage": "Too many verification codes were requested. Try again shortly.",
+  "loginServiceUnavailableMessage": "Sign-in is temporarily unavailable. Try again later.",
+  "appleAccountAuthenticationFailedMessage": "Apple could not verify the account. Check the Apple ID, password, or two-factor authentication and try again.",
+  "appleAuthorizationResponseInvalidMessage": "Apple returned invalid sign-in information. Start Apple sign-in again.",
+  "appleAuthorizationSystemFailedMessage": "The system did not complete Apple sign-in. Return and try again.",
+  "appleAuthorizationServiceUnavailableMessage": "Apple sign-in is temporarily unavailable. Try again later.",
+  "appleAuthorizationExpiredMessage": "The Apple sign-in credential expired. Authorize again.",
+  "loginAccountConflictMessage": "This sign-in method belongs to another account. Use a different method or contact support.",
+  "oauthLoginFailedMessage": "{provider} sign-in did not complete. Try again.",
+  "@oauthLoginFailedMessage": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
   "loginAgreementText": "By signing in, you agree to the Terms of Service and Privacy Policy.",
   "loginLoggingIn": "Signing in",
   "loginSucceeded": "Signed in.",
@@ -174,13 +321,54 @@
   "loginEnabled": "Enabled",
   "loginDisabled": "Disabled",
   "loginPhoneNotBound": "Not bound",
+  "loginBindingSectionTitle": "Linked Accounts",
+  "loginBindingSectionDescription": "Link more sign-in methods so account recovery stays easy when devices or phone numbers change.",
+  "loginBoundStatus": "Linked",
+  "loginBindAction": "Link",
   "loginSecuritySectionTitle": "Security Settings",
   "loginCurrentDeviceLabel": "Login device",
   "loginCurrentDeviceValue": "Current device",
   "loginBindPhoneActionTitle": "Bind phone number",
   "loginBindPhoneActionSubtitle": "Used for SMS login, account recovery, and security verification.",
   "loginManageDevicesActionTitle": "Manage login devices",
-  "loginManageDevicesActionSubtitle": "View the current device. Forced logout and trusted devices will come later.",
+  "loginManageDevicesActionSubtitle": "Review signed-in devices and sign out devices you no longer use.",
+  "deviceManagementTitle": "Login Devices",
+  "deviceManagementDescription": "Only a trusted device can view and manage account login devices.",
+  "deviceManagementMingmingTitle": "Mingming protects your learning profile",
+  "deviceManagementMingmingMessage": "Only device names and activity times are shown. Sign out any device you do not recognize.",
+  "deviceTrustPromptTitle": "Verify this device first",
+  "deviceTrustPromptMessage": "This device is not trusted yet. Mingming needs to verify the phone linked to your account before opening device management.",
+  "deviceTrustPromptAction": "Verify now",
+  "deviceTrustLater": "Not now",
+  "deviceTrustPageTitle": "Verify Current Device",
+  "deviceTrustMingmingTitle": "Mingming guides the security check",
+  "deviceTrustMingmingMessage": "Complete the slide challenge and a code will be sent to your linked phone. Mingming does not read hardware serial numbers.",
+  "deviceTrustCodeLabel": "SMS verification code",
+  "deviceTrustSendCode": "Slide to verify and send",
+  "deviceTrustVerifyAction": "Verify and trust this device",
+  "deviceTrustCodeSent": "A verification code was sent to {maskedPhone}",
+  "@deviceTrustCodeSent": {"placeholders": {"maskedPhone": {"type": "String"}}},
+  "deviceTrustDebugCode": "Development code: {code}",
+  "@deviceTrustDebugCode": {"placeholders": {"code": {"type": "String"}}},
+  "deviceTrustSuccess": "This device is now trusted.",
+  "deviceTrustFailure": "Device verification did not complete. Try again later.",
+  "deviceListCurrent": "Current device",
+  "deviceListTrusted": "Trusted",
+  "deviceListUntrusted": "Not trusted",
+  "deviceLastActive": "Last active: {dateTime}",
+  "@deviceLastActive": {"placeholders": {"dateTime": {"type": "String"}}},
+  "deviceFirstSeen": "First login: {dateTime}",
+  "@deviceFirstSeen": {"placeholders": {"dateTime": {"type": "String"}}},
+  "deviceRemoteLogout": "Sign out device",
+  "deviceRemoteLogoutTitle": "Sign out this device?",
+  "deviceRemoteLogoutMessage": "Access and refresh tokens for {deviceName} will stop working immediately. It must verify again before becoming trusted after its next login.",
+  "@deviceRemoteLogoutMessage": {"placeholders": {"deviceName": {"type": "String"}}},
+  "deviceCancel": "Cancel",
+  "deviceConfirm": "Sign out",
+  "deviceRemoteLogoutSuccess": "The device has been signed out.",
+  "deviceLoadFailed": "Login devices could not be loaded. Try again later.",
+  "deviceEmpty": "There are no other active devices.",
+  "deviceSessionEnded": "This device's login session has ended. Sign in again.",
   "loginDeveloperSectionTitle": "Developer Information",
   "loginDeveloperSectionDescription": "Only shown in debug mode for login API integration.",
   "loginSecurityFeaturePreparingMessage": "This security feature is being prepared.",
@@ -258,5 +446,96 @@
         "type": "String"
       }
     }
-  }
+  },
+  "accountSocialBindTitle": "Bind {providerName}",
+  "@accountSocialBindTitle": {"placeholders": {"providerName": {"type": "String"}}},
+  "accountSocialRebindTitle": "Replace {providerName}",
+  "@accountSocialRebindTitle": {"placeholders": {"providerName": {"type": "String"}}},
+  "accountSocialMingmingTitle": "Mingming protects your account",
+  "accountSocialMingmingBindMessage": "Authorize {providerName}, then verify your current phone. It will become a new sign-in method for this Memento Med account.",
+  "@accountSocialMingmingBindMessage": {"placeholders": {"providerName": {"type": "String"}}},
+  "accountSocialMingmingRebindMessage": "Authorize the new {providerName} account, then verify your current phone. Your existing sign-in method stays unchanged until verification succeeds.",
+  "@accountSocialMingmingRebindMessage": {"placeholders": {"providerName": {"type": "String"}}},
+  "accountSocialAuthorizationStep": "Authorization",
+  "accountSocialPhoneVerificationStep": "Phone verification",
+  "accountSocialAuthorizationTitle": "Authorize provider account",
+  "accountSocialAuthorizationDescription": "OAuth2 authorization with {providerName} does not change your binding until phone verification succeeds.",
+  "@accountSocialAuthorizationDescription": {"placeholders": {"providerName": {"type": "String"}}},
+  "accountSocialAuthorizationCompleted": "{providerName} authorization is complete. Verify your current phone to continue.",
+  "@accountSocialAuthorizationCompleted": {"placeholders": {"providerName": {"type": "String"}}},
+  "accountSocialAuthorizeAction": "Authorize {providerName}",
+  "@accountSocialAuthorizeAction": {"placeholders": {"providerName": {"type": "String"}}},
+  "accountSocialAuthorizeAnotherAction": "Authorize another {providerName} account",
+  "@accountSocialAuthorizeAnotherAction": {"placeholders": {"providerName": {"type": "String"}}},
+  "accountSocialPhoneVerificationTitle": "Verify current phone",
+  "accountSocialPhoneVerificationDescription": "The code will be sent to the phone already bound to this account to confirm that you requested this change.",
+  "accountSocialCurrentPhone": "Current phone  {maskedPhoneNumber}",
+  "@accountSocialCurrentPhone": {"placeholders": {"maskedPhoneNumber": {"type": "String"}}},
+  "accountSocialConfirmBindAction": "Verify and bind",
+  "accountSocialConfirmRebindAction": "Verify and replace",
+  "accountSocialAuthorizationSuccess": "Authorization completed. Continue with phone verification.",
+  "accountSocialAuthorizationFailed": "Authorization did not complete. Please try again.",
+  "accountSocialPhoneAndCodeRequired": "Enter the SMS verification code.",
+  "accountSocialBindingSuccess": "The new sign-in method is bound.",
+  "accountSocialBindingFailed": "Binding did not complete. Check the verification code, then try again.",
+  "legalDocumentsSectionTitle": "Agreements & Privacy",
+  "legalDocumentsSectionDescription": "Review Memento Med's service boundaries, information practices, and your privacy rights.",
+  "userServiceAgreementTitle": "Terms of Service",
+  "privacyPolicyTitle": "Privacy Policy",
+  "legalEffectiveDate": "Effective: August 16, 2026",
+  "legalLastUpdated": "Last updated: August 16, 2026",
+  "legalSummaryTitle": "Key points",
+  "privacyMingmingTitle": "Mingming takes care of your learning profile",
+  "privacyMingmingMessage": "We process necessary information for account security, learning sync, and personalized review. We do not read contacts or receive passwords from identity providers.",
+  "privacySummary": "You may access, correct, or request deletion of personal information and withdraw optional consent. Learning material may be sensitive, so never upload information that identifies a real patient.",
+  "privacySectionInformationTitle": "1. Information we process",
+  "privacySectionInformationBody": "Account and sign-in data: encrypted or hashed phone data, provider identifiers, sign-in method, account status, and token status.\nProfile data: nickname, avatar, medical training stage, and primary department.\nLearning data: cards, exercises, review plans, memory algorithm choice, performance, and progress.\nDevice and security data: a random app installation identifier, device model, operating system, app version, sign-in time, network address, and security logs. We do not read hardware serial numbers.",
+  "privacySectionPurposeTitle": "2. Why we use information",
+  "privacySectionPurposeBody": "We use this information to create and secure accounts, synchronize learning across devices, personalize review schedules by training stage and department, detect suspicious sign-ins, respond to support requests, and meet legal obligations. We do not use it for unrelated advertising profiles.",
+  "privacySectionPermissionsTitle": "3. Device permissions",
+  "privacySectionPermissionsBody": "Photo library or camera access is requested only when you choose to upload an avatar. Refusing those permissions does not affect core learning and practice features. If a future feature needs location, contacts, microphone, or another permission, we will explain the purpose before requesting access.",
+  "privacySectionPartnersTitle": "4. Providers and processors",
+  "privacySectionPartnersBody": "Apple, Alipay, WeChat, or QQ completes identity authorization when selected; Memento Med does not receive your provider password. Alibaba Cloud may process SMS verification and object storage. We disclose only information needed for the selected function and restrict use through configuration, access controls, and contractual requirements.",
+  "privacySectionAiTitle": "5. AI and medical learning content",
+  "privacySectionAiBody": "When you actively use AI learning or condition-analysis features, relevant input may be sent to a disclosed model provider. Before launch, we will provide a separate notice and request separate consent where required. Remove names, identification numbers, patient IDs, contact details, facial images, and other patient identifiers first. AI output is for learning only and is not a diagnosis, prescription, or clinical decision.",
+  "privacySectionStorageTitle": "6. Storage, retention, and security",
+  "privacySectionStorageBody": "Information is retained for the shortest period needed for its purpose. Verification codes expire quickly and login tokens expire under security policies. After account deletion, unnecessary data is deleted or anonymized, except security logs retained by law. We use transport encryption, field encryption or hashing, access controls, trusted devices, and audit logging to reduce risk.",
+  "privacySectionRightsTitle": "7. Your privacy rights",
+  "privacySectionRightsBody": "In Me - Account & Security, you can review and correct profile data and manage sign-in methods and devices. You may also request access, a copy, correction, completion, deletion, withdrawal of consent, or account cancellation. For requests without an in-app entry, contact us by email; we will verify identity and respond within a reasonable period.",
+  "privacySectionMinorsTitle": "8. Children and minors",
+  "privacySectionMinorsBody": "Memento Med is primarily for medical students, residents, and healthcare learners and is not directed to children. Users under 14 must use it with guardian consent and guidance. Contact us if a child's information was processed without guardian consent.",
+  "privacySectionChangesTitle": "9. Updates and contact",
+  "privacySectionChangesBody": "Material changes to purpose, data categories, or recipients will be announced prominently in the app, and renewed consent will be requested where required. For privacy, complaints, or account cancellation, email zengxiangruiit@gmail.com or visit mingmingzeng.com. Operator and registered-address details will be updated to match actual registration before public release.",
+  "termsMingmingTitle": "Mingming supports learning and keeps the boundaries clear",
+  "termsMingmingMessage": "Memento Med is a medical learning tool and does not replace professional clinical judgment. Follow your institution's policies and professional standards for real patients.",
+  "termsSummary": "Using the service means you agree to these terms. One individual should maintain one Memento Med account while linking multiple sign-in methods they lawfully control.",
+  "termsSectionScopeTitle": "1. Service scope",
+  "termsSectionScopeBody": "Memento Med provides medical English vocabulary, spaced review, clinical and medication-calculation exercises, residency tools, and planned AI learning assistance. Available features are those shown in the current app; test and development functions may change, pause, or be removed.",
+  "termsSectionAccountTitle": "2. Account registration and security",
+  "termsSectionAccountBody": "Use a phone number or provider account you lawfully control and protect codes, devices, and credentials. One person may link Apple, Alipay, WeChat, QQ, and other methods to one system account, but must not create duplicate accounts through separate methods or transfer an account. Sign out unknown devices and contact us after suspicious activity.",
+  "termsSectionMedicalTitle": "3. Medical education boundaries",
+  "termsSectionMedicalBody": "Definitions, formulas, questions, review suggestions, and case analyses are educational and may contain omissions or errors. They are not diagnoses, treatment advice, prescriptions, laboratory interpretations, or imaging conclusions. Qualified professionals must independently verify clinical use against guidelines, medicine labels, institutional procedures, and the patient's condition.",
+  "termsSectionAiTitle": "4. AI-assisted features",
+  "termsSectionAiBody": "AI can produce inaccurate, outdated, or incomplete content. Do not use it for emergency care or as the sole basis for a clinical decision, and do not enter identifiable patient data, state secrets, or data you lack authority to process. A professional must review high-risk conclusions.",
+  "termsSectionConductTitle": "5. Acceptable use and patient privacy",
+  "termsSectionConductBody": "Do not use the service for illegal acts, attacks, bypassing security checks, bulk scraping, impersonation, or intellectual-property infringement. Obtain authority and fully de-identify cases or images before entry. A person who unlawfully uploads, distributes, or uses patient information is responsible under applicable law.",
+  "termsSectionIntellectualPropertyTitle": "6. Intellectual property",
+  "termsSectionIntellectualPropertyBody": "Rights in Memento Med, the Mingming character, interface design, software, and original learning content belong to their lawful owners. Users retain lawful rights in uploaded content and grant only the processing permissions necessary to provide, synchronize, and secure the service.",
+  "termsSectionAvailabilityTitle": "7. Changes, fees, and availability",
+  "termsSectionAvailabilityBody": "We reasonably maintain the service, but networks, providers, maintenance, or force majeure may interrupt it. New paid features will clearly disclose price, duration, and refund terms before purchase; these terms alone do not create undisclosed charges.",
+  "termsSectionTerminationTitle": "8. Suspension, termination, and cancellation",
+  "termsSectionTerminationBody": "For legal, contractual, account, or system-security violations, we may issue a notice, restrict features, sign out devices, suspend, or terminate an account as necessary. You may request account cancellation; after identity verification and required retention, data is handled under the Privacy Policy.",
+  "termsSectionLiabilityTitle": "9. Responsibility and disputes",
+  "termsSectionLiabilityBody": "We do not improperly exclude liability required by law, including for intentional or grossly negligent conduct or unlawful personal-information processing. Risks from making clinical decisions based on unverified learning or AI content remain with the actual decision-maker under law and professional standards. Disputes should first be discussed in good faith and otherwise handled under PRC law by a court with jurisdiction.",
+  "termsSectionChangesTitle": "10. Updates and contact",
+  "termsSectionChangesBody": "Material changes will be announced prominently in the app, and renewed agreement will be requested when required. For service, complaint, or account questions, email zengxiangruiit@gmail.com or visit mingmingzeng.com.",
+  "loginAgreementLead": "I have read and agree to the",
+  "loginAgreementAnd": "and",
+  "loginAgreementConsentRequired": "Read and agree to the Terms of Service and Privacy Policy first.",
+  "slideCaptchaMingmingTitle": "Mingming's security puzzle",
+  "slideCaptchaInstruction": "Drag Mingming's puzzle piece back to the matching space.",
+  "slideCaptchaDragHint": "Hold Mingming and slide right",
+  "slideCaptchaRetryMessage": "Almost there. Mingming moved to a new position.",
+  "slideCaptchaRefreshTooltip": "Load another puzzle",
+  "slideCaptchaAccessibilityLabel": "Drag Mingming's puzzle piece to complete security verification"
 }

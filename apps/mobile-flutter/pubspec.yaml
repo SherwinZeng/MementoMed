@@ -37,7 +37,12 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   flutter_secure_storage: ^11.0.0
+  device_info_plus: ^13.2.0
   gocaptcha: ^0.0.1+7
+  image_picker: ^1.2.3
+  flutter_svg: ^2.3.0
+  sign_in_with_apple: ^8.1.0
+  crypto: ^3.0.7
 
 dev_dependencies:
   flutter_test:
@@ -64,6 +69,7 @@ flutter:
 
   assets:
     - assets/brand/mingming_doctor.png
+    - assets/brand/providers/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

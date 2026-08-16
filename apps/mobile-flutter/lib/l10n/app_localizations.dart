@@ -344,6 +344,84 @@ abstract class AppLocalizations {
   /// **'记忆算法暂时加载不了，请稍后再试。'**
   String get learningAlgorithmBackendUnavailable;
 
+  /// No description provided for @departmentVocabularyLoadedCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'已加载 {count} 个词汇'**
+  String departmentVocabularyLoadedCount(int count);
+
+  /// No description provided for @departmentVocabularyTotal.
+  ///
+  /// In zh, this message translates to:
+  /// **'总词汇'**
+  String get departmentVocabularyTotal;
+
+  /// No description provided for @departmentVocabularyDue.
+  ///
+  /// In zh, this message translates to:
+  /// **'待复习'**
+  String get departmentVocabularyDue;
+
+  /// No description provided for @departmentVocabularyMastery.
+  ///
+  /// In zh, this message translates to:
+  /// **'掌握'**
+  String get departmentVocabularyMastery;
+
+  /// No description provided for @departmentVocabularyLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'词汇暂时加载不了，请稍后再试。'**
+  String get departmentVocabularyLoadFailed;
+
+  /// No description provided for @departmentVocabularyEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个科室暂时没有词汇。'**
+  String get departmentVocabularyEmpty;
+
+  /// No description provided for @departmentVocabularyLoadingMore.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在加载更多词汇'**
+  String get departmentVocabularyLoadingMore;
+
+  /// No description provided for @departmentVocabularyNoMore.
+  ///
+  /// In zh, this message translates to:
+  /// **'已加载全部词汇'**
+  String get departmentVocabularyNoMore;
+
+  /// No description provided for @departmentVocabularyNoPronunciation.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无音标'**
+  String get departmentVocabularyNoPronunciation;
+
+  /// No description provided for @departmentVocabularyNoDefinition.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无释义'**
+  String get departmentVocabularyNoDefinition;
+
+  /// No description provided for @authenticationRequiredTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭还认不出你'**
+  String get authenticationRequiredTitle;
+
+  /// No description provided for @authenticationRequiredDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录后，铭铭才能读取受保护的学习内容并同步你的学习进度。'**
+  String get authenticationRequiredDescription;
+
+  /// No description provided for @authenticationRequiredAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'去登录'**
+  String get authenticationRequiredAction;
+
   /// No description provided for @clinicalPageTitle.
   ///
   /// In zh, this message translates to:
@@ -692,6 +770,108 @@ abstract class AppLocalizations {
   /// **'查看账号与安全'**
   String get loginAvatarTooltip;
 
+  /// No description provided for @avatarChangeTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'更换头像'**
+  String get avatarChangeTooltip;
+
+  /// No description provided for @avatarPageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'更换头像'**
+  String get avatarPageTitle;
+
+  /// No description provided for @avatarPageDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择一张清晰、容易辨认的照片，作为你的学习档案头像。'**
+  String get avatarPageDescription;
+
+  /// No description provided for @avatarMingmingMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'选好照片后交给铭铭，上传成功会自动同步到账号与安全页面。'**
+  String get avatarMingmingMessage;
+
+  /// No description provided for @avatarPreviewTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'你的新头像'**
+  String get avatarPreviewTitle;
+
+  /// No description provided for @avatarGalleryButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'从相册选择'**
+  String get avatarGalleryButton;
+
+  /// No description provided for @avatarCameraButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'拍摄头像'**
+  String get avatarCameraButton;
+
+  /// No description provided for @avatarUploadButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存新头像'**
+  String get avatarUploadButton;
+
+  /// No description provided for @avatarUploading.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在上传'**
+  String get avatarUploading;
+
+  /// No description provided for @avatarFormatHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'支持 JPG、PNG、WEBP，图片不超过 5 MB'**
+  String get avatarFormatHint;
+
+  /// No description provided for @avatarTooLargeMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张图片超过 5 MB，请重新选择。'**
+  String get avatarTooLargeMessage;
+
+  /// No description provided for @avatarSelectionFailedMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有读取到图片，请检查相册或相机权限。'**
+  String get avatarSelectionFailedMessage;
+
+  /// No description provided for @avatarUploadSucceededMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'新头像已经保存。'**
+  String get avatarUploadSucceededMessage;
+
+  /// No description provided for @avatarUploadFailedMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'头像没有上传成功，请稍后再试。'**
+  String get avatarUploadFailedMessage;
+
+  /// No description provided for @mingmingAccountCompanionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭在这里'**
+  String get mingmingAccountCompanionTitle;
+
+  /// No description provided for @mingmingLoginMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'选一种方便的方式登录，词卡、临床练习和规培进度就能安全同步。'**
+  String get mingmingLoginMessage;
+
+  /// No description provided for @mingmingAccountSecurityMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'头像和绑定方式都可以在这里管理，铭铭会帮你守住学习档案。'**
+  String get mingmingAccountSecurityMessage;
+
   /// No description provided for @accountSecurityPageTitle.
   ///
   /// In zh, this message translates to:
@@ -703,6 +883,186 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'管理你的登录方式、手机号和当前设备。'**
   String get accountSecurityPageDescription;
+
+  /// No description provided for @personalProfileSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'个人资料'**
+  String get personalProfileSectionTitle;
+
+  /// No description provided for @personalProfileSectionDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'昵称、医学学习阶段和主攻科室'**
+  String get personalProfileSectionDescription;
+
+  /// No description provided for @personalProfileIncomplete.
+  ///
+  /// In zh, this message translates to:
+  /// **'待完善'**
+  String get personalProfileIncomplete;
+
+  /// No description provided for @personalProfileEditAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑资料'**
+  String get personalProfileEditAction;
+
+  /// No description provided for @personalProfilePageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑个人资料'**
+  String get personalProfilePageTitle;
+
+  /// No description provided for @personalProfilePageDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'这些信息会帮助铭铭调整词卡、病例题和复习建议。'**
+  String get personalProfilePageDescription;
+
+  /// No description provided for @personalProfileMingmingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭更懂你的学习节奏'**
+  String get personalProfileMingmingTitle;
+
+  /// No description provided for @personalProfileMingmingMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择当前阶段和主攻科室后，后续内容会优先贴近你的医学学习方向。'**
+  String get personalProfileMingmingMessage;
+
+  /// No description provided for @personalProfileNicknameLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'昵称'**
+  String get personalProfileNicknameLabel;
+
+  /// No description provided for @personalProfileNicknameHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'你希望铭铭怎么称呼你'**
+  String get personalProfileNicknameHint;
+
+  /// No description provided for @personalProfileNicknameRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入昵称'**
+  String get personalProfileNicknameRequired;
+
+  /// No description provided for @personalProfileNicknameTooLong.
+  ///
+  /// In zh, this message translates to:
+  /// **'昵称不能超过 40 个字符'**
+  String get personalProfileNicknameTooLong;
+
+  /// No description provided for @personalProfileTrainingStageLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'医学学习阶段'**
+  String get personalProfileTrainingStageLabel;
+
+  /// No description provided for @personalProfileDepartmentLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'主攻科室'**
+  String get personalProfileDepartmentLabel;
+
+  /// No description provided for @personalProfileSelectionHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请选择'**
+  String get personalProfileSelectionHint;
+
+  /// No description provided for @personalProfileSelectionRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请选择一项'**
+  String get personalProfileSelectionRequired;
+
+  /// No description provided for @personalProfilePrivacyNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'仅用于个性化学习内容，不收集真实姓名、生日、性别或所在医院。'**
+  String get personalProfilePrivacyNote;
+
+  /// No description provided for @personalProfileSaveButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存个人资料'**
+  String get personalProfileSaveButton;
+
+  /// No description provided for @personalProfileSaving.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在保存'**
+  String get personalProfileSaving;
+
+  /// No description provided for @personalProfileSaveSuccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'个人资料已经更新。'**
+  String get personalProfileSaveSuccess;
+
+  /// No description provided for @personalProfileSaveFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'个人资料没有保存成功，请稍后再试。'**
+  String get personalProfileSaveFailed;
+
+  /// No description provided for @clinicalTrainingStageMedicalStudent.
+  ///
+  /// In zh, this message translates to:
+  /// **'医学生'**
+  String get clinicalTrainingStageMedicalStudent;
+
+  /// No description provided for @clinicalTrainingStageClinicalIntern.
+  ///
+  /// In zh, this message translates to:
+  /// **'临床实习生'**
+  String get clinicalTrainingStageClinicalIntern;
+
+  /// No description provided for @clinicalTrainingStageResidentPhysician.
+  ///
+  /// In zh, this message translates to:
+  /// **'住院医师（规培）'**
+  String get clinicalTrainingStageResidentPhysician;
+
+  /// No description provided for @clinicalTrainingStagePracticingClinician.
+  ///
+  /// In zh, this message translates to:
+  /// **'临床从业者'**
+  String get clinicalTrainingStagePracticingClinician;
+
+  /// No description provided for @medicalDepartmentCardiovascularMedicine.
+  ///
+  /// In zh, this message translates to:
+  /// **'心血管内科'**
+  String get medicalDepartmentCardiovascularMedicine;
+
+  /// No description provided for @medicalDepartmentNeurology.
+  ///
+  /// In zh, this message translates to:
+  /// **'神经内科'**
+  String get medicalDepartmentNeurology;
+
+  /// No description provided for @medicalDepartmentLaboratoryMedicine.
+  ///
+  /// In zh, this message translates to:
+  /// **'检验医学'**
+  String get medicalDepartmentLaboratoryMedicine;
+
+  /// No description provided for @medicalDepartmentMedicalImaging.
+  ///
+  /// In zh, this message translates to:
+  /// **'医学影像'**
+  String get medicalDepartmentMedicalImaging;
+
+  /// No description provided for @medicalDepartmentObstetricsGynecology.
+  ///
+  /// In zh, this message translates to:
+  /// **'妇产科'**
+  String get medicalDepartmentObstetricsGynecology;
 
   /// No description provided for @loginSignInPageTitle.
   ///
@@ -806,6 +1166,12 @@ abstract class AppLocalizations {
   /// **'手机号'**
   String get loginPhoneProviderName;
 
+  /// No description provided for @loginQqProviderName.
+  ///
+  /// In zh, this message translates to:
+  /// **'QQ'**
+  String get loginQqProviderName;
+
   /// No description provided for @loginAppleButton.
   ///
   /// In zh, this message translates to:
@@ -823,6 +1189,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'通过支付宝登录'**
   String get loginAlipayButton;
+
+  /// No description provided for @loginQqButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'通过 QQ 登录'**
+  String get loginQqButton;
 
   /// No description provided for @loginPhoneCodeSectionTitle.
   ///
@@ -884,11 +1256,83 @@ abstract class AppLocalizations {
   /// **'手机号登录'**
   String get loginPhoneLoginButton;
 
+  /// No description provided for @loginCompletePhoneBindingButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证并绑定手机号'**
+  String get loginCompletePhoneBindingButton;
+
+  /// No description provided for @loginPhoneBindingRequiredMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'首次使用{provider}登录，请先验证手机号。'**
+  String loginPhoneBindingRequiredMessage(String provider);
+
+  /// No description provided for @loginPhoneBindingBanner.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在绑定{provider}，验证后将进入同一个 Memento Med 账号。'**
+  String loginPhoneBindingBanner(String provider);
+
+  /// No description provided for @socialPhoneBindingPageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'绑定手机号'**
+  String get socialPhoneBindingPageTitle;
+
+  /// No description provided for @socialPhoneBindingPageDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'{provider}认证已完成，再验证手机号即可进入你的 Memento Med 账号。'**
+  String socialPhoneBindingPageDescription(String provider);
+
+  /// No description provided for @socialPhoneBindingCompanionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭帮你合并账号'**
+  String get socialPhoneBindingCompanionTitle;
+
+  /// No description provided for @socialPhoneBindingCompanionMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机号只用于确认这是同一个人，验证后{provider}会成为这个账号的新登录方式。'**
+  String socialPhoneBindingCompanionMessage(String provider);
+
+  /// No description provided for @socialPhoneBindingVerifiedProvider.
+  ///
+  /// In zh, this message translates to:
+  /// **'{provider}身份已验证'**
+  String socialPhoneBindingVerifiedProvider(String provider);
+
+  /// No description provided for @socialPhoneBindingExpiresIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'请在 {minutes} 分钟内完成手机号验证。'**
+  String socialPhoneBindingExpiresIn(int minutes);
+
+  /// No description provided for @socialPhoneBindingSubmitting.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在绑定'**
+  String get socialPhoneBindingSubmitting;
+
+  /// No description provided for @socialPhoneBindingExpiredMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'{provider}授权已过期，请重新登录后再绑定手机号。'**
+  String socialPhoneBindingExpiredMessage(String provider);
+
   /// No description provided for @loginPhoneRequired.
   ///
   /// In zh, this message translates to:
   /// **'请先填写手机号。'**
   String get loginPhoneRequired;
+
+  /// No description provided for @loginPhoneInvalidMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机号格式不正确，请检查后重新填写。'**
+  String get loginPhoneInvalidMessage;
 
   /// No description provided for @loginVerificationCodeRequired.
   ///
@@ -896,11 +1340,71 @@ abstract class AppLocalizations {
   /// **'请先填写验证码。'**
   String get loginVerificationCodeRequired;
 
+  /// No description provided for @loginVerificationCodeInvalidMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码不正确或已过期，请重新获取。'**
+  String get loginVerificationCodeInvalidMessage;
+
   /// No description provided for @loginVerificationCodeSent.
   ///
   /// In zh, this message translates to:
   /// **'验证码已发送。'**
   String get loginVerificationCodeSent;
+
+  /// No description provided for @loginSmsTooFrequentMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码发送得太频繁，请稍后再试。'**
+  String get loginSmsTooFrequentMessage;
+
+  /// No description provided for @loginServiceUnavailableMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录服务暂时不可用，请稍后再试。'**
+  String get loginServiceUnavailableMessage;
+
+  /// No description provided for @appleAccountAuthenticationFailedMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'Apple 账户验证失败，请检查 Apple ID、密码或双重认证后重试。'**
+  String get appleAccountAuthenticationFailedMessage;
+
+  /// No description provided for @appleAuthorizationResponseInvalidMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'Apple 返回的登录信息无效，请重新发起登录。'**
+  String get appleAuthorizationResponseInvalidMessage;
+
+  /// No description provided for @appleAuthorizationSystemFailedMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'系统没有完成 Apple 登录，请返回后重新尝试。'**
+  String get appleAuthorizationSystemFailedMessage;
+
+  /// No description provided for @appleAuthorizationServiceUnavailableMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂时无法连接 Apple 登录服务，请稍后再试。'**
+  String get appleAuthorizationServiceUnavailableMessage;
+
+  /// No description provided for @appleAuthorizationExpiredMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'Apple 登录凭证已失效，请重新授权。'**
+  String get appleAuthorizationExpiredMessage;
+
+  /// No description provided for @loginAccountConflictMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个登录方式已绑定到其他账号，请更换登录方式或联系客服。'**
+  String get loginAccountConflictMessage;
+
+  /// No description provided for @oauthLoginFailedMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'{provider}登录没有完成，请重新尝试。'**
+  String oauthLoginFailedMessage(String provider);
 
   /// No description provided for @loginAgreementText.
   ///
@@ -974,6 +1478,30 @@ abstract class AppLocalizations {
   /// **'未绑定'**
   String get loginPhoneNotBound;
 
+  /// No description provided for @loginBindingSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号绑定'**
+  String get loginBindingSectionTitle;
+
+  /// No description provided for @loginBindingSectionDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'绑定多个登录方式，换设备或更换手机号时更容易找回账号。'**
+  String get loginBindingSectionDescription;
+
+  /// No description provided for @loginBoundStatus.
+  ///
+  /// In zh, this message translates to:
+  /// **'已绑定'**
+  String get loginBoundStatus;
+
+  /// No description provided for @loginBindAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'绑定'**
+  String get loginBindAction;
+
   /// No description provided for @loginSecuritySectionTitle.
   ///
   /// In zh, this message translates to:
@@ -1013,8 +1541,200 @@ abstract class AppLocalizations {
   /// No description provided for @loginManageDevicesActionSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'查看当前设备，后面会支持互踢和可信设备。'**
+  /// **'查看登录设备，并让不再使用的设备退出登录。'**
   String get loginManageDevicesActionSubtitle;
+
+  /// No description provided for @deviceManagementTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录设备'**
+  String get deviceManagementTitle;
+
+  /// No description provided for @deviceManagementDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'只有可信设备可以查看和管理账号的登录设备。'**
+  String get deviceManagementDescription;
+
+  /// No description provided for @deviceManagementMingmingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭守着你的学习档案'**
+  String get deviceManagementMingmingTitle;
+
+  /// No description provided for @deviceManagementMingmingMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'这里只展示设备名称和活跃时间。发现陌生设备时，可以立即让它退出登录。'**
+  String get deviceManagementMingmingMessage;
+
+  /// No description provided for @deviceTrustPromptTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'先验证这台设备'**
+  String get deviceTrustPromptTitle;
+
+  /// No description provided for @deviceTrustPromptMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前设备还不是可信设备。铭铭需要通过已绑定手机号确认是你本人，验证后才能打开设备管理。'**
+  String get deviceTrustPromptMessage;
+
+  /// No description provided for @deviceTrustPromptAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'去验证'**
+  String get deviceTrustPromptAction;
+
+  /// No description provided for @deviceTrustLater.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂不验证'**
+  String get deviceTrustLater;
+
+  /// No description provided for @deviceTrustPageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证当前设备'**
+  String get deviceTrustPageTitle;
+
+  /// No description provided for @deviceTrustMingmingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭陪你完成安全验证'**
+  String get deviceTrustMingmingTitle;
+
+  /// No description provided for @deviceTrustMingmingMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'完成滑块后，验证码会发送到账号已绑定的手机号。铭铭不会读取设备序列号。'**
+  String get deviceTrustMingmingMessage;
+
+  /// No description provided for @deviceTrustCodeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'短信验证码'**
+  String get deviceTrustCodeLabel;
+
+  /// No description provided for @deviceTrustSendCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'滑动验证后发送'**
+  String get deviceTrustSendCode;
+
+  /// No description provided for @deviceTrustVerifyAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证并设为可信设备'**
+  String get deviceTrustVerifyAction;
+
+  /// No description provided for @deviceTrustCodeSent.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码已发送到 {maskedPhone}'**
+  String deviceTrustCodeSent(String maskedPhone);
+
+  /// No description provided for @deviceTrustDebugCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'开发验证码：{code}'**
+  String deviceTrustDebugCode(String code);
+
+  /// No description provided for @deviceTrustSuccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前设备已设为可信设备。'**
+  String get deviceTrustSuccess;
+
+  /// No description provided for @deviceTrustFailure.
+  ///
+  /// In zh, this message translates to:
+  /// **'设备验证没有完成，请稍后再试。'**
+  String get deviceTrustFailure;
+
+  /// No description provided for @deviceListCurrent.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前设备'**
+  String get deviceListCurrent;
+
+  /// No description provided for @deviceListTrusted.
+  ///
+  /// In zh, this message translates to:
+  /// **'可信'**
+  String get deviceListTrusted;
+
+  /// No description provided for @deviceListUntrusted.
+  ///
+  /// In zh, this message translates to:
+  /// **'未可信'**
+  String get deviceListUntrusted;
+
+  /// No description provided for @deviceLastActive.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近活跃：{dateTime}'**
+  String deviceLastActive(String dateTime);
+
+  /// No description provided for @deviceFirstSeen.
+  ///
+  /// In zh, this message translates to:
+  /// **'首次登录：{dateTime}'**
+  String deviceFirstSeen(String dateTime);
+
+  /// No description provided for @deviceRemoteLogout.
+  ///
+  /// In zh, this message translates to:
+  /// **'退出该设备'**
+  String get deviceRemoteLogout;
+
+  /// No description provided for @deviceRemoteLogoutTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'让这台设备退出登录？'**
+  String get deviceRemoteLogoutTitle;
+
+  /// No description provided for @deviceRemoteLogoutMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'{deviceName} 的访问令牌和刷新令牌会立即失效。再次登录后，它仍然需要重新验证才能成为可信设备。'**
+  String deviceRemoteLogoutMessage(String deviceName);
+
+  /// No description provided for @deviceCancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get deviceCancel;
+
+  /// No description provided for @deviceConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'确认退出'**
+  String get deviceConfirm;
+
+  /// No description provided for @deviceRemoteLogoutSuccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'该设备已退出登录。'**
+  String get deviceRemoteLogoutSuccess;
+
+  /// No description provided for @deviceLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'设备列表暂时没有加载出来，请稍后重试。'**
+  String get deviceLoadFailed;
+
+  /// No description provided for @deviceEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前没有其他活跃设备。'**
+  String get deviceEmpty;
+
+  /// No description provided for @deviceSessionEnded.
+  ///
+  /// In zh, this message translates to:
+  /// **'这台设备的登录状态已结束，请重新登录。'**
+  String get deviceSessionEnded;
 
   /// No description provided for @loginDeveloperSectionTitle.
   ///
@@ -1273,6 +1993,498 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'“{itemTitle}”正在准备中。'**
   String profileItemSelected(String itemTitle);
+
+  /// No description provided for @accountSocialBindTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'绑定{providerName}'**
+  String accountSocialBindTitle(String providerName);
+
+  /// No description provided for @accountSocialRebindTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'换绑{providerName}'**
+  String accountSocialRebindTitle(String providerName);
+
+  /// No description provided for @accountSocialMingmingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭陪你守好账号'**
+  String get accountSocialMingmingTitle;
+
+  /// No description provided for @accountSocialMingmingBindMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'先授权{providerName}，再验证当前手机号。完成后，它会成为这个 Memento Med 账号的新登录方式。'**
+  String accountSocialMingmingBindMessage(String providerName);
+
+  /// No description provided for @accountSocialMingmingRebindMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'先授权新的{providerName}账号，再验证当前手机号。验证完成前，原来的登录方式不会改变。'**
+  String accountSocialMingmingRebindMessage(String providerName);
+
+  /// No description provided for @accountSocialAuthorizationStep.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号授权'**
+  String get accountSocialAuthorizationStep;
+
+  /// No description provided for @accountSocialPhoneVerificationStep.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机验证'**
+  String get accountSocialPhoneVerificationStep;
+
+  /// No description provided for @accountSocialAuthorizationTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'授权第三方账号'**
+  String get accountSocialAuthorizationTitle;
+
+  /// No description provided for @accountSocialAuthorizationDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'将打开{providerName}完成 OAuth2 授权，授权本身不会立即修改账号绑定。'**
+  String accountSocialAuthorizationDescription(String providerName);
+
+  /// No description provided for @accountSocialAuthorizationCompleted.
+  ///
+  /// In zh, this message translates to:
+  /// **'{providerName}授权已完成，请继续验证当前手机号。'**
+  String accountSocialAuthorizationCompleted(String providerName);
+
+  /// No description provided for @accountSocialAuthorizeAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'授权{providerName}账号'**
+  String accountSocialAuthorizeAction(String providerName);
+
+  /// No description provided for @accountSocialAuthorizeAnotherAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新授权{providerName}账号'**
+  String accountSocialAuthorizeAnotherAction(String providerName);
+
+  /// No description provided for @accountSocialPhoneVerificationTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证当前手机号'**
+  String get accountSocialPhoneVerificationTitle;
+
+  /// No description provided for @accountSocialPhoneVerificationDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码将发送到当前账号已绑定的手机号，仅用于确认是你本人操作。'**
+  String get accountSocialPhoneVerificationDescription;
+
+  /// No description provided for @accountSocialCurrentPhone.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前绑定手机号  {maskedPhoneNumber}'**
+  String accountSocialCurrentPhone(String maskedPhoneNumber);
+
+  /// No description provided for @accountSocialConfirmBindAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证并完成绑定'**
+  String get accountSocialConfirmBindAction;
+
+  /// No description provided for @accountSocialConfirmRebindAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证并完成换绑'**
+  String get accountSocialConfirmRebindAction;
+
+  /// No description provided for @accountSocialAuthorizationSuccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号授权完成，请继续验证手机号。'**
+  String get accountSocialAuthorizationSuccess;
+
+  /// No description provided for @accountSocialAuthorizationFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号授权没有完成，请重试。'**
+  String get accountSocialAuthorizationFailed;
+
+  /// No description provided for @accountSocialPhoneAndCodeRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入短信验证码。'**
+  String get accountSocialPhoneAndCodeRequired;
+
+  /// No description provided for @accountSocialBindingSuccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'新的登录方式已绑定。'**
+  String get accountSocialBindingSuccess;
+
+  /// No description provided for @accountSocialBindingFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'绑定没有完成，请检查验证码后重试。'**
+  String get accountSocialBindingFailed;
+
+  /// No description provided for @legalDocumentsSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'协议与隐私'**
+  String get legalDocumentsSectionTitle;
+
+  /// No description provided for @legalDocumentsSectionDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看 Memento Med 的服务边界、信息处理规则和你的个人信息权利。'**
+  String get legalDocumentsSectionDescription;
+
+  /// No description provided for @userServiceAgreementTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户服务协议'**
+  String get userServiceAgreementTitle;
+
+  /// No description provided for @privacyPolicyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'隐私政策'**
+  String get privacyPolicyTitle;
+
+  /// No description provided for @legalEffectiveDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'生效日期：2026 年 8 月 16 日'**
+  String get legalEffectiveDate;
+
+  /// No description provided for @legalLastUpdated.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近更新：2026 年 8 月 16 日'**
+  String get legalLastUpdated;
+
+  /// No description provided for @legalSummaryTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'先看重点'**
+  String get legalSummaryTitle;
+
+  /// No description provided for @privacyMingmingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭认真保管你的学习档案'**
+  String get privacyMingmingTitle;
+
+  /// No description provided for @privacyMingmingMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'只为账号安全、学习同步和个性化复习处理必要信息；不会读取通讯录，也不会把第三方账号密码交给 Memento Med。'**
+  String get privacyMingmingMessage;
+
+  /// No description provided for @privacySummary.
+  ///
+  /// In zh, this message translates to:
+  /// **'你可以查看、更正或申请删除个人信息，也可以撤回非必要授权。医疗学习资料可能具有敏感性，请不要上传能够识别真实患者身份的内容。'**
+  String get privacySummary;
+
+  /// No description provided for @privacySectionInformationTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'1. 我们处理哪些信息'**
+  String get privacySectionInformationTitle;
+
+  /// No description provided for @privacySectionInformationBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号与登录信息：手机号的加密或摘要结果、第三方平台账号标识、登录方式、账号状态和令牌状态。\n个人资料：昵称、头像、医学学习阶段和主攻科室。\n学习数据：词卡、练习、复习计划、记忆算法选择、答题表现和学习进度。\n设备与安全信息：随机生成的应用安装标识、设备型号、操作系统、应用版本、登录时间、网络地址及安全日志。我们不读取设备硬件序列号。'**
+  String get privacySectionInformationBody;
+
+  /// No description provided for @privacySectionPurposeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'2. 信息使用目的'**
+  String get privacySectionPurposeTitle;
+
+  /// No description provided for @privacySectionPurposeBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'我们使用上述信息创建并保护账号、同步多端学习进度、生成符合科室与学习阶段的复习安排、发现异常登录、处理反馈，以及履行适用法律法规要求。不会将个人信息用于与这些目的无关的营销画像。'**
+  String get privacySectionPurposeBody;
+
+  /// No description provided for @privacySectionPermissionsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'3. 系统权限'**
+  String get privacySectionPermissionsTitle;
+
+  /// No description provided for @privacySectionPermissionsBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'只有在你主动上传头像时，应用才会请求相册或相机权限。拒绝这些权限不会影响词汇学习、练习等基本功能。位置、通讯录、麦克风等权限如在未来功能中确有必要，我们会在调用前另行说明并请求授权。'**
+  String get privacySectionPermissionsBody;
+
+  /// No description provided for @privacySectionPartnersTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'4. 第三方与受托处理'**
+  String get privacySectionPartnersTitle;
+
+  /// No description provided for @privacySectionPartnersBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录时，Apple、支付宝、微信或 QQ 依据你的选择完成身份授权；Memento Med 不会获得这些平台的登录密码。阿里云可受托提供短信验证码和对象存储服务。我们只向服务商提供完成对应功能所必需的信息，并通过配置、访问控制和合同要求限制其用途。'**
+  String get privacySectionPartnersBody;
+
+  /// No description provided for @privacySectionAiTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'5. AI 与医疗学习内容'**
+  String get privacySectionAiTitle;
+
+  /// No description provided for @privacySectionAiBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'当你主动使用 AI 辅助学习或病情分析功能时，相关输入可能被发送给已明确告知的模型服务商进行处理。正式启用前，我们会展示单独说明并在必要时取得单独同意。请先去除姓名、证件号、住院号、联系方式、面部图像等可识别患者的信息。AI 输出仅供学习参考，不构成诊断、处方或临床决策。'**
+  String get privacySectionAiBody;
+
+  /// No description provided for @privacySectionStorageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'6. 存储、期限与安全'**
+  String get privacySectionStorageTitle;
+
+  /// No description provided for @privacySectionStorageBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'我们在实现处理目的所需的最短期限内保存信息。验证码短期有效，登录令牌按安全策略自动失效；注销或删除申请完成后，将删除或匿名化不再需要的数据，但法律法规要求保留的安全日志除外。我们采用传输加密、字段加密或摘要、访问控制、可信设备和审计日志等措施降低风险。'**
+  String get privacySectionStorageBody;
+
+  /// No description provided for @privacySectionRightsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'7. 你的个人信息权利'**
+  String get privacySectionRightsTitle;
+
+  /// No description provided for @privacySectionRightsBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'你可以在“我的—账号与安全”查看和更正资料、管理登录方式和设备，也可以申请查阅、复制、更正、补充、删除个人信息，撤回同意或注销账号。暂未提供页面入口的事项，可通过联系邮箱提交申请；我们会核验身份并在合理期限内处理。'**
+  String get privacySectionRightsBody;
+
+  /// No description provided for @privacySectionMinorsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'8. 未成年人保护'**
+  String get privacySectionMinorsTitle;
+
+  /// No description provided for @privacySectionMinorsBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'Memento Med 主要面向医学生、规培生和医疗从业学习者，并非专门面向儿童。不满十四周岁的用户应在监护人同意和指导下使用；如发现未经监护人同意处理了儿童信息，请联系我们删除。'**
+  String get privacySectionMinorsBody;
+
+  /// No description provided for @privacySectionChangesTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'9. 政策更新与联系'**
+  String get privacySectionChangesTitle;
+
+  /// No description provided for @privacySectionChangesBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'处理目的、信息种类或共享对象发生实质变化时，我们会通过应用内提示等显著方式告知，并在法律要求时重新取得同意。个人信息保护、投诉或账号注销问题可发送至 zengxiangruiit@gmail.com，网站为 mingmingzeng.com。正式上线前，运营主体和注册地址将按实际登记信息更新。'**
+  String get privacySectionChangesBody;
+
+  /// No description provided for @termsMingmingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭陪你学习，也帮你守住边界'**
+  String get termsMingmingTitle;
+
+  /// No description provided for @termsMingmingMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'Memento Med 是医学学习工具，不替代执业医师判断。遇到真实患者问题，请遵循所在机构制度和专业规范。'**
+  String get termsMingmingMessage;
+
+  /// No description provided for @termsSummary.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用本服务即表示你同意遵守本协议。一个自然人应维护一个 Memento Med 账号，但可以绑定多个合法持有的登录方式。'**
+  String get termsSummary;
+
+  /// No description provided for @termsSectionScopeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'1. 服务内容与适用范围'**
+  String get termsSectionScopeTitle;
+
+  /// No description provided for @termsSectionScopeBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'Memento Med 提供医学英语词汇、间隔复习、临床与药物计算练习、规培工具及计划中的 AI 学习辅助能力。具体功能以应用当前展示为准，测试或开发功能可能调整、暂停或下线。'**
+  String get termsSectionScopeBody;
+
+  /// No description provided for @termsSectionAccountTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'2. 账号注册与安全'**
+  String get termsSectionAccountTitle;
+
+  /// No description provided for @termsSectionAccountBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'你应提供本人合法控制的手机号或第三方账号，并妥善保护验证码、设备和登录凭证。一个人可在同一系统账号下绑定 Apple、支付宝、微信、QQ 等多种登录方式，不应通过不同方式重复创建或转让账号。发现异常设备或未经授权操作时，请立即退出相关设备并联系我们。'**
+  String get termsSectionAccountBody;
+
+  /// No description provided for @termsSectionMedicalTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'3. 医学教育服务边界'**
+  String get termsSectionMedicalTitle;
+
+  /// No description provided for @termsSectionMedicalBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'词汇释义、公式、题目、复习建议和病例分析仅用于教育与训练，可能存在遗漏或错误，不构成医疗诊断、治疗建议、处方、检验或影像结论。临床使用前必须由具备相应资质的人员结合指南、药品说明书、机构流程和患者实际情况独立核验。'**
+  String get termsSectionMedicalBody;
+
+  /// No description provided for @termsSectionAiTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'4. AI 辅助功能'**
+  String get termsSectionAiTitle;
+
+  /// No description provided for @termsSectionAiBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 可能生成不准确、过时或不完整的内容。你不得将其作为紧急医疗处置或唯一临床依据，也不得输入患者可识别信息、国家秘密或无权处理的数据。高风险结论应由专业人员复核。'**
+  String get termsSectionAiBody;
+
+  /// No description provided for @termsSectionConductTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'5. 使用规范与患者隐私'**
+  String get termsSectionConductTitle;
+
+  /// No description provided for @termsSectionConductBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'不得利用服务实施违法活动、攻击系统、绕过安全验证、批量抓取内容、冒用他人身份或侵犯知识产权。录入病例与影像前应完成合法授权和充分去标识化；因违规上传、传播或使用患者信息产生的责任由行为人依法承担。'**
+  String get termsSectionConductBody;
+
+  /// No description provided for @termsSectionIntellectualPropertyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'6. 知识产权'**
+  String get termsSectionIntellectualPropertyTitle;
+
+  /// No description provided for @termsSectionIntellectualPropertyBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'Memento Med、铭铭形象、界面设计、程序和自制学习内容的相关权利归其合法权利人所有。用户依法保留对其合法上传内容的权利，并仅授予我们为提供、同步和保护服务所必需的处理权限。'**
+  String get termsSectionIntellectualPropertyBody;
+
+  /// No description provided for @termsSectionAvailabilityTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'7. 服务变更、费用与可用性'**
+  String get termsSectionAvailabilityTitle;
+
+  /// No description provided for @termsSectionAvailabilityBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'我们会合理维护服务，但网络、第三方平台、维护或不可抗力可能造成短暂中断。新增收费功能会在购买前明确价格、期限和退款规则，不会因本协议直接产生未告知的收费。'**
+  String get termsSectionAvailabilityBody;
+
+  /// No description provided for @termsSectionTerminationTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'8. 暂停、终止与注销'**
+  String get termsSectionTerminationTitle;
+
+  /// No description provided for @termsSectionTerminationBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'违反法律、本协议或危害账号与系统安全时，我们可采取提醒、限制功能、退出设备、暂停或终止账号等必要措施。你可以申请注销账号；完成身份核验并处理法定留存事项后，我们将按隐私政策处理相关数据。'**
+  String get termsSectionTerminationBody;
+
+  /// No description provided for @termsSectionLiabilityTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'9. 责任与争议处理'**
+  String get termsSectionLiabilityTitle;
+
+  /// No description provided for @termsSectionLiabilityBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'我们对因故意或重大过失、违法处理个人信息等依法应承担的责任不作不当排除。因使用未经核验的学习或 AI 内容直接作出临床决定造成的风险，应由实际决策者依法律和专业规范承担。争议应先友好协商；协商不成的，按中华人民共和国法律向有管辖权的人民法院处理。'**
+  String get termsSectionLiabilityBody;
+
+  /// No description provided for @termsSectionChangesTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'10. 协议更新与联系'**
+  String get termsSectionChangesTitle;
+
+  /// No description provided for @termsSectionChangesBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'重大变化会通过应用内显著提示告知；继续使用前需要重新同意的，我们会再次征求你的选择。服务、投诉或账号问题请联系 zengxiangruiit@gmail.com，网站为 mingmingzeng.com。'**
+  String get termsSectionChangesBody;
+
+  /// No description provided for @loginAgreementLead.
+  ///
+  /// In zh, this message translates to:
+  /// **'我已阅读并同意'**
+  String get loginAgreementLead;
+
+  /// No description provided for @loginAgreementAnd.
+  ///
+  /// In zh, this message translates to:
+  /// **'和'**
+  String get loginAgreementAnd;
+
+  /// No description provided for @loginAgreementConsentRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先阅读并同意用户服务协议和隐私政策。'**
+  String get loginAgreementConsentRequired;
+
+  /// No description provided for @slideCaptchaMingmingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭的安全拼图'**
+  String get slideCaptchaMingmingTitle;
+
+  /// No description provided for @slideCaptchaInstruction.
+  ///
+  /// In zh, this message translates to:
+  /// **'拖动铭铭拼图，把她送回正确的位置。'**
+  String get slideCaptchaInstruction;
+
+  /// No description provided for @slideCaptchaDragHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'按住铭铭向右滑动'**
+  String get slideCaptchaDragHint;
+
+  /// No description provided for @slideCaptchaRetryMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'还差一点，铭铭换了一个新位置。'**
+  String get slideCaptchaRetryMessage;
+
+  /// No description provided for @slideCaptchaRefreshTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'换一张拼图'**
+  String get slideCaptchaRefreshTooltip;
+
+  /// No description provided for @slideCaptchaAccessibilityLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'拖动铭铭拼图完成安全验证'**
+  String get slideCaptchaAccessibilityLabel;
 }
 
 class _AppLocalizationsDelegate
