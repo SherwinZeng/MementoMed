@@ -27,6 +27,9 @@ import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermReposit
 @Service
 @Transactional(readOnly = true)
 public class VocabularyQueryApplicationService {
+    private static final int DEFAULT_PAGE_SIZE = 100;
+    private static final int MAX_PAGE_SIZE = 100;
+
     private final MedicalTermRepository termRepository;
     private final MessageLocalizer messageLocalizer;
 
@@ -84,6 +87,39 @@ public class VocabularyQueryApplicationService {
     }
 
     /**
+     * Lists enabled medical terms in one department using a stable page token.
+     *
+     * @param departmentCode stable medical department code
+     * @param pageSize requested page size, capped at 100
+     * @param pageToken opaque next-page token returned by the previous request
+     * @return paged medical term views
+     */
+    public MedicalTermPage listEnabledTermsByDepartmentPage(
+            String departmentCode,
+            Integer pageSize,
+            String pageToken
+    ) {
+        MedicalDepartment department = MedicalDepartment.fromCode(requireNotBlank(
+                departmentCode,
+                "departmentCode"
+        ));
+        int normalizedPageSize = normalizePageSize(pageSize);
+        int offset = parsePageToken(pageToken);
+        List<MedicalTermView> terms = termRepository
+                .findEnabledByDepartment(department, offset, normalizedPageSize + 1)
+                .stream()
+                .map(term -> MedicalTermView.from(term, messageLocalizer))
+                .toList();
+
+        boolean hasMore = terms.size() > normalizedPageSize;
+        List<MedicalTermView> pageItems = hasMore
+                ? terms.subList(0, normalizedPageSize)
+                : terms;
+        String nextPageToken = hasMore ? String.valueOf(offset + normalizedPageSize) : "";
+        return new MedicalTermPage(pageItems, normalizedPageSize, nextPageToken, hasMore);
+    }
+
+    /**
      * Finds a medical vocabulary term by its identifier.
      *
      * @param termId vocabulary term identifier
@@ -120,5 +156,30 @@ public class VocabularyQueryApplicationService {
             throw new IllegalArgumentException(fieldName + " must not be blank");
         }
         return normalizedValue;
+    }
+
+    private static int normalizePageSize(Integer pageSize) {
+        if (pageSize == null) {
+            return DEFAULT_PAGE_SIZE;
+        }
+        if (pageSize <= 0) {
+            throw new IllegalArgumentException("pageSize must be positive");
+        }
+        return Math.min(pageSize, MAX_PAGE_SIZE);
+    }
+
+    private static int parsePageToken(String pageToken) {
+        if (pageToken == null || pageToken.isBlank()) {
+            return 0;
+        }
+        try {
+            int offset = Integer.parseInt(pageToken.strip());
+            if (offset < 0) {
+                throw new IllegalArgumentException("pageToken must not be negative");
+            }
+            return offset;
+        } catch (NumberFormatException ex) {
+            throw new IllegalArgumentException("pageToken must be a valid offset", ex);
+        }
     }
 }

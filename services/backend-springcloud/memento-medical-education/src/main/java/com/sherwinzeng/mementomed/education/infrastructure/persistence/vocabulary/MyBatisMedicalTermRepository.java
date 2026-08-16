@@ -53,6 +53,28 @@ public class MyBatisMedicalTermRepository implements MedicalTermRepository {
     }
 
     @Override
+    public List<MedicalTerm> findEnabledByDepartment(MedicalDepartment department, int offset, int limit) {
+        Objects.requireNonNull(department, "department must not be null");
+        if (offset < 0) {
+            throw new IllegalArgumentException("offset must not be negative");
+        }
+        if (limit <= 0) {
+            throw new IllegalArgumentException("limit must be positive");
+        }
+
+        LambdaQueryWrapper<MedicalTermEntity> queryWrapper = new LambdaQueryWrapper<MedicalTermEntity>()
+                .eq(MedicalTermEntity::getDepartmentCode, department.code())
+                .eq(MedicalTermEntity::getEnabled, Boolean.TRUE)
+                .orderByAsc(MedicalTermEntity::getDifficultyCode)
+                .orderByAsc(MedicalTermEntity::getEnglishTerm)
+                .last("LIMIT " + limit + " OFFSET " + offset);
+        return termMapper.selectList(queryWrapper)
+                .stream()
+                .map(MedicalTermPersistenceConverter::toDomain)
+                .toList();
+    }
+
+    @Override
     public MedicalTerm save(MedicalTerm term) {
         Objects.requireNonNull(term, "term must not be null");
 

@@ -30,6 +30,32 @@ public interface MedicalTermRepository {
     List<MedicalTerm> findEnabledByDepartment(MedicalDepartment department);
 
     /**
+     * Lists enabled terms in a medical department with offset pagination.
+     *
+     * <p>The default implementation keeps tests and lightweight adapters simple. Production
+     * persistence adapters should override this method so large departments are not loaded in full.
+     * The application layer asks for one extra row to decide whether more terms exist.</p>
+     *
+     * @param department medical department classification
+     * @param offset zero-based offset
+     * @param limit maximum number of terms to return
+     * @return enabled vocabulary terms in the department page
+     */
+    default List<MedicalTerm> findEnabledByDepartment(MedicalDepartment department, int offset, int limit) {
+        if (offset < 0) {
+            throw new IllegalArgumentException("offset must not be negative");
+        }
+        if (limit <= 0) {
+            throw new IllegalArgumentException("limit must be positive");
+        }
+        return findEnabledByDepartment(department)
+                .stream()
+                .skip(offset)
+                .limit(limit)
+                .toList();
+    }
+
+    /**
      * Persists a medical vocabulary term.
      *
      * @param term medical term aggregate

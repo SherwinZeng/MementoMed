@@ -61,6 +61,21 @@ class MyBatisMedicalTermRepositoryTest {
     }
 
     @Test
+    void listsEnabledTermsByMedicalDepartmentPage() {
+        termMapper.selectedEntities = List.of(myocardialInfarctionEntity());
+
+        List<MedicalTerm> terms = repository.findEnabledByDepartment(
+                MedicalDepartment.CARDIOVASCULAR_MEDICINE,
+                100,
+                101
+        );
+
+        assertThat(terms).hasSize(1);
+        assertThat(terms.get(0).englishTerm()).isEqualTo("myocardial infarction");
+        assertThat(termMapper.selectListCalled).isTrue();
+    }
+
+    @Test
     void insertsMedicalTermWhenIdDoesNotExist() {
         termMapper.selectedEntity = null;
         MedicalTerm term = newCardiovascularTerm();

@@ -5,6 +5,8 @@ import java.util.List;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.sherwinzeng.mementomed.common.application.i18n.MessageLocalizer;
 import com.sherwinzeng.mementomed.education.application.vocabulary.MedicalDepartmentOption;
 import com.sherwinzeng.mementomed.education.application.vocabulary.MedicalTermDifficultyOption;
+import com.sherwinzeng.mementomed.education.application.vocabulary.MedicalTermPage;
 import com.sherwinzeng.mementomed.education.application.vocabulary.MedicalTermView;
 import com.sherwinzeng.mementomed.education.application.vocabulary.VocabularyQueryApplicationService;
 import com.sherwinzeng.mementomed.common.interfaces.rest.ApiResponse;
@@ -91,6 +94,43 @@ public class VocabularyController {
     ) {
         return ApiResponse.success(
                 vocabularyQueryApplicationService.listEnabledTermsByDepartment(departmentCode),
+                successMessage()
+        );
+    }
+
+    /**
+     * Lists enabled medical terms by department with pagination.
+     *
+     * @param departmentCode stable medical department code
+     * @param pageSize number of terms requested, capped at 100
+     * @param pageToken next-page token returned by the previous request
+     * @return enabled medical terms page
+     */
+    @GetMapping("/terms/page")
+    @Operation(
+            summary = "List enabled medical terms by department page",
+            description = "Returns up to 100 enabled medical English terms for one department."
+    )
+    public ApiResponse<MedicalTermPage> listTermsByDepartmentPage(
+            @Parameter(description = "Medical department code", example = "cardiovascular_medicine")
+            @RequestParam
+            @NotBlank
+            String departmentCode,
+            @Parameter(description = "Page size, max 100", example = "100")
+            @RequestParam(defaultValue = "100")
+            @Min(1)
+            @Max(100)
+            Integer pageSize,
+            @Parameter(description = "Next page token", example = "100")
+            @RequestParam(defaultValue = "")
+            String pageToken
+    ) {
+        return ApiResponse.success(
+                vocabularyQueryApplicationService.listEnabledTermsByDepartmentPage(
+                        departmentCode,
+                        pageSize,
+                        pageToken
+                ),
                 successMessage()
         );
     }

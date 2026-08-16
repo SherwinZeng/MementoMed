@@ -81,6 +81,32 @@ class VocabularyQueryApplicationServiceTest {
     }
 
     @Test
+    void listsEnabledMedicalTermsByDepartmentPage() {
+        for (long index = 1; index <= 125; index++) {
+            termRepository.save(newCardiovascularTerm(2000L + index, "cardiovascular term " + index));
+        }
+
+        MedicalTermPage firstPage = applicationService.listEnabledTermsByDepartmentPage(
+                "cardiovascular_medicine",
+                100,
+                ""
+        );
+        MedicalTermPage secondPage = applicationService.listEnabledTermsByDepartmentPage(
+                "cardiovascular_medicine",
+                100,
+                firstPage.nextPageToken()
+        );
+
+        assertThat(firstPage.items()).hasSize(100);
+        assertThat(firstPage.pageSize()).isEqualTo(100);
+        assertThat(firstPage.hasMore()).isTrue();
+        assertThat(firstPage.nextPageToken()).isEqualTo("100");
+        assertThat(secondPage.items()).hasSize(25);
+        assertThat(secondPage.hasMore()).isFalse();
+        assertThat(secondPage.nextPageToken()).isEmpty();
+    }
+
+    @Test
     void findsMedicalTermDetailById() {
         termRepository.save(newCardiovascularTerm());
 
@@ -106,9 +132,13 @@ class VocabularyQueryApplicationServiceTest {
     }
 
     private MedicalTerm newCardiovascularTerm() {
+        return newCardiovascularTerm(2001L, "myocardial infarction");
+    }
+
+    private MedicalTerm newCardiovascularTerm(Long termId, String englishTerm) {
         return MedicalTerm.create(
-                2001L,
-                "myocardial infarction",
+                termId,
+                englishTerm,
                 "myocardial necrosis caused by ischemia",
                 "A common cardiovascular emergency term.",
                 "mai-uh-KAAR-dee-uhl in-FARK-shun",
