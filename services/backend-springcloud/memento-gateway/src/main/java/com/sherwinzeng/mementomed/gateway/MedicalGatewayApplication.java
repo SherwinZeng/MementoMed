@@ -10,6 +10,8 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.Environment;
 
+import com.sherwinzeng.mementomed.common.logging.MementoLogContext;
+
 /**
  * Bootstrap entrypoint for the Memento Med API gateway.
  *
@@ -29,7 +31,7 @@ public class MedicalGatewayApplication {
         String localBaseUrl = "http://localhost:" + port;
         String externalBaseUrl = "http://" + ip + ":" + port;
 
-        log.info("\n----------------------------------------------------------\n\t"
+        log.info("{}\n----------------------------------------------------------\n\t"
                 + "Memento Med Gateway is running!\n\t"
                 + "Application: \t" + applicationName + "\n\t"
                 + "Team: \t\tsherwinzeng\n\t"
@@ -42,6 +44,7 @@ public class MedicalGatewayApplication {
                 + "Health: \t" + localBaseUrl + "/actuator/health\n\t"
                 + "Nacos: \thttp://127.0.0.1:8080/index.html\n"
                 + "----------------------------------------------------------\n"
-                + "========== sherwinzeng · Memento Med 网关服务启动成功 ==========");
+                + "========== sherwinzeng · Memento Med 网关服务启动成功 ==========",
+                MementoLogContext.LOG_TITLE);
     }
 }

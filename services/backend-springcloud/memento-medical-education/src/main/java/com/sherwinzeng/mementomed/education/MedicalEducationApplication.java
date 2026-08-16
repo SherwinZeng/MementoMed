@@ -10,6 +10,8 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.Environment;
 
+import com.sherwinzeng.mementomed.common.logging.MementoLogContext;
+
 /**
  * Bootstrap entrypoint for the Memento Med medical education service.
  *
@@ -35,7 +37,7 @@ public class MedicalEducationApplication {
         String openApiUrl = localBaseUrl
             + normalizeUrlPath(env.getProperty("springdoc.api-docs.path", "/v3/api-docs"));
 
-        log.info("\n----------------------------------------------------------\n\t"
+        log.info("{}\n----------------------------------------------------------\n\t"
             + "Memento Med Medical Education is running!\n\t"
             + "Application: \t" + applicationName + "\n\t"
             + "Team: \t\tsherwinzeng\n\t"
@@ -48,7 +50,8 @@ public class MedicalEducationApplication {
             + "Health: \t" + localBaseUrl + "/actuator/health\n\t"
             + "Nacos: \thttp://127.0.0.1:8080/index.html\n"
             + "----------------------------------------------------------\n"
-            + "========== sherwinzeng · Memento Med 医学学习服务启动成功 ==========");
+            + "========== sherwinzeng · Memento Med 医学学习服务启动成功 ==========",
+            MementoLogContext.LOG_TITLE);
     }
 
     private static String normalizeContextPath(String contextPath) {

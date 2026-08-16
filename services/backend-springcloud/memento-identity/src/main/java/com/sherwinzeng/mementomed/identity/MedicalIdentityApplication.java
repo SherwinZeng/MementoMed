@@ -10,6 +10,8 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.Environment;
 
+import com.sherwinzeng.mementomed.common.logging.MementoLogContext;
+
 /**
  * Bootstrap entrypoint for the Memento Med identity service.
  *
@@ -34,7 +36,7 @@ public class MedicalIdentityApplication {
         String openApiUrl = localBaseUrl
                 + normalizeUrlPath(env.getProperty("springdoc.api-docs.path", "/v3/api-docs"));
 
-        log.info("\n----------------------------------------------------------\n\t"
+        log.info("{}\n----------------------------------------------------------\n\t"
                 + "Memento Med Identity is running!\n\t"
                 + "Application: \t" + applicationName + "\n\t"
                 + "Team: \t\tsherwinzeng\n\t"
@@ -47,11 +49,15 @@ public class MedicalIdentityApplication {
                 + "Health: \t" + localBaseUrl + "/actuator/health\n\t"
                 + "Phone SMS Code: \t" + localBaseUrl + "/api/v1/identity/auth/phone/sms-code\n\t"
                 + "Phone SMS Login: \t" + localBaseUrl + "/api/v1/identity/auth/phone/login\n\t"
+                + "Social Phone Binding: \t" + localBaseUrl + "/api/v1/identity/auth/phone/social-binding\n\t"
                 + "Alipay Sandbox Login: \t" + localBaseUrl + "/api/v1/identity/auth/alipay/sandbox-login\n\t"
+                + "Apple Login: \t" + localBaseUrl + "/api/v1/identity/auth/apple/login\n\t"
                 + "Development Login: \t" + localBaseUrl + "/api/v1/identity/auth/dev-login\n\t"
+                + "Development Social Login: \t" + localBaseUrl + "/api/v1/identity/auth/dev-social-login\n\t"
                 + "Nacos: \thttp://127.0.0.1:8080/index.html\n"
                 + "----------------------------------------------------------\n"
-                + "========== sherwinzeng · Memento Med 身份认证服务启动成功 ==========");
+                + "========== sherwinzeng · Memento Med 身份认证服务启动成功 ==========",
+                MementoLogContext.LOG_TITLE);
     }
 
     private static String normalizeContextPath(String contextPath) {
