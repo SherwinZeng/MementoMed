@@ -28,8 +28,17 @@ public class RefreshTokenEntity {
     @TableField("token_id")
     private String tokenId;
 
+    @TableField("token_family_id")
+    private String tokenFamilyId;
+
     @TableField("token_hash")
     private String tokenHash;
+
+    @TableField("login_provider")
+    private String loginProvider;
+
+    @TableField("sandbox")
+    private Boolean sandbox;
 
     @TableField("client_type")
     private String clientType;

@@ -12,6 +12,11 @@ public enum SocialLoginStatus {
     PROVIDER_IDENTITY_VERIFIED("identity.auth.alipay.sandbox-login.verified"),
 
     /**
+     * A verified phone number must be attached before a local account can be issued.
+     */
+    PHONE_BINDING_REQUIRED("identity.auth.phone-binding.required"),
+
+    /**
      * Memento Med has issued its own login tokens for the verified provider identity.
      */
     APPLICATION_TOKEN_ISSUED("identity.auth.login.token-issued");

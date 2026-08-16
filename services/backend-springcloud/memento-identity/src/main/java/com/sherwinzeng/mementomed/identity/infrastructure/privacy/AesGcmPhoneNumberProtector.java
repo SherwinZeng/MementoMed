@@ -20,6 +20,7 @@ import org.springframework.util.StringUtils;
 
 import com.sherwinzeng.mementomed.identity.application.auth.SocialLoginException;
 import com.sherwinzeng.mementomed.identity.application.auth.phone.PhoneNumberProtector;
+import com.sherwinzeng.mementomed.identity.application.auth.phone.PhoneNumberRevealer;
 import com.sherwinzeng.mementomed.identity.domain.phone.PhoneNumber;
 import com.sherwinzeng.mementomed.identity.domain.phone.ProtectedPhoneNumber;
 
@@ -29,7 +30,7 @@ import com.sherwinzeng.mementomed.identity.domain.phone.ProtectedPhoneNumber;
  * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Component
-public class AesGcmPhoneNumberProtector implements PhoneNumberProtector {
+public class AesGcmPhoneNumberProtector implements PhoneNumberProtector, PhoneNumberRevealer {
     private static final String HASH_ALGORITHM = "SHA-256";
     private static final String AES_ALGORITHM = "AES";
     private static final String AES_GCM_TRANSFORMATION = "AES/GCM/NoPadding";
@@ -65,6 +66,45 @@ public class AesGcmPhoneNumberProtector implements PhoneNumberProtector {
                 hashPhoneNumber(phoneNumber, pepper),
                 encryptPhoneNumber(phoneNumber.value(), encryptionKey)
         );
+    }
+
+    /**
+     * Decrypts a phone number for an authorized internal identity workflow.
+     *
+     * @param encryptedPhoneNumber encrypted phone number from identity storage
+     * @return validated normalized phone number
+     */
+    @Override
+    public PhoneNumber reveal(String encryptedPhoneNumber) {
+        String encryptedValue = requireText(encryptedPhoneNumber, "encrypted phone number");
+        byte[] encryptionKey = resolveAesKey(requireText(
+                properties.getProviderIdEncryptionKey(),
+                "IDENTITY_PROVIDER_ID_ENCRYPTION_KEY"
+        ));
+        try {
+            byte[] storagePayload = Base64.getUrlDecoder().decode(encryptedValue);
+            if (storagePayload.length <= AES_GCM_IV_BYTES) {
+                throw new GeneralSecurityException("Encrypted phone number payload is incomplete.");
+            }
+            byte[] iv = new byte[AES_GCM_IV_BYTES];
+            byte[] encryptedPayload = new byte[storagePayload.length - AES_GCM_IV_BYTES];
+            ByteBuffer buffer = ByteBuffer.wrap(storagePayload);
+            buffer.get(iv);
+            buffer.get(encryptedPayload);
+            Cipher cipher = Cipher.getInstance(AES_GCM_TRANSFORMATION);
+            cipher.init(
+                    Cipher.DECRYPT_MODE,
+                    new SecretKeySpec(encryptionKey, AES_ALGORITHM),
+                    new GCMParameterSpec(AES_GCM_TAG_BITS, iv)
+            );
+            return PhoneNumber.from(new String(cipher.doFinal(encryptedPayload), StandardCharsets.UTF_8));
+        } catch (GeneralSecurityException | IllegalArgumentException ex) {
+            throw new SocialLoginException(
+                    "IDENTITY_PHONE_RECOVERY_FAILED",
+                    "Stored phone number could not be recovered.",
+                    ex
+            );
+        }
     }
 
     private String hashPhoneNumber(PhoneNumber phoneNumber, String pepper) {

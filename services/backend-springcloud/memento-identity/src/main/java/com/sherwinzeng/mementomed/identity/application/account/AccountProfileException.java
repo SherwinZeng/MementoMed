@@ -20,6 +20,18 @@ public class AccountProfileException extends RuntimeException {
     }
 
     /**
+     * Creates an account profile exception while retaining the infrastructure failure.
+     *
+     * @param code stable response code
+     * @param message human-readable failure message
+     * @param cause underlying failure
+     */
+    public AccountProfileException(String code, String message, Throwable cause) {
+        super(message, cause);
+        this.code = code;
+    }
+
+    /**
      * Returns the stable response code.
      *
      * @return stable response code

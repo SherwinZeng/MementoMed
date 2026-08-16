@@ -14,6 +14,7 @@ import com.sherwinzeng.mementomed.common.interfaces.rest.ApiResponse;
 import com.sherwinzeng.mementomed.identity.application.auth.phone.PhoneSmsCodeResult;
 import com.sherwinzeng.mementomed.identity.application.auth.phone.PhoneSmsLoginApplicationService;
 import com.sherwinzeng.mementomed.identity.application.auth.phone.PhoneSmsLoginResult;
+import com.sherwinzeng.mementomed.identity.application.auth.binding.SocialPhoneBindingApplicationService;
 import com.sherwinzeng.mementomed.identity.interfaces.rest.auth.common.IdentityLoginTokenResponse;
 
 /**
@@ -27,13 +28,16 @@ import com.sherwinzeng.mementomed.identity.interfaces.rest.auth.common.IdentityL
 public class PhoneAuthController {
     private final PhoneSmsLoginApplicationService phoneSmsLoginApplicationService;
     private final MessageLocalizer messageLocalizer;
+    private final SocialPhoneBindingApplicationService socialPhoneBindingApplicationService;
 
     @Autowired
     public PhoneAuthController(
             PhoneSmsLoginApplicationService phoneSmsLoginApplicationService,
+            SocialPhoneBindingApplicationService socialPhoneBindingApplicationService,
             MessageLocalizer messageLocalizer
     ) {
         this.phoneSmsLoginApplicationService = phoneSmsLoginApplicationService;
+        this.socialPhoneBindingApplicationService = socialPhoneBindingApplicationService;
         this.messageLocalizer = messageLocalizer;
     }
 
@@ -73,6 +77,27 @@ public class PhoneAuthController {
             @Valid @RequestBody PhoneSmsLoginRequest request
     ) {
         PhoneSmsLoginResult result = phoneSmsLoginApplicationService.login(request.toCommand());
+        return ApiResponse.success(
+                IdentityLoginTokenResponse.fromPhoneSms(result, messageLocalizer),
+                messageLocalizer.resolve("api.response.success")
+        );
+    }
+
+    /**
+     * Completes first social login by verifying and binding the canonical phone number.
+     *
+     * @param request social phone binding request
+     * @return issued Memento Med login tokens
+     */
+    @PostMapping("/social-binding")
+    @Operation(
+            summary = "Complete first social login phone binding",
+            description = "Consumes a social binding ticket and template-100004 SMS code before issuing tokens."
+    )
+    public ApiResponse<IdentityLoginTokenResponse> completeSocialBinding(
+            @Valid @RequestBody SocialPhoneBindingRequest request
+    ) {
+        PhoneSmsLoginResult result = socialPhoneBindingApplicationService.complete(request.toCommand());
         return ApiResponse.success(
                 IdentityLoginTokenResponse.fromPhoneSms(result, messageLocalizer),
                 messageLocalizer.resolve("api.response.success")

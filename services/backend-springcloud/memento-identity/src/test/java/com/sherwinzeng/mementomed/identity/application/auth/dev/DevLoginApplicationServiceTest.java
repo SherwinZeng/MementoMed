@@ -10,8 +10,10 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 
+import com.sherwinzeng.mementomed.identity.application.auth.FixedLoginTokenIssuer;
 import com.sherwinzeng.mementomed.identity.application.auth.LoginTokenIssuer;
 import com.sherwinzeng.mementomed.identity.application.auth.SocialLoginException;
+import com.sherwinzeng.mementomed.identity.application.auth.TestAuthenticatedSessionFactory;
 import com.sherwinzeng.mementomed.identity.domain.auth.IdentityClientType;
 import com.sherwinzeng.mementomed.identity.domain.auth.IssuedLoginTokens;
 import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenRepository;
@@ -63,8 +65,16 @@ class DevLoginApplicationServiceTest {
         InMemoryRefreshTokenRepository refreshTokenRepository = new InMemoryRefreshTokenRepository();
         DevLoginApplicationService service = createService(identityUserRepository, refreshTokenRepository, true);
 
-        DevLoginResult firstResult = service.login(new DevLoginCommand(IdentityClientType.APP, null, null));
-        DevLoginResult secondResult = service.login(new DevLoginCommand(IdentityClientType.APP, null, null));
+        DevLoginResult firstResult = service.login(new DevLoginCommand(
+                IdentityClientType.APP,
+                "ios-simulator",
+                "iPhone Simulator"
+        ));
+        DevLoginResult secondResult = service.login(new DevLoginCommand(
+                IdentityClientType.APP,
+                "ios-simulator",
+                "iPhone Simulator"
+        ));
 
         assertThat(firstResult.newUser()).isTrue();
         assertThat(secondResult.newUser()).isFalse();
@@ -94,26 +104,14 @@ class DevLoginApplicationServiceTest {
             RefreshTokenRepository refreshTokenRepository,
             boolean enabled
     ) {
-        LoginTokenIssuer loginTokenIssuer = (user, principal, clientType, issuedAt) -> new IssuedLoginTokens(
-                "Bearer",
-                "access-token",
-                "refresh-token-" + issuedAt.toEpochMilli(),
-                "refresh-token-id-" + issuedAt.toEpochMilli(),
-                "refresh-token-hash-" + issuedAt.toEpochMilli(),
-                7200L,
-                2592000L,
-                issuedAt,
-                issuedAt.plusSeconds(7200L),
-                issuedAt.plusSeconds(2592000L)
-        );
+        LoginTokenIssuer loginTokenIssuer = new FixedLoginTokenIssuer();
         DevLoginProperties properties = new DevLoginProperties();
         properties.setEnabled(enabled);
         properties.setPublicUserId("usr_dev_mingming");
         properties.setDisplayName("Memento Med Dev Learner");
         return new DevLoginApplicationService(
                 identityUserRepository,
-                refreshTokenRepository,
-                loginTokenIssuer,
+                TestAuthenticatedSessionFactory.create(loginTokenIssuer, refreshTokenRepository),
                 properties
         );
     }
@@ -163,7 +161,10 @@ class DevLoginApplicationServiceTest {
                     (long) refreshTokenSessions.size() + 1L,
                     refreshTokenSession.userId(),
                     refreshTokenSession.tokenId(),
+                    refreshTokenSession.tokenFamilyId(),
                     refreshTokenSession.tokenHash(),
+                    refreshTokenSession.loginProvider(),
+                    refreshTokenSession.sandbox(),
                     refreshTokenSession.clientType(),
                     refreshTokenSession.deviceId(),
                     refreshTokenSession.deviceName(),
@@ -179,8 +180,30 @@ class DevLoginApplicationServiceTest {
         }
 
         @Override
+        public Optional<RefreshTokenSession> findByTokenHash(String tokenHash) {
+            return refreshTokenSessions.stream()
+                    .filter(session -> session.tokenHash().equals(tokenHash))
+                    .findFirst();
+        }
+
+        @Override
+        public boolean rotateActiveToken(String tokenHash, String replacementTokenId, Instant usedAt) {
+            return false;
+        }
+
+        @Override
+        public int revokeActiveTokenFamily(String tokenFamilyId, String revokeReason) {
+            return 0;
+        }
+
+        @Override
         public boolean revokeByTokenHash(String tokenHash, String revokeReason) {
             return false;
+        }
+
+        @Override
+        public int revokeActiveByUserIdAndDeviceId(Long userId, String deviceId, String revokeReason) {
+            return 0;
         }
     }
 }

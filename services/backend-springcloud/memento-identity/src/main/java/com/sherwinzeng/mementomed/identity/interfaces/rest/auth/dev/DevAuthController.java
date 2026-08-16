@@ -13,6 +13,8 @@ import com.sherwinzeng.mementomed.common.application.i18n.MessageLocalizer;
 import com.sherwinzeng.mementomed.common.interfaces.rest.ApiResponse;
 import com.sherwinzeng.mementomed.identity.application.auth.dev.DevLoginApplicationService;
 import com.sherwinzeng.mementomed.identity.application.auth.dev.DevLoginResult;
+import com.sherwinzeng.mementomed.identity.application.auth.dev.DevSocialLoginApplicationService;
+import com.sherwinzeng.mementomed.identity.application.auth.dev.DevSocialLoginResult;
 import com.sherwinzeng.mementomed.identity.interfaces.rest.auth.common.IdentityLoginTokenResponse;
 
 /**
@@ -25,14 +27,17 @@ import com.sherwinzeng.mementomed.identity.interfaces.rest.auth.common.IdentityL
 @Tag(name = "Development Authentication", description = "Development-only login APIs for Memento Med")
 public class DevAuthController {
     private final DevLoginApplicationService devLoginApplicationService;
+    private final DevSocialLoginApplicationService devSocialLoginApplicationService;
     private final MessageLocalizer messageLocalizer;
 
     @Autowired
     public DevAuthController(
             DevLoginApplicationService devLoginApplicationService,
+            DevSocialLoginApplicationService devSocialLoginApplicationService,
             MessageLocalizer messageLocalizer
     ) {
         this.devLoginApplicationService = devLoginApplicationService;
+        this.devSocialLoginApplicationService = devSocialLoginApplicationService;
         this.messageLocalizer = messageLocalizer;
     }
 
@@ -53,6 +58,27 @@ public class DevAuthController {
         DevLoginResult result = devLoginApplicationService.login(request.toCommand());
         return ApiResponse.success(
                 IdentityLoginTokenResponse.fromDevelopment(result, messageLocalizer),
+                messageLocalizer.resolve("api.response.success")
+        );
+    }
+
+    /**
+     * Simulates an external provider while enforcing production phone-binding rules.
+     *
+     * @param request development social login request
+     * @return authenticated response or one-time phone binding ticket
+     */
+    @PostMapping("/dev-social-login")
+    @Operation(
+            summary = "Simulate social login",
+            description = "Simulates Apple, WeChat, or Alipay identity verification without bypassing phone binding."
+    )
+    public ApiResponse<IdentityLoginTokenResponse> devSocialLogin(
+            @Valid @RequestBody DevSocialLoginRequest request
+    ) {
+        DevSocialLoginResult result = devSocialLoginApplicationService.login(request.toCommand());
+        return ApiResponse.success(
+                IdentityLoginTokenResponse.fromDevelopmentSocial(result, messageLocalizer),
                 messageLocalizer.resolve("api.response.success")
         );
     }

@@ -13,10 +13,16 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 
+import com.sherwinzeng.mementomed.identity.application.auth.FixedLoginTokenIssuer;
 import com.sherwinzeng.mementomed.identity.application.auth.LoginTokenIssuer;
+import com.sherwinzeng.mementomed.identity.application.auth.binding.IssuedSocialBindingTicket;
+import com.sherwinzeng.mementomed.identity.application.auth.binding.SocialBindingChallenge;
+import com.sherwinzeng.mementomed.identity.application.auth.binding.SocialBindingTicketStore;
 import com.sherwinzeng.mementomed.identity.application.auth.SocialLoginException;
+import com.sherwinzeng.mementomed.identity.application.auth.TestAuthenticatedSessionFactory;
 import com.sherwinzeng.mementomed.identity.domain.auth.IdentityClientType;
 import com.sherwinzeng.mementomed.identity.domain.auth.IssuedLoginTokens;
+import com.sherwinzeng.mementomed.identity.domain.auth.ProtectedSocialIdentity;
 import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenRepository;
 import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenSession;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginProvider;
@@ -63,6 +69,23 @@ class PhoneSmsLoginApplicationServiceTest {
     }
 
     /**
+     * Ensures first social login selects the dedicated phone binding template purpose.
+     */
+    @Test
+    void sendSmsCodeShouldUseBindingPurposeForSocialOnboarding() {
+        Fixture fixture = createFixture();
+
+        fixture.service.sendSmsCode(new PhoneSmsCodeCommand(
+                "13800138000",
+                true,
+                PhoneVerificationPurpose.BIND_PHONE,
+                "binding-ticket"
+        ));
+
+        assertThat(fixture.sender.sentPurposes).containsExactly(PhoneVerificationPurpose.BIND_PHONE);
+    }
+
+    /**
      * Ensures a valid SMS code creates a local user, binds the phone credential, and issues tokens.
      */
     @Test
@@ -98,31 +121,20 @@ class PhoneSmsLoginApplicationServiceTest {
         InMemoryRefreshTokenRepository refreshTokenRepository = new InMemoryRefreshTokenRepository();
         InMemoryPhoneVerificationCodeRepository codeRepository = new InMemoryPhoneVerificationCodeRepository();
         CapturingPhoneVerificationCodeSender sender = new CapturingPhoneVerificationCodeSender();
-        LoginTokenIssuer loginTokenIssuer = (user, principal, clientType, issuedAt) -> new IssuedLoginTokens(
-                "Bearer",
-                "access-token",
-                "refresh-token",
-                "refresh-token-id",
-                "refresh-token-hash",
-                7200L,
-                2592000L,
-                issuedAt,
-                issuedAt.plusSeconds(7200L),
-                issuedAt.plusSeconds(2592000L)
-        );
+        LoginTokenIssuer loginTokenIssuer = new FixedLoginTokenIssuer();
         PhoneSmsLoginProperties properties = new PhoneSmsLoginProperties();
         properties.setDebugCodeInResponse(true);
         properties.setDisplayName("Memento Med Phone Learner");
         PhoneSmsLoginApplicationService service = new PhoneSmsLoginApplicationService(
                 identityUserRepository,
                 phoneCredentialRepository,
-                refreshTokenRepository,
-                loginTokenIssuer,
+                TestAuthenticatedSessionFactory.create(loginTokenIssuer, refreshTokenRepository),
                 phoneNumber -> new ProtectedPhoneNumber("hash-" + phoneNumber.nationalNumber(), "encrypted-phone"),
                 codeRepository,
                 sender,
                 () -> "usr_phone_001",
-                properties
+                properties,
+                new StubSocialBindingTicketStore()
         );
         return new Fixture(
                 service,
@@ -191,6 +203,14 @@ class PhoneSmsLoginApplicationServiceTest {
         }
 
         @Override
+        public Optional<PhoneCredential> findByUserId(Long userId) {
+            return phoneCredentials.stream()
+                    .filter(phoneCredential -> phoneCredential.userId().equals(userId))
+                    .filter(PhoneCredential::verified)
+                    .findFirst();
+        }
+
+        @Override
         public boolean existsByUserId(Long userId) {
             return phoneCredentials.stream()
                     .anyMatch(phoneCredential -> phoneCredential.userId().equals(userId) && phoneCredential.verified());
@@ -224,7 +244,10 @@ class PhoneSmsLoginApplicationServiceTest {
                     (long) refreshTokenSessions.size() + 1L,
                     refreshTokenSession.userId(),
                     refreshTokenSession.tokenId(),
+                    refreshTokenSession.tokenFamilyId(),
                     refreshTokenSession.tokenHash(),
+                    refreshTokenSession.loginProvider(),
+                    refreshTokenSession.sandbox(),
                     refreshTokenSession.clientType(),
                     refreshTokenSession.deviceId(),
                     refreshTokenSession.deviceName(),
@@ -240,8 +263,30 @@ class PhoneSmsLoginApplicationServiceTest {
         }
 
         @Override
+        public Optional<RefreshTokenSession> findByTokenHash(String tokenHash) {
+            return refreshTokenSessions.stream()
+                    .filter(session -> session.tokenHash().equals(tokenHash))
+                    .findFirst();
+        }
+
+        @Override
+        public boolean rotateActiveToken(String tokenHash, String replacementTokenId, Instant usedAt) {
+            return false;
+        }
+
+        @Override
+        public int revokeActiveTokenFamily(String tokenFamilyId, String revokeReason) {
+            return 0;
+        }
+
+        @Override
         public boolean revokeByTokenHash(String tokenHash, String revokeReason) {
             return false;
+        }
+
+        @Override
+        public int revokeActiveByUserIdAndDeviceId(Long userId, String deviceId, String revokeReason) {
+            return 0;
         }
     }
 
@@ -276,10 +321,46 @@ class PhoneSmsLoginApplicationServiceTest {
 
     private static final class CapturingPhoneVerificationCodeSender implements PhoneVerificationCodeSender {
         private final List<String> sentCodes = new ArrayList<>();
+        private final List<PhoneVerificationPurpose> sentPurposes = new ArrayList<>();
 
         @Override
-        public void send(PhoneNumber phoneNumber, String verificationCode, String phoneNumberHash) {
+        public void send(
+                PhoneNumber phoneNumber,
+                String verificationCode,
+                String phoneNumberHash,
+                PhoneVerificationPurpose purpose
+        ) {
             sentCodes.add(verificationCode);
+            sentPurposes.add(purpose);
+        }
+    }
+
+    private static final class StubSocialBindingTicketStore implements SocialBindingTicketStore {
+        private final SocialBindingChallenge challenge = new SocialBindingChallenge(
+                SocialLoginProvider.ALIPAY,
+                new ProtectedSocialIdentity("provider-hash", "provider-encrypted"),
+                true,
+                null,
+                null,
+                IdentityClientType.APP,
+                null,
+                null,
+                null
+        );
+
+        @Override
+        public IssuedSocialBindingTicket issue(SocialBindingChallenge challenge, Duration ttl) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public Optional<SocialBindingChallenge> find(String rawTicket) {
+            return "binding-ticket".equals(rawTicket) ? Optional.of(challenge) : Optional.empty();
+        }
+
+        @Override
+        public Optional<SocialBindingChallenge> consume(String rawTicket) {
+            return Optional.empty();
         }
     }
 }

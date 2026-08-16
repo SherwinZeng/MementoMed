@@ -13,6 +13,8 @@ import com.sherwinzeng.mementomed.common.application.i18n.MessageLocalizer;
 import com.sherwinzeng.mementomed.common.interfaces.rest.ApiResponse;
 import com.sherwinzeng.mementomed.identity.application.auth.session.LogoutApplicationService;
 import com.sherwinzeng.mementomed.identity.application.auth.session.LogoutResult;
+import com.sherwinzeng.mementomed.identity.application.auth.session.TokenRefreshApplicationService;
+import com.sherwinzeng.mementomed.identity.application.auth.session.TokenRefreshResult;
 
 /**
  * REST APIs for Memento Med login session lifecycle.
@@ -24,15 +26,39 @@ import com.sherwinzeng.mementomed.identity.application.auth.session.LogoutResult
 @Tag(name = "Authentication Session", description = "Login session logout and token lifecycle APIs for Memento Med")
 public class AuthSessionController {
     private final LogoutApplicationService logoutApplicationService;
+    private final TokenRefreshApplicationService tokenRefreshApplicationService;
     private final MessageLocalizer messageLocalizer;
 
     @Autowired
     public AuthSessionController(
             LogoutApplicationService logoutApplicationService,
+            TokenRefreshApplicationService tokenRefreshApplicationService,
             MessageLocalizer messageLocalizer
     ) {
         this.logoutApplicationService = logoutApplicationService;
+        this.tokenRefreshApplicationService = tokenRefreshApplicationService;
         this.messageLocalizer = messageLocalizer;
+    }
+
+    /**
+     * Rotates the current refresh token and issues a replacement token pair.
+     *
+     * @param request refresh token rotation request
+     * @return newly issued token pair
+     */
+    @PostMapping("/token/refresh")
+    @Operation(
+            summary = "Refresh application tokens",
+            description = "Consumes the supplied refresh token once and returns a rotated token pair."
+    )
+    public ApiResponse<TokenRefreshResponse> refresh(
+            @Valid @RequestBody TokenRefreshRequest request
+    ) {
+        TokenRefreshResult result = tokenRefreshApplicationService.refresh(request.toCommand());
+        return ApiResponse.success(
+                TokenRefreshResponse.from(result),
+                messageLocalizer.resolve("identity.auth.refresh-token.success")
+        );
     }
 
     /**

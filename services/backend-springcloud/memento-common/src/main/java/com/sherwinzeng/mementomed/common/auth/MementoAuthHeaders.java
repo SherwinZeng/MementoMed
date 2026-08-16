@@ -12,6 +12,7 @@ public final class MementoAuthHeaders {
     public static final String USER_ID = "X-Memento-User-Id";
     public static final String PUBLIC_USER_ID = "X-Memento-Public-User-Id";
     public static final String SESSION_ID = "X-Memento-Session-Id";
+    public static final String DEVICE_ID = "X-Memento-Device-Id";
     public static final String CLIENT_TYPE = "X-Memento-Client-Type";
     public static final String LOGIN_PROVIDER = "X-Memento-Login-Provider";
 

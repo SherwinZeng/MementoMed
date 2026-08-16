@@ -1,6 +1,10 @@
 package com.sherwinzeng.mementomed.identity.application.auth.session;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
+
+import java.time.Instant;
+import java.util.Optional;
 
 import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenRepository;
 import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenSession;
@@ -18,7 +22,10 @@ class LogoutApplicationServiceTest {
     @Test
     void logoutShouldRevokeRefreshTokenByHash() {
         InMemoryRefreshTokenRepository refreshTokenRepository = new InMemoryRefreshTokenRepository();
-        LogoutApplicationService service = new LogoutApplicationService(refreshTokenRepository);
+        LogoutApplicationService service = new LogoutApplicationService(
+                refreshTokenRepository,
+                mock(ActiveAccessSessionRegistry.class)
+        );
 
         LogoutResult result = service.logout(new LogoutCommand("refresh-token-value", LogoutScope.CURRENT_DEVICE));
 
@@ -36,7 +43,10 @@ class LogoutApplicationServiceTest {
     @Test
     void logoutShouldAcceptBlankRefreshToken() {
         InMemoryRefreshTokenRepository refreshTokenRepository = new InMemoryRefreshTokenRepository();
-        LogoutApplicationService service = new LogoutApplicationService(refreshTokenRepository);
+        LogoutApplicationService service = new LogoutApplicationService(
+                refreshTokenRepository,
+                mock(ActiveAccessSessionRegistry.class)
+        );
 
         LogoutResult result = service.logout(new LogoutCommand(" ", LogoutScope.CURRENT_DEVICE));
 
@@ -56,11 +66,31 @@ class LogoutApplicationServiceTest {
         }
 
         @Override
+        public Optional<RefreshTokenSession> findByTokenHash(String tokenHash) {
+            return Optional.empty();
+        }
+
+        @Override
+        public boolean rotateActiveToken(String tokenHash, String replacementTokenId, Instant usedAt) {
+            return false;
+        }
+
+        @Override
+        public int revokeActiveTokenFamily(String tokenFamilyId, String revokeReason) {
+            return 0;
+        }
+
+        @Override
         public boolean revokeByTokenHash(String tokenHash, String revokeReason) {
             this.called = true;
             this.tokenHash = tokenHash;
             this.revokeReason = revokeReason;
             return true;
+        }
+
+        @Override
+        public int revokeActiveByUserIdAndDeviceId(Long userId, String deviceId, String revokeReason) {
+            return 0;
         }
     }
 }

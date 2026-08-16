@@ -10,11 +10,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
-import com.sherwinzeng.mementomed.identity.application.auth.LoginTokenIssuer;
 import com.sherwinzeng.mementomed.identity.application.auth.SocialLoginException;
+import com.sherwinzeng.mementomed.identity.application.auth.binding.SocialBindingTicketStore;
+import com.sherwinzeng.mementomed.identity.application.auth.session.AuthenticatedSessionApplicationService;
 import com.sherwinzeng.mementomed.identity.domain.auth.IssuedLoginTokens;
-import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenRepository;
-import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenSession;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginPrincipal;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginProvider;
 import com.sherwinzeng.mementomed.identity.domain.phone.PhoneCredential;
@@ -37,36 +36,42 @@ public class PhoneSmsLoginApplicationService {
 
     private final IdentityUserRepository identityUserRepository;
     private final PhoneCredentialRepository phoneCredentialRepository;
-    private final RefreshTokenRepository refreshTokenRepository;
-    private final LoginTokenIssuer loginTokenIssuer;
+    private final AuthenticatedSessionApplicationService authenticatedSessionService;
     private final PhoneNumberProtector phoneNumberProtector;
     private final PhoneVerificationCodeRepository verificationCodeRepository;
     private final PhoneVerificationCodeSender verificationCodeSender;
     private final PublicUserIdGenerator publicUserIdGenerator;
     private final PhoneSmsLoginProperties properties;
+    private final SocialBindingTicketStore socialBindingTicketStore;
     private final SecureRandom secureRandom = new SecureRandom();
 
     @Autowired
     public PhoneSmsLoginApplicationService(
             IdentityUserRepository identityUserRepository,
             PhoneCredentialRepository phoneCredentialRepository,
-            RefreshTokenRepository refreshTokenRepository,
-            LoginTokenIssuer loginTokenIssuer,
+            AuthenticatedSessionApplicationService authenticatedSessionService,
             PhoneNumberProtector phoneNumberProtector,
             PhoneVerificationCodeRepository verificationCodeRepository,
             PhoneVerificationCodeSender verificationCodeSender,
             PublicUserIdGenerator publicUserIdGenerator,
-            PhoneSmsLoginProperties properties
+            PhoneSmsLoginProperties properties,
+            SocialBindingTicketStore socialBindingTicketStore
     ) {
         this.identityUserRepository = Objects.requireNonNull(identityUserRepository, "identityUserRepository must not be null");
         this.phoneCredentialRepository = Objects.requireNonNull(phoneCredentialRepository, "phoneCredentialRepository must not be null");
-        this.refreshTokenRepository = Objects.requireNonNull(refreshTokenRepository, "refreshTokenRepository must not be null");
-        this.loginTokenIssuer = Objects.requireNonNull(loginTokenIssuer, "loginTokenIssuer must not be null");
+        this.authenticatedSessionService = Objects.requireNonNull(
+                authenticatedSessionService,
+                "authenticatedSessionService must not be null"
+        );
         this.phoneNumberProtector = Objects.requireNonNull(phoneNumberProtector, "phoneNumberProtector must not be null");
         this.verificationCodeRepository = Objects.requireNonNull(verificationCodeRepository, "verificationCodeRepository must not be null");
         this.verificationCodeSender = Objects.requireNonNull(verificationCodeSender, "verificationCodeSender must not be null");
         this.publicUserIdGenerator = Objects.requireNonNull(publicUserIdGenerator, "publicUserIdGenerator must not be null");
         this.properties = Objects.requireNonNull(properties, "properties must not be null");
+        this.socialBindingTicketStore = Objects.requireNonNull(
+                socialBindingTicketStore,
+                "socialBindingTicketStore must not be null"
+        );
     }
 
     /**
@@ -79,6 +84,10 @@ public class PhoneSmsLoginApplicationService {
         validateEnabled();
         PhoneNumber phoneNumber = normalizePhoneNumber(command.phoneNumber());
         ProtectedPhoneNumber protectedPhoneNumber = phoneNumberProtector.protect(phoneNumber);
+        PhoneVerificationPurpose purpose = command.purpose() == null
+                ? PhoneVerificationPurpose.LOGIN
+                : command.purpose();
+        validateVerificationPurpose(purpose, command.bindingTicket());
         if (!command.slideVerified()) {
             throw new SocialLoginException(
                     "PHONE_SLIDE_VERIFICATION_REQUIRED",
@@ -90,10 +99,20 @@ public class PhoneSmsLoginApplicationService {
         }
 
         String verificationCode = randomSmsCode();
-        verificationCodeSender.send(phoneNumber, verificationCode, protectedPhoneNumber.phoneNumberHash());
+        String verificationContext = verificationContext(
+                protectedPhoneNumber.phoneNumberHash(),
+                purpose,
+                command.bindingTicket()
+        );
+        verificationCodeSender.send(
+                phoneNumber,
+                verificationCode,
+                protectedPhoneNumber.phoneNumberHash(),
+                purpose
+        );
         Duration codeTtl = Duration.ofMinutes(properties.getCodeValidMinutes());
         Duration lockTtl = Duration.ofSeconds(properties.getSendIntervalSeconds());
-        verificationCodeRepository.saveSmsCode(protectedPhoneNumber.phoneNumberHash(), verificationCode, codeTtl);
+        verificationCodeRepository.saveSmsCode(verificationContext, verificationCode, codeTtl);
         verificationCodeRepository.lockSmsSend(protectedPhoneNumber.phoneNumberHash(), lockTtl);
         return new PhoneSmsCodeResult(
                 true,
@@ -131,19 +150,14 @@ public class PhoneSmsLoginApplicationService {
                 0,
                 0
         );
-        IssuedLoginTokens tokens = loginTokenIssuer.issue(
+        IssuedLoginTokens tokens = authenticatedSessionService.issue(
                 loginIdentity.user(),
                 principal,
                 command.clientType(),
+                command.deviceId(),
+                command.deviceName(),
                 loginTime
         );
-        refreshTokenRepository.save(RefreshTokenSession.issue(
-                loginIdentity.user().id(),
-                tokens,
-                command.clientType(),
-                command.deviceId(),
-                command.deviceName()
-        ));
         return PhoneSmsLoginResult.authenticated(principal, loginIdentity.user(), loginIdentity.newUser(), tokens);
     }
 
@@ -216,6 +230,33 @@ public class PhoneSmsLoginApplicationService {
         if (!StringUtils.hasText(value)) {
             throw new SocialLoginException(code, message);
         }
+    }
+
+    private void validateVerificationPurpose(PhoneVerificationPurpose purpose, String bindingTicket) {
+        if (purpose == PhoneVerificationPurpose.BIND_PHONE
+                && socialBindingTicketStore.find(bindingTicket).isEmpty()) {
+            throw new SocialLoginException(
+                    "SOCIAL_BINDING_TICKET_INVALID",
+                    "Social binding ticket is invalid or expired."
+            );
+        }
+        if (purpose == PhoneVerificationPurpose.VERIFY_BOUND_PHONE) {
+            throw new SocialLoginException(
+                    "PHONE_VERIFICATION_PURPOSE_UNAVAILABLE",
+                    "Existing phone verification must be requested from an authenticated account operation."
+            );
+        }
+    }
+
+    private String verificationContext(
+            String phoneNumberHash,
+            PhoneVerificationPurpose purpose,
+            String bindingTicket
+    ) {
+        if (purpose == PhoneVerificationPurpose.BIND_PHONE) {
+            return PhoneVerificationContext.socialBinding(phoneNumberHash, bindingTicket);
+        }
+        return PhoneVerificationContext.login(phoneNumberHash);
     }
 
     private String randomSmsCode() {

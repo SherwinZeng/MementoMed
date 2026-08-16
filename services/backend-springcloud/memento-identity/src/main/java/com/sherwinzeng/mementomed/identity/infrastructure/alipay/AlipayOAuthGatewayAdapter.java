@@ -4,7 +4,9 @@ import com.alipay.api.AlipayApiException;
 import com.alipay.api.AlipayClient;
 import com.alipay.api.DefaultAlipayClient;
 import com.alipay.api.request.AlipaySystemOauthTokenRequest;
+import com.alipay.api.request.AlipayUserInfoShareRequest;
 import com.alipay.api.response.AlipaySystemOauthTokenResponse;
+import com.alipay.api.response.AlipayUserInfoShareResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -66,13 +68,39 @@ public class AlipayOAuthGatewayAdapter implements AlipayOAuthGateway {
             );
         }
         log.info("Alipay sandbox login verified for provider={}", SocialLoginProvider.ALIPAY);
+        AlipayProfile profile = loadOptionalProfile(alipayClient, response.getAccessToken());
         return new SocialLoginPrincipal(
                 SocialLoginProvider.ALIPAY,
                 providerUserId,
                 properties.isSandbox(),
                 parseSeconds(response.getExpiresIn()),
-                parseSeconds(response.getReExpiresIn())
+                parseSeconds(response.getReExpiresIn()),
+                profile.displayName(),
+                profile.avatarUrl()
         );
+    }
+
+    private AlipayProfile loadOptionalProfile(AlipayClient alipayClient, String accessToken) {
+        if (!StringUtils.hasText(accessToken)) {
+            return AlipayProfile.empty();
+        }
+        try {
+            AlipayUserInfoShareResponse response = alipayClient.execute(
+                    new AlipayUserInfoShareRequest(),
+                    accessToken
+            );
+            if (response == null || !response.isSuccess()) {
+                log.info("Alipay profile information was not granted; account login will continue without profile data");
+                return AlipayProfile.empty();
+            }
+            String displayName = StringUtils.hasText(response.getNickName())
+                    ? response.getNickName()
+                    : response.getDisplayName();
+            return new AlipayProfile(displayName, response.getAvatar());
+        } catch (AlipayApiException exception) {
+            log.warn("Alipay profile lookup failed; account login will continue without profile data", exception);
+            return AlipayProfile.empty();
+        }
     }
 
     private AlipaySystemOauthTokenResponse executeTokenRequest(
@@ -130,5 +158,11 @@ public class AlipayOAuthGatewayAdapter implements AlipayOAuthGateway {
             return 0L;
         }
         return Long.parseLong(seconds);
+    }
+
+    private record AlipayProfile(String displayName, String avatarUrl) {
+        private static AlipayProfile empty() {
+            return new AlipayProfile(null, null);
+        }
     }
 }

@@ -22,6 +22,7 @@ import reactor.core.publisher.Mono;
 
 import com.sherwinzeng.mementomed.common.auth.MementoAuthHeaders;
 import com.sherwinzeng.mementomed.common.i18n.MementoLocaleHeaders;
+import com.sherwinzeng.mementomed.gateway.application.security.ActiveGatewaySessionVerifier;
 
 /**
  * Gateway filter that validates Memento Med access tokens and propagates trusted user headers.
@@ -36,17 +37,25 @@ import com.sherwinzeng.mementomed.common.i18n.MementoLocaleHeaders;
 public class GatewayTokenAuthenticationFilter implements GlobalFilter, Ordered {
     private static final String BEARER_PREFIX = "Bearer ";
     private static final int AUTH_FILTER_ORDER = -100;
+    public static final String ATTR_AUTH_USER_ID = "memento.gateway.auth.userId";
+    public static final String ATTR_AUTH_PUBLIC_USER_ID = "memento.gateway.auth.publicUserId";
+    public static final String ATTR_AUTH_SESSION_ID = "memento.gateway.auth.sessionId";
+    public static final String ATTR_AUTH_DEVICE_ID = "memento.gateway.auth.deviceId";
+    public static final String ATTR_AUTH_CLIENT_TYPE = "memento.gateway.auth.clientType";
+    public static final String ATTR_AUTH_LOGIN_PROVIDER = "memento.gateway.auth.loginProvider";
 
     private static final List<String> AUTH_HEADERS = List.of(
             MementoAuthHeaders.USER_ID,
             MementoAuthHeaders.PUBLIC_USER_ID,
             MementoAuthHeaders.SESSION_ID,
+            MementoAuthHeaders.DEVICE_ID,
             MementoAuthHeaders.CLIENT_TYPE,
             MementoAuthHeaders.LOGIN_PROVIDER
     );
 
     private final GatewayAuthProperties properties;
     private final GatewayTokenVerifier tokenVerifier;
+    private final ActiveGatewaySessionVerifier activeSessionVerifier;
     private final AntPathMatcher pathMatcher = new AntPathMatcher();
 
     /**
@@ -54,14 +63,20 @@ public class GatewayTokenAuthenticationFilter implements GlobalFilter, Ordered {
      *
      * @param properties gateway authentication properties
      * @param tokenVerifier access token verifier
+     * @param activeSessionVerifier active session projection verifier
      */
     @Autowired
     public GatewayTokenAuthenticationFilter(
             GatewayAuthProperties properties,
-            GatewayTokenVerifier tokenVerifier
+            GatewayTokenVerifier tokenVerifier,
+            ActiveGatewaySessionVerifier activeSessionVerifier
     ) {
         this.properties = Objects.requireNonNull(properties, "properties must not be null");
         this.tokenVerifier = Objects.requireNonNull(tokenVerifier, "tokenVerifier must not be null");
+        this.activeSessionVerifier = Objects.requireNonNull(
+                activeSessionVerifier,
+                "activeSessionVerifier must not be null"
+        );
     }
 
     /**
@@ -85,10 +100,23 @@ public class GatewayTokenAuthenticationFilter implements GlobalFilter, Ordered {
         try {
             String bearerToken = resolveBearerToken(forwardingRequest.getHeaders().getFirst(HttpHeaders.AUTHORIZATION));
             GatewayAuthenticatedUser authenticatedUser = tokenVerifier.verify(bearerToken);
-            ServerHttpRequest authenticatedRequest = forwardingRequest.mutate()
-                    .headers(headers -> applyAuthenticatedHeaders(headers, authenticatedUser))
-                    .build();
-            return chain.filter(forwardingExchange.mutate().request(authenticatedRequest).build());
+            return activeSessionVerifier.isActive(
+                    authenticatedUser.sessionId(),
+                    authenticatedUser.deviceId()
+            ).flatMap(active -> {
+                if (!active) {
+                    return unauthorized(
+                            forwardingExchange,
+                            "SESSION_REVOKED",
+                            "This login session has ended. Sign in again."
+                    );
+                }
+                applyAuthenticatedAttributes(forwardingExchange, authenticatedUser);
+                ServerHttpRequest authenticatedRequest = forwardingRequest.mutate()
+                        .headers(headers -> applyAuthenticatedHeaders(headers, authenticatedUser))
+                        .build();
+                return chain.filter(forwardingExchange.mutate().request(authenticatedRequest).build());
+            });
         } catch (GatewayAuthenticationException ex) {
             log.debug("Gateway rejected unauthenticated request. path={}, code={}",
                     forwardingRequest.getPath().pathWithinApplication().value(), ex.code());
@@ -146,8 +174,21 @@ public class GatewayTokenAuthenticationFilter implements GlobalFilter, Ordered {
         headers.set(MementoAuthHeaders.USER_ID, authenticatedUser.userId());
         headers.set(MementoAuthHeaders.PUBLIC_USER_ID, authenticatedUser.publicUserId());
         headers.set(MementoAuthHeaders.SESSION_ID, authenticatedUser.sessionId());
+        headers.set(MementoAuthHeaders.DEVICE_ID, authenticatedUser.deviceId());
         headers.set(MementoAuthHeaders.CLIENT_TYPE, authenticatedUser.clientType());
         headers.set(MementoAuthHeaders.LOGIN_PROVIDER, authenticatedUser.loginProvider());
+    }
+
+    private void applyAuthenticatedAttributes(
+            ServerWebExchange exchange,
+            GatewayAuthenticatedUser authenticatedUser
+    ) {
+        exchange.getAttributes().put(ATTR_AUTH_USER_ID, authenticatedUser.userId());
+        exchange.getAttributes().put(ATTR_AUTH_PUBLIC_USER_ID, authenticatedUser.publicUserId());
+        exchange.getAttributes().put(ATTR_AUTH_SESSION_ID, authenticatedUser.sessionId());
+        exchange.getAttributes().put(ATTR_AUTH_DEVICE_ID, authenticatedUser.deviceId());
+        exchange.getAttributes().put(ATTR_AUTH_CLIENT_TYPE, authenticatedUser.clientType());
+        exchange.getAttributes().put(ATTR_AUTH_LOGIN_PROVIDER, authenticatedUser.loginProvider());
     }
 
     private Mono<Void> unauthorized(ServerWebExchange exchange, String code, String message) {

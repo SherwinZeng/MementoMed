@@ -20,6 +20,8 @@ import org.springframework.stereotype.Component;
 import com.sherwinzeng.mementomed.identity.application.auth.LoginTokenIssuer;
 import com.sherwinzeng.mementomed.identity.domain.auth.IdentityClientType;
 import com.sherwinzeng.mementomed.identity.domain.auth.IssuedLoginTokens;
+import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenSession;
+import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginProvider;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginPrincipal;
 import com.sherwinzeng.mementomed.identity.domain.user.IdentityUser;
 
@@ -57,6 +59,7 @@ public class JwtLoginTokenIssuer implements LoginTokenIssuer {
             IdentityUser user,
             SocialLoginPrincipal principal,
             IdentityClientType clientType,
+            String deviceId,
             Instant issuedAt
     ) {
         Objects.requireNonNull(user, "user must not be null");
@@ -64,10 +67,64 @@ public class JwtLoginTokenIssuer implements LoginTokenIssuer {
         Objects.requireNonNull(clientType, "clientType must not be null");
         Objects.requireNonNull(issuedAt, "issuedAt must not be null");
 
+        return issueTokens(
+                user,
+                principal.provider(),
+                principal.sandbox(),
+                clientType,
+                deviceId,
+                issuedAt
+        );
+    }
+
+    /**
+     * Issues a rotated token pair while preserving the original login context.
+     *
+     * @param user local Memento Med user
+     * @param refreshTokenSession active refresh token session being rotated
+     * @param issuedAt issuing time
+     * @return newly issued access and refresh tokens
+     */
+    @Override
+    public IssuedLoginTokens renew(
+            IdentityUser user,
+            RefreshTokenSession refreshTokenSession,
+            Instant issuedAt
+    ) {
+        Objects.requireNonNull(user, "user must not be null");
+        Objects.requireNonNull(refreshTokenSession, "refreshTokenSession must not be null");
+        Objects.requireNonNull(issuedAt, "issuedAt must not be null");
+        return issueTokens(
+                user,
+                refreshTokenSession.loginProvider(),
+                refreshTokenSession.sandbox(),
+                refreshTokenSession.clientType(),
+                refreshTokenSession.deviceId(),
+                issuedAt
+        );
+    }
+
+    private IssuedLoginTokens issueTokens(
+            IdentityUser user,
+            SocialLoginProvider loginProvider,
+            boolean sandbox,
+            IdentityClientType clientType,
+            String deviceId,
+            Instant issuedAt
+    ) {
         Instant accessTokenExpiresAt = issuedAt.plus(properties.getAccessTokenTtl());
         Instant refreshTokenExpiresAt = issuedAt.plus(properties.getRefreshTokenTtl());
         String refreshTokenId = UUID.randomUUID().toString().replace("-", "");
-        String accessToken = encodeAccessToken(user, principal, clientType, refreshTokenId, issuedAt, accessTokenExpiresAt);
+        String accessToken = encodeAccessToken(
+                user,
+                loginProvider,
+                sandbox,
+                clientType,
+                deviceId,
+                refreshTokenId,
+                issuedAt,
+                accessTokenExpiresAt
+        );
         String refreshToken = refreshTokenId + "." + randomUrlSafeSecret();
         String refreshTokenHash = sha256(refreshToken);
 
@@ -77,6 +134,7 @@ public class JwtLoginTokenIssuer implements LoginTokenIssuer {
                 refreshToken,
                 refreshTokenId,
                 refreshTokenHash,
+                deviceId,
                 properties.getAccessTokenTtl().toSeconds(),
                 properties.getRefreshTokenTtl().toSeconds(),
                 issuedAt,
@@ -87,8 +145,10 @@ public class JwtLoginTokenIssuer implements LoginTokenIssuer {
 
     private String encodeAccessToken(
             IdentityUser user,
-            SocialLoginPrincipal principal,
+            SocialLoginProvider loginProvider,
+            boolean sandbox,
             IdentityClientType clientType,
+            String deviceId,
             String refreshTokenId,
             Instant issuedAt,
             Instant expiresAt
@@ -104,9 +164,10 @@ public class JwtLoginTokenIssuer implements LoginTokenIssuer {
                 .claim("public_user_id", user.publicUserId())
                 .claim("session_id", refreshTokenId)
                 .claim("display_name", user.displayName())
-                .claim("login_provider", principal.provider().name())
-                .claim("sandbox", principal.sandbox())
+                .claim("login_provider", loginProvider.name())
+                .claim("sandbox", sandbox)
                 .claim("client_type", clientType.name())
+                .claim("device_id", deviceId)
                 .build();
         return jwtEncoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();
     }

@@ -92,8 +92,8 @@ public record SocialAccount(
                 protectedIdentity.providerUserIdEncrypted(),
                 null,
                 null,
-                null,
-                null,
+                principal.providerDisplayName(),
+                principal.providerAvatarUrl(),
                 principal.sandbox(),
                 loginTime,
                 loginTime

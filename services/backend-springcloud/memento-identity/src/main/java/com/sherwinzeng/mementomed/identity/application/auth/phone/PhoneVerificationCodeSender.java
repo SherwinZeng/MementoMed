@@ -14,6 +14,12 @@ public interface PhoneVerificationCodeSender {
      * @param phoneNumber normalized phone number
      * @param verificationCode generated verification code
      * @param phoneNumberHash protected phone hash for privacy-safe logs
+     * @param purpose verification purpose used to choose an approved SMS template
      */
-    void send(PhoneNumber phoneNumber, String verificationCode, String phoneNumberHash);
+    void send(
+            PhoneNumber phoneNumber,
+            String verificationCode,
+            String phoneNumberHash,
+            PhoneVerificationPurpose purpose
+    );
 }

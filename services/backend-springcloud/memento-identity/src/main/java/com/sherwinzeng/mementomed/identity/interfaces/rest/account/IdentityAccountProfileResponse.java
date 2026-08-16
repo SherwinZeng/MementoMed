@@ -20,6 +20,8 @@ import com.sherwinzeng.mementomed.identity.application.account.IdentityAccountPr
  * @param phoneBound whether a phone credential is bound
  * @param trustedDeviceEnabled whether the current device is trusted
  * @param boundProviders provider bindings owned by the account
+ * @param clinicalTrainingStage optional clinical training stage code
+ * @param primaryDepartment optional primary medical department code
  */
 @Schema(description = "Current identity account profile response")
 public record IdentityAccountProfileResponse(
@@ -48,7 +50,13 @@ public record IdentityAccountProfileResponse(
         boolean trustedDeviceEnabled,
 
         @Schema(description = "Provider bindings owned by the account")
-        List<String> boundProviders
+        List<String> boundProviders,
+
+        @Schema(description = "Optional clinical training stage code", nullable = true)
+        String clinicalTrainingStage,
+
+        @Schema(description = "Optional primary medical department code", nullable = true)
+        String primaryDepartment
 ) {
     /**
      * Builds a REST response from the application profile read model.
@@ -66,7 +74,9 @@ public record IdentityAccountProfileResponse(
                 profile.lastLoginAt(),
                 profile.phoneBound(),
                 profile.trustedDeviceEnabled(),
-                profile.boundProviders()
+                profile.boundProviders(),
+                profile.clinicalTrainingStage(),
+                profile.primaryDepartment()
         );
     }
 }

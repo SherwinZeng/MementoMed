@@ -34,6 +34,9 @@ class GatewayTokenAuthenticationFilterTest {
                 properties,
                 token -> {
                     throw new AssertionError("Public paths must not verify tokens.");
+                },
+                (sessionId, deviceId) -> {
+                    throw new AssertionError("Public paths must not verify active sessions.");
                 }
         );
         MockServerWebExchange exchange = MockServerWebExchange.from(MockServerHttpRequest
@@ -57,7 +60,8 @@ class GatewayTokenAuthenticationFilterTest {
     void filterShouldRejectProtectedPathWithoutToken() {
         GatewayTokenAuthenticationFilter filter = new GatewayTokenAuthenticationFilter(
                 properties(),
-                token -> authenticatedUser()
+                token -> authenticatedUser(),
+                (sessionId, deviceId) -> Mono.just(true)
         );
         MockServerWebExchange exchange = MockServerWebExchange.from(MockServerHttpRequest
                 .get("/api/v1/medical-education/vocabulary/departments")
@@ -80,7 +84,10 @@ class GatewayTokenAuthenticationFilterTest {
                 token -> {
                     assertThat(token).isEqualTo("access-token");
                     return authenticatedUser();
-                }
+                },
+                (sessionId, deviceId) -> Mono.just(
+                        sessionId.equals("session_001") && deviceId.equals("dev_test_mobile")
+                )
         );
         MockServerWebExchange exchange = MockServerWebExchange.from(MockServerHttpRequest
                 .get("/api/v1/medical-education/vocabulary/departments")
@@ -97,9 +104,32 @@ class GatewayTokenAuthenticationFilterTest {
         assertThat(headers.getFirst(MementoAuthHeaders.USER_ID)).isEqualTo("10001");
         assertThat(headers.getFirst(MementoAuthHeaders.PUBLIC_USER_ID)).isEqualTo("usr_test_public");
         assertThat(headers.getFirst(MementoAuthHeaders.SESSION_ID)).isEqualTo("session_001");
+        assertThat(headers.getFirst(MementoAuthHeaders.DEVICE_ID)).isEqualTo("dev_test_mobile");
         assertThat(headers.getFirst(MementoAuthHeaders.CLIENT_TYPE)).isEqualTo("APP");
         assertThat(headers.getFirst(MementoAuthHeaders.LOGIN_PROVIDER)).isEqualTo("PHONE");
         assertThat(headers.getFirst(MementoLocaleHeaders.ACCEPT_LANGUAGE)).isEqualTo("en-US");
+    }
+
+    /**
+     * Ensures a remotely revoked session is rejected before the request reaches a microservice.
+     */
+    @Test
+    void filterShouldRejectRevokedActiveSession() {
+        GatewayTokenAuthenticationFilter filter = new GatewayTokenAuthenticationFilter(
+                properties(),
+                token -> authenticatedUser(),
+                (sessionId, deviceId) -> Mono.just(false)
+        );
+        MockServerWebExchange exchange = MockServerWebExchange.from(MockServerHttpRequest
+                .get("/api/v1/medical-education/vocabulary/departments")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer access-token")
+                .build());
+
+        StepVerifier.create(filter.filter(exchange, ignored -> Mono.empty()))
+                .verifyComplete();
+
+        assertThat(exchange.getResponse().getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED);
+        assertThat(readResponseBody(exchange)).contains("SESSION_REVOKED");
     }
 
     private GatewayAuthProperties properties() {
@@ -119,6 +149,7 @@ class GatewayTokenAuthenticationFilterTest {
                 "10001",
                 "usr_test_public",
                 "session_001",
+                "dev_test_mobile",
                 "APP",
                 "PHONE"
         );

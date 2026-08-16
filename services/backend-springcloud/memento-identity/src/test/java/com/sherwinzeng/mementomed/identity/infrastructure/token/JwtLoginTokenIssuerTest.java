@@ -58,6 +58,7 @@ class JwtLoginTokenIssuerTest {
                 user,
                 principal,
                 IdentityClientType.APP,
+                "dev_test_mobile",
                 issuedAt
         );
         Jwt decodedAccessToken = jwtDecoder.decode(tokens.accessToken());
@@ -67,6 +68,7 @@ class JwtLoginTokenIssuerTest {
         assertThat(decodedAccessToken.getClaimAsString("identity_user_id")).isEqualTo("10001");
         assertThat(decodedAccessToken.getClaimAsString("public_user_id")).isEqualTo("usr_test_public");
         assertThat(decodedAccessToken.getClaimAsString("session_id")).isEqualTo(tokens.refreshTokenId());
+        assertThat(decodedAccessToken.getClaimAsString("device_id")).isEqualTo("dev_test_mobile");
         assertThat(decodedAccessToken.getClaimAsString("login_provider")).isEqualTo("ALIPAY");
         assertThat(decodedAccessToken.hasClaim("provider_user_id")).isFalse();
         assertThat(tokens.refreshToken()).isNotBlank();

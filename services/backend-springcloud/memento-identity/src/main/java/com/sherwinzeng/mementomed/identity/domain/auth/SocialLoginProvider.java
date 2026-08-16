@@ -17,6 +17,21 @@ public enum SocialLoginProvider {
     ALIPAY,
 
     /**
+     * WeChat account authorization for mobile learners.
+     */
+    WECHAT,
+
+    /**
+     * QQ account authorization for learners who use Tencent identities.
+     */
+    QQ,
+
+    /**
+     * Sign in with Apple identity for iOS learners.
+     */
+    APPLE,
+
+    /**
      * Local development login for simulator and frontend integration.
      */
     DEV

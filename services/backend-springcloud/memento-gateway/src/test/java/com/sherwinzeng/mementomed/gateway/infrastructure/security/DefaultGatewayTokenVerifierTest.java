@@ -43,6 +43,7 @@ class DefaultGatewayTokenVerifierTest {
         assertThat(authenticatedUser.userId()).isEqualTo("10001");
         assertThat(authenticatedUser.publicUserId()).isEqualTo("usr_test_public");
         assertThat(authenticatedUser.sessionId()).isEqualTo("session_001");
+        assertThat(authenticatedUser.deviceId()).isEqualTo("dev_test_mobile");
         assertThat(authenticatedUser.clientType()).isEqualTo("APP");
         assertThat(authenticatedUser.loginProvider()).isEqualTo("PHONE");
     }
@@ -91,6 +92,7 @@ class DefaultGatewayTokenVerifierTest {
                         .claim("identity_user_id", "10001")
                         .claim("public_user_id", "usr_test_public")
                         .claim("session_id", "session_001")
+                        .claim("device_id", "dev_test_mobile")
                         .claim("client_type", "APP")
                         .claim("login_provider", "PHONE")
                         .build()

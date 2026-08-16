@@ -16,6 +16,8 @@ import java.util.List;
  * @param phoneBound whether a phone credential is bound
  * @param trustedDeviceEnabled whether the current device is trusted
  * @param boundProviders provider bindings owned by the account
+ * @param clinicalTrainingStage optional clinical training stage code
+ * @param primaryDepartment optional primary medical department code
  */
 public record IdentityAccountProfile(
         String publicUserId,
@@ -26,6 +28,8 @@ public record IdentityAccountProfile(
         Instant lastLoginAt,
         boolean phoneBound,
         boolean trustedDeviceEnabled,
-        List<String> boundProviders
+        List<String> boundProviders,
+        String clinicalTrainingStage,
+        String primaryDepartment
 ) {
 }

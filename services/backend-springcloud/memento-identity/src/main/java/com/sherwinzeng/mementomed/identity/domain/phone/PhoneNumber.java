@@ -61,4 +61,14 @@ public record PhoneNumber(String value) {
     public String nationalNumber() {
         return value.substring(CHINA_COUNTRY_CODE.length());
     }
+
+    /**
+     * Returns a privacy-safe national number for account confirmation screens.
+     *
+     * @return masked national mobile number
+     */
+    public String maskedNationalNumber() {
+        String nationalNumber = nationalNumber();
+        return nationalNumber.substring(0, 3) + "****" + nationalNumber.substring(7);
+    }
 }

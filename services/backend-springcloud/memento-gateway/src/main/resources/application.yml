@@ -4,6 +4,13 @@ server:
 spring:
   application:
     name: memento-gateway
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:mingmingzeng}
+      database: ${REDIS_DATABASE:1}
+      timeout: ${REDIS_TIMEOUT:3s}
   config:
     import:
       - optional:nacos:memento-gateway.yml?group=DEFAULT_GROUP&refreshEnabled=true
@@ -52,13 +59,18 @@ memento:
     auth:
       enabled: ${GATEWAY_TOKEN_AUTH_ENABLED:true}
       issuer: ${IDENTITY_TOKEN_ISSUER:memento-identity}
-      token-secret: ${IDENTITY_TOKEN_SECRET:}
+      token-secret: ${IDENTITY_TOKEN_SECRET:mingmingzeng-memento-med-identity-dev-secret-2026}
       permit-paths:
         - /actuator/**
         - /v3/api-docs/**
         - /swagger-ui/**
         - /swagger-ui.html
         - /api/v1/identity/auth/alipay/sandbox-login
+        - /api/v1/identity/auth/apple/login
         - /api/v1/identity/auth/dev-login
+        - /api/v1/identity/auth/dev-social-login
         - /api/v1/identity/auth/phone/sms-code
         - /api/v1/identity/auth/phone/login
+        - /api/v1/identity/auth/phone/social-binding
+        - /api/v1/identity/auth/token/refresh
+        - /api/v1/identity/auth/logout

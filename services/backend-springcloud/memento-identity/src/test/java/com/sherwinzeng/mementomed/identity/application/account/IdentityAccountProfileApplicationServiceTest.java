@@ -13,8 +13,14 @@ import org.junit.jupiter.api.Test;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialAccount;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialAccountRepository;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginProvider;
+import com.sherwinzeng.mementomed.identity.domain.device.IdentityDevice;
+import com.sherwinzeng.mementomed.identity.domain.device.IdentityDeviceRepository;
 import com.sherwinzeng.mementomed.identity.domain.phone.PhoneCredential;
 import com.sherwinzeng.mementomed.identity.domain.phone.PhoneCredentialRepository;
+import com.sherwinzeng.mementomed.identity.domain.profile.ClinicalTrainingStage;
+import com.sherwinzeng.mementomed.identity.domain.profile.MedicalLearnerProfile;
+import com.sherwinzeng.mementomed.identity.domain.profile.MedicalLearnerProfileRepository;
+import com.sherwinzeng.mementomed.identity.domain.profile.PrimaryMedicalDepartment;
 import com.sherwinzeng.mementomed.identity.domain.user.IdentityAccountStatus;
 import com.sherwinzeng.mementomed.identity.domain.user.IdentityUser;
 import com.sherwinzeng.mementomed.identity.domain.user.IdentityUserRepository;
@@ -69,7 +75,9 @@ class IdentityAccountProfileApplicationServiceTest {
         IdentityAccountProfileApplicationService service = new IdentityAccountProfileApplicationService(
                 identityUserRepository,
                 socialAccountRepository,
-                phoneCredentialRepository
+                phoneCredentialRepository,
+                new EmptyIdentityDeviceRepository(),
+                new InMemoryMedicalLearnerProfileRepository()
         );
 
         IdentityAccountProfile profile = service.getProfile(" usr_profile_001 ");
@@ -83,6 +91,49 @@ class IdentityAccountProfileApplicationServiceTest {
         assertThat(profile.phoneBound()).isTrue();
         assertThat(profile.trustedDeviceEnabled()).isFalse();
         assertThat(profile.boundProviders()).containsExactly("ALIPAY");
+        assertThat(profile.clinicalTrainingStage()).isNull();
+        assertThat(profile.primaryDepartment()).isNull();
+    }
+
+    /**
+     * Ensures personal information updates both the account nickname and medical learner profile.
+     */
+    @Test
+    void updateProfileShouldPersistMedicalLearnerAttributes() {
+        InMemoryIdentityUserRepository identityUserRepository = new InMemoryIdentityUserRepository();
+        identityUserRepository.save(new IdentityUser(
+                9L,
+                "usr_profile_update",
+                "Original learner",
+                null,
+                IdentityAccountStatus.ENABLED,
+                "PHONE",
+                Instant.parse("2026-08-16T02:00:00Z")
+        ));
+        InMemoryMedicalLearnerProfileRepository learnerProfileRepository =
+                new InMemoryMedicalLearnerProfileRepository();
+        IdentityAccountProfileApplicationService service = new IdentityAccountProfileApplicationService(
+                identityUserRepository,
+                new InMemorySocialAccountRepository(),
+                new InMemoryPhoneCredentialRepository(),
+                new EmptyIdentityDeviceRepository(),
+                learnerProfileRepository
+        );
+
+        IdentityAccountProfile updatedProfile = service.updateProfile(
+                "usr_profile_update",
+                null,
+                new UpdateIdentityAccountProfileCommand(
+                        "Sherwin",
+                        ClinicalTrainingStage.RESIDENT_PHYSICIAN,
+                        PrimaryMedicalDepartment.CARDIOVASCULAR_MEDICINE
+                )
+        );
+
+        assertThat(updatedProfile.displayName()).isEqualTo("Sherwin");
+        assertThat(updatedProfile.clinicalTrainingStage()).isEqualTo("resident_physician");
+        assertThat(updatedProfile.primaryDepartment()).isEqualTo("cardiovascular_medicine");
+        assertThat(learnerProfileRepository.findByUserId(9L)).isPresent();
     }
 
     /**
@@ -93,7 +144,9 @@ class IdentityAccountProfileApplicationServiceTest {
         IdentityAccountProfileApplicationService service = new IdentityAccountProfileApplicationService(
                 new InMemoryIdentityUserRepository(),
                 new InMemorySocialAccountRepository(),
-                new InMemoryPhoneCredentialRepository()
+                new InMemoryPhoneCredentialRepository(),
+                new EmptyIdentityDeviceRepository(),
+                new InMemoryMedicalLearnerProfileRepository()
         );
 
         assertThatThrownBy(() -> service.getProfile("usr_missing"))
@@ -126,6 +179,54 @@ class IdentityAccountProfileApplicationServiceTest {
         }
     }
 
+    private static final class EmptyIdentityDeviceRepository implements IdentityDeviceRepository {
+        @Override
+        public IdentityDevice save(IdentityDevice device) {
+            return device;
+        }
+
+        @Override
+        public Optional<IdentityDevice> findByUserIdAndInstallationIdHash(Long userId, String installationIdHash) {
+            return Optional.empty();
+        }
+
+        @Override
+        public Optional<IdentityDevice> findByPublicDeviceId(String publicDeviceId) {
+            return Optional.empty();
+        }
+
+        @Override
+        public List<IdentityDevice> findByUserId(Long userId) {
+            return List.of();
+        }
+    }
+
+    private static final class InMemoryMedicalLearnerProfileRepository
+            implements MedicalLearnerProfileRepository {
+        private MedicalLearnerProfile profile;
+
+        @Override
+        public Optional<MedicalLearnerProfile> findByUserId(Long userId) {
+            if (profile == null || !profile.userId().equals(userId)) {
+                return Optional.empty();
+            }
+            return Optional.of(profile);
+        }
+
+        @Override
+        public MedicalLearnerProfile save(MedicalLearnerProfile medicalLearnerProfile) {
+            profile = medicalLearnerProfile.id() == null
+                    ? new MedicalLearnerProfile(
+                            1L,
+                            medicalLearnerProfile.userId(),
+                            medicalLearnerProfile.clinicalTrainingStage(),
+                            medicalLearnerProfile.primaryMedicalDepartment()
+                    )
+                    : medicalLearnerProfile;
+            return profile;
+        }
+    }
+
     private static final class InMemorySocialAccountRepository implements SocialAccountRepository {
         private final List<SocialAccount> socialAccounts = new ArrayList<>();
 
@@ -143,6 +244,17 @@ class IdentityAccountProfileApplicationServiceTest {
         }
 
         @Override
+        public List<SocialAccount> findByProviderAndSandbox(
+                SocialLoginProvider provider,
+                boolean sandbox
+        ) {
+            return socialAccounts.stream()
+                    .filter(socialAccount -> socialAccount.provider() == provider)
+                    .filter(socialAccount -> socialAccount.sandbox() == sandbox)
+                    .toList();
+        }
+
+        @Override
         public List<SocialAccount> findByUserId(Long userId) {
             return socialAccounts.stream()
                     .filter(socialAccount -> socialAccount.userId().equals(userId))
@@ -150,10 +262,23 @@ class IdentityAccountProfileApplicationServiceTest {
         }
 
         @Override
+        public Optional<SocialAccount> findByUserIdAndProvider(Long userId, SocialLoginProvider provider) {
+            return socialAccounts.stream()
+                    .filter(socialAccount -> socialAccount.userId().equals(userId))
+                    .filter(socialAccount -> socialAccount.provider() == provider)
+                    .findFirst();
+        }
+
+        @Override
         public SocialAccount save(SocialAccount socialAccount) {
             socialAccounts.removeIf(existingSocialAccount -> existingSocialAccount.id().equals(socialAccount.id()));
             socialAccounts.add(socialAccount);
             return socialAccount;
+        }
+
+        @Override
+        public void deactivate(Long socialAccountId) {
+            socialAccounts.removeIf(socialAccount -> socialAccount.id().equals(socialAccountId));
         }
     }
 
@@ -164,6 +289,14 @@ class IdentityAccountProfileApplicationServiceTest {
         public Optional<PhoneCredential> findByPhoneNumberHash(String phoneNumberHash) {
             return phoneCredentials.stream()
                     .filter(phoneCredential -> phoneCredential.phoneNumberHash().equals(phoneNumberHash))
+                    .findFirst();
+        }
+
+        @Override
+        public Optional<PhoneCredential> findByUserId(Long userId) {
+            return phoneCredentials.stream()
+                    .filter(phoneCredential -> phoneCredential.userId().equals(userId))
+                    .filter(PhoneCredential::verified)
                     .findFirst();
         }
 

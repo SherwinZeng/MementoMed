@@ -1,4 +1,8 @@
 spring:
+  servlet:
+    multipart:
+      max-file-size: ${IDENTITY_AVATAR_MAX_FILE_SIZE:5MB}
+      max-request-size: ${IDENTITY_AVATAR_MAX_REQUEST_SIZE:6MB}
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://${IDENTITY_MYSQL_HOST:${MYSQL_HOST:127.0.0.1}}:${IDENTITY_MYSQL_PORT:${MYSQL_PORT:3306}}/${IDENTITY_MYSQL_DATABASE:memento_identity}?useUnicode=true&characterEncoding=utf8&connectionCollation=utf8mb4_0900_ai_ci&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
@@ -16,6 +20,19 @@ spring:
       password: ${REDIS_PASSWORD:mingmingzeng}
       database: ${REDIS_DATABASE:1}
       timeout: ${REDIS_TIMEOUT:3s}
+  rabbitmq:
+    host: ${RABBITMQ_HOST:127.0.0.1}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:memento_med}
+    password: ${RABBITMQ_PASSWORD:mingmingzeng}
+    virtual-host: ${RABBITMQ_VHOST:memento-med}
+    connection-timeout: ${RABBITMQ_CONNECTION_TIMEOUT:5s}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: ${RABBITMQ_LISTENER_PREFETCH:8}
 
 mybatis-plus:
   configuration:
@@ -28,16 +45,54 @@ mybatis-plus:
       logic-not-delete-value: 0
 
 memento:
+  aliyun:
+    access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
   identity:
+    social-binding:
+      ticket-ttl: ${IDENTITY_SOCIAL_BINDING_TICKET_TTL:5m}
+      redis-key-prefix: ${IDENTITY_SOCIAL_BINDING_REDIS_KEY_PREFIX:memento-med:identity:social-binding:}
+    messaging:
+      enabled: ${IDENTITY_MESSAGING_ENABLED:true}
+      domain-exchange: ${IDENTITY_DOMAIN_EVENT_EXCHANGE:memento.domain.events}
+      avatar-retirement-queue: ${IDENTITY_AVATAR_RETIREMENT_QUEUE:memento.identity.avatar-retirement}
+      avatar-retirement-routing-key: ${IDENTITY_AVATAR_RETIREMENT_ROUTING_KEY:identity.avatar.retirement-requested.v1}
+      retry-exchange: ${IDENTITY_RETRY_EXCHANGE:memento.identity.retry}
+      retry-queue: ${IDENTITY_AVATAR_RETRY_QUEUE:memento.identity.avatar-retirement.retry}
+      retry-routing-key: ${IDENTITY_AVATAR_RETRY_ROUTING_KEY:identity.avatar.retirement.retry}
+      dead-letter-exchange: ${IDENTITY_DEAD_LETTER_EXCHANGE:memento.identity.dead-letter}
+      dead-letter-queue: ${IDENTITY_AVATAR_DEAD_QUEUE:memento.identity.avatar-retirement.dead}
+      dead-letter-routing-key: ${IDENTITY_AVATAR_DEAD_ROUTING_KEY:identity.avatar.retirement.dead}
+      retry-delay: ${IDENTITY_AVATAR_RETRY_DELAY:30s}
+      consumer-max-attempts: ${IDENTITY_AVATAR_MAX_ATTEMPTS:4}
+      outbox-batch-size: ${IDENTITY_OUTBOX_BATCH_SIZE:50}
+      outbox-poll-interval: ${IDENTITY_OUTBOX_POLL_INTERVAL:1s}
+      publisher-confirm-timeout: ${IDENTITY_PUBLISHER_CONFIRM_TIMEOUT:5s}
+      outbox-initial-backoff: ${IDENTITY_OUTBOX_INITIAL_BACKOFF:2s}
+      outbox-maximum-backoff: ${IDENTITY_OUTBOX_MAXIMUM_BACKOFF:5m}
+      outbox-claim-timeout: ${IDENTITY_OUTBOX_CLAIM_TIMEOUT:2m}
+      inbox-processing-timeout: ${IDENTITY_INBOX_PROCESSING_TIMEOUT:2m}
+      avatar-pending-recovery-timeout: ${IDENTITY_AVATAR_PENDING_RECOVERY_TIMEOUT:2m}
+      avatar-recovery-batch-size: ${IDENTITY_AVATAR_RECOVERY_BATCH_SIZE:50}
+    avatar:
+      oss:
+        enabled: ${IDENTITY_AVATAR_OSS_ENABLED:true}
+        endpoint: ${ALIYUN_OSS_ENDPOINT:oss-cn-hangzhou.aliyuncs.com}
+        bucket: ${ALIYUN_OSS_BUCKET:mingmingzeng}
+        object-prefix: ${ALIYUN_OSS_AVATAR_PREFIX:identity/avatars/}
+        public-base-url: ${ALIYUN_OSS_PUBLIC_BASE_URL:https://mingmingzeng.oss-cn-hangzhou.aliyuncs.com}
     token:
       issuer: ${IDENTITY_TOKEN_ISSUER:memento-identity}
       access-token-ttl: ${IDENTITY_ACCESS_TOKEN_TTL:PT2H}
       refresh-token-ttl: ${IDENTITY_REFRESH_TOKEN_TTL:P30D}
-      secret: ${IDENTITY_TOKEN_SECRET:}
+      secret: ${IDENTITY_TOKEN_SECRET:mingmingzeng-memento-med-identity-dev-secret-2026}
     dev-login:
       enabled: ${IDENTITY_DEV_LOGIN_ENABLED:true}
       public-user-id: ${IDENTITY_DEV_PUBLIC_USER_ID:usr_dev_mingming}
       display-name: ${IDENTITY_DEV_DISPLAY_NAME:Memento Med Dev Learner}
+    account-social-binding:
+      ticket-ttl: ${IDENTITY_ACCOUNT_SOCIAL_BINDING_TTL:PT5M}
+      redis-key-prefix: ${IDENTITY_ACCOUNT_SOCIAL_BINDING_REDIS_PREFIX:memento-med:identity:account-social-binding:}
     phone-login:
       enabled: ${PHONE_LOGIN_ENABLED:true}
       send-interval-seconds: ${PHONE_LOGIN_SEND_INTERVAL_SECONDS:60}
@@ -47,16 +102,14 @@ memento:
       sms-lock-key-prefix: ${PHONE_LOGIN_SMS_LOCK_KEY_PREFIX:memento-med:identity:phone:sms-lock:}
       display-name: ${PHONE_LOGIN_DISPLAY_NAME:Memento Med Learner}
       aliyun:
-        access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
-        access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
         endpoint: ${ALIYUN_PHONE_AUTH_ENDPOINT:${ALIYUN_SMS_ENDPOINT:dypnsapi.aliyuncs.com}}
-        sign-name: ${ALIYUN_PHONE_AUTH_SIGN_NAME:${AUTH_SMS_SIGN_NAME:}}
+        sign-name: ${ALIYUN_PHONE_AUTH_SIGN_NAME:${AUTH_SMS_SIGN_NAME:恒创联众}}
         template-code: ${ALIYUN_PHONE_AUTH_TEMPLATE_CODE:${AUTH_SMS_TEMPLATE_CODE:100001}}
         bind-new-phone-template-code: ${ALIYUN_BIND_NEW_PHONE_TEMPLATE_CODE:100004}
         verify-phone-binding-template-code: ${ALIYUN_VERIFY_PHONE_BINDING_TEMPLATE_CODE:100005}
     privacy:
-      provider-id-pepper: ${IDENTITY_PROVIDER_ID_PEPPER:${IDENTITY_TOKEN_SECRET:}}
-      provider-id-encryption-key: ${IDENTITY_PROVIDER_ID_ENCRYPTION_KEY:${IDENTITY_TOKEN_SECRET:}}
+      provider-id-pepper: ${IDENTITY_PROVIDER_ID_PEPPER:mingmingzeng-memento-med-provider-id-pepper-2026}
+      provider-id-encryption-key: ${IDENTITY_PROVIDER_ID_ENCRYPTION_KEY:mingmingzeng-memento-med-provider-id-key-2026}
     social-login:
       alipay:
         enabled: ${ALIPAY_LOGIN_ENABLED:true}
@@ -70,7 +123,16 @@ memento:
         format: ${ALIPAY_FORMAT:json}
         sign-type: ${ALIPAY_SIGN_TYPE:RSA2}
       apple:
-        enabled: ${APPLE_LOGIN_ENABLED:false}
+        enabled: ${APPLE_LOGIN_ENABLED:true}
+        client-id: ${APPLE_CLIENT_ID:com.mingmingzeng.mementoMedApp}
+        team-id: ${APPLE_TEAM_ID:QMWK6XWB95}
+        key-id: ${APPLE_KEY_ID:PTQ3YMV5U6}
+        private-key: ${APPLE_PRIVATE_KEY:}
+        private-key-path: ${APPLE_PRIVATE_KEY_PATH:${user.home}/.config/memento-med/secrets/AuthKey_PTQ3YMV5U6.p8}
+        issuer: ${APPLE_ISSUER:https://appleid.apple.com}
+        jwk-set-uri: ${APPLE_JWK_SET_URI:https://appleid.apple.com/auth/keys}
+        token-endpoint: ${APPLE_TOKEN_ENDPOINT:https://appleid.apple.com/auth/token}
+        client-secret-ttl: ${APPLE_CLIENT_SECRET_TTL:P180D}
       wechat:
         enabled: ${WECHAT_LOGIN_ENABLED:false}
       qq:

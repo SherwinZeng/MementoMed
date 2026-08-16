@@ -14,14 +14,37 @@ import java.util.Objects;
  * @param sandbox whether the identity was verified against a sandbox gateway
  * @param accessTokenExpiresIn provider access token lifetime in seconds
  * @param refreshTokenExpiresIn provider refresh token lifetime in seconds
+ * @param providerDisplayName optional display name returned by the provider
+ * @param providerAvatarUrl optional avatar URL returned by the provider
  */
 public record SocialLoginPrincipal(
         SocialLoginProvider provider,
         String providerUserId,
         boolean sandbox,
         long accessTokenExpiresIn,
-        long refreshTokenExpiresIn
+        long refreshTokenExpiresIn,
+        String providerDisplayName,
+        String providerAvatarUrl
 ) {
+    /**
+     * Creates a principal when the provider did not grant profile information.
+     *
+     * @param provider social login provider
+     * @param providerUserId unique user identifier from the provider
+     * @param sandbox whether the identity was verified against a sandbox gateway
+     * @param accessTokenExpiresIn provider access token lifetime in seconds
+     * @param refreshTokenExpiresIn provider refresh token lifetime in seconds
+     */
+    public SocialLoginPrincipal(
+            SocialLoginProvider provider,
+            String providerUserId,
+            boolean sandbox,
+            long accessTokenExpiresIn,
+            long refreshTokenExpiresIn
+    ) {
+        this(provider, providerUserId, sandbox, accessTokenExpiresIn, refreshTokenExpiresIn, null, null);
+    }
+
     /**
      * Creates a normalized third-party identity principal.
      *
@@ -44,5 +67,14 @@ public record SocialLoginPrincipal(
         if (refreshTokenExpiresIn < 0) {
             throw new IllegalArgumentException("refreshTokenExpiresIn must not be negative");
         }
+        providerDisplayName = normalizeNullable(providerDisplayName);
+        providerAvatarUrl = normalizeNullable(providerAvatarUrl);
+    }
+
+    private static String normalizeNullable(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        return value.trim();
     }
 }

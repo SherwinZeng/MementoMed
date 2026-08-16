@@ -42,6 +42,23 @@ public class MyBatisPhoneCredentialRepository implements PhoneCredentialReposito
     }
 
     /**
+     * Finds the verified phone credential owned by one local user.
+     *
+     * @param userId local Memento Med user identifier
+     * @return verified phone credential when found
+     */
+    @Override
+    public Optional<PhoneCredential> findByUserId(Long userId) {
+        Objects.requireNonNull(userId, "userId must not be null");
+        LambdaQueryWrapper<PhoneCredentialEntity> queryWrapper = new LambdaQueryWrapper<PhoneCredentialEntity>()
+                .eq(PhoneCredentialEntity::getUserId, userId)
+                .eq(PhoneCredentialEntity::getVerified, true)
+                .last("LIMIT 1");
+        return Optional.ofNullable(phoneCredentialMapper.selectOne(queryWrapper))
+                .map(PhoneCredentialPersistenceConverter::toDomain);
+    }
+
+    /**
      * Checks whether one local user has a verified phone credential.
      *
      * @param userId local Memento Med user identifier

@@ -5,7 +5,9 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import com.sherwinzeng.mementomed.common.application.i18n.MessageLocalizer;
 import com.sherwinzeng.mementomed.identity.application.auth.alipay.AlipaySandboxLoginResult;
 import com.sherwinzeng.mementomed.identity.application.auth.dev.DevLoginResult;
+import com.sherwinzeng.mementomed.identity.application.auth.dev.DevSocialLoginResult;
 import com.sherwinzeng.mementomed.identity.application.auth.phone.PhoneSmsLoginResult;
+import com.sherwinzeng.mementomed.identity.application.auth.social.VerifiedSocialLoginResult;
 import com.sherwinzeng.mementomed.identity.domain.auth.IssuedLoginTokens;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginPrincipal;
 import com.sherwinzeng.mementomed.identity.domain.user.IdentityUser;
@@ -27,6 +29,9 @@ import com.sherwinzeng.mementomed.identity.domain.user.IdentityUser;
  * @param refreshToken raw Memento Med refresh token
  * @param expiresIn access token lifetime in seconds
  * @param refreshExpiresIn refresh token lifetime in seconds
+ * @param deviceId public identity device identifier bound to this session
+ * @param bindingTicket one-time ticket when phone binding is required
+ * @param bindingExpiresIn phone binding ticket lifetime in seconds
  */
 @Schema(description = "Issued Memento Med login token response")
 public record IdentityLoginTokenResponse(
@@ -67,8 +72,54 @@ public record IdentityLoginTokenResponse(
         long expiresIn,
 
         @Schema(description = "Refresh token lifetime in seconds", example = "2592000")
-        long refreshExpiresIn
+        long refreshExpiresIn,
+
+        @Schema(description = "Public identity device identifier", example = "dev_7f31a5b9")
+        String deviceId,
+
+        @Schema(description = "Opaque one-time ticket used to complete mandatory phone binding", nullable = true)
+        String bindingTicket,
+
+        @Schema(description = "Phone binding ticket lifetime in seconds", example = "300")
+        long bindingExpiresIn
 ) {
+    /** Builds a REST response from the provider-neutral verified social flow. */
+    public static IdentityLoginTokenResponse fromVerifiedSocial(
+            VerifiedSocialLoginResult result,
+            MessageLocalizer messageLocalizer
+    ) {
+        if (!result.applicationTokenIssued()) {
+            return new IdentityLoginTokenResponse(
+                    result.principal().provider().name(),
+                    result.principal().sandbox(),
+                    null,
+                    false,
+                    false,
+                    result.status().name(),
+                    messageLocalizer.resolve(result.status().messageKey()),
+                    false,
+                    null,
+                    null,
+                    null,
+                    0L,
+                    0L,
+                    null,
+                    result.bindingTicket().token(),
+                    result.bindingTicket().expiresIn()
+            );
+        }
+        return from(
+                result.principal(),
+                result.user(),
+                true,
+                result.newUser(),
+                result.status().name(),
+                messageLocalizer.resolve(result.status().messageKey()),
+                true,
+                result.tokens()
+        );
+    }
+
     /**
      * Builds a REST response from an Alipay sandbox login result.
      *
@@ -80,6 +131,26 @@ public record IdentityLoginTokenResponse(
             AlipaySandboxLoginResult result,
             MessageLocalizer messageLocalizer
     ) {
+        if (!result.applicationTokenIssued()) {
+            return new IdentityLoginTokenResponse(
+                    result.principal().provider().name(),
+                    result.principal().sandbox(),
+                    null,
+                    false,
+                    false,
+                    result.status().name(),
+                    messageLocalizer.resolve(result.status().messageKey()),
+                    false,
+                    null,
+                    null,
+                    null,
+                    0L,
+                    0L,
+                    null,
+                    result.bindingTicket().token(),
+                    result.bindingTicket().expiresIn()
+            );
+        }
         return from(result.principal(), result.user(), true, result.newUser(),
                 result.status().name(), messageLocalizer.resolve(result.status().messageKey()),
                 result.applicationTokenIssued(), result.tokens());
@@ -99,6 +170,49 @@ public record IdentityLoginTokenResponse(
         return from(result.principal(), result.user(), false, result.newUser(),
                 result.status().name(), messageLocalizer.resolve(result.status().messageKey()),
                 result.applicationTokenIssued(), result.tokens());
+    }
+
+    /**
+     * Builds a REST response from a development social login result.
+     *
+     * @param result development social login result
+     * @param messageLocalizer backend i18n message resolver
+     * @return authenticated response or phone binding challenge
+     */
+    public static IdentityLoginTokenResponse fromDevelopmentSocial(
+            DevSocialLoginResult result,
+            MessageLocalizer messageLocalizer
+    ) {
+        if (!result.applicationTokenIssued()) {
+            return new IdentityLoginTokenResponse(
+                    result.principal().provider().name(),
+                    true,
+                    null,
+                    false,
+                    false,
+                    result.status().name(),
+                    messageLocalizer.resolve(result.status().messageKey()),
+                    false,
+                    null,
+                    null,
+                    null,
+                    0L,
+                    0L,
+                    null,
+                    result.bindingTicket().token(),
+                    result.bindingTicket().expiresIn()
+            );
+        }
+        return from(
+                result.principal(),
+                result.user(),
+                true,
+                false,
+                result.status().name(),
+                messageLocalizer.resolve(result.status().messageKey()),
+                true,
+                result.tokens()
+        );
     }
 
     /**
@@ -140,7 +254,10 @@ public record IdentityLoginTokenResponse(
                 tokens.accessToken(),
                 tokens.refreshToken(),
                 tokens.accessTokenExpiresIn(),
-                tokens.refreshTokenExpiresIn()
+                tokens.refreshTokenExpiresIn(),
+                tokens.deviceId(),
+                null,
+                0L
         );
     }
 }

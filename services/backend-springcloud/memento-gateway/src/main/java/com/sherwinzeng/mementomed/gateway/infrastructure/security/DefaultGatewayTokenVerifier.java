@@ -63,6 +63,7 @@ public class DefaultGatewayTokenVerifier implements GatewayTokenVerifier {
                     requiredClaim(jwt, "identity_user_id"),
                     requiredClaim(jwt, "public_user_id"),
                     requiredClaim(jwt, "session_id"),
+                    requiredClaim(jwt, "device_id"),
                     requiredClaim(jwt, "client_type"),
                     requiredClaim(jwt, "login_provider")
             );

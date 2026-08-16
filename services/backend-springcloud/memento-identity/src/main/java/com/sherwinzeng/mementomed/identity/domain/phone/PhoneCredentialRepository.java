@@ -17,6 +17,14 @@ public interface PhoneCredentialRepository {
     Optional<PhoneCredential> findByPhoneNumberHash(String phoneNumberHash);
 
     /**
+     * Finds the verified phone credential owned by one local user.
+     *
+     * @param userId local Memento Med user identifier
+     * @return verified phone credential when found
+     */
+    Optional<PhoneCredential> findByUserId(Long userId);
+
+    /**
      * Checks whether one local user has a verified phone credential.
      *
      * @param userId local Memento Med user identifier

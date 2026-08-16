@@ -9,6 +9,7 @@ import java.util.Objects;
  */
 public class SocialLoginException extends RuntimeException {
     private final String code;
+    private final String messageKey;
 
     /**
      * Creates a social login exception with a stable API error code.
@@ -19,6 +20,7 @@ public class SocialLoginException extends RuntimeException {
     public SocialLoginException(String code, String message) {
         super(message);
         this.code = Objects.requireNonNull(code, "code must not be null");
+        this.messageKey = null;
     }
 
     /**
@@ -31,6 +33,21 @@ public class SocialLoginException extends RuntimeException {
     public SocialLoginException(String code, String message, Throwable cause) {
         super(message, cause);
         this.code = Objects.requireNonNull(code, "code must not be null");
+        this.messageKey = null;
+    }
+
+    /** Creates a localizable social login exception. */
+    public SocialLoginException(String code, String messageKey, String message) {
+        super(message);
+        this.code = Objects.requireNonNull(code, "code must not be null");
+        this.messageKey = Objects.requireNonNull(messageKey, "messageKey must not be null");
+    }
+
+    /** Creates a localizable social login exception with its original cause. */
+    public SocialLoginException(String code, String messageKey, String message, Throwable cause) {
+        super(message, cause);
+        this.code = Objects.requireNonNull(code, "code must not be null");
+        this.messageKey = Objects.requireNonNull(messageKey, "messageKey must not be null");
     }
 
     /**
@@ -40,5 +57,10 @@ public class SocialLoginException extends RuntimeException {
      */
     public String code() {
         return code;
+    }
+
+    /** Returns the optional backend i18n message key. */
+    public String messageKey() {
+        return messageKey;
     }
 }

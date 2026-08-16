@@ -70,12 +70,21 @@ public record IdentityUser(
         return new IdentityUser(
                 null,
                 publicUserId,
-                "Memento Med Learner",
+                resolveInitialDisplayName(principal),
                 null,
                 IdentityAccountStatus.ENABLED,
                 principal.provider().name(),
                 loginTime
         );
+    }
+
+    private static String resolveInitialDisplayName(SocialLoginPrincipal principal) {
+        String providerDisplayName = principal.providerDisplayName();
+        if (providerDisplayName == null || providerDisplayName.isBlank()) {
+            return "Memento Med Learner";
+        }
+        String normalized = providerDisplayName.trim();
+        return normalized.length() <= 128 ? normalized : normalized.substring(0, 128);
     }
 
     /**
@@ -148,6 +157,52 @@ public record IdentityUser(
                 accountStatus,
                 registrationProvider,
                 loginTime
+        );
+    }
+
+    /**
+     * Replaces the user-managed account avatar.
+     *
+     * @param newAvatarUrl durable platform-managed avatar URL
+     * @return identity user with the updated avatar
+     */
+    public IdentityUser changeAvatar(String newAvatarUrl) {
+        Objects.requireNonNull(newAvatarUrl, "newAvatarUrl must not be null");
+        String normalizedAvatarUrl = newAvatarUrl.trim();
+        if (normalizedAvatarUrl.isBlank()) {
+            throw new IllegalArgumentException("newAvatarUrl must not be blank");
+        }
+        return new IdentityUser(
+                id,
+                publicUserId,
+                displayName,
+                normalizedAvatarUrl,
+                accountStatus,
+                registrationProvider,
+                lastLoginAt
+        );
+    }
+
+    /**
+     * Replaces the user-facing account nickname.
+     *
+     * @param newDisplayName nickname selected by the account owner
+     * @return identity user with the updated display name
+     */
+    public IdentityUser changeDisplayName(String newDisplayName) {
+        Objects.requireNonNull(newDisplayName, "newDisplayName must not be null");
+        String normalizedDisplayName = newDisplayName.trim();
+        if (normalizedDisplayName.isBlank() || normalizedDisplayName.length() > 40) {
+            throw new IllegalArgumentException("displayName must contain between 1 and 40 characters");
+        }
+        return new IdentityUser(
+                id,
+                publicUserId,
+                normalizedDisplayName,
+                avatarUrl,
+                accountStatus,
+                registrationProvider,
+                lastLoginAt
         );
     }
 }

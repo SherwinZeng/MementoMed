@@ -39,10 +39,6 @@ public class PhoneSmsLoginProperties {
     @Getter
     @Setter
     public static class Aliyun {
-        private String accessKeyId = "";
-
-        private String accessKeySecret = "";
-
         private String endpoint = "dypnsapi.aliyuncs.com";
 
         private String signName = "";

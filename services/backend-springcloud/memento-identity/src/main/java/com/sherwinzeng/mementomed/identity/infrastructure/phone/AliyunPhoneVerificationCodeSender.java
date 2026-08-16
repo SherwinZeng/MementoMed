@@ -15,7 +15,9 @@ import org.springframework.util.StringUtils;
 import com.sherwinzeng.mementomed.identity.application.auth.SocialLoginException;
 import com.sherwinzeng.mementomed.identity.application.auth.phone.PhoneSmsLoginProperties;
 import com.sherwinzeng.mementomed.identity.application.auth.phone.PhoneVerificationCodeSender;
+import com.sherwinzeng.mementomed.identity.application.auth.phone.PhoneVerificationPurpose;
 import com.sherwinzeng.mementomed.identity.domain.phone.PhoneNumber;
+import com.sherwinzeng.mementomed.identity.infrastructure.aliyun.AliyunAccessKeyProperties;
 
 /**
  * Sends phone verification codes through Aliyun phone number authentication.
@@ -32,10 +34,15 @@ public class AliyunPhoneVerificationCodeSender implements PhoneVerificationCodeS
     private static final long VERIFICATION_CODE_LENGTH = 6L;
 
     private final PhoneSmsLoginProperties properties;
+    private final AliyunAccessKeyProperties accessKeyProperties;
 
     @Autowired
-    public AliyunPhoneVerificationCodeSender(PhoneSmsLoginProperties properties) {
+    public AliyunPhoneVerificationCodeSender(
+            PhoneSmsLoginProperties properties,
+            AliyunAccessKeyProperties accessKeyProperties
+    ) {
         this.properties = Objects.requireNonNull(properties, "properties must not be null");
+        this.accessKeyProperties = Objects.requireNonNull(accessKeyProperties, "accessKeyProperties must not be null");
     }
 
     /**
@@ -46,13 +53,19 @@ public class AliyunPhoneVerificationCodeSender implements PhoneVerificationCodeS
      * @param phoneNumberHash protected phone hash for privacy-safe logs
      */
     @Override
-    public void send(PhoneNumber phoneNumber, String verificationCode, String phoneNumberHash) {
+    public void send(
+            PhoneNumber phoneNumber,
+            String verificationCode,
+            String phoneNumberHash,
+            PhoneVerificationPurpose purpose
+    ) {
         PhoneSmsLoginProperties.Aliyun aliyun = properties.getAliyun();
-        validateAliyunProperties(aliyun);
+        String templateCode = resolveTemplateCode(aliyun, purpose);
+        validateAliyunProperties(aliyun, templateCode);
         try {
             Config config = new Config()
-                    .setAccessKeyId(aliyun.getAccessKeyId().trim())
-                    .setAccessKeySecret(aliyun.getAccessKeySecret().trim());
+                    .setAccessKeyId(accessKeyProperties.getAccessKeyId().trim())
+                    .setAccessKeySecret(accessKeyProperties.getAccessKeySecret().trim());
             config.endpoint = aliyun.getEndpoint().trim();
             Client client = new Client(config);
             long validSeconds = properties.getCodeValidMinutes() * 60L;
@@ -60,7 +73,7 @@ public class AliyunPhoneVerificationCodeSender implements PhoneVerificationCodeS
                     .setCountryCode("86")
                     .setPhoneNumber(phoneNumber.nationalNumber())
                     .setSignName(aliyun.getSignName().trim())
-                    .setTemplateCode(aliyun.getTemplateCode().trim())
+                    .setTemplateCode(templateCode)
                     .setTemplateParam("{\"code\":\"" + verificationCode + "\",\"min\":\""
                             + properties.getCodeValidMinutes() + "\"}")
                     .setValidTime(validSeconds)
@@ -82,7 +95,8 @@ public class AliyunPhoneVerificationCodeSender implements PhoneVerificationCodeS
                 );
             }
             log.info(
-                    "Memento Med phone authentication code sent. phoneHashPrefix={}, ttl={}s",
+                    "Memento Med phone authentication code sent. purpose={}, phoneHashPrefix={}, ttl={}s",
+                    purpose,
                     phoneNumberHash.substring(0, Math.min(12, phoneNumberHash.length())),
                     validSeconds
             );
@@ -93,13 +107,25 @@ public class AliyunPhoneVerificationCodeSender implements PhoneVerificationCodeS
         }
     }
 
-    private void validateAliyunProperties(PhoneSmsLoginProperties.Aliyun aliyun) {
+    private String resolveTemplateCode(
+            PhoneSmsLoginProperties.Aliyun aliyun,
+            PhoneVerificationPurpose purpose
+    ) {
+        Objects.requireNonNull(purpose, "purpose must not be null");
+        return switch (purpose) {
+            case LOGIN -> aliyun.getTemplateCode();
+            case BIND_PHONE -> aliyun.getBindNewPhoneTemplateCode();
+            case VERIFY_BOUND_PHONE -> aliyun.getVerifyPhoneBindingTemplateCode();
+        };
+    }
+
+    private void validateAliyunProperties(PhoneSmsLoginProperties.Aliyun aliyun, String templateCode) {
         if (aliyun == null
-                || !StringUtils.hasText(aliyun.getAccessKeyId())
-                || !StringUtils.hasText(aliyun.getAccessKeySecret())
+                || !StringUtils.hasText(accessKeyProperties.getAccessKeyId())
+                || !StringUtils.hasText(accessKeyProperties.getAccessKeySecret())
                 || !StringUtils.hasText(aliyun.getEndpoint())
                 || !StringUtils.hasText(aliyun.getSignName())
-                || !StringUtils.hasText(aliyun.getTemplateCode())) {
+                || !StringUtils.hasText(templateCode)) {
             throw new SocialLoginException(
                     "PHONE_SMS_CONFIGURATION_INVALID",
                     "Aliyun phone number authentication access key, sign name, and template code are required."

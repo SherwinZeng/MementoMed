@@ -12,6 +12,7 @@ import java.util.Objects;
  * @param refreshToken raw refresh token returned to the client once
  * @param refreshTokenId refresh token identifier stored server-side
  * @param refreshTokenHash SHA-256 hash of the raw refresh token
+ * @param deviceId public identity device identifier bound to this token pair
  * @param accessTokenExpiresIn access token lifetime in seconds
  * @param refreshTokenExpiresIn refresh token lifetime in seconds
  * @param issuedAt issuing time
@@ -24,6 +25,7 @@ public record IssuedLoginTokens(
         String refreshToken,
         String refreshTokenId,
         String refreshTokenHash,
+        String deviceId,
         long accessTokenExpiresIn,
         long refreshTokenExpiresIn,
         Instant issuedAt,
@@ -50,6 +52,7 @@ public record IssuedLoginTokens(
         Objects.requireNonNull(refreshToken, "refreshToken must not be null");
         Objects.requireNonNull(refreshTokenId, "refreshTokenId must not be null");
         Objects.requireNonNull(refreshTokenHash, "refreshTokenHash must not be null");
+        Objects.requireNonNull(deviceId, "deviceId must not be null");
         Objects.requireNonNull(issuedAt, "issuedAt must not be null");
         Objects.requireNonNull(accessTokenExpiresAt, "accessTokenExpiresAt must not be null");
         Objects.requireNonNull(refreshTokenExpiresAt, "refreshTokenExpiresAt must not be null");

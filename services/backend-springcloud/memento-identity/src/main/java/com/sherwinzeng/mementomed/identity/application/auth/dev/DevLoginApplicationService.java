@@ -7,11 +7,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
-import com.sherwinzeng.mementomed.identity.application.auth.LoginTokenIssuer;
 import com.sherwinzeng.mementomed.identity.application.auth.SocialLoginException;
+import com.sherwinzeng.mementomed.identity.application.auth.session.AuthenticatedSessionApplicationService;
 import com.sherwinzeng.mementomed.identity.domain.auth.IssuedLoginTokens;
-import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenRepository;
-import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenSession;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginPrincipal;
 import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginProvider;
 import com.sherwinzeng.mementomed.identity.domain.user.IdentityUser;
@@ -28,20 +26,17 @@ import com.sherwinzeng.mementomed.identity.domain.user.IdentityUserRepository;
 @Service
 public class DevLoginApplicationService {
     private final IdentityUserRepository identityUserRepository;
-    private final RefreshTokenRepository refreshTokenRepository;
-    private final LoginTokenIssuer loginTokenIssuer;
+    private final AuthenticatedSessionApplicationService authenticatedSessionService;
     private final DevLoginProperties devLoginProperties;
 
     @Autowired
     public DevLoginApplicationService(
             IdentityUserRepository identityUserRepository,
-            RefreshTokenRepository refreshTokenRepository,
-            LoginTokenIssuer loginTokenIssuer,
+            AuthenticatedSessionApplicationService authenticatedSessionService,
             DevLoginProperties devLoginProperties
     ) {
         this.identityUserRepository = identityUserRepository;
-        this.refreshTokenRepository = refreshTokenRepository;
-        this.loginTokenIssuer = loginTokenIssuer;
+        this.authenticatedSessionService = authenticatedSessionService;
         this.devLoginProperties = devLoginProperties;
     }
 
@@ -63,19 +58,14 @@ public class DevLoginApplicationService {
                 0,
                 0
         );
-        IssuedLoginTokens tokens = loginTokenIssuer.issue(
+        IssuedLoginTokens tokens = authenticatedSessionService.issue(
                 loginIdentity.user(),
                 principal,
                 command.clientType(),
+                command.deviceId(),
+                command.deviceName(),
                 loginTime
         );
-        refreshTokenRepository.save(RefreshTokenSession.issue(
-                loginIdentity.user().id(),
-                tokens,
-                command.clientType(),
-                command.deviceId(),
-                command.deviceName()
-        ));
         return DevLoginResult.authenticated(principal, loginIdentity.user(), loginIdentity.newUser(), tokens);
     }
 

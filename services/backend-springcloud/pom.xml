@@ -13,6 +13,7 @@
 
     <modules>
         <module>memento-common</module>
+        <module>memento-event</module>
         <module>memento-gateway</module>
         <module>memento-identity</module>
         <module>memento-medical-education</module>
@@ -38,8 +39,10 @@
         <gson.version>2.13.1</gson.version>
         <hutool.version>5.8.47</hutool.version>
         <alipay.sdk.version>4.40.943.ALL</alipay.sdk.version>
+        <aliyun.oss.version>3.18.1</aliyun.oss.version>
         <springdoc.openapi.version>2.8.13</springdoc.openapi.version>
         <swagger.annotations.version>2.2.36</swagger.annotations.version>
+        <jackson.version>2.19.0</jackson.version>
 
         <maven.compiler.plugin.version>3.15.0</maven.compiler.plugin.version>
         <maven.surefire.plugin.version>3.5.6</maven.surefire.plugin.version>
@@ -114,6 +117,16 @@
                 <groupId>com.alipay.sdk</groupId>
                 <artifactId>alipay-sdk-java</artifactId>
                 <version>${alipay.sdk.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.aliyun.oss</groupId>
+                <artifactId>aliyun-sdk-oss</artifactId>
+                <version>${aliyun.oss.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson.version}</version>
             </dependency>
             <dependency>
                 <groupId>io.swagger.core.v3</groupId>

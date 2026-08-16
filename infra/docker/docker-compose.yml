@@ -56,6 +56,28 @@ services:
     networks:
       - memento-med
 
+  rabbitmq:
+    image: ${RABBITMQ_IMAGE:-rabbitmq:4.2-management}
+    container_name: memento-med-rabbitmq
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-memento_med}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-mingmingzeng}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VHOST:-memento-med}
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:${RABBITMQ_PORT:-5672}:5672"
+      - "${BIND_HOST:-127.0.0.1}:${RABBITMQ_MANAGEMENT_PORT:-15672}:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - memento-med
+
   nacos:
     image: ${NACOS_IMAGE:-nacos/nacos-server:v3.0.3-slim}
     container_name: memento-med-nacos
@@ -94,6 +116,8 @@ volumes:
     name: memento-med-mysql-data
   redis-data:
     name: memento-med-redis-data
+  rabbitmq-data:
+    name: memento-med-rabbitmq-data
   nacos-data:
     name: memento-med-nacos-data
   nacos-logs:

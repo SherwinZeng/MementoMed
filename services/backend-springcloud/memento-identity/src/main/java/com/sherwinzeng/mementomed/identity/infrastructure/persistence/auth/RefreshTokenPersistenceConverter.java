@@ -2,6 +2,7 @@ package com.sherwinzeng.mementomed.identity.infrastructure.persistence.auth;
 
 import com.sherwinzeng.mementomed.identity.domain.auth.IdentityClientType;
 import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenSession;
+import com.sherwinzeng.mementomed.identity.domain.auth.SocialLoginProvider;
 
 /**
  * Converts refresh token sessions between domain and persistence models.
@@ -23,7 +24,10 @@ final class RefreshTokenPersistenceConverter {
                 entity.getId(),
                 entity.getUserId(),
                 entity.getTokenId(),
+                entity.getTokenFamilyId(),
                 entity.getTokenHash(),
+                SocialLoginProvider.valueOf(entity.getLoginProvider()),
+                Boolean.TRUE.equals(entity.getSandbox()),
                 IdentityClientType.valueOf(entity.getClientType()),
                 entity.getDeviceId(),
                 entity.getDeviceName(),
@@ -47,7 +51,10 @@ final class RefreshTokenPersistenceConverter {
         entity.setId(refreshTokenSession.id());
         entity.setUserId(refreshTokenSession.userId());
         entity.setTokenId(refreshTokenSession.tokenId());
+        entity.setTokenFamilyId(refreshTokenSession.tokenFamilyId());
         entity.setTokenHash(refreshTokenSession.tokenHash());
+        entity.setLoginProvider(refreshTokenSession.loginProvider().name());
+        entity.setSandbox(refreshTokenSession.sandbox());
         entity.setClientType(refreshTokenSession.clientType().name());
         entity.setDeviceId(refreshTokenSession.deviceId());
         entity.setDeviceName(refreshTokenSession.deviceName());

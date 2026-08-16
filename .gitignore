@@ -2,6 +2,9 @@
 .env
 .env.*
 !.env.example
+*.p8
+AuthKey_*.p8
+secrets/
 
 # macOS / IDE
 .DS_Store
