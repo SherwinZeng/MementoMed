@@ -4,7 +4,7 @@
 
 ## 开发流程
 
-1. 从最新 `main` 创建短生命周期分支，例如 `feat/admin-audit-log`、`fix/study-session-completion`。
+1. 从最新 `master` 创建短生命周期分支，例如 `feat/admin-audit-log`、`fix/study-session-completion`。
 2. 修改前确认工作区状态并阅读目标模块现有实现。
 3. 复用现有 DDD 分层、异常、日志、持久化和测试模式。
 4. 完成对应技术栈的本地校验。

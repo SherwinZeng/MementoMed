@@ -3,12 +3,12 @@ name: Continuous Integration
 on:
   push:
     branches:
-      - main
+      - master
       - develop
       - "release/**"
   pull_request:
     branches:
-      - main
+      - master
       - develop
   workflow_dispatch:
 
