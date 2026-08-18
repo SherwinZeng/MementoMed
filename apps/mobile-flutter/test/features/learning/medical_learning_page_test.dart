@@ -158,6 +158,7 @@ void main() {
       expect(find.text('中文释义'), findsOneWidget);
       expect(find.text('鉴别辨析'), findsOneWidget);
       expect(find.text('Clinical example 1.'), findsOneWidget);
+      expect(find.text('例句翻译 1。'), findsOneWidget);
       expect(find.text('关键判读 1'), findsOneWidget);
       expect(find.text('临床提示 1'), findsOneWidget);
       expect(find.text('Test source'), findsOneWidget);
@@ -184,6 +185,62 @@ void main() {
       expect(find.text('已加载全部词汇'), findsOneWidget);
     },
   );
+
+  testWidgets('shows compact vocabulary previews with department context', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(430, 932));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: MedicalLearningPage(
+            memoryAlgorithmApiClient: FakeMemoryAlgorithmApiClient(),
+            vocabularyApiClient: FakeMedicalVocabularyApiClient(),
+            learningPlanApiClient: LearningPlanApiClient(),
+            studySessionGateway: FakeStudySessionGateway(),
+            feedbackOutbox: MemoryStudyFeedbackOutbox(),
+            authController: MementoAuthController(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final preview = find.byKey(
+      const ValueKey('vocabulary-preview-myocardial infarction'),
+    );
+    expect(preview, findsOneWidget);
+    expect(
+      find.descendant(of: preview, matching: find.text('心血管')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: preview, matching: find.text('组合词')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: preview, matching: find.text('中文翻译')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: preview, matching: find.text('心肌梗死')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: preview, matching: find.textContaining('铭铭有话说')),
+      findsOneWidget,
+    );
+  });
 
   testWidgets('sets learning preferences once before daily study starts', (
     tester,

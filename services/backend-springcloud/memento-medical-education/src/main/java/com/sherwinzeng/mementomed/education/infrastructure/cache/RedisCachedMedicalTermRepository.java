@@ -260,7 +260,7 @@ public class RedisCachedMedicalTermRepository implements MedicalTermRepository {
     private String prefix() {
         String prefix = properties.getKeyPrefix();
         String normalizedPrefix = prefix.endsWith(":") ? prefix : prefix + ":";
-        return normalizedPrefix + "catalog-v3:";
+        return normalizedPrefix + "catalog-v4:";
     }
 
     private String serializeTerm(MedicalTerm term) {

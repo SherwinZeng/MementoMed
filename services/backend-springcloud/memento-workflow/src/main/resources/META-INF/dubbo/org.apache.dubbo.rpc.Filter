@@ -1,0 +1,1 @@
+adminCallerOnly=com.sherwinzeng.mementomed.workflow.infrastructure.rpc.security.AdminCallerOnlyRpcFilter

@@ -29,6 +29,7 @@ final class MedicalTermPersistenceConverter {
         entity.setDifferentiation(term.differentiation());
         entity.setTermDescription(term.termDescription());
         entity.setClinicalExample(term.clinicalExample());
+        entity.setClinicalExampleTranslation(term.clinicalExampleTranslation());
         entity.setKeyPoints(term.keyPoints());
         entity.setClinicalTip(term.clinicalTip());
         entity.setSourceReference(term.sourceReference());
@@ -62,6 +63,7 @@ final class MedicalTermPersistenceConverter {
                         ? entity.getTermDescription()
                         : entity.getDifferentiation(),
                 entity.getClinicalExample(),
+                entity.getClinicalExampleTranslation(),
                 entity.getKeyPoints(),
                 entity.getClinicalTip(),
                 entity.getSourceReference(),

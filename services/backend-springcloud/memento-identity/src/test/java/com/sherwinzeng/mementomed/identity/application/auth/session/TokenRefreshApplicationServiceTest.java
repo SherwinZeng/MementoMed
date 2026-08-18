@@ -155,6 +155,47 @@ class TokenRefreshApplicationServiceTest {
                                 .isEqualTo("REFRESH_TOKEN_DEVICE_MISMATCH"));
     }
 
+    /** Ensures administration sessions cannot bypass gateway credentials through token rotation. */
+    @Test
+    void refreshShouldRejectAdministrationSession() {
+        RefreshTokenRepository refreshTokenRepository = mock(RefreshTokenRepository.class);
+        RefreshTokenSession administrationSession = new RefreshTokenSession(
+                1L,
+                7L,
+                "token-id-current",
+                "token-family-1",
+                TOKEN_HASH,
+                SocialLoginProvider.DEV,
+                true,
+                IdentityClientType.ADMIN,
+                "admin-workstation-1",
+                "Admin Workstation",
+                Instant.now().minusSeconds(60L),
+                Instant.now().plusSeconds(3600L),
+                null,
+                null,
+                null,
+                null
+        );
+        when(refreshTokenRepository.findByTokenHash(TOKEN_HASH))
+                .thenReturn(Optional.of(administrationSession));
+        TokenRefreshApplicationService service = new TokenRefreshApplicationService(
+                refreshTokenRepository,
+                mock(IdentityUserRepository.class),
+                mock(LoginTokenIssuer.class),
+                mock(IdentityDeviceRepository.class),
+                mock(ActiveAccessSessionRegistry.class)
+        );
+
+        assertThatThrownBy(() -> service.refresh(new TokenRefreshCommand(
+                RAW_REFRESH_TOKEN,
+                "admin-workstation-1"
+        )))
+                .isInstanceOfSatisfying(TokenRefreshException.class,
+                        exception -> assertThat(exception.code())
+                                .isEqualTo("ADMIN_REFRESH_GATEWAY_REQUIRED"));
+    }
+
     private RefreshTokenSession activeSession() {
         return new RefreshTokenSession(
                 1L,

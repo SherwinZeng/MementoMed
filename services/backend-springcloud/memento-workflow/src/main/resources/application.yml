@@ -1,0 +1,57 @@
+server:
+  port: ${WORKFLOW_SERVER_PORT:8202}
+  address: ${WORKFLOW_SERVER_ADDRESS:127.0.0.1}
+
+spring:
+  application:
+    name: memento-workflow
+  config:
+    import:
+      - optional:nacos:memento-workflow.yml?group=DEFAULT_GROUP&refreshEnabled=true
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+      username: ${NACOS_USERNAME:nacos}
+      password: ${NACOS_PASSWORD:mingmingzeng}
+      config:
+        server-addr: ${spring.cloud.nacos.server-addr}
+        namespace: ${NACOS_NAMESPACE:}
+        group: ${NACOS_CONFIG_GROUP:DEFAULT_GROUP}
+        file-extension: yml
+      discovery:
+        server-addr: ${spring.cloud.nacos.server-addr}
+        namespace: ${NACOS_NAMESPACE:}
+        group: ${NACOS_DISCOVERY_GROUP:DEFAULT_GROUP}
+        service: ${spring.application.name}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,nacosdiscovery,nacosconfig
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+dubbo:
+  application:
+    name: ${spring.application.name}
+    protocol: tri
+    qos-enable: false
+  protocol:
+    name: tri
+    host: ${WORKFLOW_DUBBO_HOST:127.0.0.1}
+    port: ${WORKFLOW_DUBBO_PORT:50052}
+  registry:
+    address: nacos://${NACOS_SERVER_ADDR:127.0.0.1:8848}
+    username: ${NACOS_USERNAME:nacos}
+    password: ${NACOS_PASSWORD:mingmingzeng}
+    register-mode: instance
+    check: true
+    parameters:
+      namespace: ${NACOS_NAMESPACE:public}
+      group: ${DUBBO_REGISTRY_GROUP:MEMENTO_INTERNAL_RPC}
+  provider:
+    timeout: ${WORKFLOW_ADMIN_RPC_TIMEOUT_MS:5000}
+    retries: 0

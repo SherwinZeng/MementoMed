@@ -169,6 +169,7 @@ DailyStudySession sampleStudySession({int cardCount = 2}) {
           differentiation: 'Differentiation from confusable terms.',
           termDescription: 'A clinically relevant medical term.',
           clinicalExample: 'Used during bedside assessment.',
+          clinicalExampleTranslation: '用于床旁评估。',
           keyPoints: 'Key interpretation value.',
           clinicalTip: 'Clinical safety reminder.',
           sourceReference: 'Test guideline',

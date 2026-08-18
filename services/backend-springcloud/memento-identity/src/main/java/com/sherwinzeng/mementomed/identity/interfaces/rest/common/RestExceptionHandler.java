@@ -131,7 +131,7 @@ public class RestExceptionHandler {
     private HttpStatus resolveTokenRefreshStatus(String code) {
         return switch (code) {
             case "REFRESH_TOKEN_REQUIRED" -> HttpStatus.BAD_REQUEST;
-            case "IDENTITY_ACCOUNT_DISABLED" -> HttpStatus.FORBIDDEN;
+            case "IDENTITY_ACCOUNT_DISABLED", "ADMIN_REFRESH_GATEWAY_REQUIRED" -> HttpStatus.FORBIDDEN;
             default -> HttpStatus.UNAUTHORIZED;
         };
     }

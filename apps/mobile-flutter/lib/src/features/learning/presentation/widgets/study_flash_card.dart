@@ -175,7 +175,6 @@ class _StudyCardReadingArea extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final differentiation = card.differentiation.isEmpty
         ? card.termDescription
@@ -224,77 +223,34 @@ class _StudyCardReadingArea extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 18),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(15, 13, 15, 14),
-            decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF193A3F) : const Color(0xFFF2F9F8),
-              border: Border(
-                left: BorderSide(color: colorScheme.primary, width: 4),
-              ),
+          _MeaningPanel(
+            translation: card.displayTranslation,
+            definition: card.chineseDefinition,
+          ),
+          if (card.clinicalExample.isNotEmpty ||
+              card.clinicalExampleTranslation.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            _BilingualClinicalExample(
+              clinicalExample: card.clinicalExample,
+              translation: card.clinicalExampleTranslation,
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  context.l10n.departmentVocabularyTranslation,
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: colorScheme.primary,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  card.displayTranslation.isEmpty
-                      ? context.l10n.departmentVocabularyNoDefinition
-                      : card.displayTranslation,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    color: isDark ? Colors.white : MementoMedTheme.ink,
-                    fontSize: 23,
-                    fontWeight: FontWeight.w900,
-                    height: 1.3,
-                  ),
-                ),
-              ],
+          ],
+          if (differentiation.isNotEmpty || card.keyPoints.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            _ClinicalReasoningPanel(
+              differentiation: differentiation,
+              keyPoints: card.keyPoints,
             ),
-          ),
-          const SizedBox(height: 16),
-          _StudyContentSection(
-            icon: Icons.notes_rounded,
-            label: context.l10n.departmentVocabularyDefinition,
-            value: card.chineseDefinition,
-          ),
-          _StudyContentSection(
-            icon: Icons.short_text_rounded,
-            label: context.l10n.departmentVocabularyAlias,
-            value: card.abbreviation,
-          ),
-          _StudyContentSection(
-            icon: Icons.compare_arrows_rounded,
-            label: context.l10n.departmentVocabularyDifferentiation,
-            value: differentiation,
-          ),
-          _StudyContentSection(
-            icon: Icons.format_quote_rounded,
-            label: context.l10n.departmentVocabularyClinicalExample,
-            value: card.clinicalExample,
-          ),
-          _StudyContentSection(
-            icon: Icons.monitor_heart_outlined,
-            label: context.l10n.departmentVocabularyKeyPoints,
-            value: card.keyPoints,
-          ),
+          ],
           _MingmingClinicalNote(
             coachMessage: coachMessage,
             clinicalTip: card.clinicalTip,
           ),
-          const SizedBox(height: 13),
-          _StudyContentSection(
-            icon: Icons.menu_book_outlined,
-            label: context.l10n.departmentVocabularySource,
-            value: card.sourceReference,
-            showDivider: false,
-          ),
+          if (card.abbreviation.isNotEmpty || card.sourceReference.isNotEmpty)
+            _SupportingDetails(
+              abbreviation: card.abbreviation,
+              sourceReference: card.sourceReference,
+            ),
         ],
       ),
     );
@@ -331,12 +287,236 @@ class _TermTitle extends StatelessWidget {
   }
 }
 
-class _StudyContentSection extends StatelessWidget {
-  const _StudyContentSection({
+class _MeaningPanel extends StatelessWidget {
+  const _MeaningPanel({required this.translation, required this.definition});
+
+  final String translation;
+  final String definition;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final effectiveTranslation = translation.isEmpty
+        ? context.l10n.departmentVocabularyNoDefinition
+        : translation;
+    final showDefinition =
+        definition.isNotEmpty &&
+        definition.trim() != effectiveTranslation.trim();
+
+    return Container(
+      key: const ValueKey('study-meaning-panel'),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 15),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF193A3F) : const Color(0xFFF2F9F8),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: colorScheme.primary.withAlpha(48)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.translate_rounded,
+                size: 17,
+                color: colorScheme.primary,
+              ),
+              const SizedBox(width: 7),
+              Text(
+                context.l10n.departmentVocabularyTranslation,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: colorScheme.primary,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 7),
+          Text(
+            effectiveTranslation,
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              color: isDark ? Colors.white : MementoMedTheme.ink,
+              fontSize: 23,
+              fontWeight: FontWeight.w900,
+              height: 1.3,
+            ),
+          ),
+          if (showDefinition) ...[
+            const SizedBox(height: 10),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.only(top: 10),
+              decoration: BoxDecoration(
+                border: Border(
+                  top: BorderSide(color: colorScheme.primary.withAlpha(42)),
+                ),
+              ),
+              child: Text(
+                definition,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: isDark
+                      ? const Color(0xFFD4E1E3)
+                      : MementoMedTheme.mutedInk,
+                  fontWeight: FontWeight.w600,
+                  height: 1.5,
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _BilingualClinicalExample extends StatelessWidget {
+  const _BilingualClinicalExample({
+    required this.clinicalExample,
+    required this.translation,
+  });
+
+  final String clinicalExample;
+  final String translation;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      key: const ValueKey('study-bilingual-example'),
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF152F33) : Colors.white,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: colorScheme.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 13, 14, 0),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.format_quote_rounded,
+                  size: 18,
+                  color: colorScheme.primary,
+                ),
+                const SizedBox(width: 7),
+                Text(
+                  context.l10n.departmentVocabularyClinicalExample,
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    color: colorScheme.primary,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (clinicalExample.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 8, 14, 13),
+              child: Text(
+                clinicalExample,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: isDark ? Colors.white : MementoMedTheme.ink,
+                  fontWeight: FontWeight.w700,
+                  fontStyle: FontStyle.italic,
+                  height: 1.48,
+                ),
+              ),
+            ),
+          if (translation.isNotEmpty)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(14, 11, 14, 12),
+              decoration: BoxDecoration(
+                color: colorScheme.primary.withAlpha(isDark ? 22 : 12),
+                borderRadius: const BorderRadius.vertical(
+                  bottom: Radius.circular(9),
+                ),
+                border: Border(
+                  top: BorderSide(color: colorScheme.outlineVariant),
+                ),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.g_translate_rounded,
+                    size: 16,
+                    color: colorScheme.primary,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      translation,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        height: 1.5,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ClinicalReasoningPanel extends StatelessWidget {
+  const _ClinicalReasoningPanel({
+    required this.differentiation,
+    required this.keyPoints,
+  });
+
+  final String differentiation;
+  final String keyPoints;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final colorScheme = Theme.of(context).colorScheme;
+    return Container(
+      key: const ValueKey('study-clinical-reasoning'),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(14, 3, 14, 3),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF172D31) : const Color(0xFFF7F9FA),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: colorScheme.outlineVariant),
+      ),
+      child: Column(
+        children: [
+          if (differentiation.isNotEmpty)
+            _ClinicalReasoningItem(
+              icon: Icons.compare_arrows_rounded,
+              label: context.l10n.departmentVocabularyDifferentiation,
+              value: differentiation,
+              showDivider: keyPoints.isNotEmpty,
+            ),
+          if (keyPoints.isNotEmpty)
+            _ClinicalReasoningItem(
+              icon: Icons.monitor_heart_outlined,
+              label: context.l10n.departmentVocabularyKeyPoints,
+              value: keyPoints,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ClinicalReasoningItem extends StatelessWidget {
+  const _ClinicalReasoningItem({
     required this.icon,
     required this.label,
     required this.value,
-    this.showDivider = true,
+    this.showDivider = false,
   });
 
   final IconData icon;
@@ -349,7 +529,7 @@ class _StudyContentSection extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 12),
+      padding: const EdgeInsets.symmetric(vertical: 11),
       decoration: BoxDecoration(
         border: showDivider
             ? Border(bottom: BorderSide(color: colorScheme.outlineVariant))
@@ -358,7 +538,15 @@ class _StudyContentSection extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 18, color: colorScheme.primary),
+          Container(
+            width: 30,
+            height: 30,
+            decoration: BoxDecoration(
+              color: colorScheme.primary.withAlpha(16),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(icon, size: 17, color: colorScheme.primary),
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -371,12 +559,12 @@ class _StudyContentSection extends StatelessWidget {
                     fontWeight: FontWeight.w900,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 3),
                 Text(
-                  value.isEmpty ? '-' : value,
+                  value,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    height: 1.52,
                     fontWeight: FontWeight.w600,
+                    height: 1.48,
                   ),
                 ),
               ],
@@ -384,6 +572,90 @@ class _StudyContentSection extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _SupportingDetails extends StatelessWidget {
+  const _SupportingDetails({
+    required this.abbreviation,
+    required this.sourceReference,
+  });
+
+  final String abbreviation;
+  final String sourceReference;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Container(
+      key: const ValueKey('study-supporting-details'),
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 13),
+      padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerHighest.withAlpha(70),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        children: [
+          if (abbreviation.isNotEmpty)
+            _SupportingDetailRow(
+              icon: Icons.short_text_rounded,
+              label: context.l10n.departmentVocabularyAlias,
+              value: abbreviation,
+            ),
+          if (abbreviation.isNotEmpty && sourceReference.isNotEmpty)
+            const SizedBox(height: 7),
+          if (sourceReference.isNotEmpty)
+            _SupportingDetailRow(
+              icon: Icons.menu_book_outlined,
+              label: context.l10n.departmentVocabularySource,
+              value: sourceReference,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SupportingDetailRow extends StatelessWidget {
+  const _SupportingDetailRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 15, color: colorScheme.onSurfaceVariant),
+        const SizedBox(width: 7),
+        Text(
+          '$label · ',
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+            color: colorScheme.onSurfaceVariant,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        Expanded(
+          child: Text(
+            value,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+              fontWeight: FontWeight.w600,
+              height: 1.35,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

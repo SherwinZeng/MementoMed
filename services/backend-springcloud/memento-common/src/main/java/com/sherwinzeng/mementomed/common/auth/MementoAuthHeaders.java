@@ -15,6 +15,7 @@ public final class MementoAuthHeaders {
     public static final String DEVICE_ID = "X-Memento-Device-Id";
     public static final String CLIENT_TYPE = "X-Memento-Client-Type";
     public static final String LOGIN_PROVIDER = "X-Memento-Login-Provider";
+    public static final String ADMIN_TOKEN_GATEWAY_GRANT = "X-Memento-Admin-Token-Gateway-Grant";
 
     private MementoAuthHeaders() {
     }

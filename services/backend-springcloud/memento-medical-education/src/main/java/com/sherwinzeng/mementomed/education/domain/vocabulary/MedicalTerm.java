@@ -28,6 +28,7 @@ public class MedicalTerm {
     private MedicalTermType termType;
     private String differentiation;
     private String clinicalExample;
+    private String clinicalExampleTranslation;
     private String keyPoints;
     private String clinicalTip;
     private String sourceReference;
@@ -48,6 +49,7 @@ public class MedicalTerm {
             MedicalTermType termType,
             String differentiation,
             String clinicalExample,
+            String clinicalExampleTranslation,
             String keyPoints,
             String clinicalTip,
             String sourceReference,
@@ -67,6 +69,7 @@ public class MedicalTerm {
         this.termType = Objects.requireNonNull(termType, "termType must not be null");
         this.differentiation = normalizeOptionalText(differentiation);
         this.clinicalExample = normalizeOptionalText(clinicalExample);
+        this.clinicalExampleTranslation = normalizeOptionalText(clinicalExampleTranslation);
         this.keyPoints = normalizeOptionalText(keyPoints);
         this.clinicalTip = normalizeOptionalText(clinicalTip);
         this.sourceReference = normalizeOptionalText(sourceReference);
@@ -91,6 +94,7 @@ public class MedicalTerm {
             MedicalTermType termType,
             String differentiation,
             String clinicalExample,
+            String clinicalExampleTranslation,
             String keyPoints,
             String clinicalTip,
             String sourceReference,
@@ -111,6 +115,7 @@ public class MedicalTerm {
                 termType,
                 differentiation,
                 clinicalExample,
+                clinicalExampleTranslation,
                 keyPoints,
                 clinicalTip,
                 sourceReference,
@@ -164,6 +169,7 @@ public class MedicalTerm {
                 MedicalTermType.DISEASE,
                 termDescription,
                 clinicalExample,
+                null,
                 null,
                 null,
                 null,
@@ -250,9 +256,27 @@ public class MedicalTerm {
     }
 
     public void reviseLearningContent(String chineseDefinition, String termDescription, String clinicalExample) {
+        reviseLearningContent(
+                chineseDefinition,
+                termDescription,
+                clinicalExample,
+                clinicalExampleTranslation
+        );
+    }
+
+    /**
+     * Revises department-specific explanatory content for a medical vocabulary context.
+     */
+    public void reviseLearningContent(
+            String chineseDefinition,
+            String termDescription,
+            String clinicalExample,
+            String clinicalExampleTranslation
+    ) {
         this.chineseDefinition = requireNotBlank(chineseDefinition, "chineseDefinition");
         this.differentiation = normalizeOptionalText(termDescription);
         this.clinicalExample = normalizeOptionalText(clinicalExample);
+        this.clinicalExampleTranslation = normalizeOptionalText(clinicalExampleTranslation);
     }
 
     public void updatePronunciation(String pronunciation) {

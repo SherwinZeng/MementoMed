@@ -42,7 +42,7 @@ public record AppleLoginRequest(
         @Schema(description = "Family name returned only during first authorization", nullable = true)
         String familyName,
 
-        @Schema(description = "Client type", example = "APP", allowableValues = {"APP", "H5", "PC", "ADMIN"})
+        @Schema(description = "Public client type", example = "APP", allowableValues = {"APP", "H5", "PC"})
         String clientType,
 
         @NotBlank
@@ -61,7 +61,7 @@ public record AppleLoginRequest(
                 rawNonce,
                 givenName,
                 familyName,
-                IdentityClientType.fromNullable(clientType),
+                IdentityClientType.fromPublicAuthentication(clientType),
                 deviceId,
                 deviceName
         );

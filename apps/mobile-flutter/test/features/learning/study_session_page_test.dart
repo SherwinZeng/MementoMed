@@ -57,6 +57,29 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('铭铭临床联想'), findsOneWidget);
+    final bilingualExample = find.byKey(
+      const ValueKey('study-bilingual-example'),
+    );
+    expect(bilingualExample, findsOneWidget);
+    expect(
+      find.descendant(
+        of: bilingualExample,
+        matching: find.text('Used during bedside assessment.'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: bilingualExample, matching: find.text('用于床旁评估。')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('study-clinical-reasoning')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('study-supporting-details')),
+      findsOneWidget,
+    );
     expect(find.text('进度已保存'), findsOneWidget);
     expect(find.text('每日新词：50 个'), findsOneWidget);
     final firstCardSize = tester.getSize(find.byType(StudyFlashCard));

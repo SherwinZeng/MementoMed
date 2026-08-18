@@ -21,7 +21,7 @@ public record AlipaySandboxLoginRequest(
         @Schema(description = "Authorization code returned by Alipay SDK or OAuth callback", example = "202608136a519c59c3814218b09a488601e7")
         String authorizationCode,
 
-        @Schema(description = "Client type. Defaults to APP.", example = "APP", allowableValues = {"APP", "H5", "PC", "ADMIN"})
+        @Schema(description = "Public client type. Defaults to APP.", example = "APP", allowableValues = {"APP", "H5", "PC"})
         String clientType,
 
         @Schema(description = "Optional client device identifier", example = "ios-simulator-iphone-17-pro-max")
@@ -38,7 +38,7 @@ public record AlipaySandboxLoginRequest(
     public AlipaySandboxLoginCommand toCommand() {
         return new AlipaySandboxLoginCommand(
                 authorizationCode,
-                IdentityClientType.fromNullable(clientType),
+                IdentityClientType.fromPublicAuthentication(clientType),
                 deviceId,
                 deviceName
         );

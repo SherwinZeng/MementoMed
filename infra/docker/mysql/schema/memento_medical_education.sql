@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS `edu_medical_department` (
   COMMENT = 'Curated medical department taxonomy for vocabulary learning';
 
 CREATE TABLE IF NOT EXISTS `edu_medical_term` (
-    `id` BIGINT NOT NULL COMMENT 'Canonical vocabulary identity used by learner memory progress',
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT 'Canonical vocabulary identity used by learner memory progress',
     `english_term` VARCHAR(255) NOT NULL COMMENT 'Canonical English medical term',
     `normalized_english` VARCHAR(255) NOT NULL COMMENT 'Case-folded and whitespace-normalized identity key',
     `enabled` TINYINT(1) NOT NULL DEFAULT 1 COMMENT 'Whether learners can practice this term',
@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS `edu_medical_term` (
   COMMENT = 'Canonical medical English vocabulary identities';
 
 CREATE TABLE IF NOT EXISTS `edu_medical_term_context` (
-    `context_id` BIGINT NOT NULL COMMENT 'Curated source row identifier and learner-facing entry number',
+    `context_id` BIGINT NOT NULL AUTO_INCREMENT COMMENT 'Curated source row identifier and learner-facing entry number',
     `term_id` BIGINT NOT NULL COMMENT 'Canonical vocabulary identity used by learner progress',
     `department_code` VARCHAR(64) NOT NULL COMMENT 'Owning medical department code',
     `english_term` VARCHAR(255) NOT NULL COMMENT 'English term as curated for this department',
@@ -84,6 +84,7 @@ CREATE TABLE IF NOT EXISTS `edu_medical_term_context` (
     `term_type_code` VARCHAR(32) NOT NULL COMMENT 'Stable vocabulary content type code',
     `differentiation` VARCHAR(2048) NOT NULL COMMENT 'Distinction from clinically confusable terms',
     `clinical_example` VARCHAR(2048) NOT NULL COMMENT 'Clinical English usage example',
+    `clinical_example_translation` VARCHAR(2048) NOT NULL COMMENT 'Chinese translation of the clinical usage example',
     `key_points` VARCHAR(1024) NOT NULL COMMENT 'Key value, reference range, dose, or interpretation point',
     `clinical_tip` VARCHAR(2048) NOT NULL COMMENT 'Clinical risk, pitfall, or decision reminder',
     `source_reference` VARCHAR(255) NOT NULL COMMENT 'Curated source label',
@@ -108,6 +109,174 @@ CREATE TABLE IF NOT EXISTS `edu_medical_term_context` (
   DEFAULT CHARSET = utf8mb4
   COLLATE = utf8mb4_0900_ai_ci
   COMMENT = 'Department-specific learning contexts for canonical medical terms';
+
+CREATE TABLE IF NOT EXISTS `edu_medical_term_speech_profile` (
+    `term_id` BIGINT NOT NULL COMMENT 'Canonical medical term receiving a durable speech-text correction',
+    `speech_text` VARCHAR(1024) NOT NULL COMMENT 'Exact text submitted to TTS instead of IPA',
+    `profile_source` VARCHAR(32) NOT NULL COMMENT 'Source of the current correction, such as ADMIN_WORKFLOW',
+    `revision` BIGINT NOT NULL COMMENT 'Monotonic correction revision',
+    `created_at` DATETIME(3) NOT NULL COMMENT 'First profile creation time',
+    `updated_at` DATETIME(3) NOT NULL COMMENT 'Latest correction time',
+    PRIMARY KEY (`term_id`),
+    CONSTRAINT `fk_edu_term_speech_profile_term`
+        FOREIGN KEY (`term_id`) REFERENCES `edu_medical_term` (`id`),
+    CONSTRAINT `chk_edu_term_speech_profile_revision` CHECK (`revision` > 0)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'Explicit TTS input corrections attached to canonical terms rather than department contexts';
+
+CREATE TABLE IF NOT EXISTS `edu_speech_release` (
+    `release_id` VARCHAR(64) NOT NULL COMMENT 'Internal UUID of one atomic speech release',
+    `release_version` VARCHAR(128) NOT NULL COMMENT 'Operator-visible immutable release version',
+    `provider` VARCHAR(128) NOT NULL COMMENT 'Configured TTS provider snapshot',
+    `model` VARCHAR(128) NOT NULL COMMENT 'Configured TTS model snapshot',
+    `voice` VARCHAR(128) NOT NULL COMMENT 'Configured TTS voice snapshot',
+    `audio_format` VARCHAR(32) NOT NULL COMMENT 'Configured output audio format',
+    `sample_rate` INT NOT NULL COMMENT 'Configured output sample rate',
+    `release_status` VARCHAR(32) NOT NULL COMMENT 'CREATED, DISPATCHING, GENERATING, VERIFYING, ACTIVATED, PARTIAL_FAILED, or CANCELLED',
+    `total_task_count` INT NOT NULL COMMENT 'Globally deduplicated canonical term count',
+    `succeeded_task_count` INT NOT NULL DEFAULT 0 COMMENT 'New assets generated successfully',
+    `reused_task_count` INT NOT NULL DEFAULT 0 COMMENT 'Immutable assets reused by matching content hash',
+    `failed_task_count` INT NOT NULL DEFAULT 0 COMMENT 'Terminal generation failures',
+    `activated_at` DATETIME(3) NULL COMMENT 'Atomic publication time after full verification',
+    `created_at` DATETIME(3) NOT NULL COMMENT 'Release planning time',
+    `updated_at` DATETIME(3) NOT NULL COMMENT 'Latest state transition time',
+    `version` BIGINT NOT NULL DEFAULT 0 COMMENT 'Aggregate optimistic-lock version',
+    PRIMARY KEY (`release_id`),
+    UNIQUE KEY `uk_edu_speech_release_version` (`release_version`),
+    KEY `idx_edu_speech_release_status_created` (`release_status`, `created_at`),
+    CONSTRAINT `chk_edu_speech_release_counts`
+        CHECK (`total_task_count` > 0 AND `succeeded_task_count` >= 0
+            AND `reused_task_count` >= 0 AND `failed_task_count` >= 0
+            AND `succeeded_task_count` + `reused_task_count` + `failed_task_count` <= `total_task_count`),
+    CONSTRAINT `chk_edu_speech_release_sample_rate` CHECK (`sample_rate` > 0),
+    CONSTRAINT `chk_edu_speech_release_version_counter` CHECK (`version` >= 0)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'Versioned all-or-nothing publication aggregate for canonical medical vocabulary audio';
+
+CREATE TABLE IF NOT EXISTS `edu_speech_generation_task` (
+    `task_id` VARCHAR(64) NOT NULL COMMENT 'Stable cross-language idempotency identifier',
+    `release_id` VARCHAR(64) NOT NULL COMMENT 'Owning immutable speech release',
+    `term_id` BIGINT NOT NULL COMMENT 'Canonical medical term, never a department context',
+    `speech_text` VARCHAR(1024) NOT NULL COMMENT 'Exact TTS input snapshot',
+    `content_hash` CHAR(64) NOT NULL COMMENT 'SHA-256 of speechText and provider configuration',
+    `object_key` VARCHAR(1024) NOT NULL COMMENT 'Deterministic OSS object key',
+    `task_status` VARCHAR(32) NOT NULL COMMENT 'PENDING, DISPATCHED, SUCCEEDED, REUSED, FAILED, or CANCELLED',
+    `failure_code` VARCHAR(128) NULL COMMENT 'Stable worker failure code',
+    `failure_message` VARCHAR(1000) NULL COMMENT 'Bounded worker diagnostic message',
+    `provider_request_id` VARCHAR(255) NULL COMMENT 'TTS provider request identifier',
+    `dispatched_at` DATETIME(3) NULL COMMENT 'RabbitMQ-confirmed publication time',
+    `completed_at` DATETIME(3) NULL COMMENT 'Successful, reused, or failed completion time',
+    `created_at` DATETIME(3) NOT NULL COMMENT 'Task planning time',
+    `updated_at` DATETIME(3) NOT NULL COMMENT 'Latest state transition time',
+    PRIMARY KEY (`task_id`),
+    UNIQUE KEY `uk_edu_speech_task_release_term` (`release_id`, `term_id`),
+    KEY `idx_edu_speech_task_status_created` (`task_status`, `created_at`),
+    KEY `idx_edu_speech_task_term_hash` (`term_id`, `content_hash`),
+    CONSTRAINT `fk_edu_speech_task_release`
+        FOREIGN KEY (`release_id`) REFERENCES `edu_speech_release` (`release_id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_edu_speech_task_term`
+        FOREIGN KEY (`term_id`) REFERENCES `edu_medical_term` (`id`)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'One TTS task per canonical term and speech release';
+
+CREATE TABLE IF NOT EXISTS `edu_medical_term_audio_asset` (
+    `asset_id` VARCHAR(64) NOT NULL COMMENT 'Immutable audio asset row identifier',
+    `release_id` VARCHAR(64) NOT NULL COMMENT 'Release exposing this asset after atomic activation',
+    `task_id` VARCHAR(64) NOT NULL COMMENT 'Task that generated or reused this release asset',
+    `term_id` BIGINT NOT NULL COMMENT 'Canonical medical term owning the audio',
+    `content_hash` CHAR(64) NOT NULL COMMENT 'Generation identity excluding Chinese or department metadata',
+    `object_key` VARCHAR(1024) NOT NULL COMMENT 'OSS object key, shared when a release reuses immutable audio',
+    `etag` VARCHAR(255) NULL COMMENT 'OSS entity tag returned by upload or HeadObject',
+    `checksum` VARCHAR(255) NOT NULL COMMENT 'Audio content checksum verified before activation',
+    `content_length` BIGINT NOT NULL COMMENT 'Audio object byte length',
+    `duration_ms` BIGINT NOT NULL COMMENT 'Audio duration in milliseconds',
+    `provider` VARCHAR(128) NOT NULL COMMENT 'Actual TTS provider',
+    `model` VARCHAR(128) NOT NULL COMMENT 'Actual TTS model',
+    `voice` VARCHAR(128) NOT NULL COMMENT 'Actual TTS voice',
+    `audio_format` VARCHAR(32) NOT NULL COMMENT 'Actual audio format',
+    `sample_rate` INT NOT NULL COMMENT 'Actual audio sample rate',
+    `asset_status` VARCHAR(32) NOT NULL COMMENT 'READY after worker and Java validation',
+    `created_at` DATETIME(3) NOT NULL COMMENT 'Asset record creation or reuse time',
+    PRIMARY KEY (`asset_id`),
+    UNIQUE KEY `uk_edu_audio_asset_release_term` (`release_id`, `term_id`),
+    UNIQUE KEY `uk_edu_audio_asset_task` (`task_id`),
+    KEY `idx_edu_audio_asset_reuse` (`term_id`, `content_hash`, `asset_status`, `created_at` DESC),
+    CONSTRAINT `fk_edu_audio_asset_release`
+        FOREIGN KEY (`release_id`) REFERENCES `edu_speech_release` (`release_id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_edu_audio_asset_task`
+        FOREIGN KEY (`task_id`) REFERENCES `edu_speech_generation_task` (`task_id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_edu_audio_asset_term`
+        FOREIGN KEY (`term_id`) REFERENCES `edu_medical_term` (`id`),
+    CONSTRAINT `chk_edu_audio_asset_metrics`
+        CHECK (`content_length` > 0 AND `duration_ms` > 0 AND `sample_rate` > 0)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'Immutable OSS speech assets bound only to canonical medical terms';
+
+CREATE TABLE IF NOT EXISTS `edu_speech_active_release` (
+    `release_channel` VARCHAR(64) NOT NULL COMMENT 'Stable publication channel such as medical-vocabulary',
+    `release_id` VARCHAR(64) NOT NULL COMMENT 'Single currently active fully verified release',
+    `activated_at` DATETIME(3) NOT NULL COMMENT 'Atomic pointer switch time',
+    PRIMARY KEY (`release_channel`),
+    KEY `idx_edu_active_speech_release` (`release_id`),
+    CONSTRAINT `fk_edu_active_speech_release`
+        FOREIGN KEY (`release_id`) REFERENCES `edu_speech_release` (`release_id`)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'Atomic pointer preserving the old speech release until a complete replacement activates';
+
+CREATE TABLE IF NOT EXISTS `workflow_outbox_event` (
+    `id` BIGINT NOT NULL COMMENT 'MyBatis-Plus generated row identifier',
+    `event_id` VARCHAR(64) NOT NULL COMMENT 'Stable cross-service idempotency key',
+    `event_type` VARCHAR(128) NOT NULL COMMENT 'Versioned event contract type',
+    `event_version` INT NOT NULL COMMENT 'Numeric event contract version',
+    `aggregate_type` VARCHAR(64) NOT NULL COMMENT 'Producing aggregate type',
+    `aggregate_id` VARCHAR(64) NOT NULL COMMENT 'Speech task identifier',
+    `routing_key` VARCHAR(128) NOT NULL COMMENT 'RabbitMQ routing key snapshot',
+    `trace_id` VARCHAR(128) NULL COMMENT 'Distributed trace identifier',
+    `payload_json` JSON NOT NULL COMMENT 'Complete versioned domain-event envelope',
+    `event_status` VARCHAR(32) NOT NULL COMMENT 'PENDING, PUBLISHING, PUBLISHED, FAILED, or CANCELLED',
+    `attempt_count` INT NOT NULL DEFAULT 0 COMMENT 'Publisher-confirm attempts',
+    `next_attempt_at` DATETIME(3) NOT NULL COMMENT 'Earliest exponential-backoff retry time',
+    `published_at` DATETIME(3) NULL COMMENT 'RabbitMQ-confirmed publication time',
+    `last_error` VARCHAR(1000) NULL COMMENT 'Latest bounded publication error',
+    `version` INT NOT NULL DEFAULT 0 COMMENT 'Optimistic claim version',
+    `created_at` DATETIME(3) NOT NULL COMMENT 'Transactional creation time',
+    `updated_at` DATETIME(3) NOT NULL COMMENT 'Latest publication transition time',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_workflow_outbox_event_id` (`event_id`),
+    KEY `idx_workflow_outbox_ready` (`event_status`, `next_attempt_at`, `created_at`),
+    KEY `idx_workflow_outbox_aggregate` (`aggregate_type`, `aggregate_id`),
+    CONSTRAINT `chk_workflow_outbox_attempt` CHECK (`attempt_count` >= 0 AND `version` >= 0)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'Transactional Outbox for Java-to-Go speech generation requests';
+
+CREATE TABLE IF NOT EXISTS `workflow_inbox_message` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT 'Local Inbox row identifier',
+    `event_id` VARCHAR(64) NOT NULL COMMENT 'Stable Go result event idempotency key',
+    `event_type` VARCHAR(128) NOT NULL COMMENT 'Versioned result event type',
+    `aggregate_id` VARCHAR(64) NOT NULL COMMENT 'Speech task identifier',
+    `message_status` VARCHAR(32) NOT NULL COMMENT 'PROCESSING or PROCESSED inside the consumer transaction',
+    `processed_at` DATETIME(3) NULL COMMENT 'Successful Java persistence time',
+    `created_at` DATETIME(3) NOT NULL COMMENT 'First delivery time',
+    `updated_at` DATETIME(3) NOT NULL COMMENT 'Latest transactional status time',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_workflow_inbox_event_id` (`event_id`),
+    KEY `idx_workflow_inbox_aggregate` (`aggregate_id`, `created_at`)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'Idempotent Inbox for Go-to-Java speech asset results';
 
 CREATE TABLE IF NOT EXISTS `edu_learner_study_plan` (
     `learner_id` BIGINT NOT NULL COMMENT 'Authenticated learner identifier and aggregate key',

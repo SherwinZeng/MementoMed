@@ -254,6 +254,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get departmentVocabularyClinicalExample => 'Clinical example';
 
   @override
+  String get departmentVocabularyClinicalExampleTranslation =>
+      'Example translation';
+
+  @override
   String get departmentVocabularyKeyPoints => 'Key values / interpretation';
 
   @override

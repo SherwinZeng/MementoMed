@@ -1,7 +1,9 @@
 package com.sherwinzeng.mementomed.education.application.vocabulary;
 
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.IntStream;
@@ -12,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.sherwinzeng.mementomed.common.application.i18n.MessageLocalizer;
 import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalDepartment;
+import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTerm;
 import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermDifficulty;
 import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermRepository;
 
@@ -31,14 +34,17 @@ public class VocabularyQueryApplicationService {
     private static final int MAX_PAGE_SIZE = 100;
 
     private final MedicalTermRepository termRepository;
+    private final MedicalTermAudioAssetQuery audioAssetQuery;
     private final MessageLocalizer messageLocalizer;
 
     @Autowired
     public VocabularyQueryApplicationService(
             MedicalTermRepository termRepository,
+            MedicalTermAudioAssetQuery audioAssetQuery,
             MessageLocalizer messageLocalizer
     ) {
         this.termRepository = Objects.requireNonNull(termRepository, "termRepository must not be null");
+        this.audioAssetQuery = Objects.requireNonNull(audioAssetQuery, "audioAssetQuery must not be null");
         this.messageLocalizer = Objects.requireNonNull(messageLocalizer, "messageLocalizer must not be null");
     }
 
@@ -80,10 +86,7 @@ public class VocabularyQueryApplicationService {
                 departmentCode,
                 "departmentCode"
         ));
-        return termRepository.findEnabledByDepartment(department)
-                .stream()
-                .map(term -> MedicalTermView.from(term, messageLocalizer))
-                .toList();
+        return toViews(termRepository.findEnabledByDepartment(department));
     }
 
     /**
@@ -105,11 +108,8 @@ public class VocabularyQueryApplicationService {
         ));
         int normalizedPageSize = normalizePageSize(pageSize);
         int offset = parsePageToken(pageToken);
-        List<MedicalTermView> terms = termRepository
-                .findEnabledByDepartment(department, offset, normalizedPageSize + 1)
-                .stream()
-                .map(term -> MedicalTermView.from(term, messageLocalizer))
-                .toList();
+        List<MedicalTermView> terms = toViews(termRepository
+                .findEnabledByDepartment(department, offset, normalizedPageSize + 1));
 
         boolean hasMore = terms.size() > normalizedPageSize;
         List<MedicalTermView> pageItems = hasMore
@@ -127,7 +127,10 @@ public class VocabularyQueryApplicationService {
      */
     public Optional<MedicalTermView> findTermById(Long termId) {
         return termRepository.findById(requirePositive(termId, "termId"))
-                .map(term -> MedicalTermView.from(term, messageLocalizer));
+                .map(List::of)
+                .map(this::toViews)
+                .filter(views -> !views.isEmpty())
+                .map(views -> views.get(0));
     }
 
     /**
@@ -139,6 +142,17 @@ public class VocabularyQueryApplicationService {
     public MedicalTermView getTermById(Long termId) {
         return findTermById(termId)
                 .orElseThrow(() -> new IllegalArgumentException("Medical term not found: " + termId));
+    }
+
+    private List<MedicalTermView> toViews(List<MedicalTerm> terms) {
+        Collection<Long> termIds = terms.stream().map(MedicalTerm::termId).distinct().toList();
+        Map<Long, String> audioUrls = audioAssetQuery.findActiveAudioUrls(termIds);
+        return terms.stream()
+                .map(term -> MedicalTermView.from(
+                        term,
+                        messageLocalizer,
+                        audioUrls.getOrDefault(term.termId(), "")))
+                .toList();
     }
 
     private static Long requirePositive(Long value, String fieldName) {

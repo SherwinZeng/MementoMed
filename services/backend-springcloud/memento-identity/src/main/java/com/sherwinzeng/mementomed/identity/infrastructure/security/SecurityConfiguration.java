@@ -37,6 +37,7 @@ public class SecurityConfiguration {
                                 "/swagger-ui.html",
                                 "/api/v1/identity/auth/alipay/sandbox-login",
                                 "/api/v1/identity/auth/apple/login",
+                                "/api/v1/identity/auth/admin/**",
                                 "/api/v1/identity/auth/dev-login",
                                 "/api/v1/identity/auth/dev-social-login",
                                 "/api/v1/identity/auth/phone/sms-code",
