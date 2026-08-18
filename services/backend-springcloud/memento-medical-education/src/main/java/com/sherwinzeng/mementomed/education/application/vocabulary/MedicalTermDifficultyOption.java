@@ -6,7 +6,7 @@ import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermDifficu
 /**
  * Difficulty option exposed to App and H5 vocabulary screens.
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  * @param code stable difficulty code
  * @param messageKey backend i18n message key for the difficulty name
  * @param displayName localized difficulty name resolved by the backend

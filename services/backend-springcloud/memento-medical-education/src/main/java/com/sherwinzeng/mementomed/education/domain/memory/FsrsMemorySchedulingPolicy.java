@@ -19,7 +19,7 @@ import com.sherwinzeng.mementomed.education.domain.study.PracticePerformance;
  * {@link LearnerStudyProgress}. It intentionally disables interval fuzzing so tests and medical
  * education workflows stay deterministic.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Component
 public class FsrsMemorySchedulingPolicy implements MemorySchedulingPolicy {
@@ -127,7 +127,6 @@ public class FsrsMemorySchedulingPolicy implements MemorySchedulingPolicy {
             case AGAIN -> 1;
             case HARD -> 2;
             case GOOD -> 3;
-            case EASY -> 4;
         };
     }
 

@@ -13,7 +13,7 @@ import java.util.Objects;
  * tolerance-based score. The value object keeps only algorithm-relevant facts and avoids depending
  * on any concrete content model.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  * @param correct whether the learner's final answer is accepted as correct
  * @param feedback learner's subjective recall or solving difficulty
  * @param score normalized score in the range [0, 100]

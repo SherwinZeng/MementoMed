@@ -1,5 +1,5 @@
 -- Memento Med medical education database schema.
--- Author: sherwinzeng <zengxiangruiit@gmail.com>
+-- Author: Sherwin Zeng <zengxiangruiit@gmail.com>
 
 CREATE DATABASE IF NOT EXISTS `memento_medical_education`
     DEFAULT CHARACTER SET utf8mb4
@@ -40,27 +40,279 @@ CREATE TABLE IF NOT EXISTS `edu_learner_study_progress` (
   COLLATE = utf8mb4_0900_ai_ci
   COMMENT = 'Learner spaced-review progress for medical study items';
 
+CREATE TABLE IF NOT EXISTS `edu_medical_department` (
+    `department_code` VARCHAR(64) NOT NULL COMMENT 'Stable medical department code',
+    `chinese_name` VARCHAR(64) NOT NULL COMMENT 'Chinese department name from the curated vocabulary source',
+    `english_name` VARCHAR(128) NOT NULL COMMENT 'English department name from the curated vocabulary source',
+    `display_order` INT NOT NULL COMMENT 'Curriculum display order',
+    `enabled` TINYINT(1) NOT NULL DEFAULT 1 COMMENT 'Whether learners may select this department',
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT 'Creation time',
+    `updated_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+        ON UPDATE CURRENT_TIMESTAMP(3) COMMENT 'Last update time',
+    PRIMARY KEY (`department_code`),
+    UNIQUE KEY `uk_edu_department_display_order` (`display_order`)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'Curated medical department taxonomy for vocabulary learning';
+
 CREATE TABLE IF NOT EXISTS `edu_medical_term` (
-    `id` BIGINT NOT NULL COMMENT 'Medical vocabulary term identifier',
-    `english_term` VARCHAR(255) NOT NULL COMMENT 'English medical term',
-    `chinese_definition` VARCHAR(512) NOT NULL COMMENT 'Chinese learner-facing definition',
-    `term_description` VARCHAR(1024) NULL COMMENT 'Learner-facing explanation of the medical term',
-    `pronunciation` VARCHAR(255) NULL COMMENT 'Pronunciation or phonetic transcription',
-    `abbreviation` VARCHAR(64) NULL COMMENT 'Common clinical abbreviation or short form',
-    `department_code` VARCHAR(64) NOT NULL COMMENT 'Medical department code',
-    `difficulty_code` VARCHAR(32) NOT NULL COMMENT 'Medical term difficulty code',
-    `compound_term` TINYINT(1) NOT NULL DEFAULT 0 COMMENT 'Whether this term is a compound medical expression',
-    `clinical_example` VARCHAR(1024) NULL COMMENT 'Clinical usage example',
+    `id` BIGINT NOT NULL COMMENT 'Canonical vocabulary identity used by learner memory progress',
+    `english_term` VARCHAR(255) NOT NULL COMMENT 'Canonical English medical term',
+    `normalized_english` VARCHAR(255) NOT NULL COMMENT 'Case-folded and whitespace-normalized identity key',
     `enabled` TINYINT(1) NOT NULL DEFAULT 1 COMMENT 'Whether learners can practice this term',
     `deleted` TINYINT NOT NULL DEFAULT 0 COMMENT 'Logical delete flag',
     `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT 'Creation time',
     `updated_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
         ON UPDATE CURRENT_TIMESTAMP(3) COMMENT 'Last update time',
     PRIMARY KEY (`id`),
-    UNIQUE KEY `uk_edu_medical_term_english` (`english_term`, `deleted`),
-    KEY `idx_edu_medical_term_department_enabled` (`department_code`, `enabled`, `difficulty_code`),
-    KEY `idx_edu_medical_term_abbreviation` (`abbreviation`)
+    UNIQUE KEY `uk_edu_medical_term_normalized` (`normalized_english`, `deleted`)
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4
   COLLATE = utf8mb4_0900_ai_ci
-  COMMENT = 'Medical English vocabulary terms';
+  COMMENT = 'Canonical medical English vocabulary identities';
+
+CREATE TABLE IF NOT EXISTS `edu_medical_term_context` (
+    `context_id` BIGINT NOT NULL COMMENT 'Curated source row identifier and learner-facing entry number',
+    `term_id` BIGINT NOT NULL COMMENT 'Canonical vocabulary identity used by learner progress',
+    `department_code` VARCHAR(64) NOT NULL COMMENT 'Owning medical department code',
+    `english_term` VARCHAR(255) NOT NULL COMMENT 'English term as curated for this department',
+    `abbreviation` VARCHAR(255) NULL COMMENT 'Semicolon-delimited abbreviation or alias text',
+    `chinese_translation` VARCHAR(255) NOT NULL COMMENT 'Concise Chinese translation shown as the card answer',
+    `chinese_definition` VARCHAR(1024) NOT NULL COMMENT 'Department-specific Chinese clinical definition',
+    `medical_system` VARCHAR(64) NOT NULL COMMENT 'Human body system or clinical domain',
+    `term_type_code` VARCHAR(32) NOT NULL COMMENT 'Stable vocabulary content type code',
+    `differentiation` VARCHAR(2048) NOT NULL COMMENT 'Distinction from clinically confusable terms',
+    `clinical_example` VARCHAR(2048) NOT NULL COMMENT 'Clinical English usage example',
+    `key_points` VARCHAR(1024) NOT NULL COMMENT 'Key value, reference range, dose, or interpretation point',
+    `clinical_tip` VARCHAR(2048) NOT NULL COMMENT 'Clinical risk, pitfall, or decision reminder',
+    `source_reference` VARCHAR(255) NOT NULL COMMENT 'Curated source label',
+    `pronunciation` VARCHAR(255) NOT NULL COMMENT 'American IPA from the curated source',
+    `difficulty_code` VARCHAR(32) NOT NULL DEFAULT 'clinical' COMMENT 'Future curriculum difficulty classification',
+    `compound_term` TINYINT(1) NOT NULL DEFAULT 0 COMMENT 'Whether this is a compound medical expression',
+    `enabled` TINYINT(1) NOT NULL DEFAULT 1 COMMENT 'Whether this context can enter learning sessions',
+    `deleted` TINYINT NOT NULL DEFAULT 0 COMMENT 'Logical delete flag',
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT 'Creation time',
+    `updated_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+        ON UPDATE CURRENT_TIMESTAMP(3) COMMENT 'Last update time',
+    PRIMARY KEY (`context_id`),
+    UNIQUE KEY `uk_edu_term_context_department` (`term_id`, `department_code`, `deleted`),
+    KEY `idx_edu_term_context_department_enabled` (`department_code`, `enabled`, `context_id`),
+    KEY `idx_edu_term_context_term_enabled` (`term_id`, `enabled`, `context_id`),
+    KEY `idx_edu_term_context_type` (`term_type_code`, `medical_system`),
+    CONSTRAINT `fk_edu_term_context_term`
+        FOREIGN KEY (`term_id`) REFERENCES `edu_medical_term` (`id`),
+    CONSTRAINT `fk_edu_term_context_department`
+        FOREIGN KEY (`department_code`) REFERENCES `edu_medical_department` (`department_code`)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'Department-specific learning contexts for canonical medical terms';
+
+CREATE TABLE IF NOT EXISTS `edu_learner_study_plan` (
+    `learner_id` BIGINT NOT NULL COMMENT 'Authenticated learner identifier and aggregate key',
+    `memory_algorithm_code` VARCHAR(32) NOT NULL COMMENT 'Current memory algorithm for new and migrated progress',
+    `daily_new_word_target` INT NOT NULL DEFAULT 50 COMMENT 'Long-term daily new-word target in steps of five',
+    `time_zone` VARCHAR(64) NOT NULL DEFAULT 'Asia/Shanghai' COMMENT 'IANA timezone used to derive the learner study date',
+    `plan_version` BIGINT NOT NULL DEFAULT 1 COMMENT 'Monotonic version used by deterministic session generation',
+    `created_at` DATETIME(3) NOT NULL COMMENT 'Plan creation time',
+    `updated_at` DATETIME(3) NOT NULL COMMENT 'Latest plan setting or algorithm change time',
+    PRIMARY KEY (`learner_id`),
+    CONSTRAINT `chk_edu_plan_daily_target`
+        CHECK (`daily_new_word_target` BETWEEN 10 AND 200 AND MOD(`daily_new_word_target`, 5) = 0),
+    CONSTRAINT `chk_edu_plan_version` CHECK (`plan_version` > 0)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'One versioned long-term medical vocabulary plan per learner';
+
+CREATE TABLE IF NOT EXISTS `edu_learner_plan_department` (
+    `id` BIGINT NOT NULL COMMENT 'MyBatis-Plus generated row identifier',
+    `learner_id` BIGINT NOT NULL COMMENT 'Owning learner study plan',
+    `department_code` VARCHAR(64) NOT NULL COMMENT 'Selected medical department code',
+    `preference_weight` DECIMAL(8, 4) NOT NULL DEFAULT 1.0000 COMMENT 'Dynamic sampling preference multiplier',
+    `primary_department` TINYINT(1) NOT NULL DEFAULT 0 COMMENT 'Whether this is the learner primary department',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_edu_plan_department` (`learner_id`, `department_code`),
+    KEY `idx_edu_plan_department_primary` (`learner_id`, `primary_department`),
+    CONSTRAINT `fk_edu_plan_department_plan`
+        FOREIGN KEY (`learner_id`) REFERENCES `edu_learner_study_plan` (`learner_id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_edu_plan_department_catalog`
+        FOREIGN KEY (`department_code`) REFERENCES `edu_medical_department` (`department_code`),
+    CONSTRAINT `chk_edu_plan_department_weight` CHECK (`preference_weight` > 0)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'Medical department preferences belonging to a learner study plan';
+
+CREATE TABLE IF NOT EXISTS `edu_study_session` (
+    `session_id` VARCHAR(64) NOT NULL COMMENT 'Stable UUID of one daily study session',
+    `learner_id` BIGINT NOT NULL COMMENT 'Authenticated learner identifier',
+    `study_date` DATE NOT NULL COMMENT 'Local study date in the plan timezone',
+    `plan_version` BIGINT NOT NULL COMMENT 'Study plan version used to generate this session',
+    `session_sequence` INT NOT NULL DEFAULT 1 COMMENT 'Sequence for future same-day supplemental sessions',
+    `session_version` BIGINT NOT NULL DEFAULT 1 COMMENT 'Monotonic concurrency version incremented once per accepted batch',
+    `status` VARCHAR(32) NOT NULL COMMENT 'ACTIVE or COMPLETED',
+    `daily_new_word_target` INT NOT NULL COMMENT 'Effective new-word quota after overdue recovery',
+    `due_review_count` INT NOT NULL COMMENT 'Total due reviews observed when the session was generated',
+    `review_item_count` INT NOT NULL COMMENT 'Review cards included in this stable session',
+    `new_item_count` INT NOT NULL COMMENT 'New cards included in this stable session',
+    `created_at` DATETIME(3) NOT NULL COMMENT 'Session creation time',
+    `updated_at` DATETIME(3) NOT NULL COMMENT 'Latest accepted feedback batch time',
+    `completed_at` DATETIME(3) NULL COMMENT 'Time when every card was completed',
+    PRIMARY KEY (`session_id`),
+    UNIQUE KEY `uk_edu_session_learner_date_sequence` (`learner_id`, `study_date`, `session_sequence`),
+    KEY `idx_edu_session_learner_status` (`learner_id`, `status`, `study_date`),
+    CONSTRAINT `fk_edu_session_plan`
+        FOREIGN KEY (`learner_id`) REFERENCES `edu_learner_study_plan` (`learner_id`),
+    CONSTRAINT `chk_edu_session_version` CHECK (`session_version` > 0)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'Deterministic and resumable daily vocabulary study sessions';
+
+CREATE TABLE IF NOT EXISTS `edu_study_session_item` (
+    `item_id` VARCHAR(80) NOT NULL COMMENT 'Stable session card identifier',
+    `session_id` VARCHAR(64) NOT NULL COMMENT 'Owning daily study session',
+    `position` INT NOT NULL COMMENT 'Zero-based immutable display order',
+    `term_id` BIGINT NOT NULL COMMENT 'Canonical vocabulary identity used by learner progress',
+    `context_id` BIGINT NOT NULL COMMENT 'Department-specific vocabulary context rendered by the card',
+    `department_code` VARCHAR(64) NOT NULL COMMENT 'Department captured when the session was generated',
+    `item_source` VARCHAR(16) NOT NULL COMMENT 'REVIEW or NEW',
+    `status` VARCHAR(16) NOT NULL COMMENT 'PENDING, LEARNING, or COMPLETED',
+    `presentation_count` INT NOT NULL DEFAULT 0 COMMENT 'Accepted in-session presentation count',
+    `learning_step` INT NOT NULL DEFAULT 0 COMMENT 'Current recall step; HARD holds and AGAIN resets it',
+    `attempt_id` VARCHAR(64) NULL COMMENT 'Client idempotency key of the latest accepted presentation',
+    `feedback_code` VARCHAR(16) NULL COMMENT 'Most conservative feedback retained for long-term scheduling',
+    `response_duration_ms` BIGINT NULL COMMENT 'Latest client-observed response time in milliseconds',
+    `hint_used` TINYINT(1) NULL COMMENT 'Whether a hint was revealed for the latest presentation',
+    `last_answered_at` DATETIME(3) NULL COMMENT 'Server acceptance time of the latest presentation',
+    `completed_at` DATETIME(3) NULL COMMENT 'Time when this card graduated from the in-session steps',
+    PRIMARY KEY (`item_id`),
+    UNIQUE KEY `uk_edu_session_item_position` (`session_id`, `position`),
+    UNIQUE KEY `uk_edu_session_item_term` (`session_id`, `term_id`),
+    KEY `idx_edu_session_item_history` (`department_code`, `item_source`, `status`),
+    CONSTRAINT `fk_edu_session_item_session`
+        FOREIGN KEY (`session_id`) REFERENCES `edu_study_session` (`session_id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_edu_session_item_term`
+        FOREIGN KEY (`term_id`) REFERENCES `edu_medical_term` (`id`),
+    CONSTRAINT `fk_edu_session_item_context`
+        FOREIGN KEY (`context_id`) REFERENCES `edu_medical_term_context` (`context_id`),
+    CONSTRAINT `fk_edu_session_item_department`
+        FOREIGN KEY (`department_code`) REFERENCES `edu_medical_department` (`department_code`),
+    CONSTRAINT `chk_edu_session_item_duration`
+        CHECK (`response_duration_ms` IS NULL OR `response_duration_ms` BETWEEN 0 AND 3600000)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'Stable cards and idempotent responses inside a daily study session';
+
+CREATE TABLE IF NOT EXISTS `edu_study_feedback_batch` (
+    `batch_id` VARCHAR(64) NOT NULL COMMENT 'Client-generated idempotency key for one buffered sync batch',
+    `learner_id` BIGINT NOT NULL COMMENT 'Authenticated learner identifier',
+    `session_id` VARCHAR(64) NOT NULL COMMENT 'Target daily study session',
+    `request_hash` CHAR(64) NOT NULL COMMENT 'SHA-256 digest preventing batch id reuse with different content',
+    `expected_session_version` BIGINT NOT NULL COMMENT 'Client session version observed when buffering began',
+    `status` VARCHAR(32) NOT NULL COMMENT 'RECEIVED, PROCESSING, PROCESSED, FAILED, or DEAD_LETTER',
+    `retry_count` INT NOT NULL DEFAULT 0 COMMENT 'Automatic processing retry count',
+    `attempt_count` INT NOT NULL COMMENT 'Number of immutable responses in the batch',
+    `accepted_count` INT NOT NULL DEFAULT 0 COMMENT 'Responses applied to learning progress',
+    `duplicate_count` INT NOT NULL DEFAULT 0 COMMENT 'Idempotent duplicates or superseded multi-device responses',
+    `failure_reason` VARCHAR(1000) NULL COMMENT 'Latest processing failure retained for compensation',
+    `received_at` DATETIME(3) NOT NULL COMMENT 'Time when HTTP ingestion durably accepted the batch',
+    `next_attempt_at` DATETIME(3) NOT NULL COMMENT 'Earliest retry time used for exponential backoff',
+    `processed_at` DATETIME(3) NULL COMMENT 'Time when every response reached a terminal outcome',
+    PRIMARY KEY (`batch_id`),
+    KEY `idx_edu_feedback_batch_ready` (`status`, `next_attempt_at`, `received_at`),
+    KEY `idx_edu_feedback_batch_learner` (`learner_id`, `received_at` DESC),
+    KEY `idx_edu_feedback_batch_session` (`session_id`, `status`),
+    CONSTRAINT `fk_edu_feedback_batch_session`
+        FOREIGN KEY (`session_id`) REFERENCES `edu_study_session` (`session_id`) ON DELETE CASCADE,
+    CONSTRAINT `chk_edu_feedback_batch_counts`
+        CHECK (`attempt_count` BETWEEN 1 AND 50 AND `accepted_count` >= 0 AND `duplicate_count` >= 0
+            AND `accepted_count` + `duplicate_count` <= `attempt_count`)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'Durable inbox and processing state machine for buffered study feedback';
+
+CREATE TABLE IF NOT EXISTS `edu_study_feedback_attempt` (
+    `id` BIGINT NOT NULL COMMENT 'MyBatis-Plus generated row identifier',
+    `batch_id` VARCHAR(64) NOT NULL COMMENT 'Owning durable feedback batch',
+    `attempt_position` INT NOT NULL COMMENT 'Stable zero-based order inside the client batch',
+    `attempt_id` VARCHAR(64) NOT NULL COMMENT 'Client-generated response idempotency key',
+    `item_id` VARCHAR(80) NOT NULL COMMENT 'Target stable study-session card',
+    `presentation_number` INT NOT NULL COMMENT 'One-based presentation sequence for this study-session card',
+    `feedback_code` VARCHAR(16) NOT NULL COMMENT 'AGAIN, HARD, or GOOD',
+    `response_duration_ms` BIGINT NOT NULL COMMENT 'Client-observed response time in milliseconds',
+    `hint_used` TINYINT(1) NOT NULL COMMENT 'Whether the learner revealed a hint',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_edu_feedback_attempt_position` (`batch_id`, `attempt_position`),
+    UNIQUE KEY `uk_edu_feedback_attempt_id` (`batch_id`, `attempt_id`),
+    UNIQUE KEY `uk_edu_feedback_attempt_presentation` (`batch_id`, `item_id`, `presentation_number`),
+    KEY `idx_edu_feedback_attempt_lookup` (`attempt_id`, `item_id`),
+    CONSTRAINT `fk_edu_feedback_attempt_batch`
+        FOREIGN KEY (`batch_id`) REFERENCES `edu_study_feedback_batch` (`batch_id`) ON DELETE CASCADE,
+    CONSTRAINT `chk_edu_feedback_attempt_duration`
+        CHECK (`response_duration_ms` BETWEEN 0 AND 3600000)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'Immutable raw learner responses replayed by feedback compensation workers';
+
+CREATE TABLE IF NOT EXISTS `edu_memory_algorithm_migration` (
+    `migration_id` VARCHAR(64) NOT NULL COMMENT 'Migration state-machine identifier',
+    `learner_id` BIGINT NOT NULL COMMENT 'Owning learner identifier',
+    `source_algorithm_code` VARCHAR(32) NOT NULL COMMENT 'Plan algorithm before conversion',
+    `target_algorithm_code` VARCHAR(32) NOT NULL COMMENT 'Requested target algorithm',
+    `status` VARCHAR(32) NOT NULL COMMENT 'Migration state-machine status',
+    `total_item_count` INT NOT NULL DEFAULT 0 COMMENT 'Progress rows captured for conversion',
+    `migrated_item_count` INT NOT NULL DEFAULT 0 COMMENT 'Progress rows converted successfully',
+    `restored_item_count` INT NOT NULL DEFAULT 0 COMMENT 'Snapshots restored during rollback',
+    `requested_at` DATETIME(3) NOT NULL COMMENT 'Time when the durable migration job was queued',
+    `started_at` DATETIME(3) NULL COMMENT 'Worker start time',
+    `completed_at` DATETIME(3) NULL COMMENT 'Successful conversion completion time',
+    `rollback_deadline_at` DATETIME(3) NULL COMMENT 'Inclusive five-day rollback deadline',
+    `rollback_started_at` DATETIME(3) NULL COMMENT 'Rollback worker start time',
+    `rolled_back_at` DATETIME(3) NULL COMMENT 'Successful rollback completion time',
+    `failed_at` DATETIME(3) NULL COMMENT 'Latest migration or rollback failure time',
+    `failure_reason` VARCHAR(1000) NULL COMMENT 'Bounded diagnostic message for a failed job',
+    PRIMARY KEY (`migration_id`),
+    KEY `idx_edu_migration_learner_requested` (`learner_id`, `requested_at` DESC),
+    KEY `idx_edu_migration_pending` (`status`, `requested_at`),
+    KEY `idx_edu_migration_cleanup` (`status`, `rollback_deadline_at`),
+    CONSTRAINT `fk_edu_migration_plan`
+        FOREIGN KEY (`learner_id`) REFERENCES `edu_learner_study_plan` (`learner_id`),
+    CONSTRAINT `chk_edu_migration_counters`
+        CHECK (`total_item_count` >= 0 AND `migrated_item_count` BETWEEN 0 AND `total_item_count`
+            AND `restored_item_count` BETWEEN 0 AND `migrated_item_count`)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'Durable state machine and work queue for reversible algorithm migration';
+
+CREATE TABLE IF NOT EXISTS `edu_memory_migration_snapshot` (
+    `snapshot_id` VARCHAR(80) NOT NULL COMMENT 'Stable migration item snapshot identifier',
+    `migration_id` VARCHAR(64) NOT NULL COMMENT 'Owning memory-algorithm migration',
+    `item_sequence` INT NOT NULL COMMENT 'Deterministic zero-based conversion sequence',
+    `learner_id` BIGINT NOT NULL COMMENT 'Learner identifier copied from progress',
+    `study_item_id` BIGINT NOT NULL COMMENT 'Unified medical study item identifier',
+    `study_item_type` VARCHAR(64) NOT NULL COMMENT 'Medical study item type code',
+    `memory_algorithm_code` VARCHAR(32) NOT NULL COMMENT 'Per-item source algorithm before conversion',
+    `progress_status` VARCHAR(32) NOT NULL COMMENT 'Complete source progress status',
+    `next_review_at` DATETIME(3) NOT NULL COMMENT 'Source next-review time',
+    `last_practiced_at` DATETIME(3) NULL COMMENT 'Source latest practice time',
+    `practice_count` INT NOT NULL COMMENT 'Source completed practice count',
+    `lapse_count` INT NOT NULL COMMENT 'Source failed recall count',
+    `mastery_level` DECIMAL(5, 4) NOT NULL COMMENT 'Source normalized mastery ratio',
+    `memory_strength` DECIMAL(5, 4) NOT NULL COMMENT 'Source normalized memory strength ratio',
+    `algorithm_state_json` JSON NOT NULL COMMENT 'Complete source algorithm state',
+    PRIMARY KEY (`snapshot_id`),
+    UNIQUE KEY `uk_edu_migration_snapshot_sequence` (`migration_id`, `item_sequence`),
+    UNIQUE KEY `uk_edu_migration_snapshot_item` (`migration_id`, `study_item_id`, `study_item_type`),
+    CONSTRAINT `fk_edu_migration_snapshot_migration`
+        FOREIGN KEY (`migration_id`) REFERENCES `edu_memory_algorithm_migration` (`migration_id`) ON DELETE CASCADE
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci
+  COMMENT = 'Full progress snapshots retained only during the five-day rollback window';

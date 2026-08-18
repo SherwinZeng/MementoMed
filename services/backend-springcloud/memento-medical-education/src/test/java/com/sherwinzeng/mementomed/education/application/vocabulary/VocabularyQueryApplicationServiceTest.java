@@ -31,13 +31,10 @@ class VocabularyQueryApplicationServiceTest {
     void listsMedicalDepartmentOptionsInCurriculumOrder() {
         List<MedicalDepartmentOption> options = applicationService.listDepartmentOptions();
 
-        assertThat(options).extracting(MedicalDepartmentOption::code).containsExactly(
-                "cardiovascular_medicine",
-                "neurology",
-                "laboratory_medicine",
-                "medical_imaging",
-                "obstetrics_and_gynecology"
-        );
+        assertThat(options).hasSize(34);
+        assertThat(options).extracting(MedicalDepartmentOption::code)
+                .startsWith("cardiovascular_medicine", "respiratory_critical_care")
+                .endsWith("nuclear_medicine", "rehabilitation_medicine");
         assertThat(options.get(0).messageKey()).isEqualTo("medical.department.cardiovascular-medicine");
         assertThat(options.get(0).displayName()).isEqualTo("心血管");
         assertThat(options.get(0).displayOrder()).isEqualTo(1);
@@ -174,4 +171,5 @@ class VocabularyQueryApplicationServiceTest {
             return term;
         }
     }
+
 }

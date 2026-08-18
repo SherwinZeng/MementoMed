@@ -18,6 +18,7 @@ import com.sherwinzeng.mementomed.education.domain.memory.FsrsMemorySchedulingPo
 import com.sherwinzeng.mementomed.education.domain.memory.MemoryAlgorithmCode;
 import com.sherwinzeng.mementomed.education.domain.memory.MemorySchedulingPolicyRegistry;
 import com.sherwinzeng.mementomed.education.domain.memory.Sm2MemorySchedulingPolicy;
+import com.sherwinzeng.mementomed.education.domain.memory.conversion.MemoryMigrationGuardPolicy;
 import com.sherwinzeng.mementomed.education.domain.study.LearnerStudyProgress;
 import com.sherwinzeng.mementomed.education.domain.study.LearnerStudyProgressRepository;
 import com.sherwinzeng.mementomed.education.domain.study.PracticeFeedback;
@@ -34,7 +35,8 @@ class StudyPracticeApplicationServiceTest {
                     new EbbinghausMemorySchedulingPolicy(),
                     new Sm2MemorySchedulingPolicy(),
                     new FsrsMemorySchedulingPolicy()
-            ))
+            )),
+            new MemoryMigrationGuardPolicy()
     );
 
     @Test
@@ -83,7 +85,8 @@ class StudyPracticeApplicationServiceTest {
                         new EbbinghausMemorySchedulingPolicy(),
                         new Sm2MemorySchedulingPolicy(),
                         new FsrsMemorySchedulingPolicy()
-                ))
+                )),
+                new MemoryMigrationGuardPolicy()
         );
 
         assertThatThrownBy(() -> service.submitPracticeAttempt(newCommand(
@@ -92,6 +95,38 @@ class StudyPracticeApplicationServiceTest {
         )))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("LearnerStudyProgressRepository bean is required");
+    }
+
+    @Test
+    void capsReviewIntervalWhileMigrationGuardIsActive() {
+        LearnerStudyProgress convertedProgress = LearnerStudyProgress.rehydrate(
+                1001L,
+                2001L,
+                StudyItemType.VOCABULARY_CARD,
+                MemoryAlgorithmCode.SM2.code(),
+                LearnerStudyProgress.Status.REVIEWING,
+                PRACTICED_AT,
+                PRACTICED_AT.minus(Duration.ofDays(15)),
+                12,
+                2,
+                BigDecimal.valueOf(0.8),
+                BigDecimal.valueOf(0.7),
+                """
+                        {"algorithm":"sm2","easeFactor":2.1,"repetition":4,"intervalDays":15,
+                        "lastQuality":4,"migrationSourceAlgorithm":"fsrs","migrationConfidence":"MEDIUM",
+                        "migrationGuardReviewsRemaining":2,"migrationGuardMaxInterval":"PT24H"}
+                        """
+        );
+        progressRepository.save(convertedProgress);
+
+        LearnerStudyProgress progress = applicationService.submitPracticeAttempt(
+                newCommand(MemoryAlgorithmCode.SM2, PracticeFeedback.GOOD)
+        );
+
+        assertThat(progress.nextReviewAt()).isEqualTo(PRACTICED_AT.plus(Duration.ofDays(1)));
+        assertThat(progress.algorithmStateJson())
+                .contains("\"migrationGuardReviewsRemaining\":1")
+                .contains("\"migrationSourceAlgorithm\":\"fsrs\"");
     }
 
     private SubmitPracticeAttemptCommand newCommand(
@@ -130,6 +165,15 @@ class StudyPracticeApplicationServiceTest {
         }
 
         @Override
+        public Optional<LearnerStudyProgress> findByLearnerIdAndStudyItemForUpdate(
+                Long learnerId,
+                Long studyItemId,
+                StudyItemType studyItemType
+        ) {
+            return findByLearnerIdAndStudyItem(learnerId, studyItemId, studyItemType);
+        }
+
+        @Override
         public LearnerStudyProgress save(LearnerStudyProgress progress) {
             progressStorage.put(
                     new StudyProgressKey(
@@ -140,6 +184,28 @@ class StudyPracticeApplicationServiceTest {
                     progress
             );
             return progress;
+        }
+
+        @Override
+        public List<LearnerStudyProgress> findDueVocabularyByLearnerId(Long learnerId, Instant dueAt, int limit) {
+            return List.of();
+        }
+
+        @Override
+        public long countDueVocabularyByLearnerId(Long learnerId, Instant dueAt) {
+            return 0;
+        }
+
+        @Override
+        public List<LearnerStudyProgress> findAllByLearnerId(Long learnerId) {
+            return progressStorage.values().stream()
+                    .filter(progress -> progress.learnerId().equals(learnerId))
+                    .toList();
+        }
+
+        @Override
+        public List<LearnerStudyProgress> findAllByLearnerIdForUpdate(Long learnerId) {
+            return findAllByLearnerId(learnerId);
         }
     }
 

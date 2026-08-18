@@ -7,7 +7,7 @@ package com.sherwinzeng.mementomed.education.domain.study;
  * drills, and formula practice. Memory scheduling policies use the quality value as a stable
  * difficulty signal, but the enum itself does not encode a concrete scheduling algorithm.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 public enum PracticeFeedback {
     /**
@@ -23,12 +23,7 @@ public enum PracticeFeedback {
     /**
      * The learner recalled or solved the item correctly with acceptable confidence.
      */
-    GOOD(2, "practice.feedback.good"),
-
-    /**
-     * The learner recalled or solved the item easily and confidently.
-     */
-    EASY(3, "practice.feedback.easy");
+    GOOD(2, "practice.feedback.good");
 
     private final int quality;
     private final String messageKey;
@@ -63,9 +58,9 @@ public enum PracticeFeedback {
     /**
      * Indicates whether the learner showed reliable mastery in this practice attempt.
      *
-     * @return true for {@link #GOOD} and {@link #EASY}
+     * @return true when the learner selected {@link #GOOD}
      */
     public boolean confident() {
-        return this == GOOD || this == EASY;
+        return this == GOOD;
     }
 }

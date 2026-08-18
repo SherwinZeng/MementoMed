@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
  * state is tracked separately by {@code LearnerStudyProgress} and the selected scheduling
  * algorithm.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 public enum MedicalTermDifficulty {
     /**

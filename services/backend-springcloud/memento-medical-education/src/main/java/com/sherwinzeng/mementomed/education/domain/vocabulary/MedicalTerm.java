@@ -7,67 +7,123 @@ import lombok.Getter;
 import lombok.experimental.Accessors;
 
 /**
- * Aggregate root representing one medical English vocabulary term.
+ * Aggregate root for one department-specific learning context of a canonical medical term.
  *
- * <p>The aggregate owns medical classification and learning metadata for a term. It does not own
- * learner memory state; after a learner practices this term, progress is tracked through
- * {@code LearnerStudyProgress} using {@link #studyItemId()} and {@link #studyItemType()}.</p>
+ * <p>{@code termId} is the stable identity used by memory progress, while {@code contextId}
+ * identifies the curated workbook row rendered on a card. This separation prevents the same
+ * English term from creating independent memory histories when it appears in several departments.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Getter
 @Accessors(fluent = true)
 public class MedicalTerm {
+    private final Long contextId;
     private final Long termId;
     private String englishTerm;
-    private String chineseDefinition;
-    private String termDescription;
-    private String pronunciation;
     private String abbreviation;
+    private String chineseTranslation;
+    private String chineseDefinition;
+    private String medicalSystem;
+    private MedicalTermType termType;
+    private String differentiation;
+    private String clinicalExample;
+    private String keyPoints;
+    private String clinicalTip;
+    private String sourceReference;
+    private String pronunciation;
     private MedicalDepartment department;
     private MedicalTermDifficulty difficulty;
     private boolean compoundTerm;
-    private String clinicalExample;
     private boolean enabled;
 
     private MedicalTerm(
+            Long contextId,
             Long termId,
             String englishTerm,
-            String chineseDefinition,
-            String termDescription,
-            String pronunciation,
             String abbreviation,
+            String chineseTranslation,
+            String chineseDefinition,
+            String medicalSystem,
+            MedicalTermType termType,
+            String differentiation,
+            String clinicalExample,
+            String keyPoints,
+            String clinicalTip,
+            String sourceReference,
+            String pronunciation,
             MedicalDepartment department,
             MedicalTermDifficulty difficulty,
             boolean compoundTerm,
-            String clinicalExample,
             boolean enabled
     ) {
+        this.contextId = requirePositive(contextId, "contextId");
         this.termId = requirePositive(termId, "termId");
         this.englishTerm = requireNotBlank(englishTerm, "englishTerm");
-        this.chineseDefinition = requireNotBlank(chineseDefinition, "chineseDefinition");
-        this.termDescription = normalizeOptionalText(termDescription);
-        this.pronunciation = normalizeOptionalText(pronunciation);
         this.abbreviation = normalizeOptionalText(abbreviation);
+        this.chineseTranslation = requireNotBlank(chineseTranslation, "chineseTranslation");
+        this.chineseDefinition = requireNotBlank(chineseDefinition, "chineseDefinition");
+        this.medicalSystem = normalizeOptionalText(medicalSystem);
+        this.termType = Objects.requireNonNull(termType, "termType must not be null");
+        this.differentiation = normalizeOptionalText(differentiation);
+        this.clinicalExample = normalizeOptionalText(clinicalExample);
+        this.keyPoints = normalizeOptionalText(keyPoints);
+        this.clinicalTip = normalizeOptionalText(clinicalTip);
+        this.sourceReference = normalizeOptionalText(sourceReference);
+        this.pronunciation = normalizeOptionalText(pronunciation);
         this.department = Objects.requireNonNull(department, "department must not be null");
         this.difficulty = Objects.requireNonNull(difficulty, "difficulty must not be null");
         this.compoundTerm = compoundTerm;
-        this.clinicalExample = normalizeOptionalText(clinicalExample);
         this.enabled = enabled;
     }
 
     /**
-     * Creates an enabled medical English term for vocabulary learning.
-     *
-     * @param termId vocabulary term identifier
-     * @param englishTerm English medical term
-     * @param chineseDefinition Chinese definition used by learners
-     * @param pronunciation pronunciation or phonetic transcription
-     * @param abbreviation common clinical abbreviation or short form
-     * @param department medical department classification
-     * @param difficulty curriculum difficulty
-     * @param clinicalExample clinical usage example
-     * @return enabled medical term aggregate
+     * Rebuilds a complete vocabulary context from persistence.
+     */
+    public static MedicalTerm rehydrate(
+            Long contextId,
+            Long termId,
+            String englishTerm,
+            String abbreviation,
+            String chineseTranslation,
+            String chineseDefinition,
+            String medicalSystem,
+            MedicalTermType termType,
+            String differentiation,
+            String clinicalExample,
+            String keyPoints,
+            String clinicalTip,
+            String sourceReference,
+            String pronunciation,
+            MedicalDepartment department,
+            MedicalTermDifficulty difficulty,
+            boolean compoundTerm,
+            boolean enabled
+    ) {
+        return new MedicalTerm(
+                contextId,
+                termId,
+                englishTerm,
+                abbreviation,
+                chineseTranslation,
+                chineseDefinition,
+                medicalSystem,
+                termType,
+                differentiation,
+                clinicalExample,
+                keyPoints,
+                clinicalTip,
+                sourceReference,
+                pronunciation,
+                department,
+                difficulty,
+                compoundTerm,
+                enabled
+        );
+    }
+
+    /**
+     * Compatibility factory for tests and administrative creation flows without full context data.
      */
     public static MedicalTerm create(
             Long termId,
@@ -79,32 +135,12 @@ public class MedicalTerm {
             MedicalTermDifficulty difficulty,
             String clinicalExample
     ) {
-        return create(
-                termId,
-                englishTerm,
-                chineseDefinition,
-                null,
-                pronunciation,
-                abbreviation,
-                department,
-                difficulty,
-                clinicalExample
-        );
+        return create(termId, englishTerm, chineseDefinition, null, pronunciation, abbreviation,
+                department, difficulty, clinicalExample);
     }
 
     /**
-     * Creates an enabled medical English term for vocabulary learning.
-     *
-     * @param termId vocabulary term identifier
-     * @param englishTerm English medical term
-     * @param chineseDefinition Chinese definition used by learners
-     * @param termDescription learner-facing explanation of the term
-     * @param pronunciation pronunciation or phonetic transcription
-     * @param abbreviation common clinical abbreviation or short form
-     * @param department medical department classification
-     * @param difficulty curriculum difficulty
-     * @param clinicalExample clinical usage example
-     * @return enabled medical term aggregate
+     * Compatibility factory for tests and administrative creation flows without full context data.
      */
     public static MedicalTerm create(
             Long termId,
@@ -117,34 +153,28 @@ public class MedicalTerm {
             MedicalTermDifficulty difficulty,
             String clinicalExample
     ) {
-        return new MedicalTerm(
+        return rehydrate(
+                termId,
                 termId,
                 englishTerm,
-                chineseDefinition,
-                termDescription,
-                pronunciation,
                 abbreviation,
+                chineseDefinition,
+                chineseDefinition,
+                null,
+                MedicalTermType.DISEASE,
+                termDescription,
+                clinicalExample,
+                null,
+                null,
+                null,
+                pronunciation,
                 department,
                 difficulty,
                 false,
-                clinicalExample,
                 true
         );
     }
 
-    /**
-     * Creates an enabled compound medical English term for vocabulary learning.
-     *
-     * @param termId vocabulary term identifier
-     * @param englishTerm English medical term
-     * @param chineseDefinition Chinese definition used by learners
-     * @param pronunciation pronunciation or phonetic transcription
-     * @param abbreviation common clinical abbreviation or short form
-     * @param department medical department classification
-     * @param difficulty curriculum difficulty
-     * @param clinicalExample clinical usage example
-     * @return enabled compound medical term aggregate
-     */
     public static MedicalTerm createCompound(
             Long termId,
             String englishTerm,
@@ -155,33 +185,10 @@ public class MedicalTerm {
             MedicalTermDifficulty difficulty,
             String clinicalExample
     ) {
-        return createCompound(
-                termId,
-                englishTerm,
-                chineseDefinition,
-                null,
-                pronunciation,
-                abbreviation,
-                department,
-                difficulty,
-                clinicalExample
-        );
+        return createCompound(termId, englishTerm, chineseDefinition, null, pronunciation,
+                abbreviation, department, difficulty, clinicalExample);
     }
 
-    /**
-     * Creates an enabled compound medical English term for vocabulary learning.
-     *
-     * @param termId vocabulary term identifier
-     * @param englishTerm English medical term
-     * @param chineseDefinition Chinese definition used by learners
-     * @param termDescription learner-facing explanation of the term
-     * @param pronunciation pronunciation or phonetic transcription
-     * @param abbreviation common clinical abbreviation or short form
-     * @param department medical department classification
-     * @param difficulty curriculum difficulty
-     * @param clinicalExample clinical usage example
-     * @return enabled compound medical term aggregate
-     */
     public static MedicalTerm createCompound(
             Long termId,
             String englishTerm,
@@ -193,36 +200,14 @@ public class MedicalTerm {
             MedicalTermDifficulty difficulty,
             String clinicalExample
     ) {
-        return new MedicalTerm(
-                termId,
-                englishTerm,
-                chineseDefinition,
-                termDescription,
-                pronunciation,
-                abbreviation,
-                department,
-                difficulty,
-                true,
-                clinicalExample,
-                true
-        );
+        MedicalTerm term = create(termId, englishTerm, chineseDefinition, termDescription,
+                pronunciation, abbreviation, department, difficulty, clinicalExample);
+        term.compoundTerm = true;
+        return term;
     }
 
     /**
-     * Rebuilds a medical term aggregate from persistence.
-     *
-     * @param termId vocabulary term identifier
-     * @param englishTerm English medical term
-     * @param chineseDefinition Chinese definition used by learners
-     * @param termDescription learner-facing explanation of the term
-     * @param pronunciation pronunciation or phonetic transcription
-     * @param abbreviation common clinical abbreviation or short form
-     * @param department medical department classification
-     * @param difficulty curriculum difficulty
-     * @param compoundTerm whether the term is a compound medical expression
-     * @param clinicalExample clinical usage example
-     * @param enabled whether the term can be practiced by learners
-     * @return rehydrated medical term aggregate
+     * Compatibility rehydration for existing adapters and focused domain tests.
      */
     public static MedicalTerm rehydrate(
             Long termId,
@@ -237,113 +222,59 @@ public class MedicalTerm {
             String clinicalExample,
             boolean enabled
     ) {
-        return new MedicalTerm(
-                termId,
-                englishTerm,
-                chineseDefinition,
-                termDescription,
-                pronunciation,
-                abbreviation,
-                department,
-                difficulty,
-                compoundTerm,
-                clinicalExample,
-                enabled
-        );
+        MedicalTerm term = create(termId, englishTerm, chineseDefinition, termDescription,
+                pronunciation, abbreviation, department, difficulty, clinicalExample);
+        term.compoundTerm = compoundTerm;
+        term.enabled = enabled;
+        return term;
     }
 
-    /**
-     * Returns the study item identifier used by the shared learning progress model.
-     *
-     * @return vocabulary term identifier
-     */
     public Long studyItemId() {
         return termId;
     }
 
-    /**
-     * Returns the shared study item type for this aggregate.
-     *
-     * @return vocabulary card study item type
-     */
     public StudyItemType studyItemType() {
         return StudyItemType.VOCABULARY_CARD;
     }
 
     /**
-     * Revises the learner-facing definition and clinical example of this medical term.
-     *
-     * @param chineseDefinition Chinese definition used by learners
-     * @param clinicalExample clinical usage example
+     * Legacy accessor retained while clients migrate to the explicit differentiation field.
      */
+    public String termDescription() {
+        return differentiation;
+    }
+
     public void reviseLearningContent(String chineseDefinition, String clinicalExample) {
         this.chineseDefinition = requireNotBlank(chineseDefinition, "chineseDefinition");
         this.clinicalExample = normalizeOptionalText(clinicalExample);
     }
 
-    /**
-     * Revises all learner-facing learning content of this medical term.
-     *
-     * @param chineseDefinition Chinese definition used by learners
-     * @param termDescription learner-facing explanation of the term
-     * @param clinicalExample clinical usage example
-     */
-    public void reviseLearningContent(
-            String chineseDefinition,
-            String termDescription,
-            String clinicalExample
-    ) {
+    public void reviseLearningContent(String chineseDefinition, String termDescription, String clinicalExample) {
         this.chineseDefinition = requireNotBlank(chineseDefinition, "chineseDefinition");
-        this.termDescription = normalizeOptionalText(termDescription);
+        this.differentiation = normalizeOptionalText(termDescription);
         this.clinicalExample = normalizeOptionalText(clinicalExample);
     }
 
-    /**
-     * Updates pronunciation metadata without changing the medical meaning.
-     *
-     * @param pronunciation pronunciation or phonetic transcription
-     */
     public void updatePronunciation(String pronunciation) {
         this.pronunciation = normalizeOptionalText(pronunciation);
     }
 
-    /**
-     * Updates the common clinical abbreviation or short form for this term.
-     *
-     * @param abbreviation clinical abbreviation or short form
-     */
     public void updateAbbreviation(String abbreviation) {
         this.abbreviation = normalizeOptionalText(abbreviation);
     }
 
-    /**
-     * Moves this term to another medical department when curriculum classification changes.
-     *
-     * @param department target medical department
-     */
     public void moveToDepartment(MedicalDepartment department) {
         this.department = Objects.requireNonNull(department, "department must not be null");
     }
 
-    /**
-     * Adjusts the curriculum difficulty for this term.
-     *
-     * @param difficulty target difficulty level
-     */
     public void adjustDifficulty(MedicalTermDifficulty difficulty) {
         this.difficulty = Objects.requireNonNull(difficulty, "difficulty must not be null");
     }
 
-    /**
-     * Makes this term available for learner practice.
-     */
     public void enable() {
         this.enabled = true;
     }
 
-    /**
-     * Removes this term from learner practice without deleting historical progress.
-     */
     public void disable() {
         this.enabled = false;
     }
@@ -366,9 +297,6 @@ public class MedicalTerm {
     }
 
     private static String normalizeOptionalText(String value) {
-        if (value == null || value.isBlank()) {
-            return null;
-        }
-        return value.strip();
+        return value == null || value.isBlank() ? null : value.strip();
     }
 }

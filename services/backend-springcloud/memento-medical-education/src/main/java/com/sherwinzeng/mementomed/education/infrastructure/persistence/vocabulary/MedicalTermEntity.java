@@ -15,14 +15,17 @@ import lombok.Setter;
  * <p>The entity owns relational storage fields and audit metadata. Medical vocabulary behavior
  * remains in the domain aggregate.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Getter
 @Setter
-@TableName("edu_medical_term")
+@TableName("edu_medical_term_context")
 public class MedicalTermEntity {
-    @TableId("id")
+    @TableId("context_id")
     private Long id;
+
+    @TableField("term_id")
+    private Long termId;
 
     @TableField("english_term")
     private String englishTerm;
@@ -30,14 +33,38 @@ public class MedicalTermEntity {
     @TableField("chinese_definition")
     private String chineseDefinition;
 
-    @TableField("term_description")
-    private String termDescription;
-
-    @TableField("pronunciation")
-    private String pronunciation;
+    @TableField("chinese_translation")
+    private String chineseTranslation;
 
     @TableField("abbreviation")
     private String abbreviation;
+
+    @TableField("medical_system")
+    private String medicalSystem;
+
+    @TableField("term_type_code")
+    private String termTypeCode;
+
+    @TableField("differentiation")
+    private String differentiation;
+
+    @TableField(exist = false)
+    private String termDescription;
+
+    @TableField("clinical_example")
+    private String clinicalExample;
+
+    @TableField("key_points")
+    private String keyPoints;
+
+    @TableField("clinical_tip")
+    private String clinicalTip;
+
+    @TableField("source_reference")
+    private String sourceReference;
+
+    @TableField("pronunciation")
+    private String pronunciation;
 
     @TableField("department_code")
     private String departmentCode;
@@ -47,9 +74,6 @@ public class MedicalTermEntity {
 
     @TableField("compound_term")
     private Boolean compoundTerm;
-
-    @TableField("clinical_example")
-    private String clinicalExample;
 
     @TableField("enabled")
     private Boolean enabled;

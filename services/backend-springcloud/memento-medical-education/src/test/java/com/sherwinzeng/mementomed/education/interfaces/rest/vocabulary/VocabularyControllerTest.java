@@ -39,13 +39,10 @@ class VocabularyControllerTest {
 
         assertThat(response.code()).isEqualTo("SUCCESS");
         assertThat(response.message()).isEqualTo("成功");
-        assertThat(response.data()).extracting(MedicalDepartmentOption::code).containsExactly(
-                "cardiovascular_medicine",
-                "neurology",
-                "laboratory_medicine",
-                "medical_imaging",
-                "obstetrics_and_gynecology"
-        );
+        assertThat(response.data()).hasSize(34);
+        assertThat(response.data()).extracting(MedicalDepartmentOption::code)
+                .startsWith("cardiovascular_medicine", "respiratory_critical_care")
+                .endsWith("nuclear_medicine", "rehabilitation_medicine");
         assertThat(response.data().get(0).displayName()).isEqualTo("心血管");
     }
 

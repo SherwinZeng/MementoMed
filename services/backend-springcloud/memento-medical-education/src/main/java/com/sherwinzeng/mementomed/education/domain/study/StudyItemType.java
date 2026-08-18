@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
  * and memory scheduling model, while their medical content details remain in their own bounded
  * contexts.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 public enum StudyItemType {
     /**

@@ -22,7 +22,7 @@ import com.sherwinzeng.mementomed.education.domain.vocabulary.MedicalTermReposit
  * domain aggregate internals. It does not update learner progress; practice submission is handled
  * by the study practice application service.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Service
 @Transactional(readOnly = true)

@@ -14,7 +14,7 @@ import com.sherwinzeng.mementomed.education.domain.study.PracticePerformance;
  * return the same common fields, while their private state is stored in {@code algorithmStateJson}.
  * The caller can then apply this result to {@link LearnerStudyProgress}.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  * @param nextReviewAt next time when the learner should review this item
  * @param masteryLevel normalized mastery ratio in [0, 1]
  * @param memoryStrength normalized memory strength ratio in [0, 1]

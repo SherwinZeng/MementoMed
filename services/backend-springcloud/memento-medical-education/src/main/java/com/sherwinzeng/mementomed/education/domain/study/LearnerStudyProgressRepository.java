@@ -1,5 +1,7 @@
 package com.sherwinzeng.mementomed.education.domain.study;
 
+import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -9,7 +11,7 @@ import java.util.Optional;
  * persistence implementations can be added in the infrastructure layer without changing memory
  * scheduling or practice workflow code.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 public interface LearnerStudyProgressRepository {
     /**
@@ -26,6 +28,12 @@ public interface LearnerStudyProgressRepository {
             StudyItemType studyItemType
     );
 
+    Optional<LearnerStudyProgress> findByLearnerIdAndStudyItemForUpdate(
+            Long learnerId,
+            Long studyItemId,
+            StudyItemType studyItemType
+    );
+
     /**
      * Persists the learner's progress after a practice attempt updates the review schedule.
      *
@@ -33,4 +41,12 @@ public interface LearnerStudyProgressRepository {
      * @return saved learner progress aggregate
      */
     LearnerStudyProgress save(LearnerStudyProgress progress);
+
+    List<LearnerStudyProgress> findDueVocabularyByLearnerId(Long learnerId, Instant dueAt, int limit);
+
+    long countDueVocabularyByLearnerId(Long learnerId, Instant dueAt);
+
+    List<LearnerStudyProgress> findAllByLearnerId(Long learnerId);
+
+    List<LearnerStudyProgress> findAllByLearnerIdForUpdate(Long learnerId);
 }

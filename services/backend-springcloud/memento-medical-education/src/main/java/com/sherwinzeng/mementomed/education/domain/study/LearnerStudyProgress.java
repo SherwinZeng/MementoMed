@@ -20,7 +20,7 @@ import lombok.experimental.Accessors;
  * Scheduling algorithms may keep their private state in {@code algorithmStateJson}, but they must
  * still return normalized values for the common progress fields.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Getter
 @Accessors(fluent = true)

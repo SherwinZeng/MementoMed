@@ -6,7 +6,7 @@ import com.sherwinzeng.mementomed.education.domain.memory.MemoryAlgorithmCode;
 /**
  * Memory algorithm option exposed to App and H5 study settings.
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  * @param code stable memory algorithm code
  * @param messageKey backend i18n message key for the algorithm name
  * @param displayName localized algorithm name resolved by the backend

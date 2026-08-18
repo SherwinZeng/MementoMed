@@ -18,7 +18,7 @@ import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver;
  * services can resolve those keys through {@link I18nMessageResolver} according to the request's
  * {@code Accept-Language} header.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Configuration
 public class I18nConfiguration {

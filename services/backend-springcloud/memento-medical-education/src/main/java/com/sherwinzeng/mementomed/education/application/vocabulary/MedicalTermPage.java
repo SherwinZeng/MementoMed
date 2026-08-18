@@ -6,7 +6,7 @@ import java.util.Objects;
 /**
  * Paged learner-facing medical term result for department vocabulary browsing.
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  * @param items medical terms in the current page
  * @param pageSize requested page size after backend normalization
  * @param nextPageToken opaque token for loading the following page

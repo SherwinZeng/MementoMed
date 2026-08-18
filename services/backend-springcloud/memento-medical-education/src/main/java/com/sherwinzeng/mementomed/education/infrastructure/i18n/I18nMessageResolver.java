@@ -16,7 +16,7 @@ import com.sherwinzeng.mementomed.common.application.i18n.MessageLocalizer;
  * <p>This component belongs to infrastructure. Domain objects should expose stable keys and must
  * not depend on Spring's {@link MessageSource} directly.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Component
 public class I18nMessageResolver implements MessageLocalizer {

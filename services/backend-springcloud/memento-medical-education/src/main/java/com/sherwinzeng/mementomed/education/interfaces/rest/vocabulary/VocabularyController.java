@@ -28,7 +28,7 @@ import com.sherwinzeng.mementomed.common.interfaces.rest.ApiResponse;
 /**
  * REST API for medical English vocabulary queries.
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Validated
 @RestController
@@ -53,7 +53,7 @@ public class VocabularyController {
      * @return department options
      */
     @GetMapping("/departments")
-    @Operation(summary = "List medical departments", description = "Returns the first five vocabulary departments.")
+    @Operation(summary = "List medical departments", description = "Returns the complete vocabulary department catalog.")
     public ApiResponse<List<MedicalDepartmentOption>> listDepartments() {
         return ApiResponse.success(
                 vocabularyQueryApplicationService.listDepartmentOptions(),

@@ -19,8 +19,7 @@ import com.sherwinzeng.mementomed.education.domain.study.StudyItemType;
 /**
  * REST request for submitting one completed medical practice attempt.
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
- * @param learnerId learner identifier
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  * @param studyItemId unified study item identifier
  * @param studyItemTypeCode medical study item type code
  * @param memoryAlgorithmCode selected memory scheduling algorithm code for new progress
@@ -33,11 +32,6 @@ import com.sherwinzeng.mementomed.education.domain.study.StudyItemType;
  */
 @Schema(description = "Practice attempt submission request")
 public record SubmitPracticeAttemptRequest(
-        @Schema(description = "Learner identifier", example = "1001")
-        @NotNull
-        @Positive
-        Long learnerId,
-
         @Schema(description = "Unified study item identifier", example = "2001")
         @NotNull
         @Positive
@@ -80,9 +74,9 @@ public record SubmitPracticeAttemptRequest(
      *
      * @return practice attempt command
      */
-    public SubmitPracticeAttemptCommand toCommand() {
+    public SubmitPracticeAttemptCommand toCommand(Long authenticatedLearnerId) {
         return new SubmitPracticeAttemptCommand(
-                learnerId,
+                authenticatedLearnerId,
                 studyItemId,
                 StudyItemType.fromCode(studyItemTypeCode),
                 memoryAlgorithmCode,

@@ -18,11 +18,13 @@ import com.sherwinzeng.mementomed.education.domain.memory.EbbinghausMemorySchedu
 import com.sherwinzeng.mementomed.education.domain.memory.FsrsMemorySchedulingPolicy;
 import com.sherwinzeng.mementomed.education.domain.memory.MemorySchedulingPolicyRegistry;
 import com.sherwinzeng.mementomed.education.domain.memory.Sm2MemorySchedulingPolicy;
+import com.sherwinzeng.mementomed.education.domain.memory.conversion.MemoryMigrationGuardPolicy;
 import com.sherwinzeng.mementomed.education.domain.study.LearnerStudyProgress;
 import com.sherwinzeng.mementomed.education.domain.study.LearnerStudyProgressRepository;
 import com.sherwinzeng.mementomed.education.domain.study.PracticeFeedback;
 import com.sherwinzeng.mementomed.education.domain.study.StudyItemType;
 import com.sherwinzeng.mementomed.common.interfaces.rest.ApiResponse;
+import com.sherwinzeng.mementomed.education.interfaces.rest.common.AuthenticatedLearnerIdResolver;
 
 class StudyPracticeControllerTest {
     private static final Instant PRACTICED_AT = Instant.parse("2026-08-12T01:30:00Z");
@@ -47,10 +49,12 @@ class StudyPracticeControllerTest {
     private final StudyPracticeController controller = new StudyPracticeController(
             new StudyPracticeApplicationService(
                     new FixedObjectProvider(progressRepository),
-                    memorySchedulingPolicyRegistry
+                    memorySchedulingPolicyRegistry,
+                    new MemoryMigrationGuardPolicy()
             ),
             new MemoryAlgorithmQueryApplicationService(memorySchedulingPolicyRegistry, MESSAGE_LOCALIZER),
-            MESSAGE_LOCALIZER
+            MESSAGE_LOCALIZER,
+            new AuthenticatedLearnerIdResolver()
     );
 
     @Test
@@ -70,7 +74,6 @@ class StudyPracticeControllerTest {
     @Test
     void submitsPracticeAttemptAndReturnsProgressView() {
         SubmitPracticeAttemptRequest request = new SubmitPracticeAttemptRequest(
-                1001L,
                 2001L,
                 "vocabulary_card",
                 "fsrs",
@@ -82,7 +85,7 @@ class StudyPracticeControllerTest {
                 PRACTICED_AT
         );
 
-        ApiResponse<LearnerStudyProgressView> response = controller.submitPracticeAttempt(request);
+        ApiResponse<LearnerStudyProgressView> response = controller.submitPracticeAttempt("1001", request);
 
         assertThat(response.code()).isEqualTo("SUCCESS");
         assertThat(response.message()).isEqualTo("成功");
@@ -144,9 +147,38 @@ class StudyPracticeControllerTest {
         }
 
         @Override
+        public Optional<LearnerStudyProgress> findByLearnerIdAndStudyItemForUpdate(
+                Long learnerId,
+                Long studyItemId,
+                StudyItemType studyItemType
+        ) {
+            return findByLearnerIdAndStudyItem(learnerId, studyItemId, studyItemType);
+        }
+
+        @Override
         public LearnerStudyProgress save(LearnerStudyProgress progress) {
             this.progress = progress;
             return progress;
+        }
+
+        @Override
+        public List<LearnerStudyProgress> findDueVocabularyByLearnerId(Long learnerId, Instant dueAt, int limit) {
+            return List.of();
+        }
+
+        @Override
+        public long countDueVocabularyByLearnerId(Long learnerId, Instant dueAt) {
+            return 0;
+        }
+
+        @Override
+        public List<LearnerStudyProgress> findAllByLearnerId(Long learnerId) {
+            return progress != null && progress.learnerId().equals(learnerId) ? List.of(progress) : List.of();
+        }
+
+        @Override
+        public List<LearnerStudyProgress> findAllByLearnerIdForUpdate(Long learnerId) {
+            return findAllByLearnerId(learnerId);
         }
     }
 }

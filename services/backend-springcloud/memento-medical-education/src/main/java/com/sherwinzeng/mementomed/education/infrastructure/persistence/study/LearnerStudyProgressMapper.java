@@ -7,7 +7,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 /**
  * MyBatis-Plus mapper for learner progress records in the medical education service.
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Mapper
 public interface LearnerStudyProgressMapper extends BaseMapper<LearnerStudyProgressEntity> {

@@ -6,7 +6,7 @@ import com.sherwinzeng.mementomed.education.domain.study.StudyItemType;
 /**
  * Converts learner study progress between the domain aggregate and persistence entity.
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 final class LearnerStudyProgressPersistenceConverter {
     private static final int NOT_DELETED = 0;

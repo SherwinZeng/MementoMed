@@ -12,7 +12,7 @@ import com.sherwinzeng.mementomed.education.domain.study.PracticePerformance;
  * algorithm-specific JSON state from {@link LearnerStudyProgress#algorithmStateJson()}, but they
  * must return normalized common fields through {@link ReviewSchedule}.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 public interface MemorySchedulingPolicy {
     /**

@@ -20,7 +20,7 @@ import com.sherwinzeng.mementomed.education.domain.memory.MemorySchedulingPolicy
  * <p>The service uses the domain policy registry as the source of truth, then prepares localized
  * DTOs for App and H5 selection views.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Service
 @Transactional(readOnly = true)

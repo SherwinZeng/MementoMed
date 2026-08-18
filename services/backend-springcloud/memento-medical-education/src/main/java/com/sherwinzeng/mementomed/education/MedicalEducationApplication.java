@@ -9,16 +9,18 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.Environment;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 import com.sherwinzeng.mementomed.common.logging.MementoLogContext;
 
 /**
  * Bootstrap entrypoint for the Memento Med medical education service.
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Slf4j
 @EnableDiscoveryClient
+@EnableScheduling
 @SpringBootApplication
 public class MedicalEducationApplication {
     public static void main(String[] args) throws UnknownHostException {

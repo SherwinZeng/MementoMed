@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.sherwinzeng.mementomed.education.domain.memory.MemorySchedulingPolicy;
 import com.sherwinzeng.mementomed.education.domain.memory.MemorySchedulingPolicyRegistry;
 import com.sherwinzeng.mementomed.education.domain.memory.ReviewSchedule;
+import com.sherwinzeng.mementomed.education.domain.memory.conversion.MemoryMigrationGuardPolicy;
 import com.sherwinzeng.mementomed.education.domain.study.LearnerStudyProgress;
 import com.sherwinzeng.mementomed.education.domain.study.LearnerStudyProgressRepository;
 import com.sherwinzeng.mementomed.education.domain.study.PracticePerformance;
@@ -23,36 +24,44 @@ import com.sherwinzeng.mementomed.education.domain.study.PracticePerformance;
  * save the aggregate. Medical content grading belongs upstream; this service only handles learning
  * progress and memory scheduling.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Service
 public class StudyPracticeApplicationService {
     private final Supplier<LearnerStudyProgressRepository> progressRepositorySupplier;
     private final MemorySchedulingPolicyRegistry policyRegistry;
+    private final MemoryMigrationGuardPolicy migrationGuardPolicy;
 
     @Autowired
     public StudyPracticeApplicationService(
             ObjectProvider<LearnerStudyProgressRepository> progressRepositoryProvider,
-            MemorySchedulingPolicyRegistry policyRegistry
+            MemorySchedulingPolicyRegistry policyRegistry,
+            MemoryMigrationGuardPolicy migrationGuardPolicy
     ) {
         this(
                 Objects.requireNonNull(
                         progressRepositoryProvider,
                         "progressRepositoryProvider must not be null"
                 )::getIfAvailable,
-                policyRegistry
+                policyRegistry,
+                migrationGuardPolicy
         );
     }
 
     StudyPracticeApplicationService(
             Supplier<LearnerStudyProgressRepository> progressRepositorySupplier,
-            MemorySchedulingPolicyRegistry policyRegistry
+            MemorySchedulingPolicyRegistry policyRegistry,
+            MemoryMigrationGuardPolicy migrationGuardPolicy
     ) {
         this.progressRepositorySupplier = Objects.requireNonNull(
                 progressRepositorySupplier,
                 "progressRepositorySupplier must not be null"
         );
         this.policyRegistry = Objects.requireNonNull(policyRegistry, "policyRegistry must not be null");
+        this.migrationGuardPolicy = Objects.requireNonNull(
+                migrationGuardPolicy,
+                "migrationGuardPolicy must not be null"
+        );
     }
 
     /**
@@ -69,7 +78,11 @@ public class StudyPracticeApplicationService {
         LearnerStudyProgress progress = loadOrCreateProgress(command, progressRepository);
         PracticePerformance performance = command.toPracticePerformance();
         MemorySchedulingPolicy policy = policyRegistry.resolve(progress.memoryAlgorithmCode());
-        ReviewSchedule schedule = policy.schedule(progress, performance);
+        ReviewSchedule schedule = migrationGuardPolicy.apply(
+                progress,
+                performance,
+                policy.schedule(progress, performance)
+        );
 
         schedule.applyTo(progress, performance);
         return progressRepository.save(progress);
@@ -79,7 +92,7 @@ public class StudyPracticeApplicationService {
             SubmitPracticeAttemptCommand command,
             LearnerStudyProgressRepository progressRepository
     ) {
-        return progressRepository.findByLearnerIdAndStudyItem(
+        return progressRepository.findByLearnerIdAndStudyItemForUpdate(
                 command.learnerId(),
                 command.studyItemId(),
                 command.studyItemType()

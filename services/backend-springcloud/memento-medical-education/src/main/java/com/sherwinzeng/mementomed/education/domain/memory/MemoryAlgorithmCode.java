@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
  * Algorithm display names are resolved through backend i18n message keys rather than hard-coded
  * in the domain model.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 public enum MemoryAlgorithmCode {
     /**

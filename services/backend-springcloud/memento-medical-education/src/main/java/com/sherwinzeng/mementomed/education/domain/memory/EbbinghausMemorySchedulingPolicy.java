@@ -18,7 +18,7 @@ import com.sherwinzeng.mementomed.education.domain.study.PracticePerformance;
  * because it creates short initial review intervals and gradually expands them after successful
  * recall. The stage is persisted in algorithm state JSON and is independent from content type.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Component
 public class EbbinghausMemorySchedulingPolicy implements MemorySchedulingPolicy {
@@ -66,7 +66,7 @@ public class EbbinghausMemorySchedulingPolicy implements MemorySchedulingPolicy 
         if (performance.recallFailed()) {
             return Math.max(0, currentStage - 1);
         }
-        int stageStep = performance.feedback() == PracticeFeedback.EASY ? 2 : 1;
+        int stageStep = 1;
         if (performance.feedback() == PracticeFeedback.HARD) {
             stageStep = 0;
         }
@@ -79,7 +79,6 @@ public class EbbinghausMemorySchedulingPolicy implements MemorySchedulingPolicy 
             case AGAIN -> -0.20;
             case HARD -> 0.05;
             case GOOD -> 0.12;
-            case EASY -> 0.20;
         };
         if (!performance.correct()) {
             delta = -0.20;
@@ -99,7 +98,6 @@ public class EbbinghausMemorySchedulingPolicy implements MemorySchedulingPolicy 
             case AGAIN -> 0.00;
             case HARD -> 0.05;
             case GOOD -> 0.10;
-            case EASY -> 0.16;
         };
         return MemoryScheduleSupport.toRatio(stageWeight + feedbackBonus);
     }

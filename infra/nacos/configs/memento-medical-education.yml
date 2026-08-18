@@ -6,9 +6,9 @@ spring:
     password: ${MYSQL_PASSWORD:mingmingzeng}
     hikari:
       pool-name: memento-medical-education-hikari
-      maximum-pool-size: ${MYSQL_MAXIMUM_POOL_SIZE:10}
-      minimum-idle: ${MYSQL_MINIMUM_IDLE:2}
-      connection-timeout: ${MYSQL_CONNECTION_TIMEOUT:30000}
+      maximum-pool-size: ${MYSQL_MAXIMUM_POOL_SIZE:20}
+      minimum-idle: ${MYSQL_MINIMUM_IDLE:5}
+      connection-timeout: ${MYSQL_CONNECTION_TIMEOUT:5000}
   data:
     redis:
       host: ${REDIS_HOST:127.0.0.1}
@@ -29,6 +29,23 @@ mybatis-plus:
 
 memento:
   medical-education:
+    cache:
+      enabled: ${MEDICAL_EDUCATION_CACHE_ENABLED:true}
+      key-prefix: ${MEDICAL_EDUCATION_CACHE_KEY_PREFIX:memento-med:education:}
+      medical-term-ttl: ${MEDICAL_EDUCATION_TERM_CACHE_TTL:PT6H}
+    migration:
+      dispatch-delay: ${MEDICAL_EDUCATION_MIGRATION_DISPATCH_DELAY:1000}
+      cleanup-cron: ${MEDICAL_EDUCATION_MIGRATION_CLEANUP_CRON:0 15 * * * *}
+    feedback:
+      processed-retention: ${MEDICAL_EDUCATION_FEEDBACK_RETENTION:PT720H}
+      cleanup-cron: ${MEDICAL_EDUCATION_FEEDBACK_CLEANUP_CRON:0 45 3 * * *}
+    study-runtime:
+      key-prefix: ${MEDICAL_EDUCATION_STUDY_RUNTIME_KEY_PREFIX:memento-med:education:study-runtime:}
+      session-ttl: ${MEDICAL_EDUCATION_STUDY_RUNTIME_TTL:PT48H}
+      delivery-lease: ${MEDICAL_EDUCATION_STUDY_DELIVERY_LEASE:PT15M}
+      persistence-max-delay: ${MEDICAL_EDUCATION_STUDY_PERSISTENCE_DELAY:5000}
+      persistence-batch-size: ${MEDICAL_EDUCATION_STUDY_PERSISTENCE_BATCH_SIZE:200}
+      maximum-retry-count: ${MEDICAL_EDUCATION_STUDY_PERSISTENCE_MAX_RETRIES:8}
     curriculum:
       default-training-stage: standardized-residency-training
     memory:

@@ -18,7 +18,7 @@ import com.sherwinzeng.mementomed.education.domain.study.PracticePerformance;
  * four feedback values to that quality scale, keeps ease factor and repetition count in algorithm
  * state JSON, and returns common progress fields for the learning aggregate.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Component
 public class Sm2MemorySchedulingPolicy implements MemorySchedulingPolicy {
@@ -75,7 +75,6 @@ public class Sm2MemorySchedulingPolicy implements MemorySchedulingPolicy {
             case AGAIN -> 2;
             case HARD -> 3;
             case GOOD -> 4;
-            case EASY -> 5;
         };
     }
 
@@ -111,7 +110,6 @@ public class Sm2MemorySchedulingPolicy implements MemorySchedulingPolicy {
             case AGAIN -> -0.25;
             case HARD -> 0.07;
             case GOOD -> 0.15;
-            case EASY -> 0.22;
         };
         if (!performance.correct()) {
             delta = -0.25;

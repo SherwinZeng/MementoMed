@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
  * workflow independent of concrete algorithms such as Ebbinghaus, SM-2, or FSRS, and fails fast
  * when an algorithm enum is added without a matching policy implementation.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Component
 public class MemorySchedulingPolicyRegistry {

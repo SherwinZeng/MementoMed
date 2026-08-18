@@ -12,7 +12,7 @@ import com.sherwinzeng.mementomed.education.domain.study.LearnerStudyProgress;
 /**
  * REST view of learner progress after a medical practice attempt.
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  * @param learnerId learner identifier
  * @param studyItemId unified study item identifier
  * @param studyItemTypeCode medical study item type code

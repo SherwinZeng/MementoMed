@@ -1,6 +1,7 @@
 package com.sherwinzeng.mementomed.education.infrastructure.persistence.study;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -18,7 +19,7 @@ import com.sherwinzeng.mementomed.education.domain.study.StudyItemType;
  * <p>The repository translates between persistence rows and the domain aggregate, keeping SQL and
  * MyBatis details out of the medical study workflow.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Repository
 public class MyBatisLearnerStudyProgressRepository implements LearnerStudyProgressRepository {
@@ -36,6 +37,16 @@ public class MyBatisLearnerStudyProgressRepository implements LearnerStudyProgre
             StudyItemType studyItemType
     ) {
         return Optional.ofNullable(selectByBusinessKey(learnerId, studyItemId, studyItemType))
+                .map(LearnerStudyProgressPersistenceConverter::toDomain);
+    }
+
+    @Override
+    public Optional<LearnerStudyProgress> findByLearnerIdAndStudyItemForUpdate(
+            Long learnerId,
+            Long studyItemId,
+            StudyItemType studyItemType
+    ) {
+        return Optional.ofNullable(selectByBusinessKey(learnerId, studyItemId, studyItemType, true))
                 .map(LearnerStudyProgressPersistenceConverter::toDomain);
     }
 
@@ -65,10 +76,78 @@ public class MyBatisLearnerStudyProgressRepository implements LearnerStudyProgre
         return progress;
     }
 
+    @Override
+    public List<LearnerStudyProgress> findDueVocabularyByLearnerId(Long learnerId, Instant dueAt, int limit) {
+        Objects.requireNonNull(learnerId, "learnerId must not be null");
+        Objects.requireNonNull(dueAt, "dueAt must not be null");
+        if (limit <= 0) {
+            throw new IllegalArgumentException("limit must be positive");
+        }
+        LambdaQueryWrapper<LearnerStudyProgressEntity> query = dueVocabularyQuery(learnerId, dueAt)
+                .orderByAsc(LearnerStudyProgressEntity::getNextReviewAt)
+                .orderByAsc(LearnerStudyProgressEntity::getStudyItemId)
+                .last("LIMIT " + limit);
+        return progressMapper.selectList(query).stream()
+                .map(LearnerStudyProgressPersistenceConverter::toDomain)
+                .toList();
+    }
+
+    @Override
+    public long countDueVocabularyByLearnerId(Long learnerId, Instant dueAt) {
+        Objects.requireNonNull(learnerId, "learnerId must not be null");
+        Objects.requireNonNull(dueAt, "dueAt must not be null");
+        return progressMapper.selectCount(dueVocabularyQuery(learnerId, dueAt));
+    }
+
+    @Override
+    public List<LearnerStudyProgress> findAllByLearnerId(Long learnerId) {
+        Objects.requireNonNull(learnerId, "learnerId must not be null");
+        return progressMapper.selectList(
+                        new LambdaQueryWrapper<LearnerStudyProgressEntity>()
+                                .eq(LearnerStudyProgressEntity::getLearnerId, learnerId)
+                                .orderByAsc(LearnerStudyProgressEntity::getStudyItemType)
+                                .orderByAsc(LearnerStudyProgressEntity::getStudyItemId)
+                ).stream()
+                .map(LearnerStudyProgressPersistenceConverter::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<LearnerStudyProgress> findAllByLearnerIdForUpdate(Long learnerId) {
+        Objects.requireNonNull(learnerId, "learnerId must not be null");
+        return progressMapper.selectList(
+                        new LambdaQueryWrapper<LearnerStudyProgressEntity>()
+                                .eq(LearnerStudyProgressEntity::getLearnerId, learnerId)
+                                .orderByAsc(LearnerStudyProgressEntity::getStudyItemType)
+                                .orderByAsc(LearnerStudyProgressEntity::getStudyItemId)
+                                .last("FOR UPDATE")
+                ).stream()
+                .map(LearnerStudyProgressPersistenceConverter::toDomain)
+                .toList();
+    }
+
+    private LambdaQueryWrapper<LearnerStudyProgressEntity> dueVocabularyQuery(Long learnerId, Instant dueAt) {
+        return new LambdaQueryWrapper<LearnerStudyProgressEntity>()
+                .eq(LearnerStudyProgressEntity::getLearnerId, learnerId)
+                .eq(LearnerStudyProgressEntity::getStudyItemType, StudyItemType.VOCABULARY_CARD.code())
+                .gt(LearnerStudyProgressEntity::getPracticeCount, 0)
+                .ne(LearnerStudyProgressEntity::getStatus, LearnerStudyProgress.Status.SUSPENDED.name())
+                .le(LearnerStudyProgressEntity::getNextReviewAt, dueAt);
+    }
+
     private LearnerStudyProgressEntity selectByBusinessKey(
             Long learnerId,
             Long studyItemId,
             StudyItemType studyItemType
+    ) {
+        return selectByBusinessKey(learnerId, studyItemId, studyItemType, false);
+    }
+
+    private LearnerStudyProgressEntity selectByBusinessKey(
+            Long learnerId,
+            Long studyItemId,
+            StudyItemType studyItemType,
+            boolean forUpdate
     ) {
         Objects.requireNonNull(learnerId, "learnerId must not be null");
         Objects.requireNonNull(studyItemId, "studyItemId must not be null");
@@ -79,6 +158,9 @@ public class MyBatisLearnerStudyProgressRepository implements LearnerStudyProgre
                         .eq(LearnerStudyProgressEntity::getLearnerId, learnerId)
                         .eq(LearnerStudyProgressEntity::getStudyItemId, studyItemId)
                         .eq(LearnerStudyProgressEntity::getStudyItemType, studyItemType.code());
+        if (forUpdate) {
+            queryWrapper.last("FOR UPDATE");
+        }
         return progressMapper.selectOne(queryWrapper);
     }
 }

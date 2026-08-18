@@ -10,7 +10,7 @@ import java.util.Optional;
  * seeded from curated medical word lists, or synchronized from an authoring tool without changing
  * the learning model.</p>
  *
- * @author sherwinzeng <zengxiangruiit@gmail.com>
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 public interface MedicalTermRepository {
     /**
@@ -20,6 +20,35 @@ public interface MedicalTermRepository {
      * @return matching medical term when it exists
      */
     Optional<MedicalTerm> findById(Long termId);
+
+    default List<MedicalTerm> findByIds(List<Long> termIds) {
+        return termIds.stream().map(this::findById).flatMap(Optional::stream).toList();
+    }
+
+    /**
+     * Resolves one display context for every canonical term, preferring selected departments.
+     *
+     * @param termIds canonical vocabulary identities in required order
+     * @param preferredDepartments departments selected by the learner
+     * @return at most one context for each canonical term
+     */
+    default List<MedicalTerm> findPreferredByTermIds(
+            List<Long> termIds,
+            List<MedicalDepartment> preferredDepartments
+    ) {
+        return preferredDepartments.stream()
+                .flatMap(department -> findEnabledByDepartment(department).stream())
+                .filter(term -> termIds.contains(term.termId()))
+                .collect(java.util.stream.Collectors.toMap(
+                        MedicalTerm::termId,
+                        java.util.function.Function.identity(),
+                        (left, right) -> left,
+                        java.util.LinkedHashMap::new
+                ))
+                .values()
+                .stream()
+                .toList();
+    }
 
     /**
      * Lists enabled terms in a medical department for learner-facing vocabulary practice.
