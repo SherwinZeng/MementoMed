@@ -10,20 +10,21 @@ import '../../../../shared/presentation/widgets/memento_auth_feedback.dart';
 import '../../../auth/application/memento_auth_controller.dart';
 import '../../../auth/presentation/pages/memento_login_page.dart';
 import '../../../dashboard/presentation/widgets/medical_grid_background.dart';
+import '../../../notifications/application/meal_reminder_controller.dart';
+import '../../../notifications/presentation/widgets/memento_notification_bell.dart';
 
 part '../widgets/profile_settings_sheet.dart';
 part '../widgets/profile_overview_widgets.dart';
 part '../widgets/profile_growth_widgets.dart';
 
 /// Profile page for residency progress, saved medical content, and settings.
-///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class MementoProfilePage extends StatelessWidget {
   const MementoProfilePage({
     required this.localeController,
     required this.themeController,
     required this.authController,
+    required this.mealReminderController,
     required this.onReturnHome,
     super.key,
   });
@@ -31,6 +32,7 @@ class MementoProfilePage extends StatelessWidget {
   final MementoLocaleController localeController;
   final MementoThemeController themeController;
   final MementoAuthController authController;
+  final MealReminderController mealReminderController;
   final VoidCallback onReturnHome;
 
   @override
@@ -51,25 +53,34 @@ class MementoProfilePage extends StatelessWidget {
                   children: [
                     _ProfileTopBar(
                       title: l10n.profileTitle,
-                      notificationTooltip: l10n.notificationsTooltip,
                       settingsTooltip: l10n.settingsTooltip,
-                      onNotificationPressed: () => _showMessage(
-                        context,
-                        l10n.profileNotificationMessage,
-                      ),
+                      mealReminderController: mealReminderController,
                       onSettingsPressed: () => _openSettings(context),
                     ),
                     const SizedBox(height: 22),
-                    _ProfileHeroCard(
-                      badgeLabel: l10n.profileModeBadge,
-                      title: l10n.profileHeroTitle,
-                      description: l10n.profileHeroDescription,
-                      buttonLabel: l10n.profileEditStudyArchive,
-                      companionLabel: l10n.profileCompanion,
-                      onEditPressed: () => _showMessage(
-                        context,
-                        l10n.profileArchiveUpdatedMessage,
-                      ),
+                    ValueListenableBuilder(
+                      valueListenable: authController,
+                      builder: (context, session, child) {
+                        final displayName = session.authenticated
+                            ? session.displayName.trim()
+                            : '';
+
+                        return _ProfileHeroCard(
+                          badgeLabel: l10n.mingmingOnDuty,
+                          title: l10n.profileHeroTitle(
+                            displayName.isEmpty
+                                ? l10n.profileGuestName
+                                : displayName,
+                          ),
+                          description: l10n.profileHeroDescription,
+                          buttonLabel: l10n.profileEditStudyArchive,
+                          companionLabel: l10n.profileCompanion,
+                          onEditPressed: () => _showMessage(
+                            context,
+                            l10n.profileArchiveUpdatedMessage,
+                          ),
+                        );
+                      },
                     ),
                     const SizedBox(height: 14),
                     _ProfileStatStrip(

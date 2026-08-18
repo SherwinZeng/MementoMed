@@ -15,6 +15,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get brandLockup => 'MementoMed · Mingming';
 
   @override
+  String get launchMingmingTitle => 'Mingming is here';
+
+  @override
+  String get launchMingmingSubtitle =>
+      'Preparing today\'s cards, department focus, and review rhythm.';
+
+  @override
+  String get launchMingmingLoading => 'Mingming is organizing today\'s deck';
+
+  @override
   String get homeHeadline => 'Medical Growth Assistant';
 
   @override
@@ -67,6 +77,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navLearning => 'Learning';
 
   @override
+  String get navCalendar => 'Calendar';
+
+  @override
   String get navClinical => 'Clinical';
 
   @override
@@ -76,11 +89,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navProfile => 'Profile';
 
   @override
-  String get learningPageTitle => 'Learning';
+  String get learningPageTitle => 'Learning Center';
 
   @override
   String get learningPageSubtitle =>
-      'Medical English flashcards, department libraries, abbreviations, and compound terms.';
+      'Flashcards, department libraries, case reasoning, and medical calculations share one training path.';
 
   @override
   String learningHeroTitle(int count) {
@@ -92,10 +105,39 @@ class AppLocalizationsEn extends AppLocalizations {
       'Mingming schedules reviews by memory curve and puts terms back into clinical context.';
 
   @override
+  String get learningStartButton => 'Start Learning';
+
+  @override
   String get learningEstimatedMinutes => 'Est. minutes';
 
   @override
   String get learningCurrentAlgorithm => 'Algorithm';
+
+  @override
+  String get learningClinicalBridgeTitle =>
+      'Mingming connects cards with clinical practice';
+
+  @override
+  String get learningClinicalBridgeDescription =>
+      'Learn the terms first, then use them in cases and lab reports so study stays connected.';
+
+  @override
+  String get learningClinicalTodayCases => 'Cases';
+
+  @override
+  String get learningClinicalAccuracy => 'Accuracy';
+
+  @override
+  String get learningClinicalAverageMinutes => 'Avg. min';
+
+  @override
+  String get learningClinicalSectionTitle => 'Clinical Training';
+
+  @override
+  String get learningClinicalActionLabel => 'Learning Center';
+
+  @override
+  String get learningClinicalCaseQueueTitle => 'Today\'s Cases';
 
   @override
   String get learningDepartmentSectionTitle => 'Department Libraries';
@@ -147,6 +189,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get departmentVocabularyTotal => 'Total';
 
   @override
+  String get departmentVocabularyLoaded => 'Loaded';
+
+  @override
+  String get departmentVocabularyBatch => 'Per batch';
+
+  @override
   String get departmentVocabularyDue => 'Due';
 
   @override
@@ -171,6 +219,243 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get departmentVocabularyNoDefinition => 'No definition yet';
+
+  @override
+  String get departmentVocabularyEntryNumber => 'Entry number';
+
+  @override
+  String get departmentVocabularyTranslation => 'Chinese translation';
+
+  @override
+  String get departmentVocabularyDefinition => 'Chinese definition';
+
+  @override
+  String get departmentVocabularyAlias => 'Abbreviation / aliases';
+
+  @override
+  String get departmentVocabularyPronunciation => 'Pronunciation';
+
+  @override
+  String get departmentVocabularyDepartment => 'Department';
+
+  @override
+  String get departmentVocabularyDepartmentEnglish => 'Department (English)';
+
+  @override
+  String get departmentVocabularySystem => 'System';
+
+  @override
+  String get departmentVocabularyType => 'Type';
+
+  @override
+  String get departmentVocabularyDifferentiation => 'Differentiation';
+
+  @override
+  String get departmentVocabularyClinicalExample => 'Clinical example';
+
+  @override
+  String get departmentVocabularyKeyPoints => 'Key values / interpretation';
+
+  @override
+  String get departmentVocabularyClinicalTip => 'Clinical tip';
+
+  @override
+  String get departmentVocabularySource => 'Source';
+
+  @override
+  String get departmentVocabularyExpand => 'Show complete entry';
+
+  @override
+  String get departmentVocabularyCollapse => 'Hide complete entry';
+
+  @override
+  String learningDepartmentCount(int count) {
+    return '$count departments';
+  }
+
+  @override
+  String get learningShowAllDepartments => 'View all departments';
+
+  @override
+  String get learningCollapseDepartments => 'Collapse departments';
+
+  @override
+  String learningDepartmentTerms(int count) {
+    return '$count terms';
+  }
+
+  @override
+  String get learningPlanSetupTitle => 'Set Study Plan';
+
+  @override
+  String get learningPlanSetupSubtitle =>
+      'Set departments and daily new terms once. Mingming will reuse them for future study.';
+
+  @override
+  String get learningPlanSetupMingmingTip =>
+      'Choose your long-term departments and daily new-term count. Later the backend will generate tasks from this plan.';
+
+  @override
+  String get learningPlanDepartmentTitle => 'Choose departments';
+
+  @override
+  String get learningPlanDepartmentDescription =>
+      'These departments become your long-term study range. Later you can adjust them in your doctor profile.';
+
+  @override
+  String get learningPlanSelectDepartmentBeforeSave =>
+      'Choose departments first';
+
+  @override
+  String get learningPlanDailyNewCardsTitle => 'New terms per day';
+
+  @override
+  String get learningPlanDailyNewCardsDescription =>
+      'Scroll like a vocabulary app to choose the amount. The default is 50 new terms per day.';
+
+  @override
+  String get learningPlanSetupSaveButton => 'Save Study Plan';
+
+  @override
+  String get studySessionTitle => 'Today\'s Study';
+
+  @override
+  String get studySessionSubtitle =>
+      'Mingming builds today\'s deck from your study plan.';
+
+  @override
+  String studySessionSelectedDepartmentCount(int count) {
+    return '$count departments selected';
+  }
+
+  @override
+  String studySessionSelectedDailyNewCards(int count) {
+    return 'Daily new terms: $count';
+  }
+
+  @override
+  String studySessionPlanNewCards(int count) {
+    return '$count new terms/day';
+  }
+
+  @override
+  String studySessionDailyNewCardsDefault(int count) {
+    return 'Default $count/day';
+  }
+
+  @override
+  String get studySessionDailyNewCardsPickerHint =>
+      'Scroll to choose the daily new-term count';
+
+  @override
+  String studySessionPickerNewCardsItem(int count) {
+    return '$count';
+  }
+
+  @override
+  String studySessionEstimatedStudyMinutes(int count) {
+    return 'About $count min';
+  }
+
+  @override
+  String get studySessionTodayDeck => 'Today\'s deck';
+
+  @override
+  String get studySessionReviewMingmingTip =>
+      'Listen first, notice the English structure, then anchor it with the Chinese meaning.';
+
+  @override
+  String get studySessionLoadingTitle => 'Mingming is preparing today\'s deck';
+
+  @override
+  String get studySessionLoadingDescription =>
+      'Reviews, new terms, and department weights are coming together for this session.';
+
+  @override
+  String get studySessionLoadFailedTitle => 'Mingming could not load the deck';
+
+  @override
+  String get studySessionLoadFailedDescription =>
+      'Your study records are safe. Check the network and try again.';
+
+  @override
+  String get studySessionRetry => 'Reconnect';
+
+  @override
+  String get studySessionSyncSynced => 'Progress saved';
+
+  @override
+  String studySessionSyncQueued(int count) {
+    return '$count saved locally';
+  }
+
+  @override
+  String get studySessionSyncing => 'Syncing';
+
+  @override
+  String get studySessionSyncProcessing => 'Mingming is scheduling reviews';
+
+  @override
+  String get studySessionSyncOffline => 'Offline, answers are safe';
+
+  @override
+  String get studySessionSyncAttention =>
+      'Answers are safe, waiting for service';
+
+  @override
+  String get studySessionCoachAgain =>
+      'That\'s okay. Mingming will bring this term back sooner.';
+
+  @override
+  String get studySessionCoachHard =>
+      'A little familiarity is progress. Mingming will reinforce it again.';
+
+  @override
+  String get studySessionCoachGood =>
+      'Got it. Mingming added it to your memory curve.';
+
+  @override
+  String get studySessionReviewCard => 'Due review';
+
+  @override
+  String get studySessionNewCard => 'New today';
+
+  @override
+  String get studySessionClinicalLink => 'Mingming\'s clinical link';
+
+  @override
+  String get studySessionPronunciationTooltip => 'Play pronunciation';
+
+  @override
+  String get studySessionPronunciationComingSoon =>
+      'Pronunciation is coming soon';
+
+  @override
+  String studySessionProgress(int current, int total) {
+    return 'Card $current of $total';
+  }
+
+  @override
+  String get studySessionKnow => 'Know';
+
+  @override
+  String get studySessionUnsure => 'Unsure';
+
+  @override
+  String get studySessionForget => 'Forgot';
+
+  @override
+  String get studySessionFinishedTitle => 'This set is done';
+
+  @override
+  String get studySessionFinishedDescription =>
+      'Your answers are with Mingming while the memory curve finishes in the background.';
+
+  @override
+  String get studySessionReturnToLearning => 'Back to Learning';
+
+  @override
+  String get studySessionRestartSelection => 'Practice again';
 
   @override
   String get authenticationRequiredTitle => 'Mingming does not know you yet';
@@ -219,6 +504,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clinicalCaseQueueSectionTitle => 'Today\'s Cases';
 
   @override
+  String get calendarPageTitle => 'Calendar Todos';
+
+  @override
+  String get calendarPageSubtitle =>
+      'Flashcards, clinical cases, residency checklists, and review reminders sit in today\'s rhythm.';
+
+  @override
+  String get calendarMingmingBadge => 'Mingming Schedule';
+
+  @override
+  String calendarHeroTitle(int count) {
+    return '$count tasks left today';
+  }
+
+  @override
+  String get calendarHeroDescription =>
+      'Mingming sorts reminders by load and priority so the most important work comes first.';
+
+  @override
+  String get calendarTodayTotal => 'Total';
+
+  @override
+  String get calendarCompleted => 'Done';
+
+  @override
+  String get calendarPending => 'Pending';
+
+  @override
+  String get calendarTodoSectionTitle => 'Today\'s Todos';
+
+  @override
+  String get calendarMingmingFocusTitle => 'Mingming Suggests';
+
+  @override
   String get residencyPageTitle => 'Residency';
 
   @override
@@ -255,10 +574,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileTitle => 'Profile';
 
   @override
-  String get profileModeBadge => 'Chief Mode';
+  String get profileGuestName => 'Learner';
 
   @override
-  String get profileHeroTitle => 'Lin, keep your rhythm today';
+  String profileHeroTitle(String displayName) {
+    return '$displayName,\nkeep your rhythm today';
+  }
 
   @override
   String get profileHeroDescription =>
@@ -1038,12 +1359,54 @@ class AppLocalizationsEn extends AppLocalizations {
       'Mingming is still learning the English interface. Please continue in Chinese for now.';
 
   @override
-  String get notificationScheduleMessage =>
-      'Today\'s reminders are being organized.';
+  String get notificationAllowedTooltip => 'Notifications enabled';
 
   @override
-  String get profileNotificationMessage =>
-      'Today\'s review reminders will appear here.';
+  String get notificationDeniedTooltip => 'Notifications disabled';
+
+  @override
+  String get notificationSheetEnabledTitle => 'Mingming reminders are on';
+
+  @override
+  String get notificationSheetEnabledDescription =>
+      'Mingming will remind you to eat every day at 07:30, 11:30, and 17:30.';
+
+  @override
+  String get notificationSheetDisabledTitle => 'Let Mingming remind you to eat';
+
+  @override
+  String get notificationSheetDisabledDescription =>
+      'Enable notifications for reminders at each mealtime. You can turn them off in system settings at any time.';
+
+  @override
+  String get notificationPermissionDeniedTitle => 'Notifications are still off';
+
+  @override
+  String get notificationMealReminderTitle => 'A reminder from Mingming';
+
+  @override
+  String get notificationMealReminderBody =>
+      'Even on a busy day, remember to eat.';
+
+  @override
+  String get notificationScheduleTitle => 'Daily reminder times';
+
+  @override
+  String get notificationAllowAction => 'Allow notifications';
+
+  @override
+  String get notificationOpenSettingsAction => 'Open system settings';
+
+  @override
+  String get notificationDoneAction => 'Done';
+
+  @override
+  String get notificationPermissionGrantedMessage =>
+      'Notifications are on. Mingming will remind you at mealtimes.';
+
+  @override
+  String get notificationPermissionErrorMessage =>
+      'Notification settings are temporarily unavailable. Please try again later.';
 
   @override
   String get todayTaskStartedMessage => 'Today\'s study task is ready.';

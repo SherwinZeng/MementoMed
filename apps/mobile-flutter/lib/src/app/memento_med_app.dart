@@ -7,17 +7,20 @@ import '../core/theme/memento_med_theme.dart';
 import '../core/theme/memento_theme_controller.dart';
 import '../features/auth/application/memento_auth_controller.dart';
 import '../features/main/presentation/pages/memento_main_shell.dart';
+import '../features/notifications/application/meal_reminder_controller.dart';
+import 'memento_launch_transition.dart';
 
 /// Root widget for the Memento Med mobile client.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class MementoMedApp extends StatelessWidget {
   MementoMedApp({
     this.locale,
     MementoLocaleController? localeController,
     MementoThemeController? themeController,
     MementoAuthController? authController,
+    MealReminderController? mealReminderController,
+    this.showLaunchTransition = true,
     super.key,
   }) : localeController =
            localeController ??
@@ -25,12 +28,16 @@ class MementoMedApp extends StatelessWidget {
              initialPreference: _preferenceFromLocale(locale),
            ),
        themeController = themeController ?? MementoThemeController(),
-       authController = authController ?? MementoAuthController();
+       authController = authController ?? MementoAuthController(),
+       mealReminderController =
+           mealReminderController ?? MealReminderController();
 
   final Locale? locale;
   final MementoLocaleController localeController;
   final MementoThemeController themeController;
   final MementoAuthController authController;
+  final MealReminderController mealReminderController;
+  final bool showLaunchTransition;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +47,13 @@ class MementoMedApp extends StatelessWidget {
         return ValueListenableBuilder<MementoLocalePreference>(
           valueListenable: localeController,
           builder: (context, localePreference, child) {
+            final mainShell = MementoMainShell(
+              localeController: localeController,
+              themeController: themeController,
+              authController: authController,
+              mealReminderController: mealReminderController,
+            );
+
             return MaterialApp(
               title: 'Memento Med',
               debugShowCheckedModeBanner: false,
@@ -54,11 +68,9 @@ class MementoMedApp extends StatelessWidget {
               theme: MementoMedTheme.light(),
               darkTheme: MementoMedTheme.dark(),
               themeMode: themeMode,
-              home: MementoMainShell(
-                localeController: localeController,
-                themeController: themeController,
-                authController: authController,
-              ),
+              home: showLaunchTransition
+                  ? MementoLaunchTransition(child: mainShell)
+                  : mainShell,
             );
           },
         );

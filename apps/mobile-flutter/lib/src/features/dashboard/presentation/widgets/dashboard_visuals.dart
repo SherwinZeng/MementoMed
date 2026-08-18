@@ -5,8 +5,7 @@ import '../../domain/entities/home_dashboard_snapshot.dart';
 
 /// Visual mapping for medical dashboard tones and domain icon codes.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class DashboardVisuals {
   const DashboardVisuals._();
 
@@ -43,6 +42,8 @@ class DashboardVisuals {
   /// Resolves Flutter material icons from medical domain icon codes.
   static IconData iconFor(String iconCode) {
     return switch (iconCode) {
+      'learning_center' => Icons.auto_stories_outlined,
+      'calendar_todo' => Icons.calendar_month_outlined,
       'neurology' => Icons.psychology_alt_outlined,
       'clinical_question' => Icons.quiz_outlined,
       'residency' => Icons.local_hospital_outlined,
@@ -56,8 +57,7 @@ class DashboardVisuals {
 
 /// Immutable color contract for one dashboard tone.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class DashboardToneStyle {
   const DashboardToneStyle({
     required this.background,

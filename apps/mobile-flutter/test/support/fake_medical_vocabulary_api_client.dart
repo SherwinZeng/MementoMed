@@ -4,18 +4,30 @@ import 'package:memento_med_app/src/features/learning/infrastructure/medical_voc
 
 /// Deterministic vocabulary API client used by learning tests.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class FakeMedicalVocabularyApiClient extends MedicalVocabularyApiClient {
   FakeMedicalVocabularyApiClient({int termCount = 125})
     : _terms = List.generate(termCount, (index) {
         final number = index + 1;
         return MedicalVocabularyTerm(
+          contextId: number,
           termId: 2000 + number,
+          departmentCode: 'cardiovascular_medicine',
+          departmentDisplayName: '心血管内科',
+          departmentEnglishName: 'Cardiology',
           englishTerm: 'cardio term ${number.toString().padLeft(3, '0')}',
+          chineseTranslation: '心血管词义 $number',
           chineseDefinition: '心血管词义 $number',
           pronunciation: '/cardio-$number/',
           abbreviation: number.isEven ? 'C$number' : '',
+          medicalSystem: '心血管',
+          termTypeCode: 'disease',
+          termTypeDisplayName: '疾病',
+          differentiation: '鉴别内容 $number',
+          clinicalExample: 'Clinical example $number.',
+          keyPoints: '关键判读 $number',
+          clinicalTip: '临床提示 $number',
+          sourceReference: 'Test source',
           difficultyDisplayName: number <= 60 ? '基础' : '临床',
           compoundTerm: number % 3 == 0,
         );
@@ -29,6 +41,44 @@ class FakeMedicalVocabularyApiClient extends MedicalVocabularyApiClient {
   final List<MedicalVocabularyTerm> _terms;
   final List<String> requestedPageTokens = [];
   final List<int> requestedPageSizes = [];
+
+  @override
+  Future<List<MedicalVocabularyDepartment>> listDepartments({
+    LocaleHeader localeHeader = LocaleHeader.simplifiedChinese,
+  }) async {
+    return const [
+      MedicalVocabularyDepartment(
+        code: 'cardiovascular_medicine',
+        displayName: '心血管内科',
+        englishName: 'Cardiology',
+        displayOrder: 1,
+      ),
+      MedicalVocabularyDepartment(
+        code: 'neurology',
+        displayName: '神经内科',
+        englishName: 'Neurology',
+        displayOrder: 2,
+      ),
+      MedicalVocabularyDepartment(
+        code: 'laboratory_medicine',
+        displayName: '临床检验科',
+        englishName: 'Laboratory Medicine',
+        displayOrder: 3,
+      ),
+      MedicalVocabularyDepartment(
+        code: 'medical_imaging',
+        displayName: '医学影像科',
+        englishName: 'Medical Imaging',
+        displayOrder: 4,
+      ),
+      MedicalVocabularyDepartment(
+        code: 'obstetrics_and_gynecology',
+        displayName: '妇产科',
+        englishName: 'Obstetrics and Gynecology',
+        displayOrder: 5,
+      ),
+    ];
+  }
 
   @override
   Future<DepartmentVocabularyTermPage> listDepartmentTerms({
@@ -57,8 +107,7 @@ class FakeMedicalVocabularyApiClient extends MedicalVocabularyApiClient {
 
 /// Vocabulary client that simulates a gateway authentication rejection.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class AuthenticationRequiredMedicalVocabularyApiClient
     extends MedicalVocabularyApiClient {
   AuthenticationRequiredMedicalVocabularyApiClient()
@@ -67,6 +116,11 @@ class AuthenticationRequiredMedicalVocabularyApiClient
             'expired-access-token',
         baseUri: Uri.parse('http://localhost'),
       );
+
+  @override
+  Future<List<MedicalVocabularyDepartment>> listDepartments({
+    LocaleHeader localeHeader = LocaleHeader.simplifiedChinese,
+  }) async => const [];
 
   @override
   Future<DepartmentVocabularyTermPage> listDepartmentTerms({

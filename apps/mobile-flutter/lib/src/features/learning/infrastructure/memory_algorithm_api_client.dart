@@ -7,8 +7,7 @@ import '../domain/entities/memory_algorithm_option.dart';
 
 /// API client for querying backend-supported memory scheduling algorithms.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class MemoryAlgorithmApiClient {
   MemoryAlgorithmApiClient({
     required this.accessTokenProvider,
@@ -123,8 +122,7 @@ typedef AccessTokenProvider = Future<String> Function({bool forceRefresh});
 
 /// Failure category returned by the memory algorithm gateway client.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 enum MemoryAlgorithmApiFailure {
   authenticationRequired,
   serverUnavailable,
@@ -133,8 +131,7 @@ enum MemoryAlgorithmApiFailure {
 
 /// Locale header supported by the backend i18n resolver.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 enum LocaleHeader {
   simplifiedChinese('zh-CN');
 
@@ -145,8 +142,7 @@ enum LocaleHeader {
 
 /// Exception used when memory algorithm API data cannot be loaded.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class MemoryAlgorithmApiException implements Exception {
   const MemoryAlgorithmApiException(
     this.message, {

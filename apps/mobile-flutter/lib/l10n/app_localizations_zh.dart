@@ -15,6 +15,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get brandLockup => 'MementoMed · 铭铭';
 
   @override
+  String get launchMingmingTitle => '铭铭来了';
+
+  @override
+  String get launchMingmingSubtitle => '先把今日词卡、科室重点和复习节奏整理好。';
+
+  @override
+  String get launchMingmingLoading => '铭铭正在整理今日词卡';
+
+  @override
   String get homeHeadline => '医学成长助手';
 
   @override
@@ -66,6 +75,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navLearning => '学习';
 
   @override
+  String get navCalendar => '日历';
+
+  @override
   String get navClinical => '临床';
 
   @override
@@ -75,10 +87,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navProfile => '我的';
 
   @override
-  String get learningPageTitle => '学习';
+  String get learningPageTitle => '学习中心';
 
   @override
-  String get learningPageSubtitle => '医学英语词卡、科室词库、缩写和组合词专项。';
+  String get learningPageSubtitle => '词卡、科室词库、病例推理和医学计算放在同一条训练线上。';
 
   @override
   String learningHeroTitle(int count) {
@@ -89,10 +101,38 @@ class AppLocalizationsZh extends AppLocalizations {
   String get learningHeroDescription => '铭铭会按记忆曲线安排复习，再把词汇放回临床语境里。';
 
   @override
+  String get learningStartButton => '开始学习';
+
+  @override
   String get learningEstimatedMinutes => '预计分钟';
 
   @override
   String get learningCurrentAlgorithm => '当前算法';
+
+  @override
+  String get learningClinicalBridgeTitle => '铭铭把词卡和临床题串起来';
+
+  @override
+  String get learningClinicalBridgeDescription =>
+      '先背会医学词，再放回病例和检验单里用，学习不会断成两截。';
+
+  @override
+  String get learningClinicalTodayCases => '临床题';
+
+  @override
+  String get learningClinicalAccuracy => '正确率';
+
+  @override
+  String get learningClinicalAverageMinutes => '平均分钟';
+
+  @override
+  String get learningClinicalSectionTitle => '临床训练';
+
+  @override
+  String get learningClinicalActionLabel => '学习中心';
+
+  @override
+  String get learningClinicalCaseQueueTitle => '今日病例';
 
   @override
   String get learningDepartmentSectionTitle => '科室词库';
@@ -142,6 +182,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get departmentVocabularyTotal => '总词汇';
 
   @override
+  String get departmentVocabularyLoaded => '已加载';
+
+  @override
+  String get departmentVocabularyBatch => '每批';
+
+  @override
   String get departmentVocabularyDue => '待复习';
 
   @override
@@ -164,6 +210,230 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get departmentVocabularyNoDefinition => '暂无释义';
+
+  @override
+  String get departmentVocabularyEntryNumber => '词条编号';
+
+  @override
+  String get departmentVocabularyTranslation => '中文翻译';
+
+  @override
+  String get departmentVocabularyDefinition => '中文释义';
+
+  @override
+  String get departmentVocabularyAlias => '缩写 / 别名';
+
+  @override
+  String get departmentVocabularyPronunciation => '音标';
+
+  @override
+  String get departmentVocabularyDepartment => '科室';
+
+  @override
+  String get departmentVocabularyDepartmentEnglish => '科室英文';
+
+  @override
+  String get departmentVocabularySystem => '系统';
+
+  @override
+  String get departmentVocabularyType => '类型';
+
+  @override
+  String get departmentVocabularyDifferentiation => '鉴别辨析';
+
+  @override
+  String get departmentVocabularyClinicalExample => '临床例句';
+
+  @override
+  String get departmentVocabularyKeyPoints => '关键数值 / 判读';
+
+  @override
+  String get departmentVocabularyClinicalTip => '临床提示';
+
+  @override
+  String get departmentVocabularySource => '来源';
+
+  @override
+  String get departmentVocabularyExpand => '展开完整词条';
+
+  @override
+  String get departmentVocabularyCollapse => '收起完整词条';
+
+  @override
+  String learningDepartmentCount(int count) {
+    return '$count 个科室';
+  }
+
+  @override
+  String get learningShowAllDepartments => '查看全部科室';
+
+  @override
+  String get learningCollapseDepartments => '收起科室';
+
+  @override
+  String learningDepartmentTerms(int count) {
+    return '$count 词';
+  }
+
+  @override
+  String get learningPlanSetupTitle => '设置学习计划';
+
+  @override
+  String get learningPlanSetupSubtitle => '科室范围和每日新词只需要设置一次，之后每天沿用。';
+
+  @override
+  String get learningPlanSetupMingmingTip =>
+      '先定长期学习科室和每天新增词数，后面铭铭会让后端按这个计划生成你的学习任务。';
+
+  @override
+  String get learningPlanDepartmentTitle => '选择学习科室';
+
+  @override
+  String get learningPlanDepartmentDescription =>
+      '这些科室会作为你的长期学习范围，后面可以在医生档案里调整。';
+
+  @override
+  String get learningPlanSelectDepartmentBeforeSave => '先选学习科室';
+
+  @override
+  String get learningPlanDailyNewCardsTitle => '每天学多少新词';
+
+  @override
+  String get learningPlanDailyNewCardsDescription =>
+      '像背单词软件一样上下滚动选择，默认每天 50 个新词。';
+
+  @override
+  String get learningPlanSetupSaveButton => '保存学习计划';
+
+  @override
+  String get studySessionTitle => '今日学习';
+
+  @override
+  String get studySessionSubtitle => '铭铭按你的学习计划生成今日词卡。';
+
+  @override
+  String studySessionSelectedDepartmentCount(int count) {
+    return '已选 $count 个科室';
+  }
+
+  @override
+  String studySessionSelectedDailyNewCards(int count) {
+    return '每日新词：$count 个';
+  }
+
+  @override
+  String studySessionPlanNewCards(int count) {
+    return '$count 个新词/天';
+  }
+
+  @override
+  String studySessionDailyNewCardsDefault(int count) {
+    return '默认 $count 个/天';
+  }
+
+  @override
+  String get studySessionDailyNewCardsPickerHint => '上下滚动选择每日新增词数';
+
+  @override
+  String studySessionPickerNewCardsItem(int count) {
+    return '$count 个';
+  }
+
+  @override
+  String studySessionEstimatedStudyMinutes(int count) {
+    return '预计 $count 分钟';
+  }
+
+  @override
+  String get studySessionTodayDeck => '今日词卡';
+
+  @override
+  String get studySessionReviewMingmingTip => '先听发音，再看英文结构，最后用中文释义校准记忆。';
+
+  @override
+  String get studySessionLoadingTitle => '铭铭正在整理今日词卡';
+
+  @override
+  String get studySessionLoadingDescription => '复习词、新词和科室权重正在汇成今天这一组。';
+
+  @override
+  String get studySessionLoadFailedTitle => '铭铭暂时没拿到词卡';
+
+  @override
+  String get studySessionLoadFailedDescription => '你的学习记录没有丢失，检查网络后再试一次。';
+
+  @override
+  String get studySessionRetry => '重新连接';
+
+  @override
+  String get studySessionSyncSynced => '进度已保存';
+
+  @override
+  String studySessionSyncQueued(int count) {
+    return '本地已保存 $count 条';
+  }
+
+  @override
+  String get studySessionSyncing => '正在同步';
+
+  @override
+  String get studySessionSyncProcessing => '铭铭正在排复习时间';
+
+  @override
+  String get studySessionSyncOffline => '网络离线，答案已保管';
+
+  @override
+  String get studySessionSyncAttention => '答案已保管，等待服务恢复';
+
+  @override
+  String get studySessionCoachAgain => '没关系，铭铭会让这个词早点回来。';
+
+  @override
+  String get studySessionCoachHard => '有印象就很好，铭铭再陪你巩固一次。';
+
+  @override
+  String get studySessionCoachGood => '记住啦，铭铭把它放进你的记忆曲线。';
+
+  @override
+  String get studySessionReviewCard => '到期复习';
+
+  @override
+  String get studySessionNewCard => '今日新词';
+
+  @override
+  String get studySessionClinicalLink => '铭铭临床联想';
+
+  @override
+  String get studySessionPronunciationTooltip => '朗读音标';
+
+  @override
+  String get studySessionPronunciationComingSoon => '朗读功能马上接入';
+
+  @override
+  String studySessionProgress(int current, int total) {
+    return '第 $current/$total 张';
+  }
+
+  @override
+  String get studySessionKnow => '认识';
+
+  @override
+  String get studySessionUnsure => '模糊';
+
+  @override
+  String get studySessionForget => '不认识';
+
+  @override
+  String get studySessionFinishedTitle => '今天这组完成了';
+
+  @override
+  String get studySessionFinishedDescription => '答案已经交给铭铭，记忆曲线会在后台继续整理。';
+
+  @override
+  String get studySessionReturnToLearning => '返回学习台';
+
+  @override
+  String get studySessionRestartSelection => '再练一遍';
 
   @override
   String get authenticationRequiredTitle => '铭铭还认不出你';
@@ -209,6 +479,38 @@ class AppLocalizationsZh extends AppLocalizations {
   String get clinicalCaseQueueSectionTitle => '今日病例';
 
   @override
+  String get calendarPageTitle => '日历待办';
+
+  @override
+  String get calendarPageSubtitle => '词卡、临床题、规培清单和复盘提醒都放在今天的节奏里。';
+
+  @override
+  String get calendarMingmingBadge => '铭铭排班';
+
+  @override
+  String calendarHeroTitle(int count) {
+    return '今天还有 $count 件事';
+  }
+
+  @override
+  String get calendarHeroDescription => '铭铭会按学习负荷和优先级整理提醒，先做最影响进度的任务。';
+
+  @override
+  String get calendarTodayTotal => '今日总数';
+
+  @override
+  String get calendarCompleted => '已完成';
+
+  @override
+  String get calendarPending => '待处理';
+
+  @override
+  String get calendarTodoSectionTitle => '今日待办';
+
+  @override
+  String get calendarMingmingFocusTitle => '铭铭建议';
+
+  @override
   String get residencyPageTitle => '规培';
 
   @override
@@ -244,10 +546,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profileTitle => '我的';
 
   @override
-  String get profileModeBadge => '主任模式';
+  String get profileGuestName => '同学';
 
   @override
-  String get profileHeroTitle => '林同学，今天也稳住节奏';
+  String profileHeroTitle(String displayName) {
+    return '$displayName，\n今天也稳住节奏';
+  }
 
   @override
   String get profileHeroDescription => '内科轮转第 3 周，铭铭已帮你整理今日复习、临床题和交班待办。';
@@ -974,10 +1278,51 @@ class AppLocalizationsZh extends AppLocalizations {
   String get languageEnglishPreparingMessage => '铭铭正在学习英文界面，先用中文继续。';
 
   @override
-  String get notificationScheduleMessage => '今日提醒正在整理中。';
+  String get notificationAllowedTooltip => '通知已开启';
 
   @override
-  String get profileNotificationMessage => '今日复习提醒会在这里通知你。';
+  String get notificationDeniedTooltip => '通知未开启';
+
+  @override
+  String get notificationSheetEnabledTitle => '铭铭提醒已开启';
+
+  @override
+  String get notificationSheetEnabledDescription =>
+      '每天 07:30、11:30、17:30，铭铭会提醒你按时吃饭。';
+
+  @override
+  String get notificationSheetDisabledTitle => '允许铭铭提醒你吃饭';
+
+  @override
+  String get notificationSheetDisabledDescription =>
+      '开启通知后，铭铭会在三餐时间提醒你。你可以随时在系统设置中关闭。';
+
+  @override
+  String get notificationPermissionDeniedTitle => '通知还没有开启';
+
+  @override
+  String get notificationMealReminderTitle => '铭铭提醒您';
+
+  @override
+  String get notificationMealReminderBody => '工作再累也要记得吃饭。';
+
+  @override
+  String get notificationScheduleTitle => '每日提醒时间';
+
+  @override
+  String get notificationAllowAction => '允许通知';
+
+  @override
+  String get notificationOpenSettingsAction => '前往系统设置';
+
+  @override
+  String get notificationDoneAction => '知道了';
+
+  @override
+  String get notificationPermissionGrantedMessage => '通知已开启，铭铭会按三餐时间提醒你。';
+
+  @override
+  String get notificationPermissionErrorMessage => '通知设置暂时不可用，请稍后再试。';
 
   @override
   String get todayTaskStartedMessage => '已进入今日学习任务。';

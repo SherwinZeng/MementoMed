@@ -1,31 +1,28 @@
 import 'package:flutter/material.dart';
 
 import '../../../../shared/presentation/widgets/mingming_brand_image.dart';
+import '../../../notifications/application/meal_reminder_controller.dart';
+import '../../../notifications/presentation/widgets/memento_notification_bell.dart';
 
 /// Header that introduces Mingming as the medical learning companion.
-///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class MementoHomeHeader extends StatelessWidget {
   const MementoHomeHeader({
     required this.brandLockup,
     required this.headline,
     required this.subtitle,
-    required this.notificationTooltip,
-    required this.onNotificationPressed,
+    required this.mealReminderController,
     super.key,
   });
 
   final String brandLockup;
   final String headline;
   final String subtitle;
-  final String notificationTooltip;
-  final VoidCallback onNotificationPressed;
+  final MealReminderController mealReminderController;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final colorScheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Row(
@@ -82,21 +79,7 @@ class MementoHomeHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        IconButton(
-          tooltip: notificationTooltip,
-          onPressed: onNotificationPressed,
-          style: IconButton.styleFrom(
-            backgroundColor: colorScheme.surface,
-            foregroundColor: isDark
-                ? const Color(0xFFEBD0C5)
-                : const Color(0xFF5B4138),
-            fixedSize: const Size(44, 44),
-            side: BorderSide(color: colorScheme.outlineVariant),
-            elevation: 4,
-            shadowColor: Colors.black.withAlpha(24),
-          ),
-          icon: const Icon(Icons.notifications_none_rounded),
-        ),
+        MementoNotificationBell(controller: mealReminderController),
       ],
     );
   }

@@ -2,6 +2,9 @@
   "@@locale": "zh",
   "appTitle": "Memento Med",
   "brandLockup": "MementoMed · 铭铭",
+  "launchMingmingTitle": "铭铭来了",
+  "launchMingmingSubtitle": "先把今日词卡、科室重点和复习节奏整理好。",
+  "launchMingmingLoading": "铭铭正在整理今日词卡",
   "homeHeadline": "医学成长助手",
   "homeSubtitle": "医学英语、临床应用题、规培工具箱",
   "notificationsTooltip": "通知",
@@ -19,11 +22,12 @@
   "todayFirst": "今天优先",
   "navHome": "首页",
   "navLearning": "学习",
+  "navCalendar": "日历",
   "navClinical": "临床",
   "navResidency": "规培",
   "navProfile": "我的",
-  "learningPageTitle": "学习",
-  "learningPageSubtitle": "医学英语词卡、科室词库、缩写和组合词专项。",
+  "learningPageTitle": "学习中心",
+  "learningPageSubtitle": "词卡、科室词库、病例推理和医学计算放在同一条训练线上。",
   "learningHeroTitle": "今天 {count} 个词卡到期",
   "@learningHeroTitle": {
     "placeholders": {
@@ -33,8 +37,17 @@
     }
   },
   "learningHeroDescription": "铭铭会按记忆曲线安排复习，再把词汇放回临床语境里。",
+  "learningStartButton": "开始学习",
   "learningEstimatedMinutes": "预计分钟",
   "learningCurrentAlgorithm": "当前算法",
+  "learningClinicalBridgeTitle": "铭铭把词卡和临床题串起来",
+  "learningClinicalBridgeDescription": "先背会医学词，再放回病例和检验单里用，学习不会断成两截。",
+  "learningClinicalTodayCases": "临床题",
+  "learningClinicalAccuracy": "正确率",
+  "learningClinicalAverageMinutes": "平均分钟",
+  "learningClinicalSectionTitle": "临床训练",
+  "learningClinicalActionLabel": "学习中心",
+  "learningClinicalCaseQueueTitle": "今日病例",
   "learningDepartmentSectionTitle": "科室词库",
   "learningFiveDepartments": "五个科室",
   "learningSpecialtySectionTitle": "专项学习",
@@ -57,6 +70,8 @@
     }
   },
   "departmentVocabularyTotal": "总词汇",
+  "departmentVocabularyLoaded": "已加载",
+  "departmentVocabularyBatch": "每批",
   "departmentVocabularyDue": "待复习",
   "departmentVocabularyMastery": "掌握",
   "departmentVocabularyLoadFailed": "词汇暂时加载不了，请稍后再试。",
@@ -65,6 +80,146 @@
   "departmentVocabularyNoMore": "已加载全部词汇",
   "departmentVocabularyNoPronunciation": "暂无音标",
   "departmentVocabularyNoDefinition": "暂无释义",
+  "departmentVocabularyEntryNumber": "词条编号",
+  "departmentVocabularyTranslation": "中文翻译",
+  "departmentVocabularyDefinition": "中文释义",
+  "departmentVocabularyAlias": "缩写 / 别名",
+  "departmentVocabularyPronunciation": "音标",
+  "departmentVocabularyDepartment": "科室",
+  "departmentVocabularyDepartmentEnglish": "科室英文",
+  "departmentVocabularySystem": "系统",
+  "departmentVocabularyType": "类型",
+  "departmentVocabularyDifferentiation": "鉴别辨析",
+  "departmentVocabularyClinicalExample": "临床例句",
+  "departmentVocabularyKeyPoints": "关键数值 / 判读",
+  "departmentVocabularyClinicalTip": "临床提示",
+  "departmentVocabularySource": "来源",
+  "departmentVocabularyExpand": "展开完整词条",
+  "departmentVocabularyCollapse": "收起完整词条",
+  "learningDepartmentCount": "{count} 个科室",
+  "@learningDepartmentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "learningShowAllDepartments": "查看全部科室",
+  "learningCollapseDepartments": "收起科室",
+  "learningDepartmentTerms": "{count} 词",
+  "@learningDepartmentTerms": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "learningPlanSetupTitle": "设置学习计划",
+  "learningPlanSetupSubtitle": "科室范围和每日新词只需要设置一次，之后每天沿用。",
+  "learningPlanSetupMingmingTip": "先定长期学习科室和每天新增词数，后面铭铭会让后端按这个计划生成你的学习任务。",
+  "learningPlanDepartmentTitle": "选择学习科室",
+  "learningPlanDepartmentDescription": "这些科室会作为你的长期学习范围，后面可以在医生档案里调整。",
+  "learningPlanSelectDepartmentBeforeSave": "先选学习科室",
+  "learningPlanDailyNewCardsTitle": "每天学多少新词",
+  "learningPlanDailyNewCardsDescription": "像背单词软件一样上下滚动选择，默认每天 50 个新词。",
+  "learningPlanSetupSaveButton": "保存学习计划",
+  "studySessionTitle": "今日学习",
+  "studySessionSubtitle": "铭铭按你的学习计划生成今日词卡。",
+  "studySessionSelectedDepartmentCount": "已选 {count} 个科室",
+  "@studySessionSelectedDepartmentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionSelectedDailyNewCards": "每日新词：{count} 个",
+  "@studySessionSelectedDailyNewCards": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionPlanNewCards": "{count} 个新词/天",
+  "@studySessionPlanNewCards": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionDailyNewCardsDefault": "默认 {count} 个/天",
+  "@studySessionDailyNewCardsDefault": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionDailyNewCardsPickerHint": "上下滚动选择每日新增词数",
+  "studySessionPickerNewCardsItem": "{count} 个",
+  "@studySessionPickerNewCardsItem": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionEstimatedStudyMinutes": "预计 {count} 分钟",
+  "@studySessionEstimatedStudyMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionTodayDeck": "今日词卡",
+  "studySessionReviewMingmingTip": "先听发音，再看英文结构，最后用中文释义校准记忆。",
+  "studySessionLoadingTitle": "铭铭正在整理今日词卡",
+  "studySessionLoadingDescription": "复习词、新词和科室权重正在汇成今天这一组。",
+  "studySessionLoadFailedTitle": "铭铭暂时没拿到词卡",
+  "studySessionLoadFailedDescription": "你的学习记录没有丢失，检查网络后再试一次。",
+  "studySessionRetry": "重新连接",
+  "studySessionSyncSynced": "进度已保存",
+  "studySessionSyncQueued": "本地已保存 {count} 条",
+  "@studySessionSyncQueued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionSyncing": "正在同步",
+  "studySessionSyncProcessing": "铭铭正在排复习时间",
+  "studySessionSyncOffline": "网络离线，答案已保管",
+  "studySessionSyncAttention": "答案已保管，等待服务恢复",
+  "studySessionCoachAgain": "没关系，铭铭会让这个词早点回来。",
+  "studySessionCoachHard": "有印象就很好，铭铭再陪你巩固一次。",
+  "studySessionCoachGood": "记住啦，铭铭把它放进你的记忆曲线。",
+  "studySessionReviewCard": "到期复习",
+  "studySessionNewCard": "今日新词",
+  "studySessionClinicalLink": "铭铭临床联想",
+  "studySessionPronunciationTooltip": "朗读音标",
+  "studySessionPronunciationComingSoon": "朗读功能马上接入",
+  "studySessionProgress": "第 {current}/{total} 张",
+  "@studySessionProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionKnow": "认识",
+  "studySessionUnsure": "模糊",
+  "studySessionForget": "不认识",
+  "studySessionFinishedTitle": "今天这组完成了",
+  "studySessionFinishedDescription": "答案已经交给铭铭，记忆曲线会在后台继续整理。",
+  "studySessionReturnToLearning": "返回学习台",
+  "studySessionRestartSelection": "再练一遍",
   "authenticationRequiredTitle": "铭铭还认不出你",
   "authenticationRequiredDescription": "登录后，铭铭才能读取受保护的学习内容并同步你的学习进度。",
   "authenticationRequiredAction": "去登录",
@@ -79,6 +234,23 @@
   "clinicalTrackSectionTitle": "训练专项",
   "clinicalReasoningMap": "推理路径",
   "clinicalCaseQueueSectionTitle": "今日病例",
+  "calendarPageTitle": "日历待办",
+  "calendarPageSubtitle": "词卡、临床题、规培清单和复盘提醒都放在今天的节奏里。",
+  "calendarMingmingBadge": "铭铭排班",
+  "calendarHeroTitle": "今天还有 {count} 件事",
+  "@calendarHeroTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarHeroDescription": "铭铭会按学习负荷和优先级整理提醒，先做最影响进度的任务。",
+  "calendarTodayTotal": "今日总数",
+  "calendarCompleted": "已完成",
+  "calendarPending": "待处理",
+  "calendarTodoSectionTitle": "今日待办",
+  "calendarMingmingFocusTitle": "铭铭建议",
   "residencyPageTitle": "规培",
   "residencyPageSubtitle": "交班、病历、抢救流程和出科考试变成可复用工具。",
   "residencyHeroTitle": "把今天值班要做的事列清楚",
@@ -97,8 +269,15 @@
   "themeTooltip": "切换主题",
   "settingsTooltip": "设置",
   "profileTitle": "我的",
-  "profileModeBadge": "主任模式",
-  "profileHeroTitle": "林同学，今天也稳住节奏",
+  "profileGuestName": "同学",
+  "profileHeroTitle": "{displayName}，\n今天也稳住节奏",
+  "@profileHeroTitle": {
+    "placeholders": {
+      "displayName": {
+        "type": "String"
+      }
+    }
+  },
   "profileHeroDescription": "内科轮转第 3 周，铭铭已帮你整理今日复习、临床题和交班待办。",
   "profileEditStudyArchive": "编辑学习档案",
   "profileCompanion": "铭铭陪你规培",
@@ -409,8 +588,21 @@
   "languageChinese": "中文",
   "languageEnglish": "English",
   "languageEnglishPreparingMessage": "铭铭正在学习英文界面，先用中文继续。",
-  "notificationScheduleMessage": "今日提醒正在整理中。",
-  "profileNotificationMessage": "今日复习提醒会在这里通知你。",
+  "notificationAllowedTooltip": "通知已开启",
+  "notificationDeniedTooltip": "通知未开启",
+  "notificationSheetEnabledTitle": "铭铭提醒已开启",
+  "notificationSheetEnabledDescription": "每天 07:30、11:30、17:30，铭铭会提醒你按时吃饭。",
+  "notificationSheetDisabledTitle": "允许铭铭提醒你吃饭",
+  "notificationSheetDisabledDescription": "开启通知后，铭铭会在三餐时间提醒你。你可以随时在系统设置中关闭。",
+  "notificationPermissionDeniedTitle": "通知还没有开启",
+  "notificationMealReminderTitle": "铭铭提醒您",
+  "notificationMealReminderBody": "工作再累也要记得吃饭。",
+  "notificationScheduleTitle": "每日提醒时间",
+  "notificationAllowAction": "允许通知",
+  "notificationOpenSettingsAction": "前往系统设置",
+  "notificationDoneAction": "知道了",
+  "notificationPermissionGrantedMessage": "通知已开启，铭铭会按三餐时间提醒你。",
+  "notificationPermissionErrorMessage": "通知设置暂时不可用，请稍后再试。",
   "todayTaskStartedMessage": "已进入今日学习任务。",
   "profileArchiveUpdatedMessage": "学习档案编辑正在准备中。",
   "moreFeaturesMessage": "更多学习工具正在准备中。",

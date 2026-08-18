@@ -8,8 +8,7 @@ import 'memory_algorithm_api_client.dart';
 
 /// API client for department vocabulary browsing.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class MedicalVocabularyApiClient {
   MedicalVocabularyApiClient({
     required this.accessTokenProvider,
@@ -21,6 +20,56 @@ class MedicalVocabularyApiClient {
   final AccessTokenProvider accessTokenProvider;
   final HttpClient _httpClient;
   final Uri _baseUri;
+
+  /// Loads the complete ordered department catalog used by vocabulary plans.
+  Future<List<MedicalVocabularyDepartment>> listDepartments({
+    LocaleHeader localeHeader = LocaleHeader.simplifiedChinese,
+  }) async {
+    var accessToken = await _resolveAccessToken();
+    var response = await _sendDepartmentRequest(
+      accessToken: accessToken,
+      localeHeader: localeHeader,
+    );
+    if (response.statusCode == HttpStatus.unauthorized) {
+      await response.drain<void>();
+      accessToken = await _resolveAccessToken(forceRefresh: true);
+      response = await _sendDepartmentRequest(
+        accessToken: accessToken,
+        localeHeader: localeHeader,
+      );
+    }
+    final responseBody = await response.transform(utf8.decoder).join();
+    if (response.statusCode == HttpStatus.unauthorized) {
+      throw MedicalVocabularyApiException(
+        'The gateway rejected the renewed access token.',
+        failure: MedicalVocabularyApiFailure.authenticationRequired,
+        statusCode: response.statusCode,
+      );
+    }
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw MedicalVocabularyApiException(
+        'Vocabulary API failed with HTTP ${response.statusCode}.',
+        statusCode: response.statusCode,
+      );
+    }
+    final decodedBody = jsonDecode(responseBody);
+    final data = decodedBody is Map ? decodedBody['data'] : null;
+    if (data is! List) {
+      throw const MedicalVocabularyApiException(
+        'Vocabulary API response does not contain a department list.',
+        failure: MedicalVocabularyApiFailure.invalidResponse,
+      );
+    }
+    return data
+        .whereType<Map>()
+        .map(
+          (item) => MedicalVocabularyDepartment.fromJson(
+            Map<String, Object?>.from(item),
+          ),
+        )
+        .where((department) => department.code.isNotEmpty)
+        .toList(growable: false);
+  }
 
   /// Loads one page of medical vocabulary terms for the selected department.
   Future<DepartmentVocabularyTermPage> listDepartmentTerms({
@@ -134,12 +183,27 @@ class MedicalVocabularyApiClient {
 
     return request.close().timeout(const Duration(seconds: 5));
   }
+
+  Future<HttpClientResponse> _sendDepartmentRequest({
+    required String accessToken,
+    required LocaleHeader localeHeader,
+  }) async {
+    final requestUri = _baseUri.replace(
+      path: '/api/v1/medical-education/vocabulary/departments',
+    );
+    final request = await _httpClient
+        .getUrl(requestUri)
+        .timeout(const Duration(seconds: 3));
+    request.headers.set(HttpHeaders.acceptHeader, 'application/json');
+    request.headers.set(HttpHeaders.acceptLanguageHeader, localeHeader.value);
+    request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $accessToken');
+    return request.close().timeout(const Duration(seconds: 5));
+  }
 }
 
 /// Failure category returned by the vocabulary gateway client.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 enum MedicalVocabularyApiFailure {
   authenticationRequired,
   serverUnavailable,
@@ -148,8 +212,7 @@ enum MedicalVocabularyApiFailure {
 
 /// Exception used when department vocabulary data cannot be loaded.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class MedicalVocabularyApiException implements Exception {
   const MedicalVocabularyApiException(
     this.message, {

@@ -8,8 +8,7 @@ import 'package:memento_med_app/src/features/learning/infrastructure/medical_voc
 
 /// Flutter behavior tests for the corresponding Memento Med feature.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 void main() {
   test('uses the gateway as the only default backend endpoint', () {
     expect(MementoGatewayEndpoint.resolve().port, 10000);
@@ -41,6 +40,41 @@ void main() {
       );
     },
   );
+
+  test('loads the backend-owned medical department catalog', () async {
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(server.close);
+    final serverOperation = () async {
+      final request = await server.first;
+      request.response.headers.contentType = ContentType.json;
+      request.response.statusCode = HttpStatus.ok;
+      request.response.write(
+        jsonEncode({
+          'data': [
+            {
+              'code': 'cardiovascular_medicine',
+              'displayName': '心血管内科',
+              'englishName': 'Cardiology',
+              'displayOrder': 1,
+            },
+          ],
+        }),
+      );
+      await request.response.close();
+    }();
+    final apiClient = MedicalVocabularyApiClient(
+      baseUri: Uri.parse('http://127.0.0.1:${server.port}'),
+      accessTokenProvider: ({bool forceRefresh = false}) async => 'token',
+    );
+
+    final departments = await apiClient.listDepartments();
+    await serverOperation;
+
+    expect(departments.single.code, 'cardiovascular_medicine');
+    expect(departments.single.displayName, '心血管内科');
+    expect(departments.single.englishName, 'Cardiology');
+    expect(departments.single.displayOrder, 1);
+  });
 
   test('refreshes once and retries a gateway request after HTTP 401', () async {
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
@@ -127,11 +161,24 @@ void main() {
                 'data': {
                   'items': [
                     {
+                      'contextId': 1,
                       'termId': 2001,
+                      'departmentCode': 'cardiovascular_medicine',
+                      'departmentDisplayName': '心血管内科',
+                      'departmentEnglishName': 'Cardiology',
                       'englishTerm': 'myocardial infarction',
-                      'chineseDefinition': '心肌梗死',
+                      'chineseTranslation': '心肌梗死',
+                      'chineseDefinition': '冠状动脉急性闭塞导致心肌坏死。',
                       'pronunciation': '/ˌmaɪ.oʊˈkɑːr.di.əl/',
                       'abbreviation': 'MI',
+                      'medicalSystem': '心血管',
+                      'termTypeCode': 'disease',
+                      'termTypeDisplayName': '疾病',
+                      'differentiation': '需与心肌炎鉴别。',
+                      'clinicalExample': 'The patient had an acute MI.',
+                      'keyPoints': '肌钙蛋白超过第 99 百分位。',
+                      'clinicalTip': '尽快完成再灌注评估。',
+                      'sourceReference': 'ESC/AHA指南',
                       'difficultyDisplayName': '临床',
                       'compoundTerm': true,
                     },
@@ -165,7 +212,23 @@ void main() {
       );
       await serverOperation;
 
-      expect(page.items.single.englishTerm, 'myocardial infarction');
+      final term = page.items.single;
+      expect(term.contextId, 1);
+      expect(term.termId, 2001);
+      expect(term.departmentDisplayName, '心血管内科');
+      expect(term.departmentEnglishName, 'Cardiology');
+      expect(term.englishTerm, 'myocardial infarction');
+      expect(term.abbreviation, 'MI');
+      expect(term.chineseTranslation, '心肌梗死');
+      expect(term.chineseDefinition, '冠状动脉急性闭塞导致心肌坏死。');
+      expect(term.medicalSystem, '心血管');
+      expect(term.termTypeDisplayName, '疾病');
+      expect(term.differentiation, '需与心肌炎鉴别。');
+      expect(term.clinicalExample, 'The patient had an acute MI.');
+      expect(term.keyPoints, '肌钙蛋白超过第 99 百分位。');
+      expect(term.clinicalTip, '尽快完成再灌注评估。');
+      expect(term.sourceReference, 'ESC/AHA指南');
+      expect(term.pronunciation, '/ˌmaɪ.oʊˈkɑːr.di.əl/');
       expect(page.nextPageToken, '100');
       expect(page.hasMore, isTrue);
       expect(forcedRefreshValues, [false, true]);

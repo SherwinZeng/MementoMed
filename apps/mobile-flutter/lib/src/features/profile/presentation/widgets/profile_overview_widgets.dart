@@ -5,16 +5,14 @@ part of '../pages/memento_profile_page.dart';
 class _ProfileTopBar extends StatelessWidget {
   const _ProfileTopBar({
     required this.title,
-    required this.notificationTooltip,
     required this.settingsTooltip,
-    required this.onNotificationPressed,
+    required this.mealReminderController,
     required this.onSettingsPressed,
   });
 
   final String title;
-  final String notificationTooltip;
   final String settingsTooltip;
-  final VoidCallback onNotificationPressed;
+  final MealReminderController mealReminderController;
   final VoidCallback onSettingsPressed;
 
   @override
@@ -24,11 +22,7 @@ class _ProfileTopBar extends StatelessWidget {
         Expanded(
           child: Text(title, style: Theme.of(context).textTheme.headlineLarge),
         ),
-        _ProfileIconButton(
-          tooltip: notificationTooltip,
-          icon: Icons.notifications_none_rounded,
-          onPressed: onNotificationPressed,
-        ),
+        MementoNotificationBell(controller: mealReminderController, size: 52),
         const SizedBox(width: 10),
         _ProfileIconButton(
           tooltip: settingsTooltip,
@@ -130,12 +124,14 @@ class _ProfileHeroCard extends StatelessWidget {
                             children: [
                               Text(
                                 title,
+                                maxLines: 3,
+                                overflow: TextOverflow.ellipsis,
                                 style: Theme.of(context)
                                     .textTheme
                                     .headlineMedium
                                     ?.copyWith(
                                       color: Colors.white,
-                                      fontSize: 27,
+                                      fontSize: 25,
                                       height: 1.08,
                                     ),
                               ),
@@ -182,11 +178,11 @@ class _ProfileHeroCard extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(width: 18),
+                        const SizedBox(width: 12),
                         Transform.rotate(
                           angle: 0.035,
                           child: _MingmingMiniPoster(
-                            width: 124,
+                            width: 116,
                             label: companionLabel,
                           ),
                         ),

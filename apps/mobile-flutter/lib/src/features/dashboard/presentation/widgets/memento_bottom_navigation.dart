@@ -4,8 +4,7 @@ import '../../../../core/theme/memento_med_theme.dart';
 
 /// Bottom navigation for the main medical learning areas.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class MementoBottomNavigation extends StatelessWidget {
   const MementoBottomNavigation({
     required this.selectedIndex,
@@ -21,7 +20,7 @@ class MementoBottomNavigation extends StatelessWidget {
   static const _icons = [
     Icons.home_outlined,
     Icons.menu_book_outlined,
-    Icons.medical_services_outlined,
+    Icons.calendar_month_outlined,
     Icons.assignment_outlined,
     Icons.person_outline_rounded,
   ];

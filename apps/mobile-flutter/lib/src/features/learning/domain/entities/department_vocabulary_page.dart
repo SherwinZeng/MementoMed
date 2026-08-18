@@ -1,7 +1,6 @@
 /// Paged vocabulary terms for one medical department.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class DepartmentVocabularyTermPage {
   const DepartmentVocabularyTermPage({
     required this.items,
@@ -35,10 +34,35 @@ class DepartmentVocabularyTermPage {
   }
 }
 
+/// Department option returned by the vocabulary catalog boundary.
+///
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
+class MedicalVocabularyDepartment {
+  const MedicalVocabularyDepartment({
+    required this.code,
+    required this.displayName,
+    required this.englishName,
+    required this.displayOrder,
+  });
+
+  factory MedicalVocabularyDepartment.fromJson(Map<String, Object?> json) {
+    return MedicalVocabularyDepartment(
+      code: _readOptionalString(json, 'code') ?? '',
+      displayName: _readOptionalString(json, 'displayName') ?? '',
+      englishName: _readOptionalString(json, 'englishName') ?? '',
+      displayOrder: _readInt(json, 'displayOrder') ?? 0,
+    );
+  }
+
+  final String code;
+  final String displayName;
+  final String englishName;
+  final int displayOrder;
+}
+
 /// Learner-facing vocabulary term row rendered in department libraries.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class MedicalVocabularyTerm {
   const MedicalVocabularyTerm({
     required this.termId,
@@ -48,26 +72,74 @@ class MedicalVocabularyTerm {
     required this.abbreviation,
     required this.difficultyDisplayName,
     required this.compoundTerm,
+    this.contextId = 0,
+    this.departmentCode = '',
+    this.departmentDisplayName = '',
+    this.departmentEnglishName = '',
+    this.chineseTranslation = '',
+    this.medicalSystem = '',
+    this.termTypeCode = '',
+    this.termTypeDisplayName = '',
+    this.differentiation = '',
+    this.clinicalExample = '',
+    this.keyPoints = '',
+    this.clinicalTip = '',
+    this.sourceReference = '',
+    this.enabled = true,
   });
 
+  final int contextId;
   final int termId;
+  final String departmentCode;
+  final String departmentDisplayName;
+  final String departmentEnglishName;
   final String englishTerm;
+  final String chineseTranslation;
   final String chineseDefinition;
   final String pronunciation;
   final String abbreviation;
+  final String medicalSystem;
+  final String termTypeCode;
+  final String termTypeDisplayName;
+  final String differentiation;
+  final String clinicalExample;
+  final String keyPoints;
+  final String clinicalTip;
+  final String sourceReference;
   final String difficultyDisplayName;
   final bool compoundTerm;
+  final bool enabled;
+
+  String get displayTranslation =>
+      chineseTranslation.isEmpty ? chineseDefinition : chineseTranslation;
 
   factory MedicalVocabularyTerm.fromJson(Map<String, Object?> json) {
     return MedicalVocabularyTerm(
+      contextId: _readInt(json, 'contextId') ?? 0,
       termId: _readInt(json, 'termId') ?? 0,
+      departmentCode: _readOptionalString(json, 'departmentCode') ?? '',
+      departmentDisplayName:
+          _readOptionalString(json, 'departmentDisplayName') ?? '',
+      departmentEnglishName:
+          _readOptionalString(json, 'departmentEnglishName') ?? '',
       englishTerm: _readOptionalString(json, 'englishTerm') ?? '',
+      chineseTranslation: _readOptionalString(json, 'chineseTranslation') ?? '',
       chineseDefinition: _readOptionalString(json, 'chineseDefinition') ?? '',
       pronunciation: _readOptionalString(json, 'pronunciation') ?? '',
       abbreviation: _readOptionalString(json, 'abbreviation') ?? '',
+      medicalSystem: _readOptionalString(json, 'medicalSystem') ?? '',
+      termTypeCode: _readOptionalString(json, 'termTypeCode') ?? '',
+      termTypeDisplayName:
+          _readOptionalString(json, 'termTypeDisplayName') ?? '',
+      differentiation: _readOptionalString(json, 'differentiation') ?? '',
+      clinicalExample: _readOptionalString(json, 'clinicalExample') ?? '',
+      keyPoints: _readOptionalString(json, 'keyPoints') ?? '',
+      clinicalTip: _readOptionalString(json, 'clinicalTip') ?? '',
+      sourceReference: _readOptionalString(json, 'sourceReference') ?? '',
       difficultyDisplayName:
           _readOptionalString(json, 'difficultyDisplayName') ?? '',
       compoundTerm: json['compoundTerm'] == true,
+      enabled: json['enabled'] != false,
     );
   }
 }

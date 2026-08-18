@@ -2,6 +2,9 @@
   "@@locale": "en",
   "appTitle": "Memento Med",
   "brandLockup": "MementoMed · Mingming",
+  "launchMingmingTitle": "Mingming is here",
+  "launchMingmingSubtitle": "Preparing today's cards, department focus, and review rhythm.",
+  "launchMingmingLoading": "Mingming is organizing today's deck",
   "homeHeadline": "Medical Growth Assistant",
   "homeSubtitle": "Medical English, cases, and residency tools",
   "notificationsTooltip": "Notifications",
@@ -19,11 +22,12 @@
   "todayFirst": "Today First",
   "navHome": "Home",
   "navLearning": "Learning",
+  "navCalendar": "Calendar",
   "navClinical": "Clinical",
   "navResidency": "Residency",
   "navProfile": "Profile",
-  "learningPageTitle": "Learning",
-  "learningPageSubtitle": "Medical English flashcards, department libraries, abbreviations, and compound terms.",
+  "learningPageTitle": "Learning Center",
+  "learningPageSubtitle": "Flashcards, department libraries, case reasoning, and medical calculations share one training path.",
   "learningHeroTitle": "{count} cards due today",
   "@learningHeroTitle": {
     "placeholders": {
@@ -33,8 +37,17 @@
     }
   },
   "learningHeroDescription": "Mingming schedules reviews by memory curve and puts terms back into clinical context.",
+  "learningStartButton": "Start Learning",
   "learningEstimatedMinutes": "Est. minutes",
   "learningCurrentAlgorithm": "Algorithm",
+  "learningClinicalBridgeTitle": "Mingming connects cards with clinical practice",
+  "learningClinicalBridgeDescription": "Learn the terms first, then use them in cases and lab reports so study stays connected.",
+  "learningClinicalTodayCases": "Cases",
+  "learningClinicalAccuracy": "Accuracy",
+  "learningClinicalAverageMinutes": "Avg. min",
+  "learningClinicalSectionTitle": "Clinical Training",
+  "learningClinicalActionLabel": "Learning Center",
+  "learningClinicalCaseQueueTitle": "Today's Cases",
   "learningDepartmentSectionTitle": "Department Libraries",
   "learningFiveDepartments": "Five departments",
   "learningSpecialtySectionTitle": "Specialty Tracks",
@@ -57,6 +70,8 @@
     }
   },
   "departmentVocabularyTotal": "Total",
+  "departmentVocabularyLoaded": "Loaded",
+  "departmentVocabularyBatch": "Per batch",
   "departmentVocabularyDue": "Due",
   "departmentVocabularyMastery": "Mastery",
   "departmentVocabularyLoadFailed": "Vocabulary is temporarily unavailable. Try again later.",
@@ -65,6 +80,146 @@
   "departmentVocabularyNoMore": "All terms loaded",
   "departmentVocabularyNoPronunciation": "No pronunciation yet",
   "departmentVocabularyNoDefinition": "No definition yet",
+  "departmentVocabularyEntryNumber": "Entry number",
+  "departmentVocabularyTranslation": "Chinese translation",
+  "departmentVocabularyDefinition": "Chinese definition",
+  "departmentVocabularyAlias": "Abbreviation / aliases",
+  "departmentVocabularyPronunciation": "Pronunciation",
+  "departmentVocabularyDepartment": "Department",
+  "departmentVocabularyDepartmentEnglish": "Department (English)",
+  "departmentVocabularySystem": "System",
+  "departmentVocabularyType": "Type",
+  "departmentVocabularyDifferentiation": "Differentiation",
+  "departmentVocabularyClinicalExample": "Clinical example",
+  "departmentVocabularyKeyPoints": "Key values / interpretation",
+  "departmentVocabularyClinicalTip": "Clinical tip",
+  "departmentVocabularySource": "Source",
+  "departmentVocabularyExpand": "Show complete entry",
+  "departmentVocabularyCollapse": "Hide complete entry",
+  "learningDepartmentCount": "{count} departments",
+  "@learningDepartmentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "learningShowAllDepartments": "View all departments",
+  "learningCollapseDepartments": "Collapse departments",
+  "learningDepartmentTerms": "{count} terms",
+  "@learningDepartmentTerms": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "learningPlanSetupTitle": "Set Study Plan",
+  "learningPlanSetupSubtitle": "Set departments and daily new terms once. Mingming will reuse them for future study.",
+  "learningPlanSetupMingmingTip": "Choose your long-term departments and daily new-term count. Later the backend will generate tasks from this plan.",
+  "learningPlanDepartmentTitle": "Choose departments",
+  "learningPlanDepartmentDescription": "These departments become your long-term study range. Later you can adjust them in your doctor profile.",
+  "learningPlanSelectDepartmentBeforeSave": "Choose departments first",
+  "learningPlanDailyNewCardsTitle": "New terms per day",
+  "learningPlanDailyNewCardsDescription": "Scroll like a vocabulary app to choose the amount. The default is 50 new terms per day.",
+  "learningPlanSetupSaveButton": "Save Study Plan",
+  "studySessionTitle": "Today's Study",
+  "studySessionSubtitle": "Mingming builds today's deck from your study plan.",
+  "studySessionSelectedDepartmentCount": "{count} departments selected",
+  "@studySessionSelectedDepartmentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionSelectedDailyNewCards": "Daily new terms: {count}",
+  "@studySessionSelectedDailyNewCards": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionPlanNewCards": "{count} new terms/day",
+  "@studySessionPlanNewCards": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionDailyNewCardsDefault": "Default {count}/day",
+  "@studySessionDailyNewCardsDefault": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionDailyNewCardsPickerHint": "Scroll to choose the daily new-term count",
+  "studySessionPickerNewCardsItem": "{count}",
+  "@studySessionPickerNewCardsItem": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionEstimatedStudyMinutes": "About {count} min",
+  "@studySessionEstimatedStudyMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionTodayDeck": "Today's deck",
+  "studySessionReviewMingmingTip": "Listen first, notice the English structure, then anchor it with the Chinese meaning.",
+  "studySessionLoadingTitle": "Mingming is preparing today's deck",
+  "studySessionLoadingDescription": "Reviews, new terms, and department weights are coming together for this session.",
+  "studySessionLoadFailedTitle": "Mingming could not load the deck",
+  "studySessionLoadFailedDescription": "Your study records are safe. Check the network and try again.",
+  "studySessionRetry": "Reconnect",
+  "studySessionSyncSynced": "Progress saved",
+  "studySessionSyncQueued": "{count} saved locally",
+  "@studySessionSyncQueued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionSyncing": "Syncing",
+  "studySessionSyncProcessing": "Mingming is scheduling reviews",
+  "studySessionSyncOffline": "Offline, answers are safe",
+  "studySessionSyncAttention": "Answers are safe, waiting for service",
+  "studySessionCoachAgain": "That's okay. Mingming will bring this term back sooner.",
+  "studySessionCoachHard": "A little familiarity is progress. Mingming will reinforce it again.",
+  "studySessionCoachGood": "Got it. Mingming added it to your memory curve.",
+  "studySessionReviewCard": "Due review",
+  "studySessionNewCard": "New today",
+  "studySessionClinicalLink": "Mingming's clinical link",
+  "studySessionPronunciationTooltip": "Play pronunciation",
+  "studySessionPronunciationComingSoon": "Pronunciation is coming soon",
+  "studySessionProgress": "Card {current} of {total}",
+  "@studySessionProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "studySessionKnow": "Know",
+  "studySessionUnsure": "Unsure",
+  "studySessionForget": "Forgot",
+  "studySessionFinishedTitle": "This set is done",
+  "studySessionFinishedDescription": "Your answers are with Mingming while the memory curve finishes in the background.",
+  "studySessionReturnToLearning": "Back to Learning",
+  "studySessionRestartSelection": "Practice again",
   "authenticationRequiredTitle": "Mingming does not know you yet",
   "authenticationRequiredDescription": "Sign in so Mingming can load protected learning content and sync your progress.",
   "authenticationRequiredAction": "Sign in",
@@ -79,6 +234,23 @@
   "clinicalTrackSectionTitle": "Training Tracks",
   "clinicalReasoningMap": "Reasoning Map",
   "clinicalCaseQueueSectionTitle": "Today's Cases",
+  "calendarPageTitle": "Calendar Todos",
+  "calendarPageSubtitle": "Flashcards, clinical cases, residency checklists, and review reminders sit in today's rhythm.",
+  "calendarMingmingBadge": "Mingming Schedule",
+  "calendarHeroTitle": "{count} tasks left today",
+  "@calendarHeroTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarHeroDescription": "Mingming sorts reminders by load and priority so the most important work comes first.",
+  "calendarTodayTotal": "Total",
+  "calendarCompleted": "Done",
+  "calendarPending": "Pending",
+  "calendarTodoSectionTitle": "Today's Todos",
+  "calendarMingmingFocusTitle": "Mingming Suggests",
   "residencyPageTitle": "Residency",
   "residencyPageSubtitle": "Handoff, records, rescue flows, and rotation exams become reusable tools.",
   "residencyHeroTitle": "Make today's duty work clear",
@@ -97,8 +269,15 @@
   "themeTooltip": "Switch theme",
   "settingsTooltip": "Settings",
   "profileTitle": "Profile",
-  "profileModeBadge": "Chief Mode",
-  "profileHeroTitle": "Lin, keep your rhythm today",
+  "profileGuestName": "Learner",
+  "profileHeroTitle": "{displayName},\nkeep your rhythm today",
+  "@profileHeroTitle": {
+    "placeholders": {
+      "displayName": {
+        "type": "String"
+      }
+    }
+  },
   "profileHeroDescription": "Week 3 of internal medicine rotation. Today's reviews, clinical cases, and handoff tasks are ready.",
   "profileEditStudyArchive": "Edit Profile",
   "profileCompanion": "Residency buddy",
@@ -409,8 +588,21 @@
   "languageChinese": "中文",
   "languageEnglish": "English",
   "languageEnglishPreparingMessage": "Mingming is still learning the English interface. Please continue in Chinese for now.",
-  "notificationScheduleMessage": "Today's reminders are being organized.",
-  "profileNotificationMessage": "Today's review reminders will appear here.",
+  "notificationAllowedTooltip": "Notifications enabled",
+  "notificationDeniedTooltip": "Notifications disabled",
+  "notificationSheetEnabledTitle": "Mingming reminders are on",
+  "notificationSheetEnabledDescription": "Mingming will remind you to eat every day at 07:30, 11:30, and 17:30.",
+  "notificationSheetDisabledTitle": "Let Mingming remind you to eat",
+  "notificationSheetDisabledDescription": "Enable notifications for reminders at each mealtime. You can turn them off in system settings at any time.",
+  "notificationPermissionDeniedTitle": "Notifications are still off",
+  "notificationMealReminderTitle": "A reminder from Mingming",
+  "notificationMealReminderBody": "Even on a busy day, remember to eat.",
+  "notificationScheduleTitle": "Daily reminder times",
+  "notificationAllowAction": "Allow notifications",
+  "notificationOpenSettingsAction": "Open system settings",
+  "notificationDoneAction": "Done",
+  "notificationPermissionGrantedMessage": "Notifications are on. Mingming will remind you at mealtimes.",
+  "notificationPermissionErrorMessage": "Notification settings are temporarily unavailable. Please try again later.",
   "todayTaskStartedMessage": "Today's study task is ready.",
   "profileArchiveUpdatedMessage": "Study profile editing is being prepared.",
   "moreFeaturesMessage": "More study tools are being prepared.",

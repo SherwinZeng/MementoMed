@@ -110,6 +110,24 @@ abstract class AppLocalizations {
   /// **'MementoMed · 铭铭'**
   String get brandLockup;
 
+  /// No description provided for @launchMingmingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭来了'**
+  String get launchMingmingTitle;
+
+  /// No description provided for @launchMingmingSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'先把今日词卡、科室重点和复习节奏整理好。'**
+  String get launchMingmingSubtitle;
+
+  /// No description provided for @launchMingmingLoading.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭正在整理今日词卡'**
+  String get launchMingmingLoading;
+
   /// No description provided for @homeHeadline.
   ///
   /// In zh, this message translates to:
@@ -212,6 +230,12 @@ abstract class AppLocalizations {
   /// **'学习'**
   String get navLearning;
 
+  /// No description provided for @navCalendar.
+  ///
+  /// In zh, this message translates to:
+  /// **'日历'**
+  String get navCalendar;
+
   /// No description provided for @navClinical.
   ///
   /// In zh, this message translates to:
@@ -233,13 +257,13 @@ abstract class AppLocalizations {
   /// No description provided for @learningPageTitle.
   ///
   /// In zh, this message translates to:
-  /// **'学习'**
+  /// **'学习中心'**
   String get learningPageTitle;
 
   /// No description provided for @learningPageSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'医学英语词卡、科室词库、缩写和组合词专项。'**
+  /// **'词卡、科室词库、病例推理和医学计算放在同一条训练线上。'**
   String get learningPageSubtitle;
 
   /// No description provided for @learningHeroTitle.
@@ -254,6 +278,12 @@ abstract class AppLocalizations {
   /// **'铭铭会按记忆曲线安排复习，再把词汇放回临床语境里。'**
   String get learningHeroDescription;
 
+  /// No description provided for @learningStartButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'开始学习'**
+  String get learningStartButton;
+
   /// No description provided for @learningEstimatedMinutes.
   ///
   /// In zh, this message translates to:
@@ -265,6 +295,54 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'当前算法'**
   String get learningCurrentAlgorithm;
+
+  /// No description provided for @learningClinicalBridgeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭把词卡和临床题串起来'**
+  String get learningClinicalBridgeTitle;
+
+  /// No description provided for @learningClinicalBridgeDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'先背会医学词，再放回病例和检验单里用，学习不会断成两截。'**
+  String get learningClinicalBridgeDescription;
+
+  /// No description provided for @learningClinicalTodayCases.
+  ///
+  /// In zh, this message translates to:
+  /// **'临床题'**
+  String get learningClinicalTodayCases;
+
+  /// No description provided for @learningClinicalAccuracy.
+  ///
+  /// In zh, this message translates to:
+  /// **'正确率'**
+  String get learningClinicalAccuracy;
+
+  /// No description provided for @learningClinicalAverageMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'平均分钟'**
+  String get learningClinicalAverageMinutes;
+
+  /// No description provided for @learningClinicalSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'临床训练'**
+  String get learningClinicalSectionTitle;
+
+  /// No description provided for @learningClinicalActionLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'学习中心'**
+  String get learningClinicalActionLabel;
+
+  /// No description provided for @learningClinicalCaseQueueTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'今日病例'**
+  String get learningClinicalCaseQueueTitle;
 
   /// No description provided for @learningDepartmentSectionTitle.
   ///
@@ -356,6 +434,18 @@ abstract class AppLocalizations {
   /// **'总词汇'**
   String get departmentVocabularyTotal;
 
+  /// No description provided for @departmentVocabularyLoaded.
+  ///
+  /// In zh, this message translates to:
+  /// **'已加载'**
+  String get departmentVocabularyLoaded;
+
+  /// No description provided for @departmentVocabularyBatch.
+  ///
+  /// In zh, this message translates to:
+  /// **'每批'**
+  String get departmentVocabularyBatch;
+
   /// No description provided for @departmentVocabularyDue.
   ///
   /// In zh, this message translates to:
@@ -403,6 +493,408 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'暂无释义'**
   String get departmentVocabularyNoDefinition;
+
+  /// No description provided for @departmentVocabularyEntryNumber.
+  ///
+  /// In zh, this message translates to:
+  /// **'词条编号'**
+  String get departmentVocabularyEntryNumber;
+
+  /// No description provided for @departmentVocabularyTranslation.
+  ///
+  /// In zh, this message translates to:
+  /// **'中文翻译'**
+  String get departmentVocabularyTranslation;
+
+  /// No description provided for @departmentVocabularyDefinition.
+  ///
+  /// In zh, this message translates to:
+  /// **'中文释义'**
+  String get departmentVocabularyDefinition;
+
+  /// No description provided for @departmentVocabularyAlias.
+  ///
+  /// In zh, this message translates to:
+  /// **'缩写 / 别名'**
+  String get departmentVocabularyAlias;
+
+  /// No description provided for @departmentVocabularyPronunciation.
+  ///
+  /// In zh, this message translates to:
+  /// **'音标'**
+  String get departmentVocabularyPronunciation;
+
+  /// No description provided for @departmentVocabularyDepartment.
+  ///
+  /// In zh, this message translates to:
+  /// **'科室'**
+  String get departmentVocabularyDepartment;
+
+  /// No description provided for @departmentVocabularyDepartmentEnglish.
+  ///
+  /// In zh, this message translates to:
+  /// **'科室英文'**
+  String get departmentVocabularyDepartmentEnglish;
+
+  /// No description provided for @departmentVocabularySystem.
+  ///
+  /// In zh, this message translates to:
+  /// **'系统'**
+  String get departmentVocabularySystem;
+
+  /// No description provided for @departmentVocabularyType.
+  ///
+  /// In zh, this message translates to:
+  /// **'类型'**
+  String get departmentVocabularyType;
+
+  /// No description provided for @departmentVocabularyDifferentiation.
+  ///
+  /// In zh, this message translates to:
+  /// **'鉴别辨析'**
+  String get departmentVocabularyDifferentiation;
+
+  /// No description provided for @departmentVocabularyClinicalExample.
+  ///
+  /// In zh, this message translates to:
+  /// **'临床例句'**
+  String get departmentVocabularyClinicalExample;
+
+  /// No description provided for @departmentVocabularyKeyPoints.
+  ///
+  /// In zh, this message translates to:
+  /// **'关键数值 / 判读'**
+  String get departmentVocabularyKeyPoints;
+
+  /// No description provided for @departmentVocabularyClinicalTip.
+  ///
+  /// In zh, this message translates to:
+  /// **'临床提示'**
+  String get departmentVocabularyClinicalTip;
+
+  /// No description provided for @departmentVocabularySource.
+  ///
+  /// In zh, this message translates to:
+  /// **'来源'**
+  String get departmentVocabularySource;
+
+  /// No description provided for @departmentVocabularyExpand.
+  ///
+  /// In zh, this message translates to:
+  /// **'展开完整词条'**
+  String get departmentVocabularyExpand;
+
+  /// No description provided for @departmentVocabularyCollapse.
+  ///
+  /// In zh, this message translates to:
+  /// **'收起完整词条'**
+  String get departmentVocabularyCollapse;
+
+  /// No description provided for @learningDepartmentCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个科室'**
+  String learningDepartmentCount(int count);
+
+  /// No description provided for @learningShowAllDepartments.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看全部科室'**
+  String get learningShowAllDepartments;
+
+  /// No description provided for @learningCollapseDepartments.
+  ///
+  /// In zh, this message translates to:
+  /// **'收起科室'**
+  String get learningCollapseDepartments;
+
+  /// No description provided for @learningDepartmentTerms.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 词'**
+  String learningDepartmentTerms(int count);
+
+  /// No description provided for @learningPlanSetupTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'设置学习计划'**
+  String get learningPlanSetupTitle;
+
+  /// No description provided for @learningPlanSetupSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'科室范围和每日新词只需要设置一次，之后每天沿用。'**
+  String get learningPlanSetupSubtitle;
+
+  /// No description provided for @learningPlanSetupMingmingTip.
+  ///
+  /// In zh, this message translates to:
+  /// **'先定长期学习科室和每天新增词数，后面铭铭会让后端按这个计划生成你的学习任务。'**
+  String get learningPlanSetupMingmingTip;
+
+  /// No description provided for @learningPlanDepartmentTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择学习科室'**
+  String get learningPlanDepartmentTitle;
+
+  /// No description provided for @learningPlanDepartmentDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'这些科室会作为你的长期学习范围，后面可以在医生档案里调整。'**
+  String get learningPlanDepartmentDescription;
+
+  /// No description provided for @learningPlanSelectDepartmentBeforeSave.
+  ///
+  /// In zh, this message translates to:
+  /// **'先选学习科室'**
+  String get learningPlanSelectDepartmentBeforeSave;
+
+  /// No description provided for @learningPlanDailyNewCardsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'每天学多少新词'**
+  String get learningPlanDailyNewCardsTitle;
+
+  /// No description provided for @learningPlanDailyNewCardsDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'像背单词软件一样上下滚动选择，默认每天 50 个新词。'**
+  String get learningPlanDailyNewCardsDescription;
+
+  /// No description provided for @learningPlanSetupSaveButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存学习计划'**
+  String get learningPlanSetupSaveButton;
+
+  /// No description provided for @studySessionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'今日学习'**
+  String get studySessionTitle;
+
+  /// No description provided for @studySessionSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭按你的学习计划生成今日词卡。'**
+  String get studySessionSubtitle;
+
+  /// No description provided for @studySessionSelectedDepartmentCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'已选 {count} 个科室'**
+  String studySessionSelectedDepartmentCount(int count);
+
+  /// No description provided for @studySessionSelectedDailyNewCards.
+  ///
+  /// In zh, this message translates to:
+  /// **'每日新词：{count} 个'**
+  String studySessionSelectedDailyNewCards(int count);
+
+  /// No description provided for @studySessionPlanNewCards.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个新词/天'**
+  String studySessionPlanNewCards(int count);
+
+  /// No description provided for @studySessionDailyNewCardsDefault.
+  ///
+  /// In zh, this message translates to:
+  /// **'默认 {count} 个/天'**
+  String studySessionDailyNewCardsDefault(int count);
+
+  /// No description provided for @studySessionDailyNewCardsPickerHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'上下滚动选择每日新增词数'**
+  String get studySessionDailyNewCardsPickerHint;
+
+  /// No description provided for @studySessionPickerNewCardsItem.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个'**
+  String studySessionPickerNewCardsItem(int count);
+
+  /// No description provided for @studySessionEstimatedStudyMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'预计 {count} 分钟'**
+  String studySessionEstimatedStudyMinutes(int count);
+
+  /// No description provided for @studySessionTodayDeck.
+  ///
+  /// In zh, this message translates to:
+  /// **'今日词卡'**
+  String get studySessionTodayDeck;
+
+  /// No description provided for @studySessionReviewMingmingTip.
+  ///
+  /// In zh, this message translates to:
+  /// **'先听发音，再看英文结构，最后用中文释义校准记忆。'**
+  String get studySessionReviewMingmingTip;
+
+  /// No description provided for @studySessionLoadingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭正在整理今日词卡'**
+  String get studySessionLoadingTitle;
+
+  /// No description provided for @studySessionLoadingDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'复习词、新词和科室权重正在汇成今天这一组。'**
+  String get studySessionLoadingDescription;
+
+  /// No description provided for @studySessionLoadFailedTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭暂时没拿到词卡'**
+  String get studySessionLoadFailedTitle;
+
+  /// No description provided for @studySessionLoadFailedDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'你的学习记录没有丢失，检查网络后再试一次。'**
+  String get studySessionLoadFailedDescription;
+
+  /// No description provided for @studySessionRetry.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新连接'**
+  String get studySessionRetry;
+
+  /// No description provided for @studySessionSyncSynced.
+  ///
+  /// In zh, this message translates to:
+  /// **'进度已保存'**
+  String get studySessionSyncSynced;
+
+  /// No description provided for @studySessionSyncQueued.
+  ///
+  /// In zh, this message translates to:
+  /// **'本地已保存 {count} 条'**
+  String studySessionSyncQueued(int count);
+
+  /// No description provided for @studySessionSyncing.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在同步'**
+  String get studySessionSyncing;
+
+  /// No description provided for @studySessionSyncProcessing.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭正在排复习时间'**
+  String get studySessionSyncProcessing;
+
+  /// No description provided for @studySessionSyncOffline.
+  ///
+  /// In zh, this message translates to:
+  /// **'网络离线，答案已保管'**
+  String get studySessionSyncOffline;
+
+  /// No description provided for @studySessionSyncAttention.
+  ///
+  /// In zh, this message translates to:
+  /// **'答案已保管，等待服务恢复'**
+  String get studySessionSyncAttention;
+
+  /// No description provided for @studySessionCoachAgain.
+  ///
+  /// In zh, this message translates to:
+  /// **'没关系，铭铭会让这个词早点回来。'**
+  String get studySessionCoachAgain;
+
+  /// No description provided for @studySessionCoachHard.
+  ///
+  /// In zh, this message translates to:
+  /// **'有印象就很好，铭铭再陪你巩固一次。'**
+  String get studySessionCoachHard;
+
+  /// No description provided for @studySessionCoachGood.
+  ///
+  /// In zh, this message translates to:
+  /// **'记住啦，铭铭把它放进你的记忆曲线。'**
+  String get studySessionCoachGood;
+
+  /// No description provided for @studySessionReviewCard.
+  ///
+  /// In zh, this message translates to:
+  /// **'到期复习'**
+  String get studySessionReviewCard;
+
+  /// No description provided for @studySessionNewCard.
+  ///
+  /// In zh, this message translates to:
+  /// **'今日新词'**
+  String get studySessionNewCard;
+
+  /// No description provided for @studySessionClinicalLink.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭临床联想'**
+  String get studySessionClinicalLink;
+
+  /// No description provided for @studySessionPronunciationTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'朗读音标'**
+  String get studySessionPronunciationTooltip;
+
+  /// No description provided for @studySessionPronunciationComingSoon.
+  ///
+  /// In zh, this message translates to:
+  /// **'朗读功能马上接入'**
+  String get studySessionPronunciationComingSoon;
+
+  /// No description provided for @studySessionProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {current}/{total} 张'**
+  String studySessionProgress(int current, int total);
+
+  /// No description provided for @studySessionKnow.
+  ///
+  /// In zh, this message translates to:
+  /// **'认识'**
+  String get studySessionKnow;
+
+  /// No description provided for @studySessionUnsure.
+  ///
+  /// In zh, this message translates to:
+  /// **'模糊'**
+  String get studySessionUnsure;
+
+  /// No description provided for @studySessionForget.
+  ///
+  /// In zh, this message translates to:
+  /// **'不认识'**
+  String get studySessionForget;
+
+  /// No description provided for @studySessionFinishedTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天这组完成了'**
+  String get studySessionFinishedTitle;
+
+  /// No description provided for @studySessionFinishedDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'答案已经交给铭铭，记忆曲线会在后台继续整理。'**
+  String get studySessionFinishedDescription;
+
+  /// No description provided for @studySessionReturnToLearning.
+  ///
+  /// In zh, this message translates to:
+  /// **'返回学习台'**
+  String get studySessionReturnToLearning;
+
+  /// No description provided for @studySessionRestartSelection.
+  ///
+  /// In zh, this message translates to:
+  /// **'再练一遍'**
+  String get studySessionRestartSelection;
 
   /// No description provided for @authenticationRequiredTitle.
   ///
@@ -488,6 +980,66 @@ abstract class AppLocalizations {
   /// **'今日病例'**
   String get clinicalCaseQueueSectionTitle;
 
+  /// No description provided for @calendarPageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'日历待办'**
+  String get calendarPageTitle;
+
+  /// No description provided for @calendarPageSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'词卡、临床题、规培清单和复盘提醒都放在今天的节奏里。'**
+  String get calendarPageSubtitle;
+
+  /// No description provided for @calendarMingmingBadge.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭排班'**
+  String get calendarMingmingBadge;
+
+  /// No description provided for @calendarHeroTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天还有 {count} 件事'**
+  String calendarHeroTitle(int count);
+
+  /// No description provided for @calendarHeroDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭会按学习负荷和优先级整理提醒，先做最影响进度的任务。'**
+  String get calendarHeroDescription;
+
+  /// No description provided for @calendarTodayTotal.
+  ///
+  /// In zh, this message translates to:
+  /// **'今日总数'**
+  String get calendarTodayTotal;
+
+  /// No description provided for @calendarCompleted.
+  ///
+  /// In zh, this message translates to:
+  /// **'已完成'**
+  String get calendarCompleted;
+
+  /// No description provided for @calendarPending.
+  ///
+  /// In zh, this message translates to:
+  /// **'待处理'**
+  String get calendarPending;
+
+  /// No description provided for @calendarTodoSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'今日待办'**
+  String get calendarTodoSectionTitle;
+
+  /// No description provided for @calendarMingmingFocusTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭建议'**
+  String get calendarMingmingFocusTitle;
+
   /// No description provided for @residencyPageTitle.
   ///
   /// In zh, this message translates to:
@@ -554,17 +1106,17 @@ abstract class AppLocalizations {
   /// **'我的'**
   String get profileTitle;
 
-  /// No description provided for @profileModeBadge.
+  /// No description provided for @profileGuestName.
   ///
   /// In zh, this message translates to:
-  /// **'主任模式'**
-  String get profileModeBadge;
+  /// **'同学'**
+  String get profileGuestName;
 
   /// No description provided for @profileHeroTitle.
   ///
   /// In zh, this message translates to:
-  /// **'林同学，今天也稳住节奏'**
-  String get profileHeroTitle;
+  /// **'{displayName}，\n今天也稳住节奏'**
+  String profileHeroTitle(String displayName);
 
   /// No description provided for @profileHeroDescription.
   ///
@@ -1934,17 +2486,95 @@ abstract class AppLocalizations {
   /// **'铭铭正在学习英文界面，先用中文继续。'**
   String get languageEnglishPreparingMessage;
 
-  /// No description provided for @notificationScheduleMessage.
+  /// No description provided for @notificationAllowedTooltip.
   ///
   /// In zh, this message translates to:
-  /// **'今日提醒正在整理中。'**
-  String get notificationScheduleMessage;
+  /// **'通知已开启'**
+  String get notificationAllowedTooltip;
 
-  /// No description provided for @profileNotificationMessage.
+  /// No description provided for @notificationDeniedTooltip.
   ///
   /// In zh, this message translates to:
-  /// **'今日复习提醒会在这里通知你。'**
-  String get profileNotificationMessage;
+  /// **'通知未开启'**
+  String get notificationDeniedTooltip;
+
+  /// No description provided for @notificationSheetEnabledTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭提醒已开启'**
+  String get notificationSheetEnabledTitle;
+
+  /// No description provided for @notificationSheetEnabledDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'每天 07:30、11:30、17:30，铭铭会提醒你按时吃饭。'**
+  String get notificationSheetEnabledDescription;
+
+  /// No description provided for @notificationSheetDisabledTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许铭铭提醒你吃饭'**
+  String get notificationSheetDisabledTitle;
+
+  /// No description provided for @notificationSheetDisabledDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启通知后，铭铭会在三餐时间提醒你。你可以随时在系统设置中关闭。'**
+  String get notificationSheetDisabledDescription;
+
+  /// No description provided for @notificationPermissionDeniedTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'通知还没有开启'**
+  String get notificationPermissionDeniedTitle;
+
+  /// No description provided for @notificationMealReminderTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'铭铭提醒您'**
+  String get notificationMealReminderTitle;
+
+  /// No description provided for @notificationMealReminderBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'工作再累也要记得吃饭。'**
+  String get notificationMealReminderBody;
+
+  /// No description provided for @notificationScheduleTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'每日提醒时间'**
+  String get notificationScheduleTitle;
+
+  /// No description provided for @notificationAllowAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许通知'**
+  String get notificationAllowAction;
+
+  /// No description provided for @notificationOpenSettingsAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'前往系统设置'**
+  String get notificationOpenSettingsAction;
+
+  /// No description provided for @notificationDoneAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'知道了'**
+  String get notificationDoneAction;
+
+  /// No description provided for @notificationPermissionGrantedMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'通知已开启，铭铭会按三餐时间提醒你。'**
+  String get notificationPermissionGrantedMessage;
+
+  /// No description provided for @notificationPermissionErrorMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'通知设置暂时不可用，请稍后再试。'**
+  String get notificationPermissionErrorMessage;
 
   /// No description provided for @todayTaskStartedMessage.
   ///

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/localization/build_context_localizations.dart';
 import '../../../../core/theme/memento_med_theme.dart';
 import '../../../../shared/presentation/widgets/memento_authentication_prompt.dart';
+import '../../../../shared/presentation/widgets/mingming_brand_image.dart';
 import '../../../auth/application/memento_auth_controller.dart';
 import '../../../auth/presentation/pages/memento_login_page.dart';
 import '../../../dashboard/presentation/widgets/medical_grid_background.dart';
@@ -12,8 +13,7 @@ import '../../infrastructure/medical_vocabulary_api_client.dart';
 
 /// Department vocabulary list with 100-term incremental loading.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class DepartmentVocabularyPage extends StatefulWidget {
   const DepartmentVocabularyPage({
     required this.department,
@@ -268,6 +268,13 @@ class _DepartmentVocabularyHeader extends StatelessWidget {
                     department.name,
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
+                  if (department.englishName.isNotEmpty) ...[
+                    const SizedBox(height: 3),
+                    Text(
+                      department.englishName,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ],
                   const SizedBox(height: 3),
                   Text(
                     context.l10n.departmentVocabularyLoadedCount(loadedCount),
@@ -288,6 +295,14 @@ class _DepartmentVocabularyHeader extends StatelessWidget {
           ),
           child: Row(
             children: [
+              MingmingBrandImage(
+                width: 48,
+                height: 58,
+                borderRadius: BorderRadius.circular(8),
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+              ),
+              const SizedBox(width: 12),
               Expanded(
                 child: _DepartmentVocabularyMetric(
                   value: '${department.totalCount}',
@@ -301,8 +316,8 @@ class _DepartmentVocabularyHeader extends StatelessWidget {
               ),
               Expanded(
                 child: _DepartmentVocabularyMetric(
-                  value: '${department.dueCount}',
-                  label: context.l10n.departmentVocabularyDue,
+                  value: '$loadedCount',
+                  label: context.l10n.departmentVocabularyLoaded,
                 ),
               ),
               Container(
@@ -312,8 +327,8 @@ class _DepartmentVocabularyHeader extends StatelessWidget {
               ),
               Expanded(
                 child: _DepartmentVocabularyMetric(
-                  value: '${(department.masteryRatio * 100).round()}%',
-                  label: context.l10n.departmentVocabularyMastery,
+                  value: '${DepartmentVocabularyPage.pageSize}',
+                  label: context.l10n.departmentVocabularyBatch,
                 ),
               ),
             ],
@@ -346,71 +361,300 @@ class _DepartmentVocabularyMetric extends StatelessWidget {
   }
 }
 
-class _DepartmentVocabularyTermTile extends StatelessWidget {
+class _DepartmentVocabularyTermTile extends StatefulWidget {
   const _DepartmentVocabularyTermTile({required this.term});
 
   final MedicalVocabularyTerm term;
 
   @override
+  State<_DepartmentVocabularyTermTile> createState() =>
+      _DepartmentVocabularyTermTileState();
+}
+
+class _DepartmentVocabularyTermTileState
+    extends State<_DepartmentVocabularyTermTile> {
+  bool _expanded = false;
+
+  @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final term = widget.term;
     final pronunciation = term.pronunciation.isEmpty
         ? context.l10n.departmentVocabularyNoPronunciation
         : term.pronunciation;
-    final definition = term.chineseDefinition.isEmpty
+    final translation = term.displayTranslation.isEmpty
         ? context.l10n.departmentVocabularyNoDefinition
-        : term.chineseDefinition;
+        : term.displayTranslation;
 
-    return Container(
-      padding: const EdgeInsets.all(15),
-      decoration: BoxDecoration(
-        color: colorScheme.surface,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: colorScheme.outlineVariant),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    return Material(
+      color: colorScheme.surface,
+      borderRadius: BorderRadius.circular(8),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: _toggleExpanded,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(16, 15, 16, 13),
+          decoration: BoxDecoration(
+            border: Border.all(color: colorScheme.outlineVariant),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Text(
-                  term.englishTerm,
-                  style: Theme.of(context).textTheme.titleLarge,
+              Row(
+                children: [
+                  _DepartmentVocabularyBadge(
+                    label:
+                        '#${term.contextId == 0 ? term.termId : term.contextId}',
+                  ),
+                  const Spacer(),
+                  if (term.termTypeDisplayName.isNotEmpty)
+                    _DepartmentVocabularyBadge(label: term.termTypeDisplayName),
+                ],
+              ),
+              const SizedBox(height: 13),
+              Text(
+                term.englishTerm,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w900,
+                  height: 1.25,
                 ),
               ),
-              if (term.difficultyDisplayName.isNotEmpty) ...[
-                const SizedBox(width: 10),
-                _DepartmentVocabularyBadge(label: term.difficultyDisplayName),
-              ],
+              const SizedBox(height: 9),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      pronunciation,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: MementoMedTheme.clinicalTeal,
+                        fontWeight: FontWeight.w800,
+                        height: 1.35,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Tooltip(
+                    message: context.l10n.studySessionPronunciationTooltip,
+                    child: IconButton.outlined(
+                      onPressed: _showPronunciationNotice,
+                      icon: const Icon(Icons.volume_up_rounded),
+                      color: colorScheme.primary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                translation,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+              ),
+              const SizedBox(height: 11),
+              Wrap(
+                spacing: 7,
+                runSpacing: 7,
+                children: [
+                  if (term.medicalSystem.isNotEmpty)
+                    _DepartmentVocabularyBadge(label: term.medicalSystem),
+                  if (term.abbreviation.isNotEmpty)
+                    _DepartmentVocabularyBadge(label: term.abbreviation),
+                  if (term.compoundTerm)
+                    _DepartmentVocabularyBadge(
+                      label: context.l10n.learningCompoundTerm,
+                    ),
+                ],
+              ),
+              const SizedBox(height: 11),
+              Divider(height: 1, color: colorScheme.outlineVariant),
+              AnimatedSize(
+                duration: const Duration(milliseconds: 180),
+                curve: Curves.easeOutCubic,
+                child: _expanded
+                    ? Padding(
+                        padding: const EdgeInsets.only(top: 14),
+                        child: _DepartmentVocabularyDetails(term: term),
+                      )
+                    : const SizedBox.shrink(),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    _expanded
+                        ? context.l10n.departmentVocabularyCollapse
+                        : context.l10n.departmentVocabularyExpand,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: colorScheme.primary,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(width: 5),
+                  Icon(
+                    _expanded
+                        ? Icons.keyboard_arrow_up_rounded
+                        : Icons.keyboard_arrow_down_rounded,
+                    color: colorScheme.primary,
+                  ),
+                ],
+              ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            pronunciation,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: MementoMedTheme.clinicalTeal,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(definition, style: Theme.of(context).textTheme.titleMedium),
-          if (term.abbreviation.isNotEmpty || term.compoundTerm) ...[
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+        ),
+      ),
+    );
+  }
+
+  void _toggleExpanded() {
+    setState(() {
+      _expanded = !_expanded;
+    });
+  }
+
+  void _showPronunciationNotice() {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(context.l10n.studySessionPronunciationComingSoon),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+  }
+}
+
+class _DepartmentVocabularyDetails extends StatelessWidget {
+  const _DepartmentVocabularyDetails({required this.term});
+
+  final MedicalVocabularyTerm term;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        _VocabularyDetailRow(
+          icon: Icons.translate_rounded,
+          label: context.l10n.departmentVocabularyTranslation,
+          value: term.displayTranslation,
+        ),
+        _VocabularyDetailRow(
+          icon: Icons.notes_rounded,
+          label: context.l10n.departmentVocabularyDefinition,
+          value: term.chineseDefinition,
+        ),
+        _VocabularyDetailRow(
+          icon: Icons.short_text_rounded,
+          label: context.l10n.departmentVocabularyAlias,
+          value: term.abbreviation,
+        ),
+        _VocabularyDetailRow(
+          icon: Icons.compare_arrows_rounded,
+          label: context.l10n.departmentVocabularyDifferentiation,
+          value: term.differentiation,
+        ),
+        _VocabularyDetailRow(
+          icon: Icons.format_quote_rounded,
+          label: context.l10n.departmentVocabularyClinicalExample,
+          value: term.clinicalExample,
+        ),
+        _VocabularyDetailRow(
+          icon: Icons.monitor_heart_outlined,
+          label: context.l10n.departmentVocabularyKeyPoints,
+          value: term.keyPoints,
+        ),
+        _VocabularyDetailRow(
+          icon: Icons.lightbulb_outline_rounded,
+          label: context.l10n.departmentVocabularyClinicalTip,
+          value: term.clinicalTip,
+          emphasized: true,
+        ),
+        _VocabularyDetailRow(
+          icon: Icons.local_hospital_outlined,
+          label: context.l10n.departmentVocabularyDepartment,
+          value: term.departmentDisplayName,
+        ),
+        _VocabularyDetailRow(
+          icon: Icons.language_rounded,
+          label: context.l10n.departmentVocabularyDepartmentEnglish,
+          value: term.departmentEnglishName,
+        ),
+        _VocabularyDetailRow(
+          icon: Icons.category_outlined,
+          label: context.l10n.departmentVocabularyType,
+          value: term.termTypeDisplayName,
+        ),
+        _VocabularyDetailRow(
+          icon: Icons.account_tree_outlined,
+          label: context.l10n.departmentVocabularySystem,
+          value: term.medicalSystem,
+        ),
+        _VocabularyDetailRow(
+          icon: Icons.menu_book_outlined,
+          label: context.l10n.departmentVocabularySource,
+          value: term.sourceReference,
+          showDivider: false,
+        ),
+      ],
+    );
+  }
+}
+
+class _VocabularyDetailRow extends StatelessWidget {
+  const _VocabularyDetailRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+    this.emphasized = false,
+    this.showDivider = true,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+  final bool emphasized;
+  final bool showDivider;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 11),
+      decoration: BoxDecoration(
+        color: emphasized ? colorScheme.primary.withAlpha(12) : null,
+        border: showDivider
+            ? Border(bottom: BorderSide(color: colorScheme.outlineVariant))
+            : null,
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 18, color: colorScheme.primary),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (term.abbreviation.isNotEmpty)
-                  _DepartmentVocabularyBadge(label: term.abbreviation),
-                if (term.compoundTerm)
-                  _DepartmentVocabularyBadge(
-                    label: context.l10n.learningCompoundTerm,
+                Text(
+                  label,
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    color: colorScheme.primary,
+                    fontWeight: FontWeight.w900,
                   ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  value.isEmpty ? '-' : value,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    height: 1.5,
+                    fontWeight: emphasized ? FontWeight.w700 : FontWeight.w500,
+                  ),
+                ),
               ],
             ),
-          ],
+          ),
         ],
       ),
     );

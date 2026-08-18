@@ -1,7 +1,6 @@
 /// Memory algorithm option returned by the medical education backend.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class MemoryAlgorithmOption {
   const MemoryAlgorithmOption({
     required this.code,

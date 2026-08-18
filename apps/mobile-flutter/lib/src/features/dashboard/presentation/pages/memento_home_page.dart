@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/memento_med_theme.dart';
 import '../../../../core/localization/build_context_localizations.dart';
 import '../../../../shared/presentation/widgets/memento_auth_feedback.dart';
+import '../../../notifications/application/meal_reminder_controller.dart';
 import '../../application/home_dashboard_service.dart';
 import '../../domain/entities/home_dashboard_snapshot.dart';
 import '../widgets/daily_focus_card.dart';
@@ -14,11 +15,15 @@ import '../widgets/priority_reminder_list.dart';
 
 /// First page for Memento Med's medical learning assistant.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class MementoHomePage extends StatefulWidget {
-  const MementoHomePage({required this.onNavigateToTab, super.key});
+  const MementoHomePage({
+    required this.mealReminderController,
+    required this.onNavigateToTab,
+    super.key,
+  });
 
+  final MealReminderController mealReminderController;
   final ValueChanged<int> onNavigateToTab;
 
   @override
@@ -49,9 +54,7 @@ class _MementoHomePageState extends State<MementoHomePage> {
                       brandLockup: l10n.brandLockup,
                       headline: l10n.homeHeadline,
                       subtitle: l10n.homeSubtitle,
-                      notificationTooltip: l10n.notificationsTooltip,
-                      onNotificationPressed: () =>
-                          _showMessage(l10n.notificationScheduleMessage),
+                      mealReminderController: widget.mealReminderController,
                     ),
                     const SizedBox(height: 22),
                     DailyFocusCard(
@@ -109,8 +112,10 @@ class _MementoHomePageState extends State<MementoHomePage> {
 
   void _handleModuleSelected(MedicalFeatureModule module) {
     final tabIndex = switch (module.code) {
+      'learning_center' => 1,
       'medical_learning' => 1,
-      'clinical_training' => 2,
+      'clinical_training' => 1,
+      'calendar_todo' => 2,
       'residency_toolkit' => 3,
       'learner_growth' => 4,
       _ => 0,

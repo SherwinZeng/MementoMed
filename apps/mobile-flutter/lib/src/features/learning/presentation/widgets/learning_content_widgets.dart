@@ -3,9 +3,13 @@ part of '../pages/medical_learning_page.dart';
 // Medical learning workspace content widgets.
 // @author Sherwin Zeng <zengxiangruiit@gmail.com>
 class _LearningHeroCard extends StatelessWidget {
-  const _LearningHeroCard({required this.snapshot});
+  const _LearningHeroCard({
+    required this.snapshot,
+    required this.onStartPressed,
+  });
 
   final LearningWorkspaceSnapshot snapshot;
+  final VoidCallback onStartPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -69,6 +73,25 @@ class _LearningHeroCard extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: 14),
+          SizedBox(
+            width: double.infinity,
+            height: 52,
+            child: FilledButton.icon(
+              onPressed: onStartPressed,
+              icon: const Icon(Icons.play_arrow_rounded),
+              label: Text(l10n.learningStartButton),
+              style: FilledButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                textStyle: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -103,7 +126,259 @@ class _LearningHeroMetric extends StatelessWidget {
   }
 }
 
-class _DepartmentStatusList extends StatelessWidget {
+class _LearningClinicalBridgeCard extends StatelessWidget {
+  const _LearningClinicalBridgeCard({required this.snapshot});
+
+  final ClinicalTrainingSnapshot snapshot;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF143034) : const Color(0xFFEAF8F6),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: colorScheme.primary.withAlpha(45)),
+      ),
+      child: Column(
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              MingmingBrandImage(
+                width: 72,
+                height: 84,
+                borderRadius: BorderRadius.circular(8),
+                fit: BoxFit.cover,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _SoftLearningBadge(label: l10n.learningMingmingNote),
+                    const SizedBox(height: 10),
+                    Text(
+                      l10n.learningClinicalBridgeTitle,
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.learningClinicalBridgeDescription,
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: _LearningClinicalMetric(
+                  value: '${snapshot.todayCaseCount}',
+                  label: l10n.learningClinicalTodayCases,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _LearningClinicalMetric(
+                  value: snapshot.accuracyLabel,
+                  label: l10n.learningClinicalAccuracy,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _LearningClinicalMetric(
+                  value: '${snapshot.averageReasoningMinutes}',
+                  label: l10n.learningClinicalAverageMinutes,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LearningClinicalMetric extends StatelessWidget {
+  const _LearningClinicalMetric({required this.value, required this.label});
+
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Container(
+      constraints: const BoxConstraints(minHeight: 74),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: isDark ? Colors.white.withAlpha(18) : Colors.white,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(value, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 4),
+          Text(label, style: Theme.of(context).textTheme.bodyMedium),
+        ],
+      ),
+    );
+  }
+}
+
+class _LearningClinicalTrackList extends StatelessWidget {
+  const _LearningClinicalTrackList({required this.tracks});
+
+  final List<ClinicalTrainingTrack> tracks;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        for (final track in tracks) ...[
+          _LearningClinicalTrackTile(track: track),
+          const SizedBox(height: 10),
+        ],
+      ],
+    );
+  }
+}
+
+class _LearningClinicalTrackTile extends StatelessWidget {
+  const _LearningClinicalTrackTile({required this.track});
+
+  final ClinicalTrainingTrack track;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: colorScheme.surface,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: colorScheme.outlineVariant),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: colorScheme.primary.withAlpha(18),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(
+              _LearningClinicalVisuals.iconFor(track.iconCode),
+              color: colorScheme.primary,
+              size: 24,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  track.title,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  track.description,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          _SoftLearningBadge(label: track.metricLabel),
+        ],
+      ),
+    );
+  }
+}
+
+class _LearningClinicalCaseList extends StatelessWidget {
+  const _LearningClinicalCaseList({required this.items});
+
+  final List<ClinicalCaseQueueItem> items;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        for (final item in items) ...[
+          _LearningClinicalCaseTile(item: item),
+          const SizedBox(height: 12),
+        ],
+      ],
+    );
+  }
+}
+
+class _LearningClinicalCaseTile extends StatelessWidget {
+  const _LearningClinicalCaseTile({required this.item});
+
+  final ClinicalCaseQueueItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: colorScheme.surface,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: colorScheme.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(
+                  item.title,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              const SizedBox(width: 10),
+              _SoftLearningBadge(label: item.priorityLabel),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(item.subtitle, style: Theme.of(context).textTheme.bodyMedium),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final tag in item.tags) _SoftLearningBadge(label: tag),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DepartmentStatusList extends StatefulWidget {
   const _DepartmentStatusList({
     required this.departments,
     required this.onDepartmentSelected,
@@ -113,15 +388,58 @@ class _DepartmentStatusList extends StatelessWidget {
   final ValueChanged<MedicalDepartmentLearningStatus> onDepartmentSelected;
 
   @override
+  State<_DepartmentStatusList> createState() => _DepartmentStatusListState();
+}
+
+class _DepartmentStatusListState extends State<_DepartmentStatusList> {
+  static const int _collapsedCount = 8;
+  bool _expanded = false;
+
+  @override
   Widget build(BuildContext context) {
+    final visibleDepartments = _expanded
+        ? widget.departments
+        : widget.departments.take(_collapsedCount).toList(growable: false);
+
     return Column(
       children: [
-        for (final department in departments) ...[
-          _DepartmentStatusTile(
-            department: department,
-            onTap: () => onDepartmentSelected(department),
+        GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: visibleDepartments.length,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 10,
+            mainAxisSpacing: 10,
+            mainAxisExtent: 116,
           ),
-          const SizedBox(height: 10),
+          itemBuilder: (context, index) {
+            final department = visibleDepartments[index];
+            return _DepartmentStatusTile(
+              department: department,
+              onTap: () => widget.onDepartmentSelected(department),
+            );
+          },
+        ),
+        if (widget.departments.length > _collapsedCount) ...[
+          const SizedBox(height: 8),
+          TextButton.icon(
+            onPressed: () {
+              setState(() {
+                _expanded = !_expanded;
+              });
+            },
+            icon: Icon(
+              _expanded
+                  ? Icons.keyboard_arrow_up_rounded
+                  : Icons.keyboard_arrow_down_rounded,
+            ),
+            label: Text(
+              _expanded
+                  ? context.l10n.learningCollapseDepartments
+                  : context.l10n.learningShowAllDepartments,
+            ),
+          ),
         ],
       ],
     );
@@ -137,7 +455,6 @@ class _DepartmentStatusTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final progressLabel = '${(department.masteryRatio * 100).round()}%';
 
     return Material(
       color: colorScheme.surface,
@@ -151,35 +468,59 @@ class _DepartmentStatusTile extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
             border: Border.all(color: colorScheme.outlineVariant),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      department.name,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                  ),
-                  _SoftLearningBadge(label: '${department.dueCount} 待复习'),
-                  const SizedBox(width: 8),
-                  Icon(Icons.chevron_right_rounded, color: colorScheme.primary),
-                ],
-              ),
-              const SizedBox(height: 10),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(999),
-                child: LinearProgressIndicator(
-                  value: department.masteryRatio,
-                  minHeight: 8,
-                  backgroundColor: colorScheme.primary.withAlpha(18),
+              Container(
+                width: 36,
+                height: 36,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: colorScheme.primary.withAlpha(18),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(
+                  Icons.local_hospital_outlined,
+                  size: 20,
+                  color: colorScheme.primary,
                 ),
               ),
-              const SizedBox(height: 8),
-              Text(
-                '$progressLabel · ${department.masteredCount}/${department.totalCount}',
-                style: Theme.of(context).textTheme.bodyMedium,
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      department.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w900,
+                        height: 1.25,
+                      ),
+                    ),
+                    if (department.englishName.isNotEmpty) ...[
+                      const SizedBox(height: 3),
+                      Text(
+                        department.englishName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                    const SizedBox(height: 5),
+                    Text(
+                      context.l10n.learningDepartmentTerms(
+                        department.totalCount,
+                      ),
+                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        color: colorScheme.primary,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -405,5 +746,18 @@ class _SoftLearningBadge extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _LearningClinicalVisuals {
+  const _LearningClinicalVisuals._();
+
+  static IconData iconFor(String iconCode) {
+    return switch (iconCode) {
+      'case_reasoning' => Icons.account_tree_outlined,
+      'lab_imaging' => Icons.biotech_outlined,
+      'drug_calculation' => Icons.calculate_outlined,
+      _ => Icons.medical_services_outlined,
+    };
   }
 }

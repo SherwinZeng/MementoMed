@@ -5,13 +5,92 @@ import 'package:memento_med_app/src/core/localization/memento_locale_controller.
 import 'package:memento_med_app/src/core/theme/memento_theme_controller.dart';
 import 'package:memento_med_app/src/features/auth/application/memento_auth_controller.dart';
 import 'package:memento_med_app/src/features/auth/domain/entities/login_session_snapshot.dart';
+import 'package:memento_med_app/src/features/notifications/application/meal_reminder_controller.dart';
 import 'package:memento_med_app/src/shared/presentation/widgets/memento_account_avatar.dart';
+
+import '../../support/fake_meal_reminder_gateway.dart';
 
 /// Flutter behavior tests for the corresponding Memento Med feature.
 ///
-/// @author Sherwin Zeng
-/// @email zengxiangruiit@gmail.com
+// @author Sherwin Zeng <zengxiangruiit@gmail.com>
 void main() {
+  testWidgets('enables Mingming meal reminders from the red profile bell', (
+    tester,
+  ) async {
+    final gateway = FakeMealReminderGateway(permissionRequestResult: true);
+    final reminderController = MealReminderController(gateway: gateway);
+
+    await tester.binding.setSurfaceSize(const Size(430, 932));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MementoMedApp(
+        locale: const Locale('zh'),
+        mealReminderController: reminderController,
+        showLaunchTransition: false,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('我的'));
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('通知未开启'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('notification-disabled-indicator')),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byTooltip('通知未开启'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('允许铭铭提醒你吃饭'), findsOneWidget);
+    expect(find.text('07:30'), findsOneWidget);
+    expect(find.text('11:30'), findsOneWidget);
+    expect(find.text('17:30'), findsOneWidget);
+    expect(find.text('铭铭提醒您，工作再累也要记得吃饭。'), findsOneWidget);
+
+    await tester.tap(find.text('允许通知'));
+    await tester.pumpAndSettle();
+
+    expect(gateway.scheduleCallCount, 1);
+    expect(find.byTooltip('通知已开启'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('notification-disabled-indicator')),
+      findsNothing,
+    );
+  });
+
+  testWidgets('opens system settings after notification permission is denied', (
+    tester,
+  ) async {
+    final gateway = FakeMealReminderGateway();
+    final reminderController = MealReminderController(gateway: gateway);
+
+    await tester.binding.setSurfaceSize(const Size(430, 932));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MementoMedApp(
+        locale: const Locale('zh'),
+        mealReminderController: reminderController,
+        showLaunchTransition: false,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('我的'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('通知未开启'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('允许通知'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('通知还没有开启'), findsOneWidget);
+    expect(find.text('前往系统设置'), findsOneWidget);
+
+    await tester.tap(find.text('前往系统设置'));
+    await tester.pumpAndSettle();
+
+    expect(gateway.openSettingsCallCount, 1);
+  });
+
   testWidgets('keeps theme and language settings under profile', (
     tester,
   ) async {
@@ -24,13 +103,15 @@ void main() {
       MementoMedApp(
         localeController: localeController,
         themeController: themeController,
+        showLaunchTransition: false,
       ),
     );
 
     await tester.tap(find.text('我的'));
     await tester.pumpAndSettle();
 
-    expect(find.text('主任模式'), findsOneWidget);
+    expect(find.text('铭铭值班中'), findsOneWidget);
+    expect(find.text('同学，\n今天也稳住节奏'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
@@ -47,7 +128,9 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(430, 932));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
-    await tester.pumpWidget(MementoMedApp(locale: const Locale('zh')));
+    await tester.pumpWidget(
+      MementoMedApp(locale: const Locale('zh'), showLaunchTransition: false),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('我的'));
@@ -91,6 +174,19 @@ void main() {
 
     await tester.tap(find.text('我的'));
     await tester.pumpAndSettle();
+
+    expect(find.text('Medical Learner，\n今天也稳住节奏'), findsOneWidget);
+    expect(find.text('主任模式'), findsNothing);
+    expect(find.text('铭铭值班中'), findsOneWidget);
+
+    authController.value = authController.value.copyWith(displayName: '二进制小瑞');
+    await tester.pump();
+
+    final updatedHeroTitle = find.text('二进制小瑞，\n今天也稳住节奏');
+    expect(updatedHeroTitle, findsOneWidget);
+    expect(tester.getSize(updatedHeroTitle).height, lessThanOrEqualTo(60));
+    expect(find.text('Medical Learner，\n今天也稳住节奏'), findsNothing);
+
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
 
@@ -98,7 +194,7 @@ void main() {
       find.byType(MementoAccountAvatar),
     );
     expect(accountAvatar.avatarUrl, avatarUrl);
-    expect(find.text('Medical Learner'), findsOneWidget);
+    expect(find.text('二进制小瑞'), findsOneWidget);
   });
 
   testWidgets('keeps English disabled while Mingming is learning', (
@@ -111,7 +207,12 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(430, 932));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
-    await tester.pumpWidget(MementoMedApp(localeController: localeController));
+    await tester.pumpWidget(
+      MementoMedApp(
+        localeController: localeController,
+        showLaunchTransition: false,
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('我的'));
