@@ -25,6 +25,7 @@ class FakeMedicalVocabularyApiClient extends MedicalVocabularyApiClient {
           termTypeDisplayName: '疾病',
           differentiation: '鉴别内容 $number',
           clinicalExample: 'Clinical example $number.',
+          clinicalExampleTranslation: '例句翻译 $number。',
           keyPoints: '关键判读 $number',
           clinicalTip: '临床提示 $number',
           sourceReference: 'Test source',

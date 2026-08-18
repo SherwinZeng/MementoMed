@@ -54,6 +54,9 @@ public class MedicalTermEntity {
     @TableField("clinical_example")
     private String clinicalExample;
 
+    @TableField("clinical_example_translation")
+    private String clinicalExampleTranslation;
+
     @TableField("key_points")
     private String keyPoints;
 

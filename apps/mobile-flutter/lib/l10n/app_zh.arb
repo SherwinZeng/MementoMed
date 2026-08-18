@@ -91,6 +91,7 @@
   "departmentVocabularyType": "类型",
   "departmentVocabularyDifferentiation": "鉴别辨析",
   "departmentVocabularyClinicalExample": "临床例句",
+  "departmentVocabularyClinicalExampleTranslation": "例句翻译",
   "departmentVocabularyKeyPoints": "关键数值 / 判读",
   "departmentVocabularyClinicalTip": "临床提示",
   "departmentVocabularySource": "来源",

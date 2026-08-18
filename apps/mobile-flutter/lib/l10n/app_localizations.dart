@@ -560,6 +560,12 @@ abstract class AppLocalizations {
   /// **'临床例句'**
   String get departmentVocabularyClinicalExample;
 
+  /// No description provided for @departmentVocabularyClinicalExampleTranslation.
+  ///
+  /// In zh, this message translates to:
+  /// **'例句翻译'**
+  String get departmentVocabularyClinicalExampleTranslation;
+
   /// No description provided for @departmentVocabularyKeyPoints.
   ///
   /// In zh, this message translates to:

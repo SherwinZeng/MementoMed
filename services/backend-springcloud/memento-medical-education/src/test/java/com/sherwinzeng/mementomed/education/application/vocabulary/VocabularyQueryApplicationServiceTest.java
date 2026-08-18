@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
@@ -25,7 +26,10 @@ class VocabularyQueryApplicationServiceTest {
 
     private final InMemoryMedicalTermRepository termRepository = new InMemoryMedicalTermRepository();
     private final VocabularyQueryApplicationService applicationService =
-            new VocabularyQueryApplicationService(termRepository, MESSAGE_LOCALIZER);
+            new VocabularyQueryApplicationService(
+                    termRepository,
+                    termIds -> Map.of(2001L, "https://cdn.example/medical/2001.mp3"),
+                    MESSAGE_LOCALIZER);
 
     @Test
     void listsMedicalDepartmentOptionsInCurriculumOrder() {
@@ -68,6 +72,7 @@ class VocabularyQueryApplicationServiceTest {
         assertThat(term.studyItemTypeCode()).isEqualTo("vocabulary_card");
         assertThat(term.studyItemTypeDisplayName()).isEqualTo("医学英语词卡");
         assertThat(term.termDescription()).isEqualTo("A common cardiovascular emergency term.");
+        assertThat(term.clinicalExampleTranslation()).isEqualTo("患者因急性心肌梗死入院。");
         assertThat(term.departmentCode()).isEqualTo("cardiovascular_medicine");
         assertThat(term.departmentMessageKey()).isEqualTo("medical.department.cardiovascular-medicine");
         assertThat(term.departmentDisplayName()).isEqualTo("心血管");
@@ -75,6 +80,7 @@ class VocabularyQueryApplicationServiceTest {
         assertThat(term.difficultyMessageKey()).isEqualTo("medical-term.difficulty.clinical");
         assertThat(term.difficultyDisplayName()).isEqualTo("临床");
         assertThat(term.compoundTerm()).isFalse();
+        assertThat(term.audioUrl()).isEqualTo("https://cdn.example/medical/2001.mp3");
     }
 
     @Test
@@ -133,7 +139,7 @@ class VocabularyQueryApplicationServiceTest {
     }
 
     private MedicalTerm newCardiovascularTerm(Long termId, String englishTerm) {
-        return MedicalTerm.create(
+        MedicalTerm term = MedicalTerm.create(
                 termId,
                 englishTerm,
                 "myocardial necrosis caused by ischemia",
@@ -144,6 +150,13 @@ class VocabularyQueryApplicationServiceTest {
                 MedicalTermDifficulty.CLINICAL,
                 "The patient was admitted with an acute myocardial infarction."
         );
+        term.reviseLearningContent(
+                "myocardial necrosis caused by ischemia",
+                "A common cardiovascular emergency term.",
+                "The patient was admitted with an acute myocardial infarction.",
+                "患者因急性心肌梗死入院。"
+        );
+        return term;
     }
 
     private static final class InMemoryMedicalTermRepository implements MedicalTermRepository {

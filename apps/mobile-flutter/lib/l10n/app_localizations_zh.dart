@@ -245,6 +245,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get departmentVocabularyClinicalExample => '临床例句';
 
   @override
+  String get departmentVocabularyClinicalExampleTranslation => '例句翻译';
+
+  @override
   String get departmentVocabularyKeyPoints => '关键数值 / 判读';
 
   @override

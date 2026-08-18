@@ -95,6 +95,7 @@ void main() {
       expect(session.cards.single.chineseDefinition, '冠状动脉急性闭塞导致心肌坏死。');
       expect(session.cards.single.termTypeDisplayName, '疾病');
       expect(session.cards.single.differentiation, '需与心肌炎鉴别。');
+      expect(session.cards.single.clinicalExampleTranslation, '该患者发生急性心肌梗死。');
       expect(session.cards.single.keyPoints, '肌钙蛋白超过第 99 百分位。');
       expect(session.cards.single.clinicalTip, '尽快完成再灌注评估。');
       expect(session.cards.single.sourceReference, 'ESC/AHA指南');
@@ -197,6 +198,7 @@ Map<String, Object?> _sessionJson() {
         'termTypeDisplayName': '疾病',
         'differentiation': '需与心肌炎鉴别。',
         'clinicalExample': 'Clinical example',
+        'clinicalExampleTranslation': '该患者发生急性心肌梗死。',
         'keyPoints': '肌钙蛋白超过第 99 百分位。',
         'clinicalTip': '尽快完成再灌注评估。',
         'sourceReference': 'ESC/AHA指南',
@@ -235,6 +237,7 @@ Map<String, Object?> _cardPageJson() {
         'termTypeDisplayName': '检验指标',
         'differentiation': '需结合心率与每搏量判断。',
         'clinicalExample': 'Clinical example',
+        'clinicalExampleTranslation': '应结合心率与每搏量评估心输出量。',
         'keyPoints': 'CO = HR × SV',
         'clinicalTip': '注意体表面积校正。',
         'sourceReference': '临床教材',

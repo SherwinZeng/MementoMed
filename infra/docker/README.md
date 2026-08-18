@@ -19,6 +19,7 @@ docker compose --env-file .env.example up -d
 - `mysql/schema/memento_medical_education.sql`：医学教育库唯一 schema 文件，只放建库和建表 DDL。
 - `mysql/schema/memento_identity.sql`：身份认证库唯一 schema 文件，只放建库和建表 DDL。
 - `mysql/data/*.sql`：初始化数据文件，只放可重复导入的 DML。
+- `mysql/migrations/*.sql`：已有本地或部署数据库的增量迁移，按文件名日期顺序执行。
 - Docker 首次初始化 MySQL 时会先执行 schema，再执行 data 中当前挂载的种子数据。
 
 ## 身份认证表

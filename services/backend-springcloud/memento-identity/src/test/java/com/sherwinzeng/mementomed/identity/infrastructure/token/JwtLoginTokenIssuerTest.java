@@ -74,5 +74,16 @@ class JwtLoginTokenIssuerTest {
         assertThat(tokens.refreshToken()).isNotBlank();
         assertThat(tokens.refreshTokenHash()).hasSize(64);
         assertThat(tokens.refreshTokenHash()).isNotEqualTo(tokens.refreshToken());
+
+        IssuedLoginTokens administrationTokens = issuer.issue(
+                user,
+                principal,
+                IdentityClientType.ADMIN,
+                "admin-workstation-1",
+                issuedAt
+        );
+        Jwt decodedAdministrationToken = jwtDecoder.decode(administrationTokens.accessToken());
+        assertThat(administrationTokens.accessTokenExpiresIn()).isEqualTo(900L);
+        assertThat(decodedAdministrationToken.getClaimAsString("client_type")).isEqualTo("ADMIN");
     }
 }

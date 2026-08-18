@@ -45,7 +45,7 @@ public record DevSocialLoginRequest(
     public DevSocialLoginCommand toCommand() {
         return new DevSocialLoginCommand(
                 SocialLoginProvider.valueOf(provider.trim().toUpperCase(Locale.ROOT)),
-                IdentityClientType.fromNullable(clientType),
+                IdentityClientType.fromPublicAuthentication(clientType),
                 deviceId,
                 deviceName
         );

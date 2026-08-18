@@ -26,7 +26,7 @@ public record PhoneSmsLoginRequest(
         @Schema(description = "SMS verification code received by the learner", example = "123456")
         String verificationCode,
 
-        @Schema(description = "Client type. Defaults to APP.", example = "APP", allowableValues = {"APP", "H5", "PC", "ADMIN"})
+        @Schema(description = "Public client type. Defaults to APP.", example = "APP", allowableValues = {"APP", "H5", "PC"})
         String clientType,
 
         @Schema(description = "Optional client device identifier", example = "ios-simulator-iphone-17-pro-max")
@@ -44,7 +44,7 @@ public record PhoneSmsLoginRequest(
         return new PhoneSmsLoginCommand(
                 phoneNumber,
                 verificationCode,
-                IdentityClientType.fromNullable(clientType),
+                IdentityClientType.fromPublicAuthentication(clientType),
                 deviceId,
                 deviceName
         );

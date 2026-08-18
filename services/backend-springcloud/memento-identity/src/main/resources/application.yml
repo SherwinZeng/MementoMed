@@ -39,3 +39,8 @@ management:
     web:
       exposure:
         include: health,info,nacosdiscovery,nacosconfig
+
+memento:
+  identity:
+    admin-token-access:
+      gateway-grant-secret: ${ADMIN_TOKEN_GATEWAY_GRANT_SECRET:}

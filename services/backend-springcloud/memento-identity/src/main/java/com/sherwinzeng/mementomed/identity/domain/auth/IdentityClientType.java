@@ -40,4 +40,23 @@ public enum IdentityClientType {
         }
         return IdentityClientType.valueOf(code.trim().toUpperCase(Locale.ROOT));
     }
+
+    /**
+     * Parses a client surface accepted by public authentication endpoints.
+     *
+     * <p>Administration sessions require a dedicated gateway-authorized workflow and therefore
+     * cannot be selected through a public request body.</p>
+     *
+     * @param code client type code
+     * @return normalized non-administration client type
+     */
+    public static IdentityClientType fromPublicAuthentication(String code) {
+        IdentityClientType clientType = fromNullable(code);
+        if (clientType == ADMIN) {
+            throw new IllegalArgumentException(
+                    "ADMIN client type requires the gateway-authorized administration login endpoint."
+            );
+        }
+        return clientType;
+    }
 }

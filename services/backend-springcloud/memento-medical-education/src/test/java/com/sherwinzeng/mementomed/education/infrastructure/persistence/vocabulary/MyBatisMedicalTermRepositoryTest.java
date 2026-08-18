@@ -31,6 +31,8 @@ class MyBatisMedicalTermRepositoryTest {
         assertThat(foundTerm.termId()).isEqualTo(2001L);
         assertThat(foundTerm.englishTerm()).isEqualTo("myocardial infarction");
         assertThat(foundTerm.termDescription()).isEqualTo("A common cardiovascular emergency term.");
+        assertThat(foundTerm.clinicalExampleTranslation())
+                .isEqualTo("患者因急性心肌梗死入院。");
         assertThat(foundTerm.department()).isEqualTo(MedicalDepartment.CARDIOVASCULAR_MEDICINE);
         assertThat(foundTerm.difficulty()).isEqualTo(MedicalTermDifficulty.CLINICAL);
         assertThat(foundTerm.compoundTerm()).isFalse();
@@ -88,6 +90,8 @@ class MyBatisMedicalTermRepositoryTest {
         assertThat(insertedEntity).isNotNull();
         assertThat(insertedEntity.getId()).isEqualTo(2001L);
         assertThat(insertedEntity.getTermDescription()).isEqualTo("A common cardiovascular emergency term.");
+        assertThat(insertedEntity.getClinicalExampleTranslation())
+                .isEqualTo("患者因急性心肌梗死入院。");
         assertThat(insertedEntity.getDepartmentCode()).isEqualTo("cardiovascular_medicine");
         assertThat(insertedEntity.getDifficultyCode()).isEqualTo("clinical");
         assertThat(insertedEntity.getCompoundTerm()).isFalse();
@@ -115,7 +119,7 @@ class MyBatisMedicalTermRepositoryTest {
     }
 
     private MedicalTerm newCardiovascularTerm() {
-        return MedicalTerm.create(
+        MedicalTerm term = MedicalTerm.create(
                 2001L,
                 "myocardial infarction",
                 "myocardial necrosis caused by ischemia",
@@ -126,6 +130,13 @@ class MyBatisMedicalTermRepositoryTest {
                 MedicalTermDifficulty.CLINICAL,
                 "The patient was admitted with an acute myocardial infarction."
         );
+        term.reviseLearningContent(
+                "myocardial necrosis caused by ischemia",
+                "A common cardiovascular emergency term.",
+                "The patient was admitted with an acute myocardial infarction.",
+                "患者因急性心肌梗死入院。"
+        );
+        return term;
     }
 
     private MedicalTermEntity myocardialInfarctionEntity() {
@@ -140,6 +151,7 @@ class MyBatisMedicalTermRepositoryTest {
         entity.setDifficultyCode("clinical");
         entity.setCompoundTerm(Boolean.FALSE);
         entity.setClinicalExample("The patient was admitted with an acute myocardial infarction.");
+        entity.setClinicalExampleTranslation("患者因急性心肌梗死入院。");
         entity.setEnabled(Boolean.TRUE);
         entity.setDeleted(0);
         entity.setCreatedAt(Instant.parse("2026-08-01T08:00:00Z"));

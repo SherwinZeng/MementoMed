@@ -15,7 +15,7 @@ import com.sherwinzeng.mementomed.identity.domain.auth.IdentityClientType;
  */
 @Schema(description = "Development login request")
 public record DevLoginRequest(
-        @Schema(description = "Client type. Defaults to APP.", example = "APP", allowableValues = {"APP", "H5", "PC", "ADMIN"})
+        @Schema(description = "Public client type. Defaults to APP.", example = "APP", allowableValues = {"APP", "H5", "PC"})
         String clientType,
 
         @Schema(description = "Optional client device identifier", example = "ios-simulator-iphone-17-pro-max")
@@ -31,7 +31,7 @@ public record DevLoginRequest(
      */
     public DevLoginCommand toCommand() {
         return new DevLoginCommand(
-                IdentityClientType.fromNullable(clientType),
+                IdentityClientType.fromPublicAuthentication(clientType),
                 deviceId,
                 deviceName
         );

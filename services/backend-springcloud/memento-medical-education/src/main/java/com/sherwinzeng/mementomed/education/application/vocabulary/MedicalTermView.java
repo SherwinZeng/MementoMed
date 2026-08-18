@@ -32,6 +32,7 @@ public record MedicalTermView(
         String differentiation,
         String termDescription,
         String clinicalExample,
+        String clinicalExampleTranslation,
         String keyPoints,
         String clinicalTip,
         String sourceReference,
@@ -41,9 +42,18 @@ public record MedicalTermView(
         String difficultyDisplayName,
         int difficultyLevel,
         boolean compoundTerm,
-        boolean enabled
+        boolean enabled,
+        String audioUrl
 ) {
     public static MedicalTermView from(MedicalTerm term, MessageLocalizer messageLocalizer) {
+        return from(term, messageLocalizer, "");
+    }
+
+    public static MedicalTermView from(
+            MedicalTerm term,
+            MessageLocalizer messageLocalizer,
+            String audioUrl
+    ) {
         return new MedicalTermView(
                 term.contextId(),
                 term.termId(),
@@ -65,6 +75,7 @@ public record MedicalTermView(
                 term.differentiation(),
                 term.termDescription(),
                 term.clinicalExample(),
+                term.clinicalExampleTranslation(),
                 term.keyPoints(),
                 term.clinicalTip(),
                 term.sourceReference(),
@@ -74,7 +85,8 @@ public record MedicalTermView(
                 messageLocalizer.resolve(term.difficulty().messageKey()),
                 term.difficulty().level(),
                 term.compoundTerm(),
-                term.enabled()
+                term.enabled(),
+                audioUrl == null ? "" : audioUrl
         );
     }
 }

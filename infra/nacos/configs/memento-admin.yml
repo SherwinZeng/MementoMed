@@ -1,0 +1,22 @@
+dubbo:
+  application:
+    protocol: tri
+  registry:
+    address: nacos://${NACOS_SERVER_ADDR:127.0.0.1:8848}
+    username: ${NACOS_USERNAME:nacos}
+    password: ${NACOS_PASSWORD:mingmingzeng}
+    register: false
+    check: true
+    parameters:
+      namespace: ${NACOS_NAMESPACE:public}
+      group: ${DUBBO_REGISTRY_GROUP:MEMENTO_INTERNAL_RPC}
+  consumer:
+    check: true
+    timeout: ${ADMIN_WORKFLOW_RPC_TIMEOUT_MS:5000}
+    retries: 0
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true

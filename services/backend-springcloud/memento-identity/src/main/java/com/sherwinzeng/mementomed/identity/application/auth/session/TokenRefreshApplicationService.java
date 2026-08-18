@@ -11,6 +11,7 @@ import org.springframework.util.StringUtils;
 
 import com.sherwinzeng.mementomed.identity.application.auth.LoginTokenIssuer;
 import com.sherwinzeng.mementomed.identity.domain.auth.IssuedLoginTokens;
+import com.sherwinzeng.mementomed.identity.domain.auth.IdentityClientType;
 import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenRepository;
 import com.sherwinzeng.mementomed.identity.domain.auth.RefreshTokenSession;
 import com.sherwinzeng.mementomed.identity.domain.device.DeviceStatus;
@@ -76,6 +77,7 @@ public class TokenRefreshApplicationService {
         Instant refreshTime = Instant.now();
         RefreshTokenSession currentSession = refreshTokenRepository.findByTokenHash(tokenHash)
                 .orElseThrow(this::invalidRefreshToken);
+        validateClientBoundary(currentSession);
 
         if (currentSession.revokedAt() != null) {
             handleRevokedToken(currentSession);
@@ -120,6 +122,15 @@ public class TokenRefreshApplicationService {
                 Duration.between(refreshTime, tokens.refreshTokenExpiresAt())
         );
         return new TokenRefreshResult(tokens);
+    }
+
+    private void validateClientBoundary(RefreshTokenSession currentSession) {
+        if (currentSession.clientType() == IdentityClientType.ADMIN) {
+            throw new TokenRefreshException(
+                    "ADMIN_REFRESH_GATEWAY_REQUIRED",
+                    "identity.auth.refresh-token.admin-gateway-required"
+            );
+        }
     }
 
     private String normalizeRequiredToken(String refreshToken) {

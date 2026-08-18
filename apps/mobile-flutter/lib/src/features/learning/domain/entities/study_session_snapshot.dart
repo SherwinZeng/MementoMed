@@ -136,6 +136,7 @@ class StudySessionCard {
     this.termTypeCode = '',
     this.termTypeDisplayName = '',
     this.differentiation = '',
+    this.clinicalExampleTranslation = '',
     this.keyPoints = '',
     this.clinicalTip = '',
     this.sourceReference = '',
@@ -166,6 +167,10 @@ class StudySessionCard {
       termTypeDisplayName: _readString(json, 'termTypeDisplayName'),
       differentiation: _readString(json, 'differentiation'),
       clinicalExample: _readString(json, 'clinicalExample'),
+      clinicalExampleTranslation: _readString(
+        json,
+        'clinicalExampleTranslation',
+      ),
       keyPoints: _readString(json, 'keyPoints'),
       clinicalTip: _readString(json, 'clinicalTip'),
       sourceReference: _readString(json, 'sourceReference'),
@@ -196,6 +201,7 @@ class StudySessionCard {
   final String termTypeDisplayName;
   final String differentiation;
   final String clinicalExample;
+  final String clinicalExampleTranslation;
   final String keyPoints;
   final String clinicalTip;
   final String sourceReference;

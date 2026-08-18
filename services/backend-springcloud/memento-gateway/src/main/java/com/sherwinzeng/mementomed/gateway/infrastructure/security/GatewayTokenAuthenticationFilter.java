@@ -93,6 +93,7 @@ public class GatewayTokenAuthenticationFilter implements GlobalFilter, Ordered {
 
         if (!properties.isEnabled()
                 || HttpMethod.OPTIONS.equals(forwardingRequest.getMethod())
+                || isAdminTokenGatewayAuthorized(forwardingExchange)
                 || isPermitPath(forwardingRequest)) {
             return chain.filter(forwardingExchange);
         }
@@ -140,6 +141,12 @@ public class GatewayTokenAuthenticationFilter implements GlobalFilter, Ordered {
                 .stream()
                 .filter(StringUtils::hasText)
                 .anyMatch(pattern -> pathMatcher.match(pattern.trim(), path));
+    }
+
+    private boolean isAdminTokenGatewayAuthorized(ServerWebExchange exchange) {
+        return Boolean.TRUE.equals(exchange.getAttribute(
+                AdminTokenAccessFilter.ATTR_ADMIN_TOKEN_GATEWAY_AUTHORIZED
+        ));
     }
 
     private ServerHttpRequest prepareForwardingHeaders(ServerHttpRequest request) {

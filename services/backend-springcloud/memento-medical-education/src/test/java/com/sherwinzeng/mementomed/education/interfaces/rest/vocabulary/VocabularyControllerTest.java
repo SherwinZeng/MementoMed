@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
@@ -29,7 +30,7 @@ class VocabularyControllerTest {
 
     private final InMemoryMedicalTermRepository termRepository = new InMemoryMedicalTermRepository();
     private final VocabularyController controller = new VocabularyController(
-            new VocabularyQueryApplicationService(termRepository, MESSAGE_LOCALIZER),
+            new VocabularyQueryApplicationService(termRepository, termIds -> Map.of(), MESSAGE_LOCALIZER),
             MESSAGE_LOCALIZER
     );
 
@@ -59,6 +60,8 @@ class VocabularyControllerTest {
         assertThat(response.data()).hasSize(1);
         assertThat(response.data().get(0).englishTerm()).isEqualTo("myocardial infarction");
         assertThat(response.data().get(0).termDescription()).isEqualTo("A common cardiovascular emergency term.");
+        assertThat(response.data().get(0).clinicalExampleTranslation())
+                .isEqualTo("患者因急性心肌梗死入院。");
         assertThat(response.data().get(0).departmentDisplayName()).isEqualTo("心血管");
         assertThat(response.data().get(0).compoundTerm()).isFalse();
     }
@@ -97,7 +100,7 @@ class VocabularyControllerTest {
     }
 
     private MedicalTerm newCardiovascularTerm(Long termId, String englishTerm) {
-        return MedicalTerm.create(
+        MedicalTerm term = MedicalTerm.create(
                 termId,
                 englishTerm,
                 "myocardial necrosis caused by ischemia",
@@ -108,6 +111,13 @@ class VocabularyControllerTest {
                 MedicalTermDifficulty.CLINICAL,
                 "The patient was admitted with an acute myocardial infarction."
         );
+        term.reviseLearningContent(
+                "myocardial necrosis caused by ischemia",
+                "A common cardiovascular emergency term.",
+                "The patient was admitted with an acute myocardial infarction.",
+                "患者因急性心肌梗死入院。"
+        );
+        return term;
     }
 
     private static final class InMemoryMedicalTermRepository implements MedicalTermRepository {

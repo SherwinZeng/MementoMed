@@ -560,6 +560,11 @@ class _DepartmentVocabularyDetails extends StatelessWidget {
           value: term.clinicalExample,
         ),
         _VocabularyDetailRow(
+          icon: Icons.g_translate_rounded,
+          label: context.l10n.departmentVocabularyClinicalExampleTranslation,
+          value: term.clinicalExampleTranslation,
+        ),
+        _VocabularyDetailRow(
           icon: Icons.monitor_heart_outlined,
           label: context.l10n.departmentVocabularyKeyPoints,
           value: term.keyPoints,

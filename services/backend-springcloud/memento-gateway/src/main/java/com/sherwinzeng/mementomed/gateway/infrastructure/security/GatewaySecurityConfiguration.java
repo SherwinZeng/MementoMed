@@ -12,7 +12,7 @@ import org.springframework.security.web.server.SecurityWebFilterChain;
  * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Configuration
-@EnableConfigurationProperties(GatewayAuthProperties.class)
+@EnableConfigurationProperties({GatewayAuthProperties.class, AdminTokenAccessProperties.class})
 public class GatewaySecurityConfiguration {
     /**
      * Keeps Spring Security's default WebFlux chain from blocking gateway routes before routing.

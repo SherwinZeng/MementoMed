@@ -18,6 +18,7 @@ import lombok.Setter;
 public class IdentityTokenProperties {
     private String issuer = "memento-identity";
     private Duration accessTokenTtl = Duration.ofHours(2);
+    private Duration adminAccessTokenTtl = Duration.ofMinutes(15);
     private Duration refreshTokenTtl = Duration.ofDays(30);
     private String secret = "";
 }

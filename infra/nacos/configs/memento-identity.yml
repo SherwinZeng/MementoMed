@@ -49,6 +49,8 @@ memento:
     access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
     access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
   identity:
+    admin-token-access:
+      gateway-grant-secret: ${ADMIN_TOKEN_GATEWAY_GRANT_SECRET:}
     social-binding:
       ticket-ttl: ${IDENTITY_SOCIAL_BINDING_TICKET_TTL:5m}
       redis-key-prefix: ${IDENTITY_SOCIAL_BINDING_REDIS_KEY_PREFIX:memento-med:identity:social-binding:}
@@ -84,6 +86,7 @@ memento:
     token:
       issuer: ${IDENTITY_TOKEN_ISSUER:memento-identity}
       access-token-ttl: ${IDENTITY_ACCESS_TOKEN_TTL:PT2H}
+      admin-access-token-ttl: ${IDENTITY_ADMIN_ACCESS_TOKEN_TTL:PT15M}
       refresh-token-ttl: ${IDENTITY_REFRESH_TOKEN_TTL:P30D}
       secret: ${IDENTITY_TOKEN_SECRET:mingmingzeng-memento-med-identity-dev-secret-2026}
     dev-login:

@@ -1,0 +1,95 @@
+spring:
+  rabbitmq:
+    host: ${RABBITMQ_HOST:127.0.0.1}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:memento_med}
+    password: ${RABBITMQ_PASSWORD:mingmingzeng}
+    virtual-host: ${RABBITMQ_VHOST:memento-med}
+    connection-timeout: ${RABBITMQ_CONNECTION_TIMEOUT:5s}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: ${WORKFLOW_RABBITMQ_PREFETCH:16}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: INPUT
+
+memento:
+  workflow:
+    datasource:
+      primary: medicalEducation
+      sources:
+        medicalEducation:
+          url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MEDICAL_EDUCATION_MYSQL_DATABASE:memento_medical_education}?useUnicode=true&characterEncoding=utf8&connectionCollation=utf8mb4_0900_ai_ci&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+          username: ${WORKFLOW_MEDICAL_EDUCATION_MYSQL_USER:${MYSQL_USER:memento_med}}
+          password: ${WORKFLOW_MEDICAL_EDUCATION_MYSQL_PASSWORD:${MYSQL_PASSWORD:mingmingzeng}}
+          maximum-pool-size: ${WORKFLOW_MEDICAL_EDUCATION_POOL_SIZE:12}
+          minimum-idle: ${WORKFLOW_MEDICAL_EDUCATION_MINIMUM_IDLE:2}
+          read-only: false
+        identity:
+          url: jdbc:mysql://${IDENTITY_MYSQL_HOST:${MYSQL_HOST:127.0.0.1}}:${IDENTITY_MYSQL_PORT:${MYSQL_PORT:3306}}/${IDENTITY_MYSQL_DATABASE:memento_identity}?useUnicode=true&characterEncoding=utf8&connectionCollation=utf8mb4_0900_ai_ci&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+          username: ${WORKFLOW_IDENTITY_MYSQL_USER:${IDENTITY_MYSQL_USER:${MYSQL_USER:memento_med}}}
+          password: ${WORKFLOW_IDENTITY_MYSQL_PASSWORD:${IDENTITY_MYSQL_PASSWORD:${MYSQL_PASSWORD:mingmingzeng}}}
+          maximum-pool-size: ${WORKFLOW_IDENTITY_POOL_SIZE:4}
+          minimum-idle: ${WORKFLOW_IDENTITY_MINIMUM_IDLE:1}
+          read-only: true
+    speech:
+      generation:
+        provider: ${WORKFLOW_SPEECH_PROVIDER:aliyun}
+        model: ${WORKFLOW_SPEECH_MODEL:cosyvoice-v3-flash}
+        voice: ${WORKFLOW_SPEECH_VOICE:longxiaochun_v3}
+        format: ${WORKFLOW_SPEECH_FORMAT:mp3}
+        sample-rate: ${WORKFLOW_SPEECH_SAMPLE_RATE:24000}
+      verification:
+        batch-size: ${WORKFLOW_SPEECH_VERIFICATION_BATCH_SIZE:20}
+        poll-interval: ${WORKFLOW_SPEECH_VERIFICATION_POLL_INTERVAL:1s}
+      messaging:
+        enabled: ${WORKFLOW_SPEECH_MESSAGING_ENABLED:true}
+        domain-exchange: ${WORKFLOW_DOMAIN_EVENT_EXCHANGE:memento.domain.events}
+        result-queue: ${WORKFLOW_SPEECH_RESULT_QUEUE:memento.workflow.speech-result}
+        result-retry-routing-key: ${WORKFLOW_SPEECH_RESULT_RETRY_ROUTING_KEY:workflow.speech.result.retry}
+        retry-exchange: ${WORKFLOW_SPEECH_RETRY_EXCHANGE:memento.workflow.retry}
+        retry-queue: ${WORKFLOW_SPEECH_RETRY_QUEUE:memento.workflow.speech-result.retry}
+        retry-routing-key: ${WORKFLOW_SPEECH_RETRY_PUBLISH_ROUTING_KEY:workflow.speech.result.retry.publish}
+        dead-letter-exchange: ${WORKFLOW_SPEECH_DEAD_EXCHANGE:memento.workflow.dead-letter}
+        dead-letter-queue: ${WORKFLOW_SPEECH_DEAD_QUEUE:memento.workflow.speech-result.dead}
+        dead-letter-routing-key: ${WORKFLOW_SPEECH_DEAD_ROUTING_KEY:workflow.speech.result.dead}
+        retry-delay: ${WORKFLOW_SPEECH_RESULT_RETRY_DELAY:30s}
+        consumer-max-attempts: ${WORKFLOW_SPEECH_RESULT_MAX_ATTEMPTS:5}
+        outbox-batch-size: ${WORKFLOW_SPEECH_OUTBOX_BATCH_SIZE:200}
+        outbox-poll-interval: ${WORKFLOW_SPEECH_OUTBOX_POLL_INTERVAL:1s}
+        publisher-confirm-timeout: ${WORKFLOW_SPEECH_PUBLISHER_CONFIRM_TIMEOUT:5s}
+        outbox-initial-backoff: ${WORKFLOW_SPEECH_OUTBOX_INITIAL_BACKOFF:2s}
+        outbox-maximum-backoff: ${WORKFLOW_SPEECH_OUTBOX_MAXIMUM_BACKOFF:5m}
+        outbox-claim-timeout: ${WORKFLOW_SPEECH_OUTBOX_CLAIM_TIMEOUT:2m}
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+dubbo:
+  application:
+    protocol: tri
+  protocol:
+    name: tri
+    host: ${WORKFLOW_DUBBO_HOST:127.0.0.1}
+    port: ${WORKFLOW_DUBBO_PORT:50052}
+  registry:
+    address: nacos://${NACOS_SERVER_ADDR:127.0.0.1:8848}
+    username: ${NACOS_USERNAME:nacos}
+    password: ${NACOS_PASSWORD:mingmingzeng}
+    register-mode: instance
+    check: true
+    parameters:
+      namespace: ${NACOS_NAMESPACE:public}
+      group: ${DUBBO_REGISTRY_GROUP:MEMENTO_INTERNAL_RPC}
+  provider:
+    timeout: ${WORKFLOW_ADMIN_RPC_TIMEOUT_MS:5000}
+    retries: 0

@@ -91,6 +91,7 @@
   "departmentVocabularyType": "Type",
   "departmentVocabularyDifferentiation": "Differentiation",
   "departmentVocabularyClinicalExample": "Clinical example",
+  "departmentVocabularyClinicalExampleTranslation": "Example translation",
   "departmentVocabularyKeyPoints": "Key values / interpretation",
   "departmentVocabularyClinicalTip": "Clinical tip",
   "departmentVocabularySource": "Source",

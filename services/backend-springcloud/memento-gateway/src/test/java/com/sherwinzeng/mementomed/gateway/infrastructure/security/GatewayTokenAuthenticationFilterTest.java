@@ -54,6 +54,36 @@ class GatewayTokenAuthenticationFilterTest {
     }
 
     /**
+     * Ensures the dedicated administration boundary can authorize token issuance without a bearer token.
+     */
+    @Test
+    void filterShouldPermitGatewayAuthorizedAdminTokenRequest() {
+        GatewayTokenAuthenticationFilter filter = new GatewayTokenAuthenticationFilter(
+                properties(),
+                token -> {
+                    throw new AssertionError("Gateway-authorized token issuance must not verify bearer tokens.");
+                },
+                (sessionId, deviceId) -> {
+                    throw new AssertionError("Gateway-authorized token issuance must not verify active sessions.");
+                }
+        );
+        MockServerWebExchange exchange = MockServerWebExchange.from(MockServerHttpRequest
+                .post("/api/v1/identity/auth/admin/dev-login")
+                .build());
+        exchange.getAttributes().put(
+                AdminTokenAccessFilter.ATTR_ADMIN_TOKEN_GATEWAY_AUTHORIZED,
+                Boolean.TRUE
+        );
+        AtomicReference<ServerWebExchange> forwardedExchange = new AtomicReference<>();
+
+        StepVerifier.create(filter.filter(exchange, captureChain(forwardedExchange)))
+                .verifyComplete();
+
+        assertThat(forwardedExchange.get()).isNotNull();
+        assertThat(forwardedExchange.get().getResponse().getStatusCode()).isNull();
+    }
+
+    /**
      * Ensures protected routes reject requests without a bearer access token.
      */
     @Test

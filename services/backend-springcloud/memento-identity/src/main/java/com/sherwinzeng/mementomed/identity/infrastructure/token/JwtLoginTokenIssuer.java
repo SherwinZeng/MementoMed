@@ -3,6 +3,7 @@ package com.sherwinzeng.mementomed.identity.infrastructure.token;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Base64;
 import java.util.HexFormat;
@@ -112,7 +113,10 @@ public class JwtLoginTokenIssuer implements LoginTokenIssuer {
             String deviceId,
             Instant issuedAt
     ) {
-        Instant accessTokenExpiresAt = issuedAt.plus(properties.getAccessTokenTtl());
+        Duration accessTokenTtl = clientType == IdentityClientType.ADMIN
+                ? properties.getAdminAccessTokenTtl()
+                : properties.getAccessTokenTtl();
+        Instant accessTokenExpiresAt = issuedAt.plus(accessTokenTtl);
         Instant refreshTokenExpiresAt = issuedAt.plus(properties.getRefreshTokenTtl());
         String refreshTokenId = UUID.randomUUID().toString().replace("-", "");
         String accessToken = encodeAccessToken(
@@ -135,7 +139,7 @@ public class JwtLoginTokenIssuer implements LoginTokenIssuer {
                 refreshTokenId,
                 refreshTokenHash,
                 deviceId,
-                properties.getAccessTokenTtl().toSeconds(),
+                accessTokenTtl.toSeconds(),
                 properties.getRefreshTokenTtl().toSeconds(),
                 issuedAt,
                 accessTokenExpiresAt,

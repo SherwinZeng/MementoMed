@@ -176,6 +176,7 @@ void main() {
                       'termTypeDisplayName': '疾病',
                       'differentiation': '需与心肌炎鉴别。',
                       'clinicalExample': 'The patient had an acute MI.',
+                      'clinicalExampleTranslation': '该患者发生急性心肌梗死。',
                       'keyPoints': '肌钙蛋白超过第 99 百分位。',
                       'clinicalTip': '尽快完成再灌注评估。',
                       'sourceReference': 'ESC/AHA指南',
@@ -225,6 +226,7 @@ void main() {
       expect(term.termTypeDisplayName, '疾病');
       expect(term.differentiation, '需与心肌炎鉴别。');
       expect(term.clinicalExample, 'The patient had an acute MI.');
+      expect(term.clinicalExampleTranslation, '该患者发生急性心肌梗死。');
       expect(term.keyPoints, '肌钙蛋白超过第 99 百分位。');
       expect(term.clinicalTip, '尽快完成再灌注评估。');
       expect(term.sourceReference, 'ESC/AHA指南');

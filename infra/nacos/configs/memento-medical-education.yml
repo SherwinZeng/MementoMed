@@ -48,6 +48,9 @@ memento:
       maximum-retry-count: ${MEDICAL_EDUCATION_STUDY_PERSISTENCE_MAX_RETRIES:8}
     curriculum:
       default-training-stage: standardized-residency-training
+    speech:
+      release-channel: ${MEDICAL_EDUCATION_SPEECH_RELEASE_CHANNEL:medical-vocabulary}
+      public-audio-base-url: ${MEDICAL_EDUCATION_SPEECH_PUBLIC_AUDIO_BASE_URL:https://mingmingzeng.oss-cn-hangzhou.aliyuncs.com}
     memory:
       spaced-repetition:
         enabled: true

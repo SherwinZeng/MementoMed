@@ -82,6 +82,7 @@ class MedicalVocabularyTerm {
     this.termTypeDisplayName = '',
     this.differentiation = '',
     this.clinicalExample = '',
+    this.clinicalExampleTranslation = '',
     this.keyPoints = '',
     this.clinicalTip = '',
     this.sourceReference = '',
@@ -103,6 +104,7 @@ class MedicalVocabularyTerm {
   final String termTypeDisplayName;
   final String differentiation;
   final String clinicalExample;
+  final String clinicalExampleTranslation;
   final String keyPoints;
   final String clinicalTip;
   final String sourceReference;
@@ -133,6 +135,8 @@ class MedicalVocabularyTerm {
           _readOptionalString(json, 'termTypeDisplayName') ?? '',
       differentiation: _readOptionalString(json, 'differentiation') ?? '',
       clinicalExample: _readOptionalString(json, 'clinicalExample') ?? '',
+      clinicalExampleTranslation:
+          _readOptionalString(json, 'clinicalExampleTranslation') ?? '',
       keyPoints: _readOptionalString(json, 'keyPoints') ?? '',
       clinicalTip: _readOptionalString(json, 'clinicalTip') ?? '',
       sourceReference: _readOptionalString(json, 'sourceReference') ?? '',

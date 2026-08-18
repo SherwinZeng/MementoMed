@@ -47,6 +47,10 @@ spring:
               uri: lb://memento-medical-education
               predicates:
                 - Path=/api/v1/medical-education/**
+            - id: memento-admin-api
+              uri: lb://memento-admin
+              predicates:
+                - Path=/api/v1/admin/**
 
 management:
   endpoints:
@@ -74,3 +78,13 @@ memento:
         - /api/v1/identity/auth/phone/social-binding
         - /api/v1/identity/auth/token/refresh
         - /api/v1/identity/auth/logout
+        - /api/v1/identity/auth/admin/**
+    admin-token-access:
+      protected-paths:
+        - /api/v1/identity/auth/admin/**
+      # The TCP peer address is authoritative; forwarded client-IP headers are intentionally ignored.
+      allowed-source-addresses: ${ADMIN_TOKEN_ALLOWED_SOURCE_ADDRESSES:127.0.0.1/32,::1/128}
+      identity-credential-hash: ${ADMIN_TOKEN_IDENTITY_CREDENTIAL_HASH:}
+      passphrase-hash: ${ADMIN_TOKEN_PASSPHRASE_HASH:}
+      gateway-grant-secret: ${ADMIN_TOKEN_GATEWAY_GRANT_SECRET:}
+      maximum-request-bytes: ${ADMIN_TOKEN_MAXIMUM_REQUEST_BYTES:8192}
