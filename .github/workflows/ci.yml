@@ -1,0 +1,216 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - "release/**"
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: "true"
+
+jobs:
+  repository-policy:
+    name: Repository Policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Reject tracked secrets and generated artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          forbidden_files="$(git ls-files | grep -E '(^|/)(\.env|node_modules|target|dist|build)(/|$)|\.(p8|pem|key)$' || true)"
+          if [[ -n "${forbidden_files}" ]]; then
+            printf '%s\n' "Tracked secrets or generated artifacts are forbidden:" "${forbidden_files}"
+            exit 1
+          fi
+
+      - name: Enforce source attribution policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git grep -n '@author mingmingzeng@zengxiangruiit@gmail.com' -- '*.java' '*.go'; then
+            echo "Invalid source author attribution detected."
+            exit 1
+          fi
+
+      - name: Validate infrastructure descriptors
+        shell: bash
+        run: |
+          set -euo pipefail
+          find infra/nacos -type f -name '*.sh' -print0 | xargs -0 -n1 bash -n
+          docker compose -f infra/docker/docker-compose.yml config --quiet
+
+  java:
+    name: Java 17
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Set up Java
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+          cache-dependency-path: services/backend-springcloud/pom.xml
+
+      - name: Verify Spring Cloud services
+        working-directory: services/backend-springcloud
+        run: mvn -B -ntp -Dstyle.color=never clean verify
+
+      - name: Upload Java test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: java-test-reports-${{ github.run_attempt }}
+          path: services/backend-springcloud/**/target/surefire-reports/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  go:
+    name: Go Speech Worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: services/speech-go
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Set up Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: services/speech-go/go.mod
+          cache-dependency-path: services/speech-go/go.sum
+
+      - name: Enforce Go formatting
+        shell: bash
+        run: |
+          set -euo pipefail
+          unformatted="$(gofmt -l ./cmd ./contracts ./internal)"
+          if [[ -n "${unformatted}" ]]; then
+            printf '%s\n' "Go files require formatting:" "${unformatted}"
+            exit 1
+          fi
+
+      - name: Run Go tests
+        run: go test ./...
+
+      - name: Run Go static analysis
+        run: go vet ./...
+
+      - name: Build Go worker
+        run: go build ./cmd/worker
+
+  admin-web:
+    name: Admin Web
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/admin-web
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+          cache: yarn
+          cache-dependency-path: apps/admin-web/yarn.lock
+
+      - name: Activate Yarn
+        run: corepack enable
+
+      - name: Install locked dependencies
+        run: yarn install --frozen-lockfile --non-interactive
+
+      - name: Check TypeScript contracts
+        run: yarn typecheck
+
+      - name: Run Admin Web tests
+        run: yarn test
+
+      - name: Build Admin Web
+        run: yarn build
+
+  flutter:
+    name: Flutter Mobile
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/mobile-flutter
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Resolve locked Flutter dependencies
+        run: flutter pub get
+
+      - name: Analyze Flutter client
+        run: flutter analyze
+
+      - name: Run Flutter tests
+        run: flutter test --coverage
+
+      - name: Upload Flutter coverage
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: flutter-coverage-${{ github.run_attempt }}
+          path: apps/mobile-flutter/coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 7
+
+  quality-gate:
+    name: Quality Gate
+    if: always()
+    needs:
+      - repository-policy
+      - java
+      - go
+      - admin-web
+      - flutter
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require all quality jobs
+        env:
+          POLICY_RESULT: ${{ needs.repository-policy.result }}
+          JAVA_RESULT: ${{ needs.java.result }}
+          GO_RESULT: ${{ needs.go.result }}
+          ADMIN_RESULT: ${{ needs.admin-web.result }}
+          FLUTTER_RESULT: ${{ needs.flutter.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for result in "${POLICY_RESULT}" "${JAVA_RESULT}" "${GO_RESULT}" "${ADMIN_RESULT}" "${FLUTTER_RESULT}"; do
+            [[ "${result}" == "success" ]] || exit 1
+          done

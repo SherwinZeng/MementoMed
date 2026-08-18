@@ -1,0 +1,32 @@
+name: 功能建议
+description: 提议新的医学学习、管理、语音或平台能力
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 业务问题
+      description: 描述目标用户、医学场景和当前限制。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 说明期望流程、数据边界和用户价值。
+    validations:
+      required: true
+  - type: textarea
+    id: architecture
+    attributes:
+      label: 架构影响
+      description: 说明可能涉及的服务、数据库、事件、权限、AI 或语音边界。
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 使用可验证的条目描述完成条件。
+    validations:
+      required: true
