@@ -1,0 +1,11 @@
+# Repository-wide ownership keeps cross-service contracts and medical semantics consistent.
+* @SherwinZeng
+
+# Cross-language speech contracts require coordinated Java and Go review.
+/services/backend-springcloud/memento-event/ @SherwinZeng
+/services/backend-springcloud/memento-workflow-contract/ @SherwinZeng
+/services/speech-go/contracts/ @SherwinZeng
+
+# Production infrastructure and schemas require explicit owner review.
+/infra/ @SherwinZeng
+/.github/ @SherwinZeng
