@@ -20,7 +20,7 @@ import com.sherwinzeng.mementomed.common.logging.MementoServletRequestLoggingFil
 /**
  * Unit tests for service-side request trace logging.
  *
- * @author mingmingzeng@zengxiangruiit@gmail.com
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 class MementoServletRequestLoggingFilterTest {
     @Test

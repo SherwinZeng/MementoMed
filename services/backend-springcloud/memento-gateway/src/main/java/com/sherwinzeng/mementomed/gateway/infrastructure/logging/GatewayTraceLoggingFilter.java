@@ -30,7 +30,7 @@ import static org.springframework.cloud.gateway.support.ServerWebExchangeUtils.G
  * {@code X-Memento-Trace-Id} downstream, and writes the same trace id to the response. It avoids
  * logging tokens, cookies, and bodies.</p>
  *
- * @author mingmingzeng@zengxiangruiit@gmail.com
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Slf4j
 @Component

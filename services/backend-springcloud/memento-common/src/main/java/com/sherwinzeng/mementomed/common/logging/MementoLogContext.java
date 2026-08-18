@@ -7,7 +7,7 @@ import org.springframework.util.StringUtils;
 /**
  * Shared logging context for Memento Med request tracing.
  *
- * @author mingmingzeng@zengxiangruiit@gmail.com
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 public final class MementoLogContext {
     public static final String LOG_TITLE = "【mingmingzeng@zengxiangruiit@gmail.com】";

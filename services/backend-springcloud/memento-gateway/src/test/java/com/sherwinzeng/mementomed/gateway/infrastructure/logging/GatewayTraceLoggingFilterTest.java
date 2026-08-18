@@ -19,7 +19,7 @@ import com.sherwinzeng.mementomed.gateway.infrastructure.security.GatewayTokenAu
 /**
  * Unit tests for gateway trace id propagation and request lifecycle logging.
  *
- * @author mingmingzeng@zengxiangruiit@gmail.com
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 class GatewayTraceLoggingFilterTest {
     @Test

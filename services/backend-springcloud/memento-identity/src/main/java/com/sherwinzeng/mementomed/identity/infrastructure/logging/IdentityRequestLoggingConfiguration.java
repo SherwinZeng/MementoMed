@@ -10,7 +10,7 @@ import com.sherwinzeng.mementomed.common.logging.MementoServletRequestLoggingFil
 /**
  * Request logging configuration for the identity service.
  *
- * @author mingmingzeng@zengxiangruiit@gmail.com
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Configuration
 public class IdentityRequestLoggingConfiguration {

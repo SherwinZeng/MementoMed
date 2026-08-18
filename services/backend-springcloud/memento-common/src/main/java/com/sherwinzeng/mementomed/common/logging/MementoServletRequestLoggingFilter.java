@@ -25,7 +25,7 @@ import com.sherwinzeng.mementomed.common.i18n.MementoLocaleHeaders;
  * medical learning and authentication flows traceable without dumping passwords, tokens, SMS
  * codes, avatars, or other sensitive payloads into logs.</p>
  *
- * @author mingmingzeng@zengxiangruiit@gmail.com
+ * @author Sherwin Zeng <zengxiangruiit@gmail.com>
  */
 @Slf4j
 public class MementoServletRequestLoggingFilter extends OncePerRequestFilter {
