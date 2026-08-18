@@ -12,6 +12,16 @@ secrets/
 .vscode/
 *.iml
 
+# Local AI coding assistant configuration
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.agents/
+.codex/
+.cursor/
+.cursorrules
+.github/copilot-instructions.md
+
 # Node / Vue
 node_modules/
 dist/
