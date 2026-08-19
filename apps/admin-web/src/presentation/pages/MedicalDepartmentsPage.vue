@@ -93,7 +93,7 @@
           <template #default="scope">
             <span class="department-measure">
               <strong>{{ scope.row.canonicalTermCount.toLocaleString('zh-CN') }}</strong>
-              <small>TERMS</small>
+              <small>词条</small>
             </span>
           </template>
         </ElTableColumn>
@@ -101,7 +101,7 @@
           <template #default="scope">
             <span class="department-measure">
               <strong>{{ scope.row.contextCount.toLocaleString('zh-CN') }}</strong>
-              <small>CONTEXTS</small>
+              <small>语境</small>
             </span>
           </template>
         </ElTableColumn>
@@ -159,7 +159,7 @@
       append-to-body
     >
       <ElForm label-position="top" class="department-mutation-form" @submit.prevent="saveDepartment">
-        <ElFormItem label="Department code" required>
+        <ElFormItem label="科室编码" required>
           <ElInput
             v-model="departmentForm.code"
             maxlength="64"
@@ -173,7 +173,7 @@
         <ElFormItem label="科室中文名" required>
           <ElInput v-model="departmentForm.chineseName" maxlength="64" />
         </ElFormItem>
-        <ElFormItem label="Department English name" required>
+        <ElFormItem label="科室英文名" required>
           <ElInput v-model="departmentForm.englishName" maxlength="128" />
         </ElFormItem>
         <ElFormItem label="状态">

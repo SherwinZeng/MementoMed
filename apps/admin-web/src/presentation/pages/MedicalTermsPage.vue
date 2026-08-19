@@ -3,7 +3,7 @@
     <header class="catalog-page__heading">
       <div>
         <h1>规范医学词条</h1>
-        <p>管理平台内的标准化医学词条、Canonical English 与 Speech Text。</p>
+        <p>管理平台内的标准化医学词条、规范英文与发音文本。</p>
         <div class="catalog-page__summary">
           <span>规范词条 <strong>{{ currentTotal.toLocaleString('zh-CN') }}</strong></span>
           <span>涉及科室 <strong>{{ departmentOptions.length }}</strong></span>
@@ -23,7 +23,7 @@
             v-model="filters.keyword"
             clearable
             maxlength="255"
-            placeholder="搜索 Canonical English / Speech Text"
+            placeholder="搜索规范英文或发音文本"
             @clear="applyFilters"
             @keyup.enter="applyFilters"
           >
@@ -88,9 +88,9 @@
         :row-class-name="termRowClassName"
         class="catalog-table"
       >
-        <ElTableColumn label="词条编号" width="116">
+        <ElTableColumn label="词条ID" width="96">
           <template #default="scope">
-            <span class="term-id">MED-{{ String(scope.row.id).padStart(8, '0') }}</span>
+            <span class="term-id">{{ scope.row.id }}</span>
           </template>
         </ElTableColumn>
         <ElTableColumn prop="englishTerm" label="规范英文" min-width="165" show-overflow-tooltip>
@@ -113,21 +113,9 @@
             </div>
           </template>
         </ElTableColumn>
-        <ElTableColumn label="科室" min-width="136">
+        <ElTableColumn label="科室编码" min-width="240">
           <template #default="scope">
-            <div class="department-tags">
-              <ElTag
-                v-for="code in scope.row.departmentCodes.slice(0, 2)"
-                :key="code"
-                size="small"
-                effect="plain"
-              >
-                {{ departmentName(code) }}
-              </ElTag>
-              <ElTag v-if="scope.row.departmentCount > 2" size="small" effect="plain">
-                +{{ scope.row.departmentCount - 2 }}
-              </ElTag>
-            </div>
+            <span class="department-code-list">{{ scope.row.departmentCodes.join(' · ') }}</span>
           </template>
         </ElTableColumn>
         <ElTableColumn prop="contextCount" label="语境数量" width="78" align="center">
@@ -193,7 +181,7 @@
       <template #header>
         <div class="term-detail__header">
           <div>
-            <span>CANONICAL TERM {{ selectedTermId ? `#${selectedTermId}` : '' }}</span>
+            <span>规范医学词条 {{ selectedTermId ? `#${selectedTermId}` : '' }}</span>
             <h2>{{ detailTitle }}</h2>
           </div>
           <ElTag v-if="detailState.status === 'success'" :type="detailState.data.enabled ? 'success' : 'danger'" round>
@@ -221,21 +209,13 @@
             <strong>规范词条字段</strong>
           </div>
           <dl class="detail-field-grid detail-field-grid--canonical">
-            <DetailField label="Term ID" :value="detailState.data.id" mono />
-            <DetailField label="规范英文" :value="detailState.data.englishTerm" />
-            <DetailField label="Normalized English" :value="detailState.data.normalizedEnglish" mono />
-            <DetailField label="Enabled" :value="booleanLabel(detailState.data.enabled)" />
-            <DetailField label="Deleted" :value="booleanLabel(detailState.data.deleted)" />
-            <DetailField label="科室数量" :value="detailState.data.departmentCount" />
-            <DetailField label="语境数量" :value="detailState.data.contextCount" />
-            <DetailField label="创建时间" :value="formatAdminDateTime(detailState.data.createdAt)" />
-            <DetailField label="更新时间" :value="formatAdminDateTime(detailState.data.updatedAt)" />
-            <DetailField
-              class="detail-field--wide"
-              label="Department codes"
-              :value="detailState.data.departmentCodes.join(' · ') || '—'"
-              mono
-            />
+            <DetailField label="id" :value="detailState.data.id" mono />
+            <DetailField label="english_term" :value="detailState.data.englishTerm" />
+            <DetailField label="normalized_english" :value="detailState.data.normalizedEnglish" mono />
+            <DetailField label="enabled" :value="databaseBooleanValue(detailState.data.enabled)" mono />
+            <DetailField label="deleted" :value="databaseBooleanValue(detailState.data.deleted)" mono />
+            <DetailField label="created_at" :value="detailState.data.createdAt" mono />
+            <DetailField label="updated_at" :value="detailState.data.updatedAt" mono />
           </dl>
 
           <div class="detail-section-heading detail-section-heading--speech">
@@ -243,12 +223,12 @@
             <strong>发音配置字段</strong>
           </div>
           <dl class="detail-field-grid detail-field-grid--speech">
-            <DetailField label="Term ID" :value="detailState.data.id" mono />
-            <DetailField class="detail-field--wide" label="Speech text" :value="detailState.data.speechText" mono />
-            <DetailField label="Profile source" :value="nullableText(detailState.data.speechProfileSource)" mono />
-            <DetailField label="Revision" :value="nullableText(detailState.data.speechProfileRevision)" mono />
-            <DetailField label="Profile created at" :value="nullableDate(detailState.data.speechProfileCreatedAt)" />
-            <DetailField label="Profile updated at" :value="nullableDate(detailState.data.speechProfileUpdatedAt)" />
+            <DetailField label="term_id" :value="detailState.data.id" mono />
+            <DetailField class="detail-field--wide" label="speech_text" :value="detailState.data.speechText" mono />
+            <DetailField label="profile_source" :value="databaseNullableValue(detailState.data.speechProfileSource)" mono />
+            <DetailField label="revision" :value="databaseNullableValue(detailState.data.speechProfileRevision)" mono />
+            <DetailField label="created_at" :value="databaseNullableValue(detailState.data.speechProfileCreatedAt)" mono />
+            <DetailField label="updated_at" :value="databaseNullableValue(detailState.data.speechProfileUpdatedAt)" mono />
           </dl>
         </ElTabPane>
 
@@ -294,36 +274,34 @@
             </div>
 
             <dl v-if="contextSection === 'identity'" class="detail-field-grid detail-field-grid--context">
-              <DetailField label="Context ID" :value="selectedContext.id" mono />
-              <DetailField label="Term ID" :value="selectedContext.termId" mono />
-              <DetailField label="Department code" :value="selectedContext.departmentCode" mono />
-              <DetailField label="科室中文名" :value="selectedContext.departmentChineseName" />
-              <DetailField label="科室英文名" :value="selectedContext.departmentEnglishName" />
-              <DetailField label="English term" :value="selectedContext.englishTerm" />
-              <DetailField label="Abbreviation" :value="nullableText(selectedContext.abbreviation)" />
-              <DetailField label="中文释义" :value="selectedContext.chineseTranslation" />
-              <DetailField label="Medical system" :value="selectedContext.medicalSystem" />
-              <DetailField label="Term type code" :value="selectedContext.termTypeCode" mono />
-              <DetailField label="Pronunciation" :value="selectedContext.pronunciation" mono />
-              <DetailField label="Difficulty code" :value="selectedContext.difficultyCode" mono />
-              <DetailField label="Compound term" :value="booleanLabel(selectedContext.compoundTerm)" />
+              <DetailField label="context_id" :value="selectedContext.id" mono />
+              <DetailField label="term_id" :value="selectedContext.termId" mono />
+              <DetailField label="department_code" :value="selectedContext.departmentCode" mono />
+              <DetailField label="english_term" :value="selectedContext.englishTerm" />
+              <DetailField label="abbreviation" :value="databaseNullableValue(selectedContext.abbreviation)" mono />
+              <DetailField label="chinese_translation" :value="selectedContext.chineseTranslation" />
+              <DetailField label="medical_system" :value="selectedContext.medicalSystem" />
+              <DetailField label="term_type_code" :value="selectedContext.termTypeCode" mono />
+              <DetailField label="pronunciation" :value="selectedContext.pronunciation" mono />
+              <DetailField label="difficulty_code" :value="selectedContext.difficultyCode" mono />
+              <DetailField label="compound_term" :value="databaseBooleanValue(selectedContext.compoundTerm)" mono />
             </dl>
 
             <dl v-else-if="contextSection === 'clinical'" class="clinical-field-grid">
-              <DetailField label="中文临床定义" :value="selectedContext.chineseDefinition" />
-              <DetailField label="鉴别要点" :value="selectedContext.differentiation" />
-              <DetailField label="Clinical example" :value="selectedContext.clinicalExample" />
-              <DetailField label="例句翻译" :value="selectedContext.clinicalExampleTranslation" />
-              <DetailField label="Key points" :value="selectedContext.keyPoints" />
-              <DetailField label="Clinical tip" :value="selectedContext.clinicalTip" />
+              <DetailField label="chinese_definition" :value="selectedContext.chineseDefinition" />
+              <DetailField label="differentiation" :value="selectedContext.differentiation" />
+              <DetailField label="clinical_example" :value="selectedContext.clinicalExample" />
+              <DetailField label="clinical_example_translation" :value="selectedContext.clinicalExampleTranslation" />
+              <DetailField label="key_points" :value="selectedContext.keyPoints" />
+              <DetailField label="clinical_tip" :value="selectedContext.clinicalTip" />
             </dl>
 
             <dl v-else class="detail-field-grid detail-field-grid--audit">
-              <DetailField class="detail-field--wide" label="Source reference" :value="selectedContext.sourceReference" />
-              <DetailField label="Enabled" :value="booleanLabel(selectedContext.enabled)" />
-              <DetailField label="Deleted" :value="booleanLabel(selectedContext.deleted)" />
-              <DetailField label="创建时间" :value="formatAdminDateTime(selectedContext.createdAt)" />
-              <DetailField label="更新时间" :value="formatAdminDateTime(selectedContext.updatedAt)" />
+              <DetailField class="detail-field--wide" label="source_reference" :value="selectedContext.sourceReference" />
+              <DetailField label="enabled" :value="databaseBooleanValue(selectedContext.enabled)" mono />
+              <DetailField label="deleted" :value="databaseBooleanValue(selectedContext.deleted)" mono />
+              <DetailField label="created_at" :value="selectedContext.createdAt" mono />
+              <DetailField label="updated_at" :value="selectedContext.updatedAt" mono />
             </dl>
           </template>
           <ElEmpty v-else description="该规范词条没有科室语境" />
@@ -339,7 +317,7 @@
       append-to-body
     >
       <ElForm label-position="top" class="mutation-form" @submit.prevent="saveTerm">
-        <ElFormItem label="Canonical English" required>
+        <ElFormItem label="规范英文" required>
           <ElInput
             v-model="termForm.englishTerm"
             maxlength="255"
@@ -347,7 +325,7 @@
             @blur="synchronizeDefaultSpeechText"
           />
         </ElFormItem>
-        <ElFormItem label="Speech Text" required>
+        <ElFormItem label="发音文本" required>
           <ElInput
             v-model="termForm.speechText"
             maxlength="1024"
@@ -383,28 +361,28 @@
             />
           </ElSelect>
         </ElFormItem>
-        <ElFormItem label="English term" required>
+        <ElFormItem label="英文词条" required>
           <ElInput v-model="contextForm.englishTerm" maxlength="255" />
         </ElFormItem>
-        <ElFormItem label="Abbreviation">
+        <ElFormItem label="缩写与别名">
           <ElInput v-model="contextForm.abbreviation" maxlength="255" />
         </ElFormItem>
         <ElFormItem label="中文释义" required>
           <ElInput v-model="contextForm.chineseTranslation" maxlength="255" />
         </ElFormItem>
-        <ElFormItem label="Medical system" required>
+        <ElFormItem label="医学系统" required>
           <ElInput v-model="contextForm.medicalSystem" maxlength="64" />
         </ElFormItem>
-        <ElFormItem label="Term type code" required>
+        <ElFormItem label="词条类型编码" required>
           <ElInput v-model="contextForm.termTypeCode" maxlength="32" />
         </ElFormItem>
-        <ElFormItem label="Pronunciation" required>
+        <ElFormItem label="音标" required>
           <ElInput v-model="contextForm.pronunciation" maxlength="255" />
         </ElFormItem>
-        <ElFormItem label="Difficulty code" required>
+        <ElFormItem label="难度编码" required>
           <ElInput v-model="contextForm.difficultyCode" maxlength="32" />
         </ElFormItem>
-        <ElFormItem label="Source reference" required>
+        <ElFormItem label="来源参考" required>
           <ElInput v-model="contextForm.sourceReference" maxlength="255" />
         </ElFormItem>
         <ElFormItem label="中文临床定义" required>
@@ -413,16 +391,16 @@
         <ElFormItem label="鉴别要点" required>
           <ElInput v-model="contextForm.differentiation" type="textarea" :rows="2" maxlength="2048" />
         </ElFormItem>
-        <ElFormItem label="Clinical example" required>
+        <ElFormItem label="临床例句" required>
           <ElInput v-model="contextForm.clinicalExample" type="textarea" :rows="2" maxlength="2048" />
         </ElFormItem>
         <ElFormItem label="例句翻译" required>
           <ElInput v-model="contextForm.clinicalExampleTranslation" type="textarea" :rows="2" maxlength="2048" />
         </ElFormItem>
-        <ElFormItem label="Key points" required>
+        <ElFormItem label="关键要点" required>
           <ElInput v-model="contextForm.keyPoints" type="textarea" :rows="2" maxlength="1024" />
         </ElFormItem>
-        <ElFormItem label="Clinical tip" required>
+        <ElFormItem label="临床提示" required>
           <ElInput v-model="contextForm.clinicalTip" type="textarea" :rows="2" maxlength="2048" />
         </ElFormItem>
         <ElFormItem label="状态设置" class="context-form-switches">
@@ -448,7 +426,6 @@ import type { EnabledFilter } from '@/domain/catalog/entities/catalog-query';
 import type { ReadonlyMedicalDepartment } from '@/domain/catalog/entities/medical-department';
 import {
   departmentCode,
-  type DepartmentCode,
   type MedicalTerm,
   type MedicalTermContext,
   type MedicalTermContextId,
@@ -545,16 +522,6 @@ const filters = reactive<{
   enabled: 'ALL',
   pageSize: 8,
 });
-
-const departmentNames = computed(
-  () =>
-    new Map<string, string>(
-      departmentOptions.value.map((department) => [
-        department.code,
-        department.chineseName,
-      ]),
-    ),
-);
 
 const currentTotal = computed(() =>
   state.value.status === 'success' ? state.value.data.totalElements : 0,
@@ -678,7 +645,7 @@ function synchronizeDefaultSpeechText(): void {
 async function saveTerm(): Promise<void> {
   synchronizeDefaultSpeechText();
   if (termForm.englishTerm.trim().length === 0 || termForm.speechText.trim().length === 0) {
-    ElMessage.warning('Canonical English 和 Speech Text 不能为空。');
+    ElMessage.warning('规范英文和发音文本不能为空。');
     return;
   }
   mutationPending.value = true;
@@ -922,10 +889,6 @@ function changePageSize(pageSize: number): void {
   void loadTerms();
 }
 
-function departmentName(code: DepartmentCode): string {
-  return departmentNames.value.get(code) ?? code;
-}
-
 function speechTextAdjusted(term: ReadonlyMedicalTerm): boolean {
   return term.speechText.trim().toLowerCase() !== term.normalizedEnglish.trim().toLowerCase();
 }
@@ -937,16 +900,12 @@ function termRowClassName({ row }: { readonly row: ReadonlyMedicalTerm }): strin
   ].filter(Boolean).join(' ');
 }
 
-function booleanLabel(value: boolean): string {
-  return value ? 'true' : 'false';
+function databaseBooleanValue(value: boolean): number {
+  return value ? 1 : 0;
 }
 
-function nullableText(value: string | number | null): string | number {
-  return value ?? '—';
-}
-
-function nullableDate(value: string | null): string {
-  return value === null ? '—' : formatAdminDateTime(value);
+function databaseNullableValue(value: string | number | null): string | number {
+  return value ?? 'NULL';
 }
 
 onMounted(() => {
@@ -1160,19 +1119,13 @@ onMounted(() => {
   flex: 0 0 auto;
 }
 
-.department-tags {
-  display: flex;
-  min-width: 0;
-  gap: 4px;
-  overflow: hidden;
-}
-
-.department-tags :deep(.el-tag) {
-  min-width: 0;
-  max-width: 100px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.department-code-list {
+  color: var(--ink-secondary);
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .context-count {
@@ -1566,12 +1519,6 @@ onMounted(() => {
   font-size: 13px;
 }
 
-.department-tags :deep(.el-tag) {
-  border-color: #efd1d0;
-  color: #a34e57;
-  background: #fff0ef;
-}
-
 .context-count {
   min-width: 0;
   height: auto;
@@ -1712,8 +1659,11 @@ onMounted(() => {
 
 :deep(.detail-field dt) {
   color: var(--ink-muted);
+  font-family: 'SFMono-Regular', Consolas, monospace;
   font-size: 12px;
+  letter-spacing: 0;
   line-height: 1.35;
+  text-transform: none;
 }
 
 :deep(.detail-field dd) {
