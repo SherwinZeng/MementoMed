@@ -1,6 +1,6 @@
 <template>
   <div class="mingming-portrait" :class="`mingming-portrait--${variant}`">
-    <img src="/brand/mingming_doctor.png" :alt="alt" />
+    <img src="/assets/brand/mingming_doctor.png" :alt="alt" />
   </div>
 </template>
 
@@ -25,7 +25,7 @@ withDefaults(
   height: 100%;
   overflow: hidden;
   border: 1px solid #e7c3c0;
-  background: #fff9f6 url('/brand/mingming_blush_floral.png') center / cover no-repeat;
+  background: #fff9f6 url('/assets/brand/mingming_blush_floral.png') center / cover no-repeat;
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.72),
     0 12px 28px rgba(112, 65, 66, 0.12);

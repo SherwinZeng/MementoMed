@@ -224,7 +224,7 @@ onMounted(loadDashboard);
   min-height: 0;
   overflow: hidden;
   padding: 28px 28px 24px 0;
-  background: #fff9f6 url('/brand/mingming_blush_floral.png') center / cover no-repeat;
+  background: #fff9f6 url('/assets/brand/mingming_blush_floral.png') center / cover no-repeat;
 }
 
 .mingming-stage__mascot {

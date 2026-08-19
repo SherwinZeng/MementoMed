@@ -650,7 +650,7 @@ async function authenticate(): Promise<void> {
 }
 
 .login-page {
-  background: #fff7f5 url('/brand/mingming_blush_floral.png') center / cover no-repeat;
+  background: #fff7f5 url('/assets/brand/mingming_blush_floral.png') center / cover no-repeat;
 }
 
 .login-page__panel {
@@ -661,7 +661,7 @@ async function authenticate(): Promise<void> {
 
 .login-page__brand-column {
   border-right-color: #e7c7c3;
-  background: #f2d5d3 url('/brand/mingming_blush_floral.png') center / cover no-repeat;
+  background: #f2d5d3 url('/assets/brand/mingming_blush_floral.png') center / cover no-repeat;
 }
 
 .login-page__message h1 {

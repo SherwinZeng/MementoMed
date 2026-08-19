@@ -27,6 +27,8 @@ node_modules/
 dist/
 .vite/
 coverage/
+/apps/admin-web/design-qa-*.png
+/apps/admin-web/design-qa.md
 
 # Flutter / Dart
 .dart_tool/
