@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+readonly REPOSITORY_ROOT="$(git rev-parse --show-toplevel)"
+readonly REMOTE_NAME="${1:-origin}"
+readonly ZERO_OBJECT_ID="0000000000000000000000000000000000000000"
+readonly POLICY_SCRIPT="${REPOSITORY_ROOT}/scripts/git/check-remote-content-policy.sh"
+readonly LOG_PREFIX="【mingmingzeng@zengxiangruiit@gmail.com】"
+readonly ALLOWED_REMOTE_BRANCH_PATTERN='^refs/heads/(master|future|dev)$'
+
+while read -r local_ref local_object_id remote_ref remote_object_id; do
+  if [[ "${remote_ref}" =~ ^refs/heads/ ]] &&
+    [[ "${local_object_id}" != "${ZERO_OBJECT_ID}" ]] &&
+    [[ ! "${remote_ref}" =~ ${ALLOWED_REMOTE_BRANCH_PATTERN} ]]; then
+    printf '%s Remote branches are limited to master, future, and dev: %s\n' \
+      "${LOG_PREFIX}" "${remote_ref#refs/heads/}" >&2
+    exit 1
+  fi
+
+  if [[ "${local_object_id}" == "${ZERO_OBJECT_ID}" ]] &&
+    [[ "${remote_ref}" =~ ${ALLOWED_REMOTE_BRANCH_PATTERN} ]]; then
+    printf '%s Protected remote branches cannot be deleted: %s\n' \
+      "${LOG_PREFIX}" "${remote_ref#refs/heads/}" >&2
+    exit 1
+  fi
+
+  if [[ "${local_object_id}" == "${ZERO_OBJECT_ID}" ]]; then
+    continue
+  fi
+
+  if ! local_commit="$(git rev-parse --verify "${local_object_id}^{commit}" 2>/dev/null)"; then
+    continue
+  fi
+
+  if [[ "${remote_object_id}" != "${ZERO_OBJECT_ID}" ]] &&
+    remote_commit="$(git rev-parse --verify "${remote_object_id}^{commit}" 2>/dev/null)"; then
+    "${POLICY_SCRIPT}" --range "${remote_commit}" "${local_commit}"
+    continue
+  fi
+
+  git rev-list "${local_commit}" --not --remotes="${REMOTE_NAME}" |
+    "${POLICY_SCRIPT}" --commits
+done

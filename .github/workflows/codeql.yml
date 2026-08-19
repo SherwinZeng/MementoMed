@@ -3,15 +3,7 @@ name: CodeQL Security Analysis
 on:
   push:
     branches:
-      - master
-      - develop
-  pull_request:
-    branches:
-      - master
-      - develop
-  schedule:
-    - cron: "23 18 * * 1"
-  workflow_dispatch:
+      - dev
 
 permissions:
   contents: read

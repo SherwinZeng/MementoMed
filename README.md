@@ -121,7 +121,7 @@ cd apps/mobile-flutter
 flutter analyze && flutter test
 ```
 
-GitHub Actions 会在 Pull Request 和主分支推送时执行同等质量门禁，并使用 CodeQL 对 Java、Go 和 TypeScript 进行安全分析。
+远端只保留 `master`、`future` 和 `dev`；功能分支仅保存在本地。代码合并并推送到 `dev` 后，GitHub Actions 才会执行仓库内容策略、CI 与 CodeQL。测试必须在本地编写和执行，但测试源码、测试数据及 AI 编程助手配置不得提交到远端。
 
 ## 安全与配置
 
@@ -132,6 +132,6 @@ GitHub Actions 会在 Pull Request 和主分支推送时执行同等质量门禁
 
 ## 参与开发
 
-提交代码前请完整阅读 [AGENTS.md](AGENTS.md) 与 [CONTRIBUTING.md](CONTRIBUTING.md)。Java 后端必须遵守 DDD 分层；跨服务事件必须版本化；任何新增能力都需要对应的自动化测试。
+提交代码前请完整阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。Java 后端必须遵守 DDD 分层；跨服务事件必须版本化；任何新增能力都需要完成本地自动化测试并在 Pull Request 中记录验证结果。
 
 > 当前 AI 对话服务与 H5 客户端仍处于架构预留阶段，不属于已上线能力。

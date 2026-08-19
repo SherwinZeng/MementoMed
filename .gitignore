@@ -18,8 +18,21 @@ CLAUDE.md
 GEMINI.md
 .agents/
 .codex/
+.claude/
+.cline/
+.clinerules
 .cursor/
 .cursorrules
+.continue/
+.gemini/
+.copilot/
+.roo/
+.windsurf/
+.windsurfrules
+.aider*
+.github/agents/
+.github/instructions/
+.github/prompts/
 .github/copilot-instructions.md
 
 # Node / Vue
@@ -27,6 +40,47 @@ node_modules/
 dist/
 .vite/
 coverage/
+
+# Local test sources and fixtures are never published to the remote repository
+**/test/
+**/tests/
+**/__tests__/
+**/testdata/
+**/androidTest/
+**/integrationTest/
+**/testFixtures/
+**/RunnerTests/
+**/__snapshots__/
+**/cypress/
+**/e2e/
+**/playwright/
+*_test.go
+*_test.dart
+test_*.dart
+*_test.py
+test_*.py
+*.spec.ts
+*.spec.tsx
+*.spec.js
+*.spec.jsx
+*.test.ts
+*.test.tsx
+*.test.js
+*.test.jsx
+*Test.java
+*Tests.java
+*Spec.java
+*IT.java
+*Test.kt
+*Tests.kt
+*Spec.kt
+*IT.kt
+conftest.py
+pytest.ini
+jest.config.*
+vitest.config.*
+playwright.config.*
+cypress.config.*
 
 # Flutter / Dart
 .dart_tool/

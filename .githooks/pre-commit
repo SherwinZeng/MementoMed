@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+readonly REPOSITORY_ROOT="$(git rev-parse --show-toplevel)"
+exec "${REPOSITORY_ROOT}/scripts/git/check-remote-content-policy.sh" --staged

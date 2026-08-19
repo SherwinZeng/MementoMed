@@ -3,14 +3,7 @@ name: Continuous Integration
 on:
   push:
     branches:
-      - master
-      - develop
-      - "release/**"
-  pull_request:
-    branches:
-      - master
-      - develop
-  workflow_dispatch:
+      - dev
 
 permissions:
   contents: read
@@ -30,6 +23,30 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+
+      - name: Reject test and AI assistant changes
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+          PULL_REQUEST_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${EVENT_NAME}" == "pull_request" ]]; then
+            base_sha="${PULL_REQUEST_BASE_SHA}"
+          elif [[ -n "${PUSH_BEFORE_SHA}" && ! "${PUSH_BEFORE_SHA}" =~ ^0+$ ]]; then
+            base_sha="${PUSH_BEFORE_SHA}"
+          elif [[ -n "${DEFAULT_BRANCH}" ]] && git show-ref --verify --quiet "refs/remotes/origin/${DEFAULT_BRANCH}"; then
+            base_sha="$(git merge-base "origin/${DEFAULT_BRANCH}" "${GITHUB_SHA}")"
+          elif git rev-parse HEAD^ >/dev/null 2>&1; then
+            base_sha="$(git rev-parse HEAD^)"
+          else
+            base_sha="$(git hash-object -t tree /dev/null)"
+          fi
+          scripts/git/check-remote-content-policy.sh --range "${base_sha}" "${GITHUB_SHA}"
 
       - name: Reject tracked secrets and generated artifacts
         shell: bash
